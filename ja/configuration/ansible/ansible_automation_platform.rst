@@ -270,7 +270,7 @@ Ansible Automation Platform へのファイル転送ユーザーの準備
 .. warning:: 
  | awx ユーザー以外のユーザーを用意し使用し、SCM 管理パス(/var/lib/awx/projects)のパーミッションの変更を行う運用は Red Hat のサポート対象外となりますのでご注意ください。
 
-| 準備した Linux ユーザーは、ITA システムに登録する必要があります。 :ref:`general_operations_ansible_automation_controlller_hosts` を参照し、登録を行ってください。
+| 準備した Linux ユーザーは、ITA システムに登録する必要があります。 :ref:`ansible_common_ansible_automation_controlller_hosts` を参照し、登録を行ってください。
 
 
 Ansible Automation Platformと連携するGitへのユーザーの準備
