@@ -24,6 +24,7 @@ author = 'NEC'
 # The full version, including alpha/beta/rc tags
 release = ''
 
+# locale_dirs = ['locale/']
 gettext_compact = False
 
 # -- General configuration ---------------------------------------------------
@@ -51,6 +52,7 @@ templates_path = ['_templates']
 # This is also used if you do content translation via gettext catalogs.
 # Usually you set "language" from the command line for these cases.
 language = 'ja'
+languages = ["ja", "en"]
 
 # List of patterns, relative to source directory, that match files and
 # directories to ignore when looking for source files.
@@ -69,7 +71,7 @@ html_theme_path = ['.']
 # Add any paths that contain custom static files (such as style sheets) here,
 # relative to this directory. They are copied after the builtin static files,
 # so a file named "default.css" will overwrite the builtin "default.css".
-html_static_path = ['_static']
+html_static_path = ['../_static']
 
 html_css_files = [
     'exastro_documents.css',
@@ -90,7 +92,7 @@ html_show_sourcelink = False
 html_show_sphinx = False
 
 # favion
-html_favicon = '_static/favicon.ico'
+html_favicon = '../../_static/favicon.ico'
 
 # LaTeX の docclass 設定
 latex_docclass = {'manual': 'jsbook'}
