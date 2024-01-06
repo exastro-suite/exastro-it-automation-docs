@@ -435,9 +435,9 @@ Let's Try!!
 | アンインストールを実施します。
 
 .. code-block:: bash
-  :caption: コマンド
-  # コンテナのみ削除する場合
-  sh <(curl -sf https://ita.exastro.org/setup) install
-  # コンテナ＋データを削除する場合
-  sh <(curl -sf https://ita.exastro.org/setup) install -c
+   :caption: コマンド
 
+   # コンテナのみ削除する場合
+   sh <(curl -sf https://ita.exastro.org/setup) install
+   # コンテナ＋データを削除する場合
+   sh <(curl -sf https://ita.exastro.org/setup) install -c
