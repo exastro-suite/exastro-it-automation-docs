@@ -1,5 +1,5 @@
 =======================================
-Exastro IT Automation Documentation 2.3
+Exastro IT Automation Documentation 2.4
 =======================================
 
 .. raw:: html

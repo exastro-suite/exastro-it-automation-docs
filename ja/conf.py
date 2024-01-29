@@ -101,7 +101,7 @@ numfig = True
 
 copybutton_prompt_text = "Copied it!"
 
-version = '2.3'
+version = '2.4'
 # locale_dirs = ['../locale/' + version ]
 
 html_context = {
@@ -110,8 +110,9 @@ html_context = {
         'en': 'English'
     },
     'versions': {
-        'current': '2.3',
-        '2.3(current)': '2.3',
+        'current': '2.4',
+        '2.4(current)': '2.4',
+        '2.3': '2.3',
         '2.2': '2.2',
         '2.1': '2.1',
         '2.0 ': '2.0'
