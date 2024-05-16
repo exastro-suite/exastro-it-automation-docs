@@ -114,8 +114,9 @@ D. Sorry画面から切り戻す作業
    OASE_answer_scale-in
    OASE_practice_sorry-switch-back
    OASE_answer_sorry-switch-back
-   OASE_dev_sorry-switch-back
-   OASE_dev2_sorry-switch-back
+   OASE_advanced_sorry-switch-back
+   OASE_advanced2_sorry-switch-back
+   OASE_advanced3_sorry-switch-back.rst
 
 .. .. raw:: html
 
