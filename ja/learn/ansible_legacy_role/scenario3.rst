@@ -2,28 +2,28 @@
 ジョブフロー
 ============
 
-| 本シナリオでは、:doc:`前のシナリオ <Legacy_scenario2>` で構築したデータベース用のサーバを Web サーバに作り直す作業を題材にして、複数のジョブを一連の流れで実行するための方法について学習します。
+| 本シナリオでは、:doc:`前のシナリオ <scenario2>` で構築したデータベース用のサーバを Web サーバに作り直す作業を題材にして、複数のジョブを一連の流れで実行するための方法について学習します。
 | 具体的には、
 
-1. :doc:`Legacy_scenario1` で実施したホスト名変更作業により db01 から web01 にホスト名を変更
-2. :doc:`Legacy_scenario2` で実施したパッケージのインストールを使って DB 用のパッケージをアンインストール後に、Web サーバ用のパッケージをインストール
+1. :doc:`scenario1` で実施したホスト名変更作業により db01 から web01 にホスト名を変更
+2. :doc:`scenario2` で実施したパッケージのインストールを使って DB 用のパッケージをアンインストール後に、Web サーバ用のパッケージをインストール
 
 | を実施します。
 
-.. tip:: 本シナリオに入る前に、  :doc:`Legacy_scenario1` と :doc:`Legacy_scenario2` を完了させておく必要があります。
+.. tip:: 本シナリオに入る前に、  :doc:`scenario1` と :doc:`scenario2` を完了させておく必要があります。
 
 
 作業概要の作成
 ==============
 
-| :doc:`前のシナリオ <Legacy_scenario2>` と同様に、まずは作業計画を立てましょう。
+| :doc:`前のシナリオ <scenario2>` と同様に、まずは作業計画を立てましょう。
 
 .. list-table:: 作業の方針
-   :widths: 5 10
+   :widths: 15 10
    :header-rows: 0
 
    * - 作業実施日時
-     - 2024/04/03 12:00:00
+     - 2023/04/03 12:00:00
    * - 作業対象
      - db01(RHEL8)
    * - 作業内容
@@ -34,7 +34,7 @@
 
 | :menuselection:`基本コンソール --> オペレーション一覧` から、作業実施日時や作業名を登録します。
 
-.. figure:: ../../../../../images/learn/quickstart/Legacy_scenario3/オペレーション登録.png
+.. figure:: ../../../../images/learn/quickstart/scenario3/オペレーション登録.png
    :width: 1200px
    :alt: オペレーション登録
 
@@ -45,13 +45,13 @@
    * - オペレーション名
      - 実施予定日時
    * - :kbd:`Webサーバーへの再構築`
-     - :kbd:`2024/04/03 12:00:00`
+     - :kbd:`2023/04/03 12:00:00`
 
 
 パラメータ設計
 ==============
 
-| 本シナリオでは、 :doc:`Legacy_scenario1` と :doc:`Legacy_scenario2` で作成したパラメータシート(データシート)を使って、パラメーターの投入を行うため、パラメータシートを新たに作成する必要はありません。
+| 本シナリオでは、 :doc:`scenario1` と :doc:`scenario2` で作成したパラメータシート(データシート)を使って、パラメーターの投入を行うため、パラメータシートを新たに作成する必要はありません。
 
 作業対象の登録
 ==============
@@ -61,12 +61,12 @@
 機器情報の更新
 --------------
 
-| 作業対象となるサーバーは :doc:`前のシナリオ <Legacy_scenario2>` で登録した db01 を利用しますが、今回は DB サーバーを Web サーバーに作り直すため、ホスト名を更新しておきます。
+| 作業対象となるサーバーは :doc:`前のシナリオ <scenario2>` で登録した db01 を利用しますが、今回は DB サーバーを Web サーバーに作り直すため、ホスト名を更新しておきます。
 | 作業対象となるサーバー db01 のホスト名を web01 に変更します。
 
 | :menuselection:`Ansible共通 --> 機器一覧` から、作業対象である db01 のホスト名を web01 に更新します。
 
-.. figure:: ../../../../../images/learn/quickstart/Legacy_scenario3/機器情報の更新.png
+.. figure:: ../../../../images/learn/quickstart/scenario3/機器情報の更新.gif
    :width: 1200px
    :alt: 機器情報の更新
 
@@ -103,7 +103,7 @@
 作業手順の登録
 ==============
 
-| 本シナリオでは、 :doc:`Legacy_scenario1` と :doc:`Legacy_scenario2` で作成した下記の Movement を使うため、新たに Movement を作成する必要はありません。
+| 本シナリオでは、 :doc:`scenario1` と :doc:`scenario2` で作成した下記の Movement を使うため、新たに Movement を作成する必要はありません。
 
 - ホスト名設定
 - パッケージ管理
@@ -119,12 +119,12 @@
 
 | :menuselection:`Conductor --> Conductor編集/作業実行` から、ジョブフローを定義します。
 
-.. figure:: ../../../../../images/learn/quickstart/Legacy_scenario3/ジョブフローの作成.gif
+.. figure:: ../../../../images/learn/quickstart/scenario3/ジョブフローの作成.gif
    :width: 1200px
    :alt: ジョブフローの作成
 
 | 1. 右上のペイン :menuselection:`Conductor情報 --> 名称`  に、 :kbd:`サーバー構築` と入力します。
-| 2. 右下のペインに、 :doc:`Legacy_scenario1` と :doc:`Legacy_scenario2` で作成した :kbd:`ホスト名設定` と :kbd:`パッケージ管理` の2つの Movement があります。これらを画面中央にドラッグアンドドロップします。
+| 2. 右下のペインに、 :doc:`scenario1` と :doc:`scenario2` で作成した :kbd:`ホスト名設定` と :kbd:`パッケージ管理` の2つの Movement があります。これらを画面中央にドラッグアンドドロップします。
 | 3. 各 Node 間を下記の様に接続します。
  
 .. list-table:: Node 間の接続
@@ -171,7 +171,7 @@
 
 | :menuselection:`入力用 --> サーバー基本情報` から、ホスト名に関するパラメータを登録します。
 
-.. figure:: ../../../../../images/learn/quickstart/Legacy_scenario3/サーバ基本情報登録.png
+.. figure:: ../../../../images/learn/quickstart/scenario3/サーバ基本情報登録.png
    :width: 1200px
    :alt: サーバ基本情報登録
 
@@ -186,12 +186,12 @@
     - オペレーション名
     - ホスト名
   * - :kbd:`web01`
-    - :kbd:`2024/04/03 12:00:00_Webサーバーへの再構築`
+    - :kbd:`2023/04/03 12:00:00_Webサーバーへの再構築`
     - :kbd:`"{{ __inventory_hostname__ }}"`
 
 | :menuselection:`入力用 --> 導入パッケージ` から、パッケージに関するパラメータを登録します。
 
-.. figure:: ../../../../../images/learn/quickstart/Legacy_scenario3/導入パッケージ登録.png
+.. figure:: ../../../../images/learn/quickstart/scenario3/導入パッケージ登録.gif
    :width: 1200px
    :alt: 導入パッケージ登録
 
@@ -210,12 +210,12 @@
     - パッケージ名
     - 状態
   * - web01
-    - :kbd:`2024/04/03 12:00:00_Webサーバーへの再構築`
+    - :kbd:`2023/04/03 12:00:00_Webサーバーへの再構築`
     - :kbd:`1`
     - :kbd:`mariadb-server`
     - :kbd:`absent`
   * - web01
-    - :kbd:`2024/04/03 12:00:00_Webサーバーへの再構築`
+    - :kbd:`2023/04/03 12:00:00_Webサーバーへの再構築`
     - :kbd:`2`
     - :kbd:`httpd`
     - :kbd:`present`
@@ -271,7 +271,7 @@
 
    | :menuselection:`Conductor作業確認` 画面が開き、実行が完了した後に、全ての Movement のステータスが「Done」になったことを確認します。
 
-   .. figure:: ../../../../../images/learn/quickstart/Legacy_scenario3/作業実行.png
+   .. figure:: ../../../../images/learn/quickstart/scenario3/Conductor作業実行.gif
       :width: 1200px
       :alt: Conductor作業実行
 
@@ -324,4 +324,4 @@
 - Conductor を利用することで、複数の Movement をまとめて実行することが可能です。
 - Conductor は様々な制御機能を持っています。
 
-| :doc:`次のシナリオ <Legacy_practice1>` では、これまで扱ってきた各機能の確認をします。
+| :doc:`次のシナリオ <practice1>` では、これまで扱ってきた各機能の確認をします。

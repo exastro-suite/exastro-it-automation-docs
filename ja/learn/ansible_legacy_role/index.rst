@@ -1,6 +1,6 @@
-================
-Ansible-Legacy-Role
-================
+=======================================
+サーバー構築・運用 - Ansible-LegacyRole
+=======================================
 
 
 | 本頁は、シナリオに沿って Exastro IT Automation の基本操作やテクニックを学習するための教材です。
@@ -48,7 +48,8 @@ Ansible-Legacy-Role
 
 .. toctree::
    :maxdepth: 2
-
+   :numbered: 3
+ 
    scenario1
    scenario2
    scenario3
