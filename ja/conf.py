@@ -109,7 +109,7 @@ googleanalytics_id = 'UA-144561796-1'
 
 copybutton_prompt_text = "Copied it!"
 
-version = '2.6'
+version = '2.7'
 # locale_dirs = ['../locale/' + version ]
 
 html_context = {
@@ -118,8 +118,9 @@ html_context = {
         'en': 'English'
     },
     'versions': {
-        'current': '2.6',
-        '2.6(current)': '2.6',
+        'current': '2.7',
+        '2.7(current)': '2.7',
+        '2.6': '2.6',
         '2.5': '2.5',
         '2.4': '2.4',
         '2.3': '2.3',

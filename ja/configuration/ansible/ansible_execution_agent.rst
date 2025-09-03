@@ -165,7 +165,7 @@ OS要件
    | RHELの場合、python3コマンドとpip3コマンドに、python3.9以上のエイリアスが紐づいていること。
 
 .. note::
-   | Exastro IT Automation 2.6 で使用する Ansible Core のバージョンは 2.18 です。
+   | Exastro IT Automation 2.7 で使用する Ansible Core のバージョンは 2.18 です。
 
 .. danger::
    | 作業対象機器のソフトウェア要件 は Exastro IT Automation のバージョン（Ansible Coreのバージョン）によって変更される可能性があります。
