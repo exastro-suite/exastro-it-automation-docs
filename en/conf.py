@@ -21,7 +21,7 @@ MenuSelection.BULLET_CHARACTER = '▶'
 # -- Project information -----------------------------------------------------
 
 project = 'Documentation'
-copyright = '2019-2025 NEC Corporation'
+copyright = '2019-2026 NEC Corporation'
 author = 'NEC'
 
 # The full version, including alpha/beta/rc tags
@@ -108,7 +108,7 @@ googleanalytics_id = 'UA-144561796-1'
 
 copybutton_prompt_text = "Copied it!"
 
-version = '2.5'
+version = '2.8'
 # locale_dirs = ['../locale/' + version ]
 
 html_context = {
@@ -117,8 +117,9 @@ html_context = {
         'en': 'English'
     },
     'versions': {
-        'current': '2.7',
-        '2.7(current)': '2.7',
+        'current': '2.8',
+        '2.8(current)': '2.8',
+        '2.7': '2.7',
         '2.6': '2.6',
         '2.5': '2.5',
         '2.4': '2.4',
