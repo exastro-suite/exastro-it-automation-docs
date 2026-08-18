@@ -13,7 +13,7 @@ Exastro IT Automation Organization API
      $('#article').attr('id', 'swaggerBody');
 
      $api_urls = [
-       {url: "https://raw.githubusercontent.com/exastro-suite/exastro-it-automation/2.8/docs/openapi/ita_api_organization/build/openapi.yaml", name: "2.8"}
+       {url: "https://raw.githubusercontent.com/exastro-suite/exastro-it-automation/2.9/docs/openapi/ita_api_organization/build/openapi.yaml", name: "2.9"}
      ]
 
      // Begin Swagger UI call region

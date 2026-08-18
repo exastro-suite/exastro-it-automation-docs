@@ -13,7 +13,7 @@ Exastro Platform API
      $('#article').attr('id', 'swaggerBody');
 
      $api_urls = [
-       {url: "https://raw.githubusercontent.com/exastro-suite/exastro-platform/1.10/docs/openapi/build/openapi.yaml", name: "v1.10"}
+       {url: "https://raw.githubusercontent.com/exastro-suite/exastro-platform/2.9/docs/openapi/build/openapi.yaml", name: "2.9"}
      ];
 
      // Begin Swagger UI call region
