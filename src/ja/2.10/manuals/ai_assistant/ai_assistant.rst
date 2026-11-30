@@ -221,7 +221,7 @@ Movement実行表示画面
      - 項目名
      - 説明
    * - | 1
-     - | :guilabel:` 作業状態確認``
+     - | :guilabel:` 作業状態確認`
      - | Movementの作業状況を表示する画面が表示されます。
        | 詳細は「 :ref:`ansible_legacy_check_operation_status` 」を参照してください。
    * - | 2
@@ -231,6 +231,68 @@ Movement実行表示画面
    * - | 3
      - | :guilabel:` 緊急停止`
      - | 実行中のMovementを緊急停止します。
+
+Conductor表示画面
+^^^^^^^^^^^^^^^^^
+
+| Conductorを登録すると以下の表示がされ、登録したConductorを確認できます。
+
+.. figure:: /images/ja/ai_assistant/ai_assistant/conductor-display-1.png
+   :width: 1200px
+   :alt: Conductor表示
+
+.. list-table:: Conductor表示
+   :widths: 1 5 10
+   :header-rows: 1
+   :align: left
+
+   * - No
+     - 項目名
+     - 説明
+   * - | 1
+     - | :guilabel:` Conductor確認`
+     - | Conductorを表示します。
+       | 詳細は「 :ref:`conductor_editandexcute` 」を参照してください。
+   * - | 2
+     - | 表示位置を固定
+     - | チェックOFFにすると、マウス操作でConductorの表示をスクロールや拡大縮小できるようになります。
+   * - | 3
+     - | :guilabel:` 全体表示`
+     - | Conductorを全体が見えるように表示を調整します。
+
+Conductor実行表示画面
+^^^^^^^^^^^^^^^^^^^^^
+
+| Conductorを実行すると以下の表示がされ、実行したConductorを確認できます。
+
+.. figure:: /images/ja/ai_assistant/ai_assistant/conductor-execute-1.png
+   :width: 1193px
+   :alt: Conductor実行表示
+
+.. list-table:: Conductor実行表示
+   :widths: 1 5 10
+   :header-rows: 1
+   :align: left
+
+   * - No
+     - 項目名
+     - 説明
+   * - | 1
+     - | :guilabel:` 作業状態確認`
+     - | Conductorの実行状態を表示します。
+       | 詳細は「 :ref:`conductor_check_conductor_job` 」を参照してください。
+   * - | 2
+     - | :guilabel:` 結果データ`
+     - | 実行された全てのConductor配下のMovementの実行ログ、エラーログなどをまとめてダウンロードすることが出来ます。
+   * - | 3
+     - | 表示位置を固定
+     - | チェックOFFにすると、マウス操作でConductorの表示をスクロールや拡大縮小できるようになります。
+   * - | 4
+     - | :guilabel:` 緊急停止`
+     - | 実行中のConductorを緊急停止します。
+   * - | 5
+     - | :guilabel:` 全体表示`
+     - | Conductorを全体が見えるように表示を調整します。
 
 
 チャット終了
