@@ -7,5 +7,5 @@
    - GitLabバージョン
    - Mongoバージョン
  * - MariaDB:10.11.4
-   - GitLab-ce:16.0.1
+   - GitLab-ce:16.0.1 / GitLab-ce:19.5.8
    - Mongo:6.0.7
