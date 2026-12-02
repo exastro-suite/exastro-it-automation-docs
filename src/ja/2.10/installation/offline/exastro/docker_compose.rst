@@ -129,7 +129,20 @@ Exastro on Docker Compose - Offline
 
 | サービス公開用の URL を準備しておく必要があります。
 
-.. list-table:: 例1) IPアドレスによるサービス公開
+.. list-table:: 例1) LoadBalancer を経由したサービス公開
+ :widths: 15, 20
+ :header-rows: 1
+
+ * - サービス
+   - URL
+ * - Exastro サービス
+   - https://ita.example.com
+ * - Exastro 管理用サービス
+   - https://ita-mng.example.com
+ * - GitLab サービス
+   - https://gitlab.example.com
+
+.. list-table:: 例2) IPアドレスによるサービス公開
  :widths: 15, 20
  :header-rows: 1
 
@@ -142,7 +155,7 @@ Exastro on Docker Compose - Offline
  * - GitLab サービス
    - http://172.16.0.1:40080
 
-.. list-table:: 例2) ドメインによるサービス公開
+.. list-table:: 例3) ドメインによるサービス公開
  :widths: 15, 20
  :header-rows: 1
 
@@ -154,19 +167,6 @@ Exastro on Docker Compose - Offline
    - http://ita.example.com:30081
  * - GitLab サービス
    - http://ita.example.com:40080
-
-.. list-table:: 例3) LoadBalancer を経由したサービス公開
- :widths: 15, 20
- :header-rows: 1
-
- * - サービス
-   - URL
- * - Exastro サービス
-   - https://ita.example.com
- * - Exastro 管理用サービス
-   - https://ita-mng.example.com
- * - GitLab サービス
-   - https://gitlab.example.com
 
 .. tip::
    | HTTPSを利用する場合には、 LoadBalancer または、リバースプロキシを利用する必要があります。
@@ -808,14 +808,21 @@ Exastro on Docker Compose - Offline
             .. code-block:: shell
                :caption: Exastro サービスのURL
 
-               #ポート番号は、OSがRed Hat Enterprise Linuxの場合は30080、それ以外は80を指定してください。
-               Input the Exastro service URL: https://ita.example.com:30080
+               Input the Exastro service URL (e.g. https://ita.example.com:30080): 
+
+            .. tip::
+               | URLは https://～:ポート番号 まで指定してください。
+               | ポート番号は、OSがRed Hat Enterprise Linuxの場合は30080、それ以外は443を指定してください。
+               | ただし、httpsでポート443番の場合は、ポート番号の指定は不要です。
 
             .. code-block:: shell
                :caption:  Exastro 管理用サービスのURL
 
-               #ポート番号は、OSがRed Hat Enterprise Linuxの場合は30081、それ以外は81を指定してください。
-               Input the Exastro management URL: https://ita.example.com:30081
+               Input the Exastro management URL (e.g. https://ita.example.com:30081): 
+
+            .. tip::
+               | URLは https://～:ポート番号 まで指定してください。
+               | ポート番号は、OSがRed Hat Enterprise Linuxの場合は30081、それ以外は8443を指定してください。
 
             .. code-block:: shell
                :caption:  自己署名のSSL/TLS証明書生成の有無 (上記の「Exastro サービスのURL/Exastro 管理用サービスのURL」がhttpsの場合)
@@ -835,14 +842,20 @@ Exastro on Docker Compose - Offline
             .. code-block:: shell
                :caption: Exastro サービスのURL
 
-               #ポート番号は、OSがRed Hat Enterprise Linuxの場合は30080、それ以外は80を指定してください。
-               Input the Exastro service URL: http://ita.example.com:30080
+               Input the Exastro service URL (e.g. https://ita.example.com:30080): 
+
+            .. tip::
+               | URLは http://～:ポート番号 まで指定してください。
+               | ポート番号は、OSがRed Hat Enterprise Linuxの場合は30080、それ以外は443を指定してください。
 
             .. code-block:: shell
                :caption:  Exastro 管理用サービスのURL
 
-               #ポート番号は、OSがRed Hat Enterprise Linuxの場合は30081、それ以外は81を指定してください。
-               Input the Exastro management URL: http://ita.example.com:30081
+               Input the Exastro management URL (e.g. https://ita.example.com:30081): 
+
+            .. tip::
+               | URLは http://～:ポート番号 まで指定してください。
+               | ポート番号は、OSがRed Hat Enterprise Linuxの場合は30081、それ以外は8443を指定してください。
 
       .. code-block:: shell
          :caption: GitLab コンテナデプロイ要否の確認(Gitlab コンテナをデプロイする場合は入力が必要です。)
@@ -859,8 +872,8 @@ Exastro on Docker Compose - Offline
          Database password:                ********
          OASE deployment                   true
          MongoDB password                  ********
-         Service URL:                      http://ita.example.com:30080
-         Manegement URL:                   http://ita.example.com:30081
+         Service URL:                      https://ita.example.com:30080
+         Manegement URL:                   https://ita.example.com:30081
          Docker GID:                       1000
          Docker Socket path:               /run/user/1000/podman/podman.sock
          GitLab deployment:                false
@@ -998,14 +1011,21 @@ Exastro on Docker Compose - Offline
             .. code-block:: shell
                :caption: Exastro サービスのURL
 
-               #ポート番号は、OSがRed Hat Enterprise Linuxの場合は30080、それ以外は80を指定してください。
-               Input the Exastro service URL: https://ita.example.com:30080
+               Input the Exastro service URL (e.g. https://ita.example.com:30080): 
+
+            .. tip::
+               | URLは https://～:ポート番号 まで指定してください。
+               | ポート番号は、OSがRed Hat Enterprise Linuxの場合は30080、それ以外は443を指定してください。
+               | ただし、httpsでポート443番の場合は、ポート番号の指定は不要です。
 
             .. code-block:: shell
                :caption:  Exastro 管理用サービスのURL
 
-               #ポート番号は、OSがRed Hat Enterprise Linuxの場合は30081、それ以外は81を指定してください。
-               Input the Exastro management URL: https://ita.example.com:30081
+               Input the Exastro management URL (e.g. https://ita.example.com:30081): 
+
+            .. tip::
+               | URLは https://～:ポート番号 まで指定してください。
+               | ポート番号は、OSがRed Hat Enterprise Linuxの場合は30081、それ以外は8443を指定してください。
 
             .. code-block:: shell
                :caption:  自己署名のSSL/TLS証明書生成の有無 (上記の「Exastro サービスのURL/Exastro 管理用サービスのURL」がhttpsの場合)
@@ -1025,15 +1045,20 @@ Exastro on Docker Compose - Offline
             .. code-block:: shell
                :caption: Exastro サービスのURL
 
-               #ポート番号は、OSがRed Hat Enterprise Linuxの場合は30080、それ以外は80を指定してください。
-               Input the Exastro service URL: http://ita.example.com:30080
+               Input the Exastro service URL (e.g. https://ita.example.com:30080): 
+
+            .. tip::
+               | URLは http://～:ポート番号 まで指定してください。
+               | ポート番号は、OSがRed Hat Enterprise Linuxの場合は30080、それ以外は443を指定してください。
 
             .. code-block:: shell
                :caption:  Exastro 管理用サービスのURL
 
-               #ポート番号は、OSがRed Hat Enterprise Linuxの場合は30081、それ以外は81を指定してください。
-               Input the Exastro management URL: http://ita.example.com:30081
+               Input the Exastro management URL (e.g. https://ita.example.com:30081): 
 
+            .. tip::
+               | URLは http://～:ポート番号 まで指定してください。
+               | ポート番号は、OSがRed Hat Enterprise Linuxの場合は30081、それ以外は8443を指定してください。
 
       .. code-block:: shell
          :caption: Gitlab コンテナのURL(Gitlab コンテナをデプロイする場合は入力が必要です。)
@@ -1050,8 +1075,8 @@ Exastro on Docker Compose - Offline
          Database password:                ********
          OASE deployment                   true
          MongoDB password                  ********
-         Service URL:                      http://ita.example.com:30080
-         Manegement URL:                   http://ita.example.com:30081
+         Service URL:                      https://ita.example.com:30080
+         Manegement URL:                   https://ita.example.com:30081
          Docker GID:                       985
          Docker Socket path:               /var/run/docker.sock
          GitLab deployment:                false

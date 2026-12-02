@@ -183,7 +183,20 @@ Preparation
 
 | The user must prepare an URL for releasing the service.
 
-.. list-table:: Example 1) Releasing service with IP Address
+.. list-table:: Example 1) Releasing service through LoadBalancer
+ :widths: 15, 20
+ :header-rows: 1
+
+ * - Service
+   - URL
+ * - Exastro service
+   - https://ita.example.com
+ * - Exastro management service
+   - https://ita-mng.example.com
+ * - GitLab service
+   - https://gitlab.example.com
+
+.. list-table:: Example 2) Releasing service with IP Address
  :widths: 15, 20
  :header-rows: 1
 
@@ -196,7 +209,7 @@ Preparation
  * - GitLab service
    - http://172.16.0.1:40080
 
-.. list-table:: Example 2) Releasing service with Domain
+.. list-table:: Example 3) Releasing service with Domain
  :widths: 15, 20
  :header-rows: 1
 
@@ -209,18 +222,7 @@ Preparation
  * - GitLab service
    - http://ita.example.com:40080
 
-.. list-table:: Example 3) Releasing service through LoadBalancer
- :widths: 15, 20
- :header-rows: 1
 
- * - Service
-   - URL
- * - Exastro service
-   - https://ita.example.com
- * - Exastro management service
-   - https://ita-mng.example.com
- * - GitLab service
-   - https://gitlab.example.com
 
 .. tip::
    | If the user is using HTTPS, they must use either LoadBalancer or Reverse proxy.
@@ -267,18 +269,24 @@ Installation (Automatic)
 .. tabs::
 
   .. group-tab:: https encrypted connection
-
      .. code-block:: shell
         :caption: Exastro service URL
 
-        #Input 30800 for the port number if the OS is Red Hat Enterprise Linux. For everything else, input 80.
-        Input the Exastro service URL: https://ita.example.com:30080
+        Input the Exastro service URL (e.g. https://ita.example.com:30080): 
+
+     .. tip::
+        | Specify the URL up to and including the port number, in the form https://～:port-number.
+        | If the OS is Red Hat Enterprise Linux, specify 30080 as the port number. For any other OS, specify 443.
+        | However, if you use HTTPS on port 443, you don't need to specify the port number.
 
      .. code-block:: shell
-        :caption:  Exastro management service URL
+        :caption: Exastro management service URL
 
-        #Input 30801 for the port number if the OS is Red Hat Enterprise Linux. For everything else, input 81.
-        Input the Exastro management URL: https://ita.example.com:30081
+        Input the Exastro management URL (e.g. https://ita.example.com:30081): 
+
+     .. tip::
+        | Specify the URL up to and including the port number, in the form https://～:port-number.
+        | If the OS is Red Hat Enterprise Linux, specify 30081 as the port number. For any other OS, specify 8443.
 
      .. code-block:: shell
         :caption:  Self-signed SSL/TSL certificate generation (If Exastro service URL/Exastro management service URL is set to https)
@@ -294,20 +302,24 @@ Installation (Automatic)
         private-key file path:
 
   .. group-tab:: http connection
-         Input the Exastro service URL:
 
-      .. tip::
-         | Input the URL in the following format: http://～:(Port number)
-         | Input 30800 for the port number if the OS is Red Hat Enterprise Linux. For everything else, input 80.
+     .. code-block:: shell
+        :caption: Exastro service URL
 
-      .. code-block:: shell
-         :caption:  Exastro Management service URL
+        Input the Exastro service URL (e.g. https://ita.example.com:30080): 
 
-         Input the Exastro management URL:
+     .. tip::
+        | Specify the URL up to and including the port number, in the form http://～:port-number.
+        | If the OS is Red Hat Enterprise Linux, specify 30080 as the port number. For any other OS, specify 443.
 
-      .. tip::
-         | Input the URL in the following format: http://～:(Port number)
-         | Input 30801 for the port number if the OS is Red Hat Enterprise Linux. For everything else, input 81.
+     .. code-block:: shell
+        :caption: Exastro management service URL
+
+        Input the Exastro management URL (e.g. https://ita.example.com:30081): 
+
+     .. tip::
+        | Specify the URL up to and including the port number, in the form http://～:port-number.
+        | If the OS is Red Hat Enterprise Linux, specify 30081 as the port number. For any other OS, specify 8443.
 
 
 .. code-block:: shell
@@ -339,8 +351,8 @@ Installation (Automatic)
    Database password:                 ********
    OASE deployment                   true
    MongoDB password                  ********
-   Service URL:                      http://ita.example.com:30080
-   Manegement URL:                   http://ita.example.com:30081
+   Service URL:                      https://ita.example.com:30080
+   Manegement URL:                   https://ita.example.com:30081
    Docker GID:                       1000
    Docker Socket path:               /run/user/1000/podman/podman.sock
    GitLab deployment:                false
@@ -369,12 +381,12 @@ Installation (Automatic)
    :caption: Service connection information outpu
 
    System manager page:
-     URL:                http://ita.example.com:30081/
+     URL:                https://ita.example.com:30081/
      Login user:         admin
      Initial password:   ******************
 
    Organization page:
-     URL:                http://ita.example.com:30080/{{ Organization ID }}/platform
+     URL:                https://ita.example.com:30080/{{ Organization ID }}/platform
 
 
    GitLab service is has completely started!
