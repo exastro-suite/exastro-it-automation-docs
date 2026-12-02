@@ -135,6 +135,7 @@
 <li class="toctree-l5"><a class="reference internal" href="#id4">6.2.1. システム管理者の追加</a></li>
 <li class="toctree-l5"><a class="reference internal" href="#access-token-lifespan-change">6.2.2. アクセストークン生存期間の変更</a></li>
 <li class="toctree-l5"><a class="reference internal" href="#sso-sso">6.2.3. SSOセッション・アイドル/SSOセッション最大の変更</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#offline-session-idle-change">6.2.4. オフライン・セッション・アイドルの変更</a></li>
 </ul>
 </li>
 </ul>
@@ -180,6 +181,7 @@
 <li><a class="reference internal" href="#id4">6.2.1. システム管理者の追加</a></li>
 <li><a class="reference internal" href="#access-token-lifespan-change">6.2.2. アクセストークン生存期間の変更</a></li>
 <li><a class="reference internal" href="#sso-sso">6.2.3. SSOセッション・アイドル/SSOセッション最大の変更</a></li>
+<li><a class="reference internal" href="#offline-session-idle-change">6.2.4. オフライン・セッション・アイドルの変更</a></li>
 </ul>
 </li>
 </ul>
@@ -281,8 +283,8 @@
 <a class="with-border-thin reference internal image-reference" href="../../_images/keycloak_console_user_add_v2-4.png"><img alt="../../_images/keycloak_console_user_add_v2-4.png" class="with-border-thin" src="../../_images/keycloak_console_user_add_v2-4.png" style="width: 600px;" />
 </a>
 </figure>
-<table class="docutils align-left" id="id7">
-<caption><span class="caption-number">表 6.1 </span><span class="caption-text">項目説明</span><a class="headerlink" href="#id7" title="Link to this table">¶</a></caption>
+<table class="docutils align-left" id="id8">
+<caption><span class="caption-number">表 6.1 </span><span class="caption-text">項目説明</span><a class="headerlink" href="#id8" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 16.7%" />
 <col style="width: 83.3%" />
@@ -397,8 +399,8 @@
 <a class="with-border-thin reference internal image-reference" href="../../_images/keycloak_console_user_add_password_set.png"><img alt="../../_images/keycloak_console_user_add_password_set.png" class="with-border-thin" src="../../_images/keycloak_console_user_add_password_set.png" style="width: 400px;" />
 </a>
 </figure>
-<table class="docutils align-left" id="id8">
-<caption><span class="caption-number">表 6.2 </span><span class="caption-text">項目説明</span><a class="headerlink" href="#id8" title="Link to this table">¶</a></caption>
+<table class="docutils align-left" id="id9">
+<caption><span class="caption-number">表 6.2 </span><span class="caption-text">項目説明</span><a class="headerlink" href="#id9" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 16.7%" />
 <col style="width: 83.3%" />
@@ -549,6 +551,45 @@
 <a class="with-border-thin reference internal image-reference" href="../../_images/keycloak_console_realm_sessions_save.png"><img alt="../../_images/keycloak_console_realm_sessions_save.png" class="with-border-thin" src="../../_images/keycloak_console_realm_sessions_save.png" style="width: 600px;" />
 </a>
 </figure>
+</li>
+</ol>
+</section>
+<section id="offline-session-idle-change">
+<span id="id7"></span><h3><span class="section-number">6.2.4. </span>オフライン・セッション・アイドルの変更<a class="headerlink" href="#offline-session-idle-change" title="Link to this heading">¶</a></h3>
+<div class="line-block">
+<div class="line">オーガナイゼーション設定で <code class="docutils literal notranslate"><span class="pre">refresh_token_max_lifespan_enabled</span></code> を <code class="docutils literal notranslate"><span class="pre">false</span></code> （有効期限なし）に設定する場合は、</div>
+<div class="line">あわせてオフライン・セッション・アイドルの設定が必要です。</div>
+</div>
+<ol class="arabic">
+<li><div class="line-block">
+<div class="line">Offline session settings画面の表示</div>
+</div>
+<div class="line-block">
+<div class="line">上述の <cite>レルム（オーガナイゼーション）選択</cite> で目的のレルムを選択し、メニューから <span class="menuselection">レルムの設定</span> を選択します。</div>
+<div class="line"><span class="menuselection">レルム設定</span> 画面が表示されるので、 <span class="menuselection">セッション</span> を選択し、<span class="menuselection">Offline session settings</span> 画面を表示します。</div>
+</div>
+<figure class="align-left">
+<a class="with-border-thin reference internal image-reference" href="../../_images/keycloak_console_realm_sessions.png"><img alt="../../_images/keycloak_console_realm_sessions.png" class="with-border-thin" src="../../_images/keycloak_console_realm_sessions.png" style="width: 600px;" />
+</a>
+</figure>
+</li>
+<li><div class="line-block">
+<div class="line">オフライン・セッション・アイドルの変更</div>
+</div>
+<div class="line-block">
+<div class="line">「オフライン・セッション・アイドル」の初期値には <code class="docutils literal notranslate"><span class="pre">999999999</span></code> 秒が設定されているため、365日に変更してください。</div>
+<div class="line">画面を下にスクロールし、<span class="guilabel">保存</span> ボタンを押下してオフラインセッションの変更を保存します。</div>
+</div>
+<figure class="align-left">
+<a class="with-border-thin reference internal image-reference" href="../../_images/keycloak_console_realm_sessions_save.png"><img alt="../../_images/keycloak_console_realm_sessions_save.png" class="with-border-thin" src="../../_images/keycloak_console_realm_sessions_save.png" style="width: 600px;" />
+</a>
+</figure>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<div class="line-block">
+<div class="line">有効期限は無制限であっても、設定した期間（365日）未使用のrefresh_tokenは自動的に無効化されます。</div>
+</div>
+</div>
 </li>
 </ol>
 </section>

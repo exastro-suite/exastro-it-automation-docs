@@ -300,13 +300,13 @@ $(window).on('load', function () {
 <div class="line">環境変数の設定ファイル（.env）を、サンプルから作成します。</div>
 </div>
 <div class="literal-block-wrapper docutils container" id="id20">
-<div class="code-block-caption"><span class="caption-number">リスト 172 </span><span class="caption-text">（Docker利用時）サンプルからコピー</span><a class="headerlink" href="#id20" title="Link to this code">¶</a></div>
+<div class="code-block-caption"><span class="caption-number">リスト 176 </span><span class="caption-text">（Docker利用時）サンプルからコピー</span><a class="headerlink" href="#id20" title="Link to this code">¶</a></div>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>cp<span class="w"> </span>.env.docker.sample<span class="w"> </span>.env
 </pre></div>
 </div>
 </div>
 <div class="literal-block-wrapper docutils container" id="id21">
-<div class="code-block-caption"><span class="caption-number">リスト 173 </span><span class="caption-text">（Podman利用時）サンプルからコピー</span><a class="headerlink" href="#id21" title="Link to this code">¶</a></div>
+<div class="code-block-caption"><span class="caption-number">リスト 177 </span><span class="caption-text">（Podman利用時）サンプルからコピー</span><a class="headerlink" href="#id21" title="Link to this code">¶</a></div>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>cp<span class="w"> </span>.env.podman.sample<span class="w"> </span>.env
 </pre></div>
 </div>
@@ -324,13 +324,13 @@ $(window).on('load', function () {
 <div class="line">docker もしくは docker-compose コマンドを使いコンテナを起動します。</div>
 </div>
 <div class="literal-block-wrapper docutils container" id="id22">
-<div class="code-block-caption"><span class="caption-number">リスト 174 </span><span class="caption-text">docker コマンドを利用する場合(Docker環境)</span><a class="headerlink" href="#id22" title="Link to this code">¶</a></div>
+<div class="code-block-caption"><span class="caption-number">リスト 178 </span><span class="caption-text">docker コマンドを利用する場合(Docker環境)</span><a class="headerlink" href="#id22" title="Link to this code">¶</a></div>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d<span class="w"> </span>--wait
 </pre></div>
 </div>
 </div>
 <div class="literal-block-wrapper docutils container" id="id23">
-<div class="code-block-caption"><span class="caption-number">リスト 175 </span><span class="caption-text">docker-compose コマンドを利用する場合(Podman環境)</span><a class="headerlink" href="#id23" title="Link to this code">¶</a></div>
+<div class="code-block-caption"><span class="caption-number">リスト 179 </span><span class="caption-text">docker-compose コマンドを利用する場合(Podman環境)</span><a class="headerlink" href="#id23" title="Link to this code">¶</a></div>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>docker-compose<span class="w"> </span>up<span class="w"> </span>-d<span class="w"> </span>--wait
 </pre></div>
 </div>
@@ -453,6 +453,16 @@ $(window).on('load', function () {
 <td><p>可</p></td>
 <td><p><a class="reference external" href="mailto:Ch&#37;&#52;&#48;ngeMe">Ch<span>&#64;</span>ngeMe</a></p></td>
 </tr>
+<tr class="row-even"><td><p>AGENT_SSL_VERIFY_ENABLED</p></td>
+<td><p>Exastro IT Automation への通信で、SSL証明書を検証するか</p></td>
+<td><p>可</p></td>
+<td><p>FALSE</p></td>
+</tr>
+<tr class="row-odd"><td><p>EVENT_COLLECTION_SSL_VERIFY_ENABLED</p></td>
+<td><p>イベント収集先への通信で、SSL証明書を検証するか</p></td>
+<td><p>可</p></td>
+<td><p>FALSE</p></td>
+</tr>
 <tr class="row-even"><td><p>EVENT_COLLECTION_SETTINGS_NAMES</p></td>
 <td><p>Exastro IT Automation のOASE管理 イベント収集 で作成した イベント収集設定名</p></td>
 <td><p>必須</p></td>
@@ -499,7 +509,7 @@ $(window).on('load', function () {
 <div class="line">exastro-docker-composeリポジトリを更新します。</div>
 </div>
 <div class="literal-block-wrapper docutils container" id="id24">
-<div class="code-block-caption"><span class="caption-number">リスト 176 </span><span class="caption-text">コマンド</span><a class="headerlink" href="#id24" title="Link to this code">¶</a></div>
+<div class="code-block-caption"><span class="caption-number">リスト 180 </span><span class="caption-text">コマンド</span><a class="headerlink" href="#id24" title="Link to this code">¶</a></div>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="c1"># exastro-docker-composeリポジトリの確認</span>
 <span class="linenos">2</span><span class="nb">cd</span><span class="w"> </span>~/exastro-docker-compose/ita_ag_oase
 <span class="linenos">3</span>git<span class="w"> </span>pull
@@ -514,7 +524,7 @@ $(window).on('load', function () {
 <div class="line">インストール時に作成した設定ファイル <code class="file docutils literal notranslate"><span class="pre">~/exastro-docker-compose/.env</span></code> とアップグレード後の設定ファイルを比較します。</div>
 </div>
 <div class="literal-block-wrapper docutils container" id="id25">
-<div class="code-block-caption"><span class="caption-number">リスト 177 </span><span class="caption-text">コマンド</span><a class="headerlink" href="#id25" title="Link to this code">¶</a></div>
+<div class="code-block-caption"><span class="caption-number">リスト 181 </span><span class="caption-text">コマンド</span><a class="headerlink" href="#id25" title="Link to this code">¶</a></div>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~/exastro-docker-compose/ita_ag_oase
 
 <span class="c1"># OSがAlmaLinuxまたはUbuntuの場合</span>
@@ -541,19 +551,19 @@ diff<span class="w"> </span>.env<span class="w"> </span>.env.podman.sample
 <div class="line">アップグレードを実施します。</div>
 </div>
 <div class="literal-block-wrapper docutils container" id="id26">
-<div class="code-block-caption"><span class="caption-number">リスト 178 </span><span class="caption-text">コマンド</span><a class="headerlink" href="#id26" title="Link to this code">¶</a></div>
+<div class="code-block-caption"><span class="caption-number">リスト 182 </span><span class="caption-text">コマンド</span><a class="headerlink" href="#id26" title="Link to this code">¶</a></div>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~/exastro-docker-compose/ita_ag_oase
 </pre></div>
 </div>
 </div>
 <div class="literal-block-wrapper docutils container" id="id27">
-<div class="code-block-caption"><span class="caption-number">リスト 179 </span><span class="caption-text">docker コマンドを利用する場合(Docker環境)</span><a class="headerlink" href="#id27" title="Link to this code">¶</a></div>
+<div class="code-block-caption"><span class="caption-number">リスト 183 </span><span class="caption-text">docker コマンドを利用する場合(Docker環境)</span><a class="headerlink" href="#id27" title="Link to this code">¶</a></div>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d<span class="w"> </span>--wait
 </pre></div>
 </div>
 </div>
 <div class="literal-block-wrapper docutils container" id="id28">
-<div class="code-block-caption"><span class="caption-number">リスト 180 </span><span class="caption-text">docker-compose コマンドを利用する場合(Podman環境)</span><a class="headerlink" href="#id28" title="Link to this code">¶</a></div>
+<div class="code-block-caption"><span class="caption-number">リスト 184 </span><span class="caption-text">docker-compose コマンドを利用する場合(Podman環境)</span><a class="headerlink" href="#id28" title="Link to this code">¶</a></div>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>docker-compose<span class="w"> </span>up<span class="w"> </span>-d<span class="w"> </span>--wait
 </pre></div>
 </div>
@@ -584,13 +594,13 @@ diff<span class="w"> </span>.env<span class="w"> </span>.env.podman.sample
 <div class="line">アンインストールを実施します。</div>
 </div>
 <div class="literal-block-wrapper docutils container" id="id29">
-<div class="code-block-caption"><span class="caption-number">リスト 181 </span><span class="caption-text">コマンド</span><a class="headerlink" href="#id29" title="Link to this code">¶</a></div>
+<div class="code-block-caption"><span class="caption-number">リスト 185 </span><span class="caption-text">コマンド</span><a class="headerlink" href="#id29" title="Link to this code">¶</a></div>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~/exastro-docker-compose/ita_ag_oase
 </pre></div>
 </div>
 </div>
 <div class="literal-block-wrapper docutils container" id="id30">
-<div class="code-block-caption"><span class="caption-number">リスト 182 </span><span class="caption-text">docker コマンドを利用する場合(Docker環境)</span><a class="headerlink" href="#id30" title="Link to this code">¶</a></div>
+<div class="code-block-caption"><span class="caption-number">リスト 186 </span><span class="caption-text">docker コマンドを利用する場合(Docker環境)</span><a class="headerlink" href="#id30" title="Link to this code">¶</a></div>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1"># コンテナのみ削除する場合</span>
 docker<span class="w"> </span>compose<span class="w"> </span>down
 
@@ -600,7 +610,7 @@ docker<span class="w"> </span>compose<span class="w"> </span>down<span class="w"
 </div>
 </div>
 <div class="literal-block-wrapper docutils container" id="id31">
-<div class="code-block-caption"><span class="caption-number">リスト 183 </span><span class="caption-text">docker-compose コマンドを利用する場合(Podman環境)</span><a class="headerlink" href="#id31" title="Link to this code">¶</a></div>
+<div class="code-block-caption"><span class="caption-number">リスト 187 </span><span class="caption-text">docker-compose コマンドを利用する場合(Podman環境)</span><a class="headerlink" href="#id31" title="Link to this code">¶</a></div>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1"># コンテナのみ削除する場合</span>
 docker-compose<span class="w"> </span>down
 
@@ -610,7 +620,7 @@ docker-compose<span class="w"> </span>down<span class="w"> </span>--rmi<span cla
 </div>
 </div>
 <div class="literal-block-wrapper docutils container" id="id32">
-<div class="code-block-caption"><span class="caption-number">リスト 184 </span><span class="caption-text">コマンド</span><a class="headerlink" href="#id32" title="Link to this code">¶</a></div>
+<div class="code-block-caption"><span class="caption-number">リスト 188 </span><span class="caption-text">コマンド</span><a class="headerlink" href="#id32" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># データを削除する場合</span>
 rm<span class="w"> </span>-rf<span class="w"> </span>~/exastro-docker-compose/ita_ag_oase/.volumes/storage/*
 </pre></div>

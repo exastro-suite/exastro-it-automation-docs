@@ -184,6 +184,7 @@
 </ul>
 </li>
 <li><a class="reference internal" href="#gitlab">GitLab 連携設定</a></li>
+<li><a class="reference internal" href="#ssl">外部通信の SSL 証明書検証の設定</a></li>
 <li><a class="reference internal" href="#proxy">Proxy設定</a></li>
 <li><a class="reference internal" href="#install-helm">システム管理者の作成</a></li>
 <li><a class="reference internal" href="#persistent-volume">永続ボリュームの設定</a></li>
@@ -3155,7 +3156,7 @@ $(window).on('load', function () {
 </pre></div>
 </div>
 </div>
-<div class="admonition warning" id="installation-kubernetes-proxy-settings">
+<div class="admonition warning">
 <p class="admonition-title">警告</p>
 <div class="line-block">
 <div class="line">Ansibleの実行エンジンで、Ansible Automation Platform(Cloud)を利用するにあたり、</div>
@@ -3165,8 +3166,118 @@ $(window).on('load', function () {
 </div>
 </div>
 </section>
+<section id="ssl">
+<span id="installation-kubernetes-ssl-verify"></span><h3>外部通信の SSL 証明書検証の設定<a class="headerlink" href="#ssl" title="Link to this heading">¶</a></h3>
+<table class="filter-table docutils align-left" id="id86">
+<caption><span class="caption-number">表 17 </span><span class="caption-text">外部通信の SSL 証明書検証のオプションパラメータ</span><a class="headerlink" href="#id86" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 31.2%" />
+<col style="width: 31.2%" />
+<col style="width: 12.5%" />
+<col style="width: 25.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>パラメータ</p></th>
+<th class="head"><p>説明</p></th>
+<th class="head"><p>変更</p></th>
+<th class="head"><p>デフォルト値・選択可能な設定値</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><div class="line-block">
+<div class="line">exastro-it-automation.&lt;コンテナ名&gt;.extraEnv.ANSIBLE_AAP_SSL_VERIFY_ENABLED</div>
+<div class="line"><br /></div>
+<div class="line">対象コンテナ：</div>
+<div class="line-block">
+<div class="line">ita-api-organization</div>
+<div class="line">ita-by-ansible-execute</div>
+<div class="line">ita-by-ansible-towermaster-sync</div>
+<div class="line">ita-by-conductor-synchronize</div>
+</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">Ansible Automation Platform との通信時の SSL 証明書の検証有無。</div>
+</div>
+</td>
+<td><p>可</p></td>
+<td><div class="line-block">
+<div class="line"><strong class="program">&quot;FALSE&quot;</strong> (デフォルト): 検証しない</div>
+<div class="line"><strong class="program">&quot;TRUE&quot;</strong>: 検証する</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line">exastro-it-automation.&lt;コンテナ名&gt;.extraEnv.TERRAFORM_SSL_VERIFY_ENABLED</div>
+<div class="line"><br /></div>
+<div class="line">対象コンテナ：</div>
+<div class="line-block">
+<div class="line">ita-api-organization</div>
+<div class="line">ita-by-conductor-synchronize</div>
+<div class="line">ita-by-excel-export-import</div>
+<div class="line">ita-by-terraform-cloud-ep-execute</div>
+</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">HCP Terraform との通信時の SSL 証明書の検証有無。</div>
+</div>
+</td>
+<td><p>可</p></td>
+<td><div class="line-block">
+<div class="line"><strong class="program">&quot;FALSE&quot;</strong> (デフォルト): 検証しない</div>
+<div class="line"><strong class="program">&quot;TRUE&quot;</strong>: 検証する</div>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td><div class="line-block">
+<div class="line">exastro-it-automation.&lt;コンテナ名&gt;.extraEnv.CONDUCTOR_NOTICE_SSL_VERIFY_ENABLED</div>
+<div class="line"><br /></div>
+<div class="line">対象コンテナ：</div>
+<div class="line-block">
+<div class="line">ita-api-organization</div>
+<div class="line">ita-by-conductor-synchronize</div>
+</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">Conductor の通知先との通信時の SSL 証明書の検証有無。</div>
+</div>
+</td>
+<td><p>可</p></td>
+<td><div class="line-block">
+<div class="line"><strong class="program">&quot;FALSE&quot;</strong> (デフォルト): 検証しない</div>
+<div class="line"><strong class="program">&quot;TRUE&quot;</strong>: 検証する</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>exastro-platform.platform-job.extraEnv.JOB_NOTIFICATION_STARTTLS_SSL_VERIFY_ENABLED</p></td>
+<td><div class="line-block">
+<div class="line">通知 Job の SMTP (STARTTLS) 通信時の SSL 証明書の検証有無。</div>
+</div>
+</td>
+<td><p>可</p></td>
+<td><div class="line-block">
+<div class="line"><strong class="program">&quot;FALSE&quot;</strong> (デフォルト): 検証しない</div>
+<div class="line"><strong class="program">&quot;TRUE&quot;</strong>: 検証する</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="line-block">
+<div class="line">設定する場合は、使用する環境変数ごとに、「対象コンテナ」に記載したすべてのコンテナの <kbd class="kbd docutils literal notranslate">extraEnv</kbd> に同じ値を設定します。</div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">警告</p>
+<div class="line-block">
+<div class="line">本設定は Ver.2.10.1 以降で設定できます。</div>
+<div class="line">&quot;TRUE&quot; を設定すると、SSL 証明書の検証に失敗した通信はエラーになります。</div>
+</div>
+</div>
+</section>
 <section id="proxy">
-<h3>Proxy設定<a class="headerlink" href="#proxy" title="Link to this heading">¶</a></h3>
+<span id="installation-kubernetes-proxy-settings"></span><h3>Proxy設定<a class="headerlink" href="#proxy" title="Link to this heading">¶</a></h3>
 <div class="line-block">
 <div class="line">Proxy環境下で、Exastroシステムを利用する際の情報を設定します。</div>
 </div>
@@ -3178,8 +3289,8 @@ $(window).on('load', function () {
 <div class="line">その他の機能については、本設定は適用されません。</div>
 </div>
 </div>
-<table class="filter-table docutils align-left" id="id86">
-<caption><span class="caption-number">表 17 </span><span class="caption-text">共通設定 (Proxy設定) のオプションパラメータ</span><a class="headerlink" href="#id86" title="Link to this table">¶</a></caption>
+<table class="filter-table docutils align-left" id="id87">
+<caption><span class="caption-number">表 18 </span><span class="caption-text">共通設定 (Proxy設定) のオプションパラメータ</span><a class="headerlink" href="#id87" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 31.2%" />
 <col style="width: 31.2%" />
@@ -3270,8 +3381,8 @@ $(window).on('load', function () {
 <div class="line-block">
 <div class="line">セットアップ時に システム管理者の初期ユーザーを作成するための情報を設定します。</div>
 </div>
-<table class="filter-table docutils align-left" id="id87">
-<caption><span class="caption-number">表 18 </span><span class="caption-text">共通設定 (Keycloak) のオプションパラメータ</span><a class="headerlink" href="#id87" title="Link to this table">¶</a></caption>
+<table class="filter-table docutils align-left" id="id88">
+<caption><span class="caption-number">表 19 </span><span class="caption-text">共通設定 (Keycloak) のオプションパラメータ</span><a class="headerlink" href="#id88" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 31.2%" />
 <col style="width: 31.2%" />
@@ -3371,8 +3482,8 @@ $(window).on('load', function () {
 </tr>
 </tbody>
 </table>
-<div class="literal-block-wrapper docutils container" id="id88">
-<div class="code-block-caption"><span class="caption-number">リスト 22 </span><span class="caption-text">exastro.yaml</span><a class="headerlink" href="#id88" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id89">
+<div class="code-block-caption"><span class="caption-number">リスト 22 </span><span class="caption-text">exastro.yaml</span><a class="headerlink" href="#id89" title="Link to this code">¶</a></div>
 <div class="highlight-udiff notranslate"><div class="highlight"><pre><span></span><span class="gd">--- /home/runner/work/exastro-it-automation-docs/exastro-it-automation-docs/workspace/src/ja/2.10/installation/literal_includes/exastro.yaml</span>
 <span class="gi">+++ /home/runner/work/exastro-it-automation-docs/exastro-it-automation-docs/workspace/src/ja/2.10/installation/literal_includes/exastro_usercreate_system_manager.yaml</span>
 <span class="gu">@@ -66,8 +66,8 @@</span>
@@ -3424,8 +3535,8 @@ $(window).on('load', function () {
 <div class="line">Azure のストレージを利用する場合、下記のように StorageClass を定義することで利用が可能です。</div>
 <div class="line">詳細は、 <a class="reference external" href="https://learn.microsoft.com/ja-jp/azure/aks/concepts-storage#storage-classes">Azure Kubernetes Service (AKS) でのアプリケーションのストレージ オプション</a> を参照してください。</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id89">
-<div class="code-block-caption"><span class="caption-number">リスト 23 </span><span class="caption-text">storage-class-exastro-suite.yaml</span><a class="headerlink" href="#id89" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id90">
+<div class="code-block-caption"><span class="caption-number">リスト 23 </span><span class="caption-text">storage-class-exastro-suite.yaml</span><a class="headerlink" href="#id90" title="Link to this code">¶</a></div>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="n">apiVersion</span><span class="p">:</span> <span class="n">storage</span><span class="o">.</span><span class="n">k8s</span><span class="o">.</span><span class="n">io</span><span class="o">/</span><span class="n">v1</span>
 <span class="linenos"> 2</span><span class="n">kind</span><span class="p">:</span> <span class="n">StorageClass</span>
 <span class="linenos"> 3</span><span class="n">metadata</span><span class="p">:</span>
@@ -3439,8 +3550,8 @@ $(window).on('load', function () {
 </pre></div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id90">
-<div class="code-block-caption"><span class="caption-number">リスト 24 </span><span class="caption-text">exastro.yaml</span><a class="headerlink" href="#id90" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id91">
+<div class="code-block-caption"><span class="caption-number">リスト 24 </span><span class="caption-text">exastro.yaml</span><a class="headerlink" href="#id91" title="Link to this code">¶</a></div>
 <div class="highlight-diff notranslate"><div class="highlight"><pre><span></span><span class="w"> </span> itaGlobalDefinition:
 <span class="w"> </span>   persistence:
 <span class="w"> </span>     enabled: true
@@ -3455,8 +3566,8 @@ $(window).on('load', function () {
 <div class="line-block">
 <div class="line">※ 下記は、<a class="reference internal" href="#database-setup"><span class="std std-ref">データベース連携</span></a> で設定済みです。</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id91">
-<div class="code-block-caption"><span class="caption-number">リスト 25 </span><span class="caption-text">exastro.yaml</span><a class="headerlink" href="#id91" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id92">
+<div class="code-block-caption"><span class="caption-number">リスト 25 </span><span class="caption-text">exastro.yaml</span><a class="headerlink" href="#id92" title="Link to this code">¶</a></div>
 <div class="highlight-diff notranslate"><div class="highlight"><pre><span></span><span class="w"> </span> databaseDefinition:
 <span class="w"> </span>   persistence:
 <span class="w"> </span>     enabled: true
@@ -3472,8 +3583,8 @@ $(window).on('load', function () {
 <div class="line-block">
 <div class="line">※ 監査ログを永続ボリュームに出力する際は、以下の設定が必要となります</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id92">
-<div class="code-block-caption"><span class="caption-number">リスト 26 </span><span class="caption-text">exastro.yaml</span><a class="headerlink" href="#id92" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id93">
+<div class="code-block-caption"><span class="caption-number">リスト 26 </span><span class="caption-text">exastro.yaml</span><a class="headerlink" href="#id93" title="Link to this code">¶</a></div>
 <div class="highlight-diff notranslate"><div class="highlight"><pre><span></span><span class="w"> </span> pfAuditLogDefinition:
 <span class="w"> </span>   name: pf-auditlog
 <span class="w"> </span>   persistence:
@@ -3519,8 +3630,8 @@ $(window).on('load', function () {
 <div class="line-block">
 <div class="line">hostPath を使用した例を記載します。</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id93">
-<div class="code-block-caption"><span class="caption-number">リスト 27 </span><span class="caption-text">pv-database.yaml (データベース用ボリューム)</span><a class="headerlink" href="#id93" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id94">
+<div class="code-block-caption"><span class="caption-number">リスト 27 </span><span class="caption-text">pv-database.yaml (データベース用ボリューム)</span><a class="headerlink" href="#id94" title="Link to this code">¶</a></div>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="c1"># pv-database.yaml</span>
 <span class="linenos"> 2</span><span class="n">apiVersion</span><span class="p">:</span> <span class="n">v1</span>
 <span class="linenos"> 3</span><span class="n">kind</span><span class="p">:</span> <span class="n">PersistentVolume</span>
@@ -3541,8 +3652,8 @@ $(window).on('load', function () {
 </pre></div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id94">
-<div class="code-block-caption"><span class="caption-number">リスト 28 </span><span class="caption-text">pv-ita-common.yaml (ファイル用ボリューム)</span><a class="headerlink" href="#id94" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id95">
+<div class="code-block-caption"><span class="caption-number">リスト 28 </span><span class="caption-text">pv-ita-common.yaml (ファイル用ボリューム)</span><a class="headerlink" href="#id95" title="Link to this code">¶</a></div>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="c1"># pv-ita-common.yaml</span>
 <span class="linenos"> 2</span><span class="n">apiVersion</span><span class="p">:</span> <span class="n">v1</span>
 <span class="linenos"> 3</span><span class="n">kind</span><span class="p">:</span> <span class="n">PersistentVolume</span>
@@ -3563,8 +3674,8 @@ $(window).on('load', function () {
 </pre></div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id95">
-<div class="code-block-caption"><span class="caption-number">リスト 29 </span><span class="caption-text">pv-mongo.yaml (OASE用ボリューム) ※OASEを利用しない場合設定不要</span><a class="headerlink" href="#id95" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id96">
+<div class="code-block-caption"><span class="caption-number">リスト 29 </span><span class="caption-text">pv-mongo.yaml (OASE用ボリューム) ※OASEを利用しない場合設定不要</span><a class="headerlink" href="#id96" title="Link to this code">¶</a></div>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="c1"># pv-mongo.yaml</span>
 <span class="linenos"> 2</span><span class="n">apiVersion</span><span class="p">:</span> <span class="n">v1</span>
 <span class="linenos"> 3</span><span class="n">kind</span><span class="p">:</span> <span class="n">PersistentVolume</span>
@@ -3585,8 +3696,8 @@ $(window).on('load', function () {
 </pre></div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id96">
-<div class="code-block-caption"><span class="caption-number">リスト 30 </span><span class="caption-text">pv-gitlab.yaml (GitLab用ボリューム) ※外部GitLabを利用する場合設定不要</span><a class="headerlink" href="#id96" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id97">
+<div class="code-block-caption"><span class="caption-number">リスト 30 </span><span class="caption-text">pv-gitlab.yaml (GitLab用ボリューム) ※外部GitLabを利用する場合設定不要</span><a class="headerlink" href="#id97" title="Link to this code">¶</a></div>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="c1"># pv-gitlab.yaml</span>
 <span class="linenos"> 2</span><span class="n">apiVersion</span><span class="p">:</span> <span class="n">v1</span>
 <span class="linenos"> 3</span><span class="n">kind</span><span class="p">:</span> <span class="n">PersistentVolume</span>
@@ -3610,8 +3721,8 @@ $(window).on('load', function () {
 <div class="line-block">
 <div class="line">※ 監査ログを永続ボリュームに出力する際は、以下の設定が必要となります</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id97">
-<div class="code-block-caption"><span class="caption-number">リスト 31 </span><span class="caption-text">exastro.yaml</span><a class="headerlink" href="#id97" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id98">
+<div class="code-block-caption"><span class="caption-number">リスト 31 </span><span class="caption-text">exastro.yaml</span><a class="headerlink" href="#id98" title="Link to this code">¶</a></div>
 <div class="highlight-diff notranslate"><div class="highlight"><pre><span></span><span class="w"> </span> pfAuditLogDefinition:
 <span class="w"> </span>   name: pf-auditlog
 <span class="w"> </span>   persistence:
@@ -3625,8 +3736,8 @@ $(window).on('load', function () {
 </pre></div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id98">
-<div class="code-block-caption"><span class="caption-number">リスト 32 </span><span class="caption-text">pv-pf-auditlog.yaml (監査ログファイル用ボリューム)</span><a class="headerlink" href="#id98" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id99">
+<div class="code-block-caption"><span class="caption-number">リスト 32 </span><span class="caption-text">pv-pf-auditlog.yaml (監査ログファイル用ボリューム)</span><a class="headerlink" href="#id99" title="Link to this code">¶</a></div>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="c1"># pv-pf-auditlog.yaml</span>
 <span class="linenos"> 2</span><span class="n">apiVersion</span><span class="p">:</span> <span class="n">v1</span>
 <span class="linenos"> 3</span><span class="n">kind</span><span class="p">:</span> <span class="n">PersistentVolume</span>
@@ -3699,8 +3810,8 @@ pv-mongo<span class="w">        </span>20Gi<span class="w">       </span>RWO<spa
 <div class="line-block">
 <div class="line">Helm バージョンとアプリケーションのバージョンについては <a class="reference external" href="https://github.com/exastro-suite/exastro-helm">exastro-helmのサイト</a> をご確認ください。</div>
 </div>
-<table class="docutils align-left" id="id99">
-<caption><span class="caption-number">表 19 </span><span class="caption-text">Helm チャートとアプリケーションのバージョン</span><a class="headerlink" href="#id99" title="Link to this table">¶</a></caption>
+<table class="docutils align-left" id="id100">
+<caption><span class="caption-number">表 20 </span><span class="caption-text">Helm チャートとアプリケーションのバージョン</span><a class="headerlink" href="#id100" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 11.1%" />
 <col style="width: 11.1%" />
@@ -3747,16 +3858,16 @@ pv-mongo<span class="w">        </span>20Gi<span class="w">       </span>RWO<spa
 </div>
 <ol class="arabic">
 <li><p>Helm コマンドを使い Kubernetes 環境にインストールを行います。</p>
-<div class="literal-block-wrapper docutils container" id="id100">
-<div class="code-block-caption"><span class="caption-number">リスト 33 </span><span class="caption-text">コマンド</span><a class="headerlink" href="#id100" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id101">
+<div class="code-block-caption"><span class="caption-number">リスト 33 </span><span class="caption-text">コマンド</span><a class="headerlink" href="#id101" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>helm<span class="w"> </span>upgrade<span class="w"> </span>exastro<span class="w"> </span>exastro/exastro<span class="w"> </span>--install<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--namespace<span class="w"> </span>exastro<span class="w"> </span>--create-namespace<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--values<span class="w"> </span>exastro.yaml
 </pre></div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id101">
-<div class="code-block-caption"><span class="caption-number">リスト 34 </span><span class="caption-text">出力結果</span><a class="headerlink" href="#id101" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id102">
+<div class="code-block-caption"><span class="caption-number">リスト 34 </span><span class="caption-text">出力結果</span><a class="headerlink" href="#id102" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>NAME:<span class="w"> </span>exastro
 LAST<span class="w"> </span>DEPLOYED:<span class="w"> </span>Sat<span class="w"> </span>Jan<span class="w"> </span><span class="m">28</span><span class="w"> </span><span class="m">15</span>:00:02<span class="w"> </span><span class="m">2023</span>
 NAMESPACE:<span class="w"> </span>exastro
@@ -3808,8 +3919,8 @@ Exastro<span class="w"> </span>install<span class="w"> </span>completion!
 <div class="line-block">
 <div class="line">コマンドラインから以下のコマンドを入力して、インストール（サービス起動）が完了していることを確認します。</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id102">
-<div class="code-block-caption"><span class="caption-number">リスト 35 </span><span class="caption-text">コマンド</span><a class="headerlink" href="#id102" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id103">
+<div class="code-block-caption"><span class="caption-number">リスト 35 </span><span class="caption-text">コマンド</span><a class="headerlink" href="#id103" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Pod の一覧を取得</span>
 kubectl<span class="w"> </span>get<span class="w"> </span>po<span class="w"> </span>--namespace<span class="w"> </span>exastro
 </pre></div>
@@ -3819,8 +3930,8 @@ kubectl<span class="w"> </span>get<span class="w"> </span>po<span class="w"> </s
 <div class="line">正常に起動している場合は、<kbd class="kbd docutils literal notranslate">ita</kbd>-<kbd class="kbd docutils literal notranslate">migration</kbd>-<kbd class="kbd docutils literal notranslate">xxx</kbd> と <kbd class="kbd docutils literal notranslate">platform</kbd>-<kbd class="kbd docutils literal notranslate">migration</kbd>-<kbd class="kbd docutils literal notranslate">xxx</kbd> が <kbd class="kbd docutils literal notranslate">Completed</kbd> 、その他すべてが <kbd class="kbd docutils literal notranslate">Running</kbd> となります。</div>
 <div class="line">※正常に起動するまで数分かかる場合があります。</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id103">
-<div class="code-block-caption"><span class="caption-number">リスト 36 </span><span class="caption-text">出力結果</span><a class="headerlink" href="#id103" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id104">
+<div class="code-block-caption"><span class="caption-number">リスト 36 </span><span class="caption-text">出力結果</span><a class="headerlink" href="#id104" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>NAME<span class="w">                                                      </span>READY<span class="w">   </span>STATUS<span class="w">      </span>RESTARTS<span class="w">   </span>AGE
 ita-api-admin-dcf7c8768-wkwtx<span class="w">                             </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>3m34s
 ita-api-ansible-execution-receiver-7776748868-kt7b2<span class="w">       </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>3m34s
@@ -3871,26 +3982,26 @@ platform-web-5594fcfb5d-kzgs6<span class="w">                             </span
 <div class="line">暗号化キーを紛失した場合、バックアップデータからシステムを復旧した際にデータの復号ができなくなります。</div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id104">
-<div class="code-block-caption"><span class="caption-number">リスト 37 </span><span class="caption-text">コマンド（Exastro IT Automation ENCRYPT_KEY）</span><a class="headerlink" href="#id104" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id105">
+<div class="code-block-caption"><span class="caption-number">リスト 37 </span><span class="caption-text">コマンド（Exastro IT Automation ENCRYPT_KEY）</span><a class="headerlink" href="#id105" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>get<span class="w"> </span>secret<span class="w"> </span>ita-secret-ita-global<span class="w"> </span>--namespace<span class="w"> </span>exastro<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.data.ENCRYPT_KEY}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>-d
 </pre></div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id105">
-<div class="code-block-caption"><span class="caption-number">リスト 38 </span><span class="caption-text">出力結果</span><a class="headerlink" href="#id105" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id106">
+<div class="code-block-caption"><span class="caption-number">リスト 38 </span><span class="caption-text">出力結果</span><a class="headerlink" href="#id106" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">JnIoXzJtPic2MXFqRl1yI1chMj8hWzQrNypmVn41Pk8</span><span class="o">=</span>
 </pre></div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id106">
-<div class="code-block-caption"><span class="caption-number">リスト 39 </span><span class="caption-text">コマンド（Exastro Platform ENCRYPT_KEY）</span><a class="headerlink" href="#id106" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id107">
+<div class="code-block-caption"><span class="caption-number">リスト 39 </span><span class="caption-text">コマンド（Exastro Platform ENCRYPT_KEY）</span><a class="headerlink" href="#id107" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>get<span class="w"> </span>secret<span class="w"> </span>platform-secret-pf-global<span class="w"> </span>--namespace<span class="w"> </span>exastro<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.data.ENCRYPT_KEY}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>-d
 </pre></div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id107">
-<div class="code-block-caption"><span class="caption-number">リスト 40 </span><span class="caption-text">出力結果</span><a class="headerlink" href="#id107" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id108">
+<div class="code-block-caption"><span class="caption-number">リスト 40 </span><span class="caption-text">出力結果</span><a class="headerlink" href="#id108" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">bHFZe2VEVVM2PmFeQDMqNG4oZT4lTlglLjJJekxBTHE</span><span class="o">=</span>
 </pre></div>
 </div>
@@ -3901,8 +4012,8 @@ platform-web-5594fcfb5d-kzgs6<span class="w">                             </span
 <div class="line">出力結果に従って、<span class="menuselection">Administrator Console</span> の URL にアクセスします。</div>
 <div class="line">下記は、実行例のため <a class="reference internal" href="#service-setting"><span class="std std-ref">サービス公開の設定</span></a> で設定したホスト名に読み替えてください。</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id108">
-<div class="code-block-caption"><span class="caption-number">リスト 41 </span><span class="caption-text">出力結果(例)</span><a class="headerlink" href="#id108" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id109">
+<div class="code-block-caption"><span class="caption-number">リスト 41 </span><span class="caption-text">出力結果(例)</span><a class="headerlink" href="#id109" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>*************************
 *<span class="w"> </span>Service<span class="w"> </span>Console<span class="w">       </span>*
 *************************
@@ -3915,8 +4026,8 @@ http://exastro-suite-mng.example.local/auth/
 </pre></div>
 </div>
 </div>
-<table class="docutils align-left" id="id109">
-<caption><span class="caption-number">表 20 </span><span class="caption-text">接続確認用URL</span><a class="headerlink" href="#id109" title="Link to this table">¶</a></caption>
+<table class="docutils align-left" id="id110">
+<caption><span class="caption-number">表 21 </span><span class="caption-text">接続確認用URL</span><a class="headerlink" href="#id110" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 33.3%" />
 <col style="width: 66.7%" />
@@ -3934,16 +4045,16 @@ http://exastro-suite-mng.example.local/auth/
 </div>
 <ol class="arabic">
 <li><p>Helm コマンドを使い Kubernetes 環境にインストールを行います。</p>
-<div class="literal-block-wrapper docutils container" id="id110">
-<div class="code-block-caption"><span class="caption-number">リスト 42 </span><span class="caption-text">コマンド</span><a class="headerlink" href="#id110" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id111">
+<div class="code-block-caption"><span class="caption-number">リスト 42 </span><span class="caption-text">コマンド</span><a class="headerlink" href="#id111" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>helm<span class="w"> </span>upgrade<span class="w"> </span>exastro<span class="w"> </span>exastro/exastro<span class="w"> </span>--install<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--namespace<span class="w"> </span>exastro<span class="w"> </span>--create-namespace<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--values<span class="w"> </span>exastro.yaml
 </pre></div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id111">
-<div class="code-block-caption"><span class="caption-number">リスト 43 </span><span class="caption-text">出力結果(例)</span><a class="headerlink" href="#id111" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id112">
+<div class="code-block-caption"><span class="caption-number">リスト 43 </span><span class="caption-text">出力結果(例)</span><a class="headerlink" href="#id112" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>NAME:<span class="w"> </span>exastro
 LAST<span class="w"> </span>DEPLOYED:<span class="w"> </span>Sat<span class="w"> </span>Jan<span class="w"> </span><span class="m">28</span><span class="w"> </span><span class="m">15</span>:00:02<span class="w"> </span><span class="m">2023</span>
 NAMESPACE:<span class="w"> </span>exastro
@@ -4000,8 +4111,8 @@ Exastro<span class="w"> </span>install<span class="w"> </span>completion!
 <div class="line-block">
 <div class="line">コマンドラインから以下のコマンドを入力して、インストール（サービス起動）が完了していることを確認します。</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id112">
-<div class="code-block-caption"><span class="caption-number">リスト 44 </span><span class="caption-text">コマンド</span><a class="headerlink" href="#id112" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id113">
+<div class="code-block-caption"><span class="caption-number">リスト 44 </span><span class="caption-text">コマンド</span><a class="headerlink" href="#id113" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Pod の一覧を取得</span>
 kubectl<span class="w"> </span>get<span class="w"> </span>po<span class="w"> </span>--namespace<span class="w"> </span>exastro
 </pre></div>
@@ -4011,8 +4122,8 @@ kubectl<span class="w"> </span>get<span class="w"> </span>po<span class="w"> </s
 <div class="line">正常に起動している場合は、<kbd class="kbd docutils literal notranslate">ita</kbd>-<kbd class="kbd docutils literal notranslate">migration</kbd>-<kbd class="kbd docutils literal notranslate">xxx</kbd> と <kbd class="kbd docutils literal notranslate">platform</kbd>-<kbd class="kbd docutils literal notranslate">migration</kbd>-<kbd class="kbd docutils literal notranslate">xxx</kbd> が <kbd class="kbd docutils literal notranslate">Completed</kbd> 、その他すべてが <kbd class="kbd docutils literal notranslate">Running</kbd> となります。</div>
 <div class="line">※正常に起動するまで数分かかる場合があります。</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id113">
-<div class="code-block-caption"><span class="caption-number">リスト 45 </span><span class="caption-text">出力結果</span><a class="headerlink" href="#id113" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id114">
+<div class="code-block-caption"><span class="caption-number">リスト 45 </span><span class="caption-text">出力結果</span><a class="headerlink" href="#id114" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>NAME<span class="w">                                                      </span>READY<span class="w">   </span>STATUS<span class="w">      </span>RESTARTS<span class="w">   </span>AGE
 ita-api-admin-dcf7c8768-wkwtx<span class="w">                             </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>3m34s
 ita-api-ansible-execution-receiver-7776748868-kt7b2<span class="w">       </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>3m34s
@@ -4063,26 +4174,26 @@ platform-web-5594fcfb5d-kzgs6<span class="w">                             </span
 <div class="line">暗号化キーを紛失した場合、バックアップデータからシステムを復旧した際にデータの復号ができなくなります。</div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id114">
-<div class="code-block-caption"><span class="caption-number">リスト 46 </span><span class="caption-text">コマンド（Exastro IT Automation ENCRYPT_KEY）</span><a class="headerlink" href="#id114" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id115">
+<div class="code-block-caption"><span class="caption-number">リスト 46 </span><span class="caption-text">コマンド（Exastro IT Automation ENCRYPT_KEY）</span><a class="headerlink" href="#id115" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>get<span class="w"> </span>secret<span class="w"> </span>ita-secret-ita-global<span class="w"> </span>--namespace<span class="w"> </span>exastro<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.data.ENCRYPT_KEY}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>-d
 </pre></div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id115">
-<div class="code-block-caption"><span class="caption-number">リスト 47 </span><span class="caption-text">出力結果</span><a class="headerlink" href="#id115" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id116">
+<div class="code-block-caption"><span class="caption-number">リスト 47 </span><span class="caption-text">出力結果</span><a class="headerlink" href="#id116" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">JnIoXzJtPic2MXFqRl1yI1chMj8hWzQrNypmVn41Pk8</span><span class="o">=</span>
 </pre></div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id116">
-<div class="code-block-caption"><span class="caption-number">リスト 48 </span><span class="caption-text">コマンド（Exastro Platform ENCRYPT_KEY）</span><a class="headerlink" href="#id116" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id117">
+<div class="code-block-caption"><span class="caption-number">リスト 48 </span><span class="caption-text">コマンド（Exastro Platform ENCRYPT_KEY）</span><a class="headerlink" href="#id117" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>get<span class="w"> </span>secret<span class="w"> </span>platform-secret-pf-global<span class="w"> </span>--namespace<span class="w"> </span>exastro<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.data.ENCRYPT_KEY}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>-d
 </pre></div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id117">
-<div class="code-block-caption"><span class="caption-number">リスト 49 </span><span class="caption-text">出力結果</span><a class="headerlink" href="#id117" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id118">
+<div class="code-block-caption"><span class="caption-number">リスト 49 </span><span class="caption-text">出力結果</span><a class="headerlink" href="#id118" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">bHFZe2VEVVM2PmFeQDMqNG4oZT4lTlglLjJJekxBTHE</span><span class="o">=</span>
 </pre></div>
 </div>
@@ -4092,8 +4203,8 @@ platform-web-5594fcfb5d-kzgs6<span class="w">                             </span
 <div class="line-block">
 <div class="line">1. で実行した <strong class="command">helm install</strong> の出力結果のコマンドをコンソール上に貼り付けて実行します。</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id118">
-<div class="code-block-caption"><span class="caption-number">リスト 50 </span><span class="caption-text">コマンド</span><a class="headerlink" href="#id118" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id119">
+<div class="code-block-caption"><span class="caption-number">リスト 50 </span><span class="caption-text">コマンド</span><a class="headerlink" href="#id119" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># helm install コマンドの実行結果を貼り付けて実行</span>
 <span class="nb">export</span><span class="w"> </span><span class="nv">NODE_SVC_PORT</span><span class="o">=</span><span class="k">$(</span>kubectl<span class="w"> </span>get<span class="w"> </span>services<span class="w"> </span>platform-auth<span class="w"> </span>--namespace<span class="w"> </span>exastro<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s2">"{.spec.ports[0].nodePort}"</span><span class="k">)</span>
 <span class="nb">export</span><span class="w"> </span><span class="nv">NODE_MGT_PORT</span><span class="o">=</span><span class="k">$(</span>kubectl<span class="w"> </span>get<span class="w"> </span>services<span class="w"> </span>platform-auth<span class="w"> </span>--namespace<span class="w"> </span>exastro<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s2">"{.spec.ports[1].nodePort}"</span><span class="k">)</span>
@@ -4114,8 +4225,8 @@ platform-web-5594fcfb5d-kzgs6<span class="w">                             </span
 <div class="line">出力結果に従って、<span class="menuselection">Administrator Console</span> の URL にアクセスします。</div>
 <div class="line">下記は、実行例のため実際のコマンド実行結果に読み替えてください。</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id119">
-<div class="code-block-caption"><span class="caption-number">リスト 51 </span><span class="caption-text">出力結果(例)</span><a class="headerlink" href="#id119" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id120">
+<div class="code-block-caption"><span class="caption-number">リスト 51 </span><span class="caption-text">出力結果(例)</span><a class="headerlink" href="#id120" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>*************************
 *<span class="w"> </span>Administrator<span class="w"> </span>Console<span class="w"> </span>*
 *************************
@@ -4128,8 +4239,8 @@ http://172.16.20.XXX:31798
 </pre></div>
 </div>
 </div>
-<table class="docutils align-left" id="id120">
-<caption><span class="caption-number">表 21 </span><span class="caption-text">接続確認用URL</span><a class="headerlink" href="#id120" title="Link to this table">¶</a></caption>
+<table class="docutils align-left" id="id121">
+<caption><span class="caption-number">表 22 </span><span class="caption-text">接続確認用URL</span><a class="headerlink" href="#id121" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 33.3%" />
 <col style="width: 66.7%" />
@@ -4147,16 +4258,16 @@ http://172.16.20.XXX:31798
 </div>
 <ol class="arabic">
 <li><p>Helm コマンドを使い Kubernetes 環境にインストールを行います。</p>
-<div class="literal-block-wrapper docutils container" id="id121">
-<div class="code-block-caption"><span class="caption-number">リスト 52 </span><span class="caption-text">コマンド</span><a class="headerlink" href="#id121" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id122">
+<div class="code-block-caption"><span class="caption-number">リスト 52 </span><span class="caption-text">コマンド</span><a class="headerlink" href="#id122" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>helm<span class="w"> </span>upgrade<span class="w"> </span>exastro<span class="w"> </span>exastro/exastro<span class="w"> </span>--install<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--namespace<span class="w"> </span>exastro<span class="w"> </span>--create-namespace<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--values<span class="w"> </span>exastro.yaml
 </pre></div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id122">
-<div class="code-block-caption"><span class="caption-number">リスト 53 </span><span class="caption-text">出力結果</span><a class="headerlink" href="#id122" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id123">
+<div class="code-block-caption"><span class="caption-number">リスト 53 </span><span class="caption-text">出力結果</span><a class="headerlink" href="#id123" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>NAME:<span class="w"> </span>exastro
 LAST<span class="w"> </span>DEPLOYED:<span class="w"> </span>Sun<span class="w"> </span>Jan<span class="w"> </span><span class="m">29</span><span class="w"> </span><span class="m">12</span>:18:02<span class="w"> </span><span class="m">2023</span>
 NAMESPACE:<span class="w"> </span>exastro
@@ -4212,8 +4323,8 @@ Exastro<span class="w"> </span>install<span class="w"> </span>completion!
 <div class="line-block">
 <div class="line">コマンドラインから以下のコマンドを入力して、インストール（サービス起動）が完了していることを確認します。</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id123">
-<div class="code-block-caption"><span class="caption-number">リスト 54 </span><span class="caption-text">コマンド</span><a class="headerlink" href="#id123" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id124">
+<div class="code-block-caption"><span class="caption-number">リスト 54 </span><span class="caption-text">コマンド</span><a class="headerlink" href="#id124" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Pod の一覧を取得</span>
 kubectl<span class="w"> </span>get<span class="w"> </span>po<span class="w"> </span>--namespace<span class="w"> </span>exastro
 </pre></div>
@@ -4223,8 +4334,8 @@ kubectl<span class="w"> </span>get<span class="w"> </span>po<span class="w"> </s
 <div class="line">正常に起動している場合は、<kbd class="kbd docutils literal notranslate">ita</kbd>-<kbd class="kbd docutils literal notranslate">migration</kbd>-<kbd class="kbd docutils literal notranslate">xxx</kbd> と <kbd class="kbd docutils literal notranslate">platform</kbd>-<kbd class="kbd docutils literal notranslate">migration</kbd>-<kbd class="kbd docutils literal notranslate">xxx</kbd> が <kbd class="kbd docutils literal notranslate">Completed</kbd> 、その他すべてが <kbd class="kbd docutils literal notranslate">Running</kbd> となります。</div>
 <div class="line">※正常に起動するまで数分かかる場合があります。</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id124">
-<div class="code-block-caption"><span class="caption-number">リスト 55 </span><span class="caption-text">出力結果</span><a class="headerlink" href="#id124" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id125">
+<div class="code-block-caption"><span class="caption-number">リスト 55 </span><span class="caption-text">出力結果</span><a class="headerlink" href="#id125" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>NAME<span class="w">                                                      </span>READY<span class="w">   </span>STATUS<span class="w">      </span>RESTARTS<span class="w">   </span>AGE
 ita-api-admin-dcf7c8768-wkwtx<span class="w">                             </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>3m34s
 ita-api-ansible-execution-receiver-7776748868-kt7b2<span class="w">       </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>3m34s
@@ -4275,26 +4386,26 @@ platform-web-5594fcfb5d-kzgs6<span class="w">                             </span
 <div class="line">暗号化キーを紛失した場合、バックアップデータからシステムを復旧した際にデータの復号ができなくなります。</div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id125">
-<div class="code-block-caption"><span class="caption-number">リスト 56 </span><span class="caption-text">コマンド（Exastro IT Automation ENCRYPT_KEY）</span><a class="headerlink" href="#id125" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id126">
+<div class="code-block-caption"><span class="caption-number">リスト 56 </span><span class="caption-text">コマンド（Exastro IT Automation ENCRYPT_KEY）</span><a class="headerlink" href="#id126" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>get<span class="w"> </span>secret<span class="w"> </span>ita-secret-ita-global<span class="w"> </span>--namespace<span class="w"> </span>exastro<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.data.ENCRYPT_KEY}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>-d
 </pre></div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id126">
-<div class="code-block-caption"><span class="caption-number">リスト 57 </span><span class="caption-text">出力結果</span><a class="headerlink" href="#id126" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id127">
+<div class="code-block-caption"><span class="caption-number">リスト 57 </span><span class="caption-text">出力結果</span><a class="headerlink" href="#id127" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">JnIoXzJtPic2MXFqRl1yI1chMj8hWzQrNypmVn41Pk8</span><span class="o">=</span>
 </pre></div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id127">
-<div class="code-block-caption"><span class="caption-number">リスト 58 </span><span class="caption-text">コマンド（Exastro Platform ENCRYPT_KEY）</span><a class="headerlink" href="#id127" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id128">
+<div class="code-block-caption"><span class="caption-number">リスト 58 </span><span class="caption-text">コマンド（Exastro Platform ENCRYPT_KEY）</span><a class="headerlink" href="#id128" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>get<span class="w"> </span>secret<span class="w"> </span>platform-secret-pf-global<span class="w"> </span>--namespace<span class="w"> </span>exastro<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.data.ENCRYPT_KEY}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>-d
 </pre></div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id128">
-<div class="code-block-caption"><span class="caption-number">リスト 59 </span><span class="caption-text">出力結果</span><a class="headerlink" href="#id128" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id129">
+<div class="code-block-caption"><span class="caption-number">リスト 59 </span><span class="caption-text">出力結果</span><a class="headerlink" href="#id129" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">bHFZe2VEVVM2PmFeQDMqNG4oZT4lTlglLjJJekxBTHE</span><span class="o">=</span>
 </pre></div>
 </div>
@@ -4304,8 +4415,8 @@ platform-web-5594fcfb5d-kzgs6<span class="w">                             </span
 <div class="line-block">
 <div class="line">1. で実行した <strong class="command">helm install</strong> の出力結果のコマンドをコンソール上に貼り付けて実行します。</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id129">
-<div class="code-block-caption"><span class="caption-number">リスト 60 </span><span class="caption-text">コマンド</span><a class="headerlink" href="#id129" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id130">
+<div class="code-block-caption"><span class="caption-number">リスト 60 </span><span class="caption-text">コマンド</span><a class="headerlink" href="#id130" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">NODE_SVC_PORT</span><span class="o">=</span><span class="k">$(</span>kubectl<span class="w"> </span>get<span class="w"> </span>services<span class="w"> </span>platform-auth<span class="w"> </span>--namespace<span class="w"> </span>exastro<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s2">"{.spec.ports[0].nodePort}"</span><span class="k">)</span>
 <span class="nb">export</span><span class="w"> </span><span class="nv">NODE_MGT_PORT</span><span class="o">=</span><span class="k">$(</span>kubectl<span class="w"> </span>get<span class="w"> </span>services<span class="w"> </span>platform-auth<span class="w"> </span>--namespace<span class="w"> </span>exastro<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s2">"{.spec.ports[1].nodePort}"</span><span class="k">)</span>
 <span class="nb">export</span><span class="w"> </span><span class="nv">NODE_IP</span><span class="o">=</span><span class="k">$(</span>kubectl<span class="w"> </span>get<span class="w"> </span>nodes<span class="w"> </span>--namespace<span class="w"> </span>exastro<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s2">"{.items[0].status.addresses[0].address}"</span><span class="k">)</span>
@@ -4325,8 +4436,8 @@ platform-web-5594fcfb5d-kzgs6<span class="w">                             </span
 <div class="line">出力結果に従って、<span class="menuselection">Administrator Console</span> の URL にアクセスします。</div>
 <div class="line">下記は、実行例のため実際のコマンド実行結果に読み替えてください。</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id130">
-<div class="code-block-caption"><span class="caption-number">リスト 61 </span><span class="caption-text">出力結果(例)</span><a class="headerlink" href="#id130" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id131">
+<div class="code-block-caption"><span class="caption-number">リスト 61 </span><span class="caption-text">出力結果(例)</span><a class="headerlink" href="#id131" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>*************************
 *<span class="w"> </span>Administrator<span class="w"> </span>Console<span class="w"> </span>*
 *************************
@@ -4339,8 +4450,8 @@ http://172.16.20.xxx:30080
 </pre></div>
 </div>
 </div>
-<table class="docutils align-left" id="id131">
-<caption><span class="caption-number">表 22 </span><span class="caption-text">接続確認用URL</span><a class="headerlink" href="#id131" title="Link to this table">¶</a></caption>
+<table class="docutils align-left" id="id132">
+<caption><span class="caption-number">表 23 </span><span class="caption-text">接続確認用URL</span><a class="headerlink" href="#id132" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 33.3%" />
 <col style="width: 66.7%" />
@@ -4415,15 +4526,15 @@ http://172.16.20.xxx:30080
 <div class="line">更新前のバージョンを確認します。</div>
 <div class="line">※下記に記載のバージョンは環境によって異なります。</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id132">
-<div class="code-block-caption"><span class="caption-number">リスト 62 </span><span class="caption-text">コマンド</span><a class="headerlink" href="#id132" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id133">
+<div class="code-block-caption"><span class="caption-number">リスト 62 </span><span class="caption-text">コマンド</span><a class="headerlink" href="#id133" title="Link to this code">¶</a></div>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="c1"># リポジトリ情報の確認</span>
 <span class="linenos">2</span>helm<span class="w"> </span>search<span class="w"> </span>repo<span class="w"> </span>exastro
 </pre></div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id133">
-<div class="code-block-caption"><span class="caption-number">リスト 63 </span><span class="caption-text">実行結果</span><a class="headerlink" href="#id133" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id134">
+<div class="code-block-caption"><span class="caption-number">リスト 63 </span><span class="caption-text">実行結果</span><a class="headerlink" href="#id134" title="Link to this code">¶</a></div>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span>helm<span class="w"> </span>search<span class="w"> </span>repo<span class="w"> </span>exastro
 <span class="linenos">2</span>NAME<span class="w">                            </span>CHART<span class="w"> </span>VERSION<span class="w">   </span>APP<span class="w"> </span>VERSION<span class="w">     </span>DESCRIPTION
 <span class="hll"><span class="linenos">3</span>exastro/exastro<span class="w">                 </span><span class="m">1</span>.0.0<span class="w">           </span><span class="m">2</span>.0.3<span class="w">           </span>A<span class="w"> </span>Helm<span class="w"> </span>chart<span class="w"> </span><span class="k">for</span><span class="w"> </span>Exastro.<span class="w"> </span>Exastro<span class="w"> </span>is<span class="w"> </span>an<span class="w"> </span>Open<span class="w"> </span>So...
@@ -4435,8 +4546,8 @@ http://172.16.20.xxx:30080
 <div class="line-block">
 <div class="line">Helm リポジトリを更新します。</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id134">
-<div class="code-block-caption"><span class="caption-number">リスト 64 </span><span class="caption-text">コマンド</span><a class="headerlink" href="#id134" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id135">
+<div class="code-block-caption"><span class="caption-number">リスト 64 </span><span class="caption-text">コマンド</span><a class="headerlink" href="#id135" title="Link to this code">¶</a></div>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="c1"># リポジトリ情報の更新</span>
 <span class="linenos">2</span>helm<span class="w"> </span>repo<span class="w"> </span>update
 </pre></div>
@@ -4446,15 +4557,15 @@ http://172.16.20.xxx:30080
 <div class="line">更新後のバージョンを確認します。</div>
 <div class="line">※下記に記載のバージョンは環境によって異なります。</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id135">
-<div class="code-block-caption"><span class="caption-number">リスト 65 </span><span class="caption-text">コマンド</span><a class="headerlink" href="#id135" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id136">
+<div class="code-block-caption"><span class="caption-number">リスト 65 </span><span class="caption-text">コマンド</span><a class="headerlink" href="#id136" title="Link to this code">¶</a></div>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="c1"># リポジトリ情報の確認</span>
 <span class="linenos">2</span>helm<span class="w"> </span>search<span class="w"> </span>repo<span class="w"> </span>exastro
 </pre></div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id136">
-<div class="code-block-caption"><span class="caption-number">リスト 66 </span><span class="caption-text">実行結果</span><a class="headerlink" href="#id136" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id137">
+<div class="code-block-caption"><span class="caption-number">リスト 66 </span><span class="caption-text">実行結果</span><a class="headerlink" href="#id137" title="Link to this code">¶</a></div>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span>helm<span class="w"> </span>search<span class="w"> </span>repo<span class="w"> </span>exastro
 <span class="linenos">2</span>NAME<span class="w">                            </span>CHART<span class="w"> </span>VERSION<span class="w">   </span>APP<span class="w"> </span>VERSION<span class="w">     </span>DESCRIPTION
 <span class="hll"><span class="linenos">3</span>exastro/exastro<span class="w">                 </span><span class="m">1</span>.0.1<span class="w">           </span><span class="m">2</span>.1.0<span class="w">           </span>A<span class="w"> </span>Helm<span class="w"> </span>chart<span class="w"> </span><span class="k">for</span><span class="w"> </span>Exastro.<span class="w"> </span>Exastro<span class="w"> </span>is<span class="w"> </span>an<span class="w"> </span>Open<span class="w"> </span>So...
@@ -4482,14 +4593,14 @@ http://172.16.20.xxx:30080
 <div class="line">デフォルト値の更新を確認します。</div>
 <div class="line">インストール時に作成した設定ファイル <code class="file docutils literal notranslate"><span class="pre">exastro.yaml</span></code> とアップグレード後の設定ファイルを比較します。</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id137">
-<div class="code-block-caption"><span class="caption-number">リスト 67 </span><span class="caption-text">コマンド</span><a class="headerlink" href="#id137" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id138">
+<div class="code-block-caption"><span class="caption-number">リスト 67 </span><span class="caption-text">コマンド</span><a class="headerlink" href="#id138" title="Link to this code">¶</a></div>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>diff<span class="w"> </span>-u<span class="w"> </span>exastro.yaml<span class="w"> </span>&lt;<span class="o">(</span>helm<span class="w"> </span>show<span class="w"> </span>values<span class="w"> </span>exastro/exastro<span class="o">)</span>
 </pre></div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id138">
-<div class="code-block-caption"><span class="caption-number">リスト 68 </span><span class="caption-text">実行結果</span><a class="headerlink" href="#id138" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id139">
+<div class="code-block-caption"><span class="caption-number">リスト 68 </span><span class="caption-text">実行結果</span><a class="headerlink" href="#id139" title="Link to this code">¶</a></div>
 <div class="highlight-diff notranslate"><div class="highlight"><pre><span></span>exastro-platform:
 <span class="w"> </span> platform-api:
 <span class="w"> </span>   image:
@@ -4523,8 +4634,8 @@ http://172.16.20.xxx:30080
 <div class="line">設定値の更新が不要であればこの手順はスキップしてください。</div>
 <div class="line">例えば下記の差分確認結果から、<kbd class="kbd docutils literal notranslate">exastro</kbd>-<kbd class="kbd docutils literal notranslate">platform.platform</kbd>-<kbd class="kbd docutils literal notranslate">auth.extraEnv</kbd> が追加されていますので、必要に応じて、<code class="file docutils literal notranslate"><span class="pre">exastro.yaml</span></code> に項目と設定値を追加します。</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id139">
-<div class="code-block-caption"><span class="caption-number">リスト 69 </span><span class="caption-text">実行結果</span><a class="headerlink" href="#id139" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id140">
+<div class="code-block-caption"><span class="caption-number">リスト 69 </span><span class="caption-text">実行結果</span><a class="headerlink" href="#id140" title="Link to this code">¶</a></div>
 <div class="highlight-diff notranslate"><div class="highlight"><pre><span></span>exastro-platform:
 <span class="w"> </span> platform-api:
 <span class="w"> </span>   image:
@@ -4550,8 +4661,8 @@ http://172.16.20.xxx:30080
 <div class="line-block">
 <div class="line"><a class="reference internal" href="../../../manuals/maintenance/backup_and_restore.html#backup-encrypt-key"><span class="std std-ref">暗号化キーのバックアップ</span></a> でバックアップした暗号化キーを指定します。</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id140">
-<div class="code-block-caption"><span class="caption-number">リスト 70 </span><span class="caption-text">exastro.yaml</span><a class="headerlink" href="#id140" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id141">
+<div class="code-block-caption"><span class="caption-number">リスト 70 </span><span class="caption-text">exastro.yaml</span><a class="headerlink" href="#id141" title="Link to this code">¶</a></div>
 <div class="highlight-udiff notranslate"><div class="highlight"><pre><span></span><span class="gd">--- /home/runner/work/exastro-it-automation-docs/exastro-it-automation-docs/workspace/src/ja/2.10/installation/literal_includes/exastro.yaml</span>
 <span class="gi">+++ /home/runner/work/exastro-it-automation-docs/exastro-it-automation-docs/workspace/src/ja/2.10/installation/literal_includes/update_exastro.yaml</span>
 <span class="gu">@@ -8,7 +8,7 @@</span>
@@ -4611,14 +4722,14 @@ http://172.16.20.xxx:30080
 <div class="line-block">
 <div class="line">作業前の Pod 起動数の確認をし、状態を記録します。</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id141">
-<div class="code-block-caption"><span class="caption-number">リスト 71 </span><span class="caption-text">コマンド</span><a class="headerlink" href="#id141" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id142">
+<div class="code-block-caption"><span class="caption-number">リスト 71 </span><span class="caption-text">コマンド</span><a class="headerlink" href="#id142" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>get<span class="w"> </span>deploy,statefulset<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{range .items[*]}{@.metadata.name}:{@.spec.replicas}{"\n"}'</span><span class="w"> </span>-n<span class="w"> </span>exastro
 </pre></div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id142">
-<div class="code-block-caption"><span class="caption-number">リスト 72 </span><span class="caption-text">実行結果</span><a class="headerlink" href="#id142" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id143">
+<div class="code-block-caption"><span class="caption-number">リスト 72 </span><span class="caption-text">実行結果</span><a class="headerlink" href="#id143" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ita-api-admin:1
 ita-api-ansible-execution-receiver:1
 ita-api-mcp-server:1
@@ -4669,14 +4780,14 @@ mongo:1
 <div class="line-block">
 <div class="line">アプリケーション (platform-auth) の Pod 起動数を 0 に変更し、アクセスを制限します。</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id143">
-<div class="code-block-caption"><span class="caption-number">リスト 73 </span><span class="caption-text">コマンド</span><a class="headerlink" href="#id143" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id144">
+<div class="code-block-caption"><span class="caption-number">リスト 73 </span><span class="caption-text">コマンド</span><a class="headerlink" href="#id144" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>scale<span class="w"> </span>deploy,statefulset<span class="w"> </span>-n<span class="w"> </span>exastro<span class="w"> </span>--replicas<span class="o">=</span><span class="m">0</span><span class="w"> </span>--all<span class="o">=</span><span class="nb">true</span>
 </pre></div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id144">
-<div class="code-block-caption"><span class="caption-number">リスト 74 </span><span class="caption-text">実行結果</span><a class="headerlink" href="#id144" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id145">
+<div class="code-block-caption"><span class="caption-number">リスト 74 </span><span class="caption-text">実行結果</span><a class="headerlink" href="#id145" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>deployment.apps/ita-api-admin<span class="w"> </span>scaled
 deployment.apps/ita-api-ansible-execution-receiver<span class="w"> </span>scaled
 deployment.apps/ita-api-mcp-server<span class="w"> </span>scaled
@@ -4723,14 +4834,14 @@ statefulset.apps/mongo<span class="w"> </span>scaled
 <div class="line-block">
 <div class="line">上記で停止した対象の Pod 数が 0 になっていることを確認します。</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id145">
-<div class="code-block-caption"><span class="caption-number">リスト 75 </span><span class="caption-text">コマンド</span><a class="headerlink" href="#id145" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id146">
+<div class="code-block-caption"><span class="caption-number">リスト 75 </span><span class="caption-text">コマンド</span><a class="headerlink" href="#id146" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>get<span class="w"> </span>deploy,statefulset<span class="w"> </span>-n<span class="w"> </span>exastro
 </pre></div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id146">
-<div class="code-block-caption"><span class="caption-number">リスト 76 </span><span class="caption-text">実行結果</span><a class="headerlink" href="#id146" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id147">
+<div class="code-block-caption"><span class="caption-number">リスト 76 </span><span class="caption-text">実行結果</span><a class="headerlink" href="#id147" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>NAME<span class="w">                                                     </span>READY<span class="w">   </span>UP-TO-DATE<span class="w">   </span>AVAILABLE<span class="w">   </span>AGE
 deployment.apps/ita-api-admin<span class="w">                            </span><span class="m">0</span>/0<span class="w">     </span><span class="m">0</span><span class="w">            </span><span class="m">0</span><span class="w">           </span>26h
 deployment.apps/ita-api-ansible-execution-receiver<span class="w">       </span><span class="m">0</span>/0<span class="w">     </span><span class="m">0</span><span class="w">            </span><span class="m">0</span><span class="w">           </span>26h
@@ -4783,16 +4894,16 @@ statefulset.apps/mongo<span class="w">      </span><span class="m">0</span>/0<sp
 <div class="line-block">
 <div class="line">アップグレードを実施します。</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id147">
-<div class="code-block-caption"><span class="caption-number">リスト 77 </span><span class="caption-text">コマンド</span><a class="headerlink" href="#id147" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id148">
+<div class="code-block-caption"><span class="caption-number">リスト 77 </span><span class="caption-text">コマンド</span><a class="headerlink" href="#id148" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>helm<span class="w"> </span>upgrade<span class="w"> </span>exastro<span class="w"> </span>exastro/exastro<span class="w"> </span>--install<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--namespace<span class="w"> </span>exastro<span class="w"> </span>--create-namespace<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--values<span class="w"> </span>exastro.yaml
 </pre></div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id148">
-<div class="code-block-caption"><span class="caption-number">リスト 78 </span><span class="caption-text">出力結果</span><a class="headerlink" href="#id148" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id149">
+<div class="code-block-caption"><span class="caption-number">リスト 78 </span><span class="caption-text">出力結果</span><a class="headerlink" href="#id149" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>NAME:<span class="w"> </span>exastro
 LAST<span class="w"> </span>DEPLOYED:<span class="w"> </span>Sat<span class="w"> </span>Jan<span class="w"> </span><span class="m">28</span><span class="w"> </span><span class="m">15</span>:00:02<span class="w"> </span><span class="m">2023</span>
 NAMESPACE:<span class="w"> </span>exastro
@@ -4844,8 +4955,8 @@ Exastro<span class="w"> </span>install<span class="w"> </span>completion!
 <div class="line-block">
 <div class="line">サービス停止時に取得した各 Deployment の Pod 起動数を元に戻します。</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id149">
-<div class="code-block-caption"><span class="caption-number">リスト 79 </span><span class="caption-text">コマンド</span><a class="headerlink" href="#id149" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id150">
+<div class="code-block-caption"><span class="caption-number">リスト 79 </span><span class="caption-text">コマンド</span><a class="headerlink" href="#id150" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>scale<span class="w"> </span>deploy,statefulset<span class="w"> </span>-n<span class="w"> </span>exastro<span class="w"> </span>--replicas<span class="o">=</span><span class="m">1</span><span class="w"> </span>--all<span class="o">=</span><span class="nb">true</span>
 </pre></div>
 </div>
@@ -4854,8 +4965,8 @@ Exastro<span class="w"> </span>install<span class="w"> </span>completion!
 <div class="line">個別にreplicas数を設定する場合は以下のコマンドで再開します。</div>
 <div class="line">サービス名は、停止時に確認した内容を入力してください。</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id150">
-<div class="code-block-caption"><span class="caption-number">リスト 80 </span><span class="caption-text">コマンド</span><a class="headerlink" href="#id150" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id151">
+<div class="code-block-caption"><span class="caption-number">リスト 80 </span><span class="caption-text">コマンド</span><a class="headerlink" href="#id151" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>scale<span class="w"> </span>deployment<span class="w"> </span><span class="o">[</span>サービス名<span class="o">]</span><span class="w"> </span>-n<span class="w"> </span>exastro<span class="w"> </span>--replicas<span class="o">=[</span>replicas数<span class="o">]</span>
 </pre></div>
 </div>
@@ -4863,8 +4974,8 @@ Exastro<span class="w"> </span>install<span class="w"> </span>completion!
 <div class="line-block">
 <div class="line">Ver.2.4.0以降、サービス名：keycloak、mongodbについては以下のコマンドで再開します。</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id151">
-<div class="code-block-caption"><span class="caption-number">リスト 81 </span><span class="caption-text">コマンド</span><a class="headerlink" href="#id151" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id152">
+<div class="code-block-caption"><span class="caption-number">リスト 81 </span><span class="caption-text">コマンド</span><a class="headerlink" href="#id152" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>scale<span class="w"> </span>statefulset<span class="w"> </span><span class="o">[</span>サービス名<span class="o">]</span><span class="w"> </span>-n<span class="w"> </span>exastro<span class="w"> </span>--replicas<span class="o">=[</span>replicas数<span class="o">]</span>
 </pre></div>
 </div>
@@ -4880,14 +4991,14 @@ Exastro<span class="w"> </span>install<span class="w"> </span>completion!
 <div class="line-block">
 <div class="line">上記で起動した対象の Pod 数が元に戻り、次の例外を除いてすべて <kbd class="kbd docutils literal notranslate">READY</kbd> になっていることを確認します。</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id152">
-<div class="code-block-caption"><span class="caption-number">リスト 82 </span><span class="caption-text">コマンド</span><a class="headerlink" href="#id152" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id153">
+<div class="code-block-caption"><span class="caption-number">リスト 82 </span><span class="caption-text">コマンド</span><a class="headerlink" href="#id153" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>get<span class="w"> </span>deploy,statefulset<span class="w"> </span>-n<span class="w"> </span>exastro
 </pre></div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id153">
-<div class="code-block-caption"><span class="caption-number">リスト 83 </span><span class="caption-text">実行結果</span><a class="headerlink" href="#id153" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id154">
+<div class="code-block-caption"><span class="caption-number">リスト 83 </span><span class="caption-text">実行結果</span><a class="headerlink" href="#id154" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>NAME<span class="w">                                                     </span>READY<span class="w">   </span>UP-TO-DATE<span class="w">   </span>AVAILABLE<span class="w">   </span>AGE
 deployment.apps/ita-api-admin<span class="w">                            </span><span class="m">1</span>/1<span class="w">     </span><span class="m">1</span><span class="w">            </span><span class="m">1</span><span class="w">           </span>22m
 deployment.apps/ita-api-ansible-execution-receiver<span class="w">       </span><span class="m">1</span>/1<span class="w">     </span><span class="m">1</span><span class="w">            </span><span class="m">1</span><span class="w">           </span>22m
@@ -4940,8 +5051,8 @@ statefulset.apps/mongo<span class="w">      </span><span class="m">1</span>/1<sp
 <div class="line-block">
 <div class="line">コマンドラインから以下のコマンドを入力して、インストール（サービス起動）が完了していることを確認します。</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id154">
-<div class="code-block-caption"><span class="caption-number">リスト 84 </span><span class="caption-text">コマンド</span><a class="headerlink" href="#id154" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id155">
+<div class="code-block-caption"><span class="caption-number">リスト 84 </span><span class="caption-text">コマンド</span><a class="headerlink" href="#id155" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Pod の一覧を取得</span>
 kubectl<span class="w"> </span>get<span class="w"> </span>po<span class="w"> </span>--namespace<span class="w"> </span>exastro
 </pre></div>
@@ -4951,8 +5062,8 @@ kubectl<span class="w"> </span>get<span class="w"> </span>po<span class="w"> </s
 <div class="line">正常に起動している場合は、<kbd class="kbd docutils literal notranslate">ita</kbd>-<kbd class="kbd docutils literal notranslate">migration</kbd>-<kbd class="kbd docutils literal notranslate">xxx</kbd> と <kbd class="kbd docutils literal notranslate">platform</kbd>-<kbd class="kbd docutils literal notranslate">migration</kbd>-<kbd class="kbd docutils literal notranslate">xxx</kbd> が <kbd class="kbd docutils literal notranslate">Completed</kbd> 、その他すべてが <kbd class="kbd docutils literal notranslate">Running</kbd> となります。</div>
 <div class="line">※正常に起動するまで数分かかる場合があります。</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id155">
-<div class="code-block-caption"><span class="caption-number">リスト 85 </span><span class="caption-text">出力結果</span><a class="headerlink" href="#id155" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id156">
+<div class="code-block-caption"><span class="caption-number">リスト 85 </span><span class="caption-text">出力結果</span><a class="headerlink" href="#id156" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>NAME<span class="w">                                                      </span>READY<span class="w">   </span>STATUS<span class="w">      </span>RESTARTS<span class="w">   </span>AGE
 ita-api-admin-dcf7c8768-wkwtx<span class="w">                             </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>3m34s
 ita-api-ansible-execution-receiver-7776748868-kt7b2<span class="w">       </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>3m34s
@@ -5022,14 +5133,14 @@ platform-web-5594fcfb5d-kzgs6<span class="w">                             </span
 <div class="line-block">
 <div class="line">アンインストールを実施します。</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id156">
-<div class="code-block-caption"><span class="caption-number">リスト 86 </span><span class="caption-text">コマンド</span><a class="headerlink" href="#id156" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id157">
+<div class="code-block-caption"><span class="caption-number">リスト 86 </span><span class="caption-text">コマンド</span><a class="headerlink" href="#id157" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>helm<span class="w"> </span>uninstall<span class="w"> </span>exastro<span class="w"> </span>--namespace<span class="w"> </span>exastro
 </pre></div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id157">
-<div class="code-block-caption"><span class="caption-number">リスト 87 </span><span class="caption-text">出力結果</span><a class="headerlink" href="#id157" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id158">
+<div class="code-block-caption"><span class="caption-number">リスト 87 </span><span class="caption-text">出力結果</span><a class="headerlink" href="#id158" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>release<span class="w"> </span><span class="s2">"exastro"</span><span class="w"> </span>uninstalled
 </pre></div>
 </div>
@@ -5043,14 +5154,14 @@ platform-web-5594fcfb5d-kzgs6<span class="w">                             </span
 </div>
 <section id="id39">
 <h5>データベース用<a class="headerlink" href="#id39" title="Link to this heading">¶</a></h5>
-<div class="literal-block-wrapper docutils container" id="id158">
-<div class="code-block-caption"><span class="caption-number">リスト 88 </span><span class="caption-text">コマンド</span><a class="headerlink" href="#id158" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id159">
+<div class="code-block-caption"><span class="caption-number">リスト 88 </span><span class="caption-text">コマンド</span><a class="headerlink" href="#id159" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>delete<span class="w"> </span>pv<span class="w"> </span>pv-database
 </pre></div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id159">
-<div class="code-block-caption"><span class="caption-number">リスト 89 </span><span class="caption-text">実行結果</span><a class="headerlink" href="#id159" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id160">
+<div class="code-block-caption"><span class="caption-number">リスト 89 </span><span class="caption-text">実行結果</span><a class="headerlink" href="#id160" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>persistentvolume<span class="w"> </span><span class="s2">"pv-database"</span><span class="w"> </span>deleted
 </pre></div>
 </div>
@@ -5058,14 +5169,14 @@ platform-web-5594fcfb5d-kzgs6<span class="w">                             </span
 </section>
 <section id="id40">
 <h5>ファイル用<a class="headerlink" href="#id40" title="Link to this heading">¶</a></h5>
-<div class="literal-block-wrapper docutils container" id="id160">
-<div class="code-block-caption"><span class="caption-number">リスト 90 </span><span class="caption-text">コマンド</span><a class="headerlink" href="#id160" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id161">
+<div class="code-block-caption"><span class="caption-number">リスト 90 </span><span class="caption-text">コマンド</span><a class="headerlink" href="#id161" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>delete<span class="w"> </span>pv<span class="w"> </span>pv-ita-common
 </pre></div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id161">
-<div class="code-block-caption"><span class="caption-number">リスト 91 </span><span class="caption-text">実行結果</span><a class="headerlink" href="#id161" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id162">
+<div class="code-block-caption"><span class="caption-number">リスト 91 </span><span class="caption-text">実行結果</span><a class="headerlink" href="#id162" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>persistentvolume<span class="w"> </span><span class="s2">"pv-ita-common"</span><span class="w"> </span>deleted
 </pre></div>
 </div>
@@ -5073,26 +5184,26 @@ platform-web-5594fcfb5d-kzgs6<span class="w">                             </span
 </section>
 <section id="oase">
 <h5>OASE用<a class="headerlink" href="#oase" title="Link to this heading">¶</a></h5>
-<div class="literal-block-wrapper docutils container" id="id162">
-<div class="code-block-caption"><span class="caption-number">リスト 92 </span><span class="caption-text">コマンド</span><a class="headerlink" href="#id162" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id163">
+<div class="code-block-caption"><span class="caption-number">リスト 92 </span><span class="caption-text">コマンド</span><a class="headerlink" href="#id163" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>delete<span class="w"> </span>pv<span class="w"> </span>pv-mongo
 </pre></div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id163">
-<div class="code-block-caption"><span class="caption-number">リスト 93 </span><span class="caption-text">実行結果</span><a class="headerlink" href="#id163" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id164">
+<div class="code-block-caption"><span class="caption-number">リスト 93 </span><span class="caption-text">実行結果</span><a class="headerlink" href="#id164" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>persistentvolume<span class="w"> </span><span class="s2">"pv-mongo"</span><span class="w"> </span>deleted
 </pre></div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id164">
-<div class="code-block-caption"><span class="caption-number">リスト 94 </span><span class="caption-text">コマンド</span><a class="headerlink" href="#id164" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id165">
+<div class="code-block-caption"><span class="caption-number">リスト 94 </span><span class="caption-text">コマンド</span><a class="headerlink" href="#id165" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>delete<span class="w"> </span>pvc<span class="w"> </span>volume-mongo-storage-mongo-0<span class="w"> </span>--namespace<span class="w"> </span>exastro
 </pre></div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id165">
-<div class="code-block-caption"><span class="caption-number">リスト 95 </span><span class="caption-text">実行結果</span><a class="headerlink" href="#id165" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id166">
+<div class="code-block-caption"><span class="caption-number">リスト 95 </span><span class="caption-text">実行結果</span><a class="headerlink" href="#id166" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>persistentvolumeclaim<span class="w"> </span><span class="s2">"volume-mongo-storage-mongo-0"</span><span class="w"> </span>deleted
 </pre></div>
 </div>
@@ -5100,14 +5211,14 @@ platform-web-5594fcfb5d-kzgs6<span class="w">                             </span
 </section>
 <section id="id41">
 <h5>GitLab用<a class="headerlink" href="#id41" title="Link to this heading">¶</a></h5>
-<div class="literal-block-wrapper docutils container" id="id166">
-<div class="code-block-caption"><span class="caption-number">リスト 96 </span><span class="caption-text">コマンド</span><a class="headerlink" href="#id166" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id167">
+<div class="code-block-caption"><span class="caption-number">リスト 96 </span><span class="caption-text">コマンド</span><a class="headerlink" href="#id167" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>delete<span class="w"> </span>pv<span class="w"> </span>pv-gitlab
 </pre></div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id167">
-<div class="code-block-caption"><span class="caption-number">リスト 97 </span><span class="caption-text">実行結果</span><a class="headerlink" href="#id167" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id168">
+<div class="code-block-caption"><span class="caption-number">リスト 97 </span><span class="caption-text">実行結果</span><a class="headerlink" href="#id168" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>persistentvolume<span class="w"> </span><span class="s2">"pv-gitlab"</span><span class="w"> </span>deleted
 </pre></div>
 </div>
@@ -5115,14 +5226,14 @@ platform-web-5594fcfb5d-kzgs6<span class="w">                             </span
 </section>
 <section id="id42">
 <h5>監査ログファイル用<a class="headerlink" href="#id42" title="Link to this heading">¶</a></h5>
-<div class="literal-block-wrapper docutils container" id="id168">
-<div class="code-block-caption"><span class="caption-number">リスト 98 </span><span class="caption-text">コマンド</span><a class="headerlink" href="#id168" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id169">
+<div class="code-block-caption"><span class="caption-number">リスト 98 </span><span class="caption-text">コマンド</span><a class="headerlink" href="#id169" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>delete<span class="w"> </span>pv<span class="w"> </span>pv-auditlog
 </pre></div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id169">
-<div class="code-block-caption"><span class="caption-number">リスト 99 </span><span class="caption-text">実行結果</span><a class="headerlink" href="#id169" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id170">
+<div class="code-block-caption"><span class="caption-number">リスト 99 </span><span class="caption-text">実行結果</span><a class="headerlink" href="#id170" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>persistentvolume<span class="w"> </span><span class="s2">"pv-auditlog"</span><span class="w"> </span>deleted
 </pre></div>
 </div>
@@ -5139,8 +5250,8 @@ platform-web-5594fcfb5d-kzgs6<span class="w">                             </span
 <div class="line-block">
 <div class="line">下記コマンドは、Persistent Volume 作成時の hostPath に <code class="file docutils literal notranslate"><span class="pre">/var/data/exastro-suite/exastro-platform/database</span></code> を指定した場合の例です。</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id170">
-<div class="code-block-caption"><span class="caption-number">リスト 100 </span><span class="caption-text">コマンド</span><a class="headerlink" href="#id170" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id171">
+<div class="code-block-caption"><span class="caption-number">リスト 100 </span><span class="caption-text">コマンド</span><a class="headerlink" href="#id171" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># 永続データがあるコントロールノードにログイン</span>
 ssh<span class="w"> </span>user@contol.node.example
 
@@ -5155,8 +5266,8 @@ sudo<span class="w"> </span>rm<span class="w"> </span>-rf<span class="w"> </span
 <div class="line-block">
 <div class="line">下記コマンドは、Persistent Volume 作成時の hostPath に <code class="file docutils literal notranslate"><span class="pre">/var/data/exastro-suite/exastro-it-automation/ita-common</span></code> を指定した場合の例です。</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id171">
-<div class="code-block-caption"><span class="caption-number">リスト 101 </span><span class="caption-text">コマンド</span><a class="headerlink" href="#id171" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id172">
+<div class="code-block-caption"><span class="caption-number">リスト 101 </span><span class="caption-text">コマンド</span><a class="headerlink" href="#id172" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># 永続データがあるコントロールノードにログイン</span>
 ssh<span class="w"> </span>user@contol.node.example
 
@@ -5171,8 +5282,8 @@ sudo<span class="w"> </span>rm<span class="w"> </span>-rf<span class="w"> </span
 <div class="line-block">
 <div class="line">下記コマンドは、Persistent Volume 作成時の hostPath に <code class="file docutils literal notranslate"><span class="pre">/var/data/exastro-suite/exastro-platform/mongo</span></code> を指定した場合の例です。</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id172">
-<div class="code-block-caption"><span class="caption-number">リスト 102 </span><span class="caption-text">コマンド</span><a class="headerlink" href="#id172" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id173">
+<div class="code-block-caption"><span class="caption-number">リスト 102 </span><span class="caption-text">コマンド</span><a class="headerlink" href="#id173" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># 永続データがあるコントロールノードにログイン</span>
 ssh<span class="w"> </span>user@contol.node.example
 
@@ -5187,8 +5298,8 @@ sudo<span class="w"> </span>rm<span class="w"> </span>-rf<span class="w"> </span
 <div class="line-block">
 <div class="line">下記コマンドは、Persistent Volume 作成時の hostPath に <code class="file docutils literal notranslate"><span class="pre">/var/data/exastro-suite/exastro-platform/gitlab</span></code> を指定した場合の例です。</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id173">
-<div class="code-block-caption"><span class="caption-number">リスト 103 </span><span class="caption-text">コマンド</span><a class="headerlink" href="#id173" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id174">
+<div class="code-block-caption"><span class="caption-number">リスト 103 </span><span class="caption-text">コマンド</span><a class="headerlink" href="#id174" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># 永続データがあるコントロールノードにログイン</span>
 ssh<span class="w"> </span>user@contol.node.example
 
@@ -5203,8 +5314,8 @@ sudo<span class="w"> </span>rm<span class="w"> </span>-rf<span class="w"> </span
 <div class="line-block">
 <div class="line">下記コマンドは、Persistent Volume 作成時の hostPath に <code class="file docutils literal notranslate"><span class="pre">/var/log/exastro</span></code> を指定した場合の例です。</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id174">
-<div class="code-block-caption"><span class="caption-number">リスト 104 </span><span class="caption-text">コマンド</span><a class="headerlink" href="#id174" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id175">
+<div class="code-block-caption"><span class="caption-number">リスト 104 </span><span class="caption-text">コマンド</span><a class="headerlink" href="#id175" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># 永続データがあるコントロールノードにログイン</span>
 ssh<span class="w"> </span>user@contol.node.example
 

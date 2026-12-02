@@ -335,6 +335,19 @@
 </tr>
 </tbody>
 </table>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<div class="line-block">
+<div class="line">Amazon Bedrockのモデルによっては（Anthropic Claude Fable等）、AWS側で「データ保持」を有効にする設定がされていないと、AIアシスタントの利用時に以下のようなAPIエラーが発生します。</div>
+<div class="line">事前にAWSのアカウント管理者にて、データ保持を有効にする設定を確認・実施してください。設定の詳細はAWSのドキュメント等でご確認ください。</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id7">
+<div class="code-block-caption"><span class="caption-number">リスト 2.49 </span><span class="caption-text">APIエラー例</span><a class="headerlink" href="#id7" title="Link to this code">¶</a></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>AIサービスAPIエラー(ValidationException): data retention mode 'default' is not available for this model
+</pre></div>
+</div>
+</div>
+</div>
 </section>
 <section id="amazon-bedrock-login-cache">
 <h4>Amazon Bedrock (Login Cache)<a class="headerlink" href="#amazon-bedrock-login-cache" title="Link to this heading">¶</a></h4>
@@ -347,8 +360,8 @@
 <a class="reference internal image-reference" href="../../_images/ai-service-setting-bedrock-login-cache.png"><img alt="AIサービス設定_bedrock_login_cache" src="../../_images/ai-service-setting-bedrock-login-cache.png" style="width: 735px;" />
 </a>
 </figure>
-<table class="docutils align-left" id="id7">
-<caption><span class="caption-number">表 2.97 </span><span class="caption-text">AIサービス設定(Amazon Bedrock)</span><a class="headerlink" href="#id7" title="Link to this table">¶</a></caption>
+<table class="docutils align-left" id="id8">
+<caption><span class="caption-number">表 2.97 </span><span class="caption-text">AIサービス設定(Amazon Bedrock)</span><a class="headerlink" href="#id8" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 33.3%" />
 <col style="width: 66.7%" />
@@ -386,8 +399,8 @@
 <div class="line">認証情報 (Login Cache)の取得方法</div>
 <div class="line">awsコマンドを実行可能なターミナル（Windowsの場合はPowerShell / Linuxの場合はsshで接続したターミナル）を起動します。</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id8">
-<div class="code-block-caption"><span class="caption-number">リスト 2.49 </span><span class="caption-text">aws loginコマンド</span><a class="headerlink" href="#id8" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id9">
+<div class="code-block-caption"><span class="caption-number">リスト 2.50 </span><span class="caption-text">aws loginコマンド</span><a class="headerlink" href="#id9" title="Link to this code">¶</a></div>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>aws<span class="w"> </span>login<span class="w"> </span>--remote
 </pre></div>
 </div>
@@ -395,8 +408,8 @@
 <div class="line-block">
 <div class="line">画面の指示に従ってログインします。</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id9">
-<div class="code-block-caption"><span class="caption-number">リスト 2.50 </span><span class="caption-text">認証情報 (Login Cache)の表示</span><a class="headerlink" href="#id9" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id10">
+<div class="code-block-caption"><span class="caption-number">リスト 2.51 </span><span class="caption-text">認証情報 (Login Cache)の表示</span><a class="headerlink" href="#id10" title="Link to this code">¶</a></div>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span>~/.aws/login/cache/*.json
 </pre></div>
 </div>
