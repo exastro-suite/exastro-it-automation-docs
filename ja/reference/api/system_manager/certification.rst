@@ -145,6 +145,15 @@ Bearer認証
   # オーガナイゼーション一覧取得APIの呼び出し
   curl -H "Authorization: Bearer ${ACCESS_TOKEN}" "${BASEURL}/api/platform/organizations"
 
+.. _system_manager_permission_error:
+
+権限が足りない場合
+------------------
+
+| ロールにAPIを実行する権限がない場合は、HTTPステータス 403（result： ``403-00001``）のエラーが返ります。
+| ロールごとに実行できるAPIは、「:ref:`api_system_manager_authorization_matrix`」を参照してください。
+
+
 付録
 ----
 
