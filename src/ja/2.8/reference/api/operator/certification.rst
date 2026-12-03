@@ -157,3 +157,41 @@ Bearer認証
   curl -X GET \
     "${BASEURL}/api/${ORGANIZATION_ID}/workspaces/${WORKSPACE_ID}/ita/menu/operation_list/filter/" \
     -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+
+
+.. _operator_permission_error:
+
+権限が足りない場合
+------------------
+
+| ロールにAPIを実行する権限がない場合は、エラーが返ります。
+| ロールごとに実行できるAPIは、「:ref:`api_operator_authorization_matrix`」を参照してください。
+
+.. list-table:: 権限が足りない場合の応答
+   :header-rows: 1
+   :widths: 40, 15, 45
+
+   * - 原因
+     - HTTPステータス
+     - result
+   * - ロールに、APIを実行する権限がない
+     - 403
+     - ``403-00001``
+   * - ITAのメニューに、ロールが紐付いていない
+     - 401
+     - ``401-00001``
+   * - ITAのメニューに対して、操作の権限がない（例：閲覧のみのメニューへの登録）
+     - 401
+     - ``401-00002``
+
+.. code-block:: bash
+
+   {
+       "data": null,
+       "message": "対象のメニューに対するアクセス権限がありません。(menu: operation_list)",
+       "result": "401-00001",
+       "ts": "2023-10-13T08:19:22.913Z"
+   }
+
+.. note::
+   | ``401-00002`` は、認証に失敗した場合にも返ります。``message`` で判別してください。
