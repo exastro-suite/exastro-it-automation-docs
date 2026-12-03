@@ -11,3 +11,4 @@
    certification
    platform-api
    ita-api-admin
+   authorization-matrix
