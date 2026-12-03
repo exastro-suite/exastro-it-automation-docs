@@ -21,8 +21,6 @@
 
 .. image:: /images/ja/knowledge/ai_assistant_design/06_idea_consultation_1.png
    :alt: AIアシスタント機能に機能を相談する画面
-   :width: 800px
-   :align: left
 
 分析設計は、版を重ねて広がりました。
 
