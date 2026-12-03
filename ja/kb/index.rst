@@ -13,7 +13,6 @@
    performance/index
    availability/index
    resource_design/index
-   ai_assistant/index
 
 .. raw:: html
 
