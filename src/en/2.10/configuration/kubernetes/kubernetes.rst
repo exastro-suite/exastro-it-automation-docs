@@ -5,21 +5,57 @@ Kubernetes cluster
 Introduction
 ============
 
-| This document aims to explain how to construct the Exastro IT Automation's deploy destination, the Kubernetes cluster, using Kubespray.
+| This document explains the system requirements for the Kubernetes cluster, which is the deployment destination of Exastro IT Automation, and how to build it.
 
 
-Pre-requisites
-==============
+System requirements
+===================
 
-- The user must have an Ansible execution environment that can use Kubespray.
-- The user must have somewhere to install the Kubernetes cluster (This guide uses the following OS: :kbd:`Red Hat Enterprise Linux 8`).
+Kubernetes cluster
+------------------
 
-Kubernetes cluster structure
-============================
+| The minimum required resources and versions for the Kubernetes cluster environment are as follows.
 
-This guide follows steps noted on the official website. The steps might change depending on the Kubernetes version.
+..  include:: ../../include/kubernetes_hardware_requirement.rst
 
-Official site: https://kubernetes.io/ja/docs/setup/production-environment/tools/kubespray/
+.. warning::
+  | The required resources are values for the core functions of Exastro IT Automation. If external tools such as Keycloak or MariaDB are deployed on the same cluster, additional resources are required for them.
+  | A separate storage area such as NFS that can be connected with ReadWriteMany must be prepared for persisting databases and files.
+  | The storage size does not include the input/output data files used by Exastro IT Automation, so the capacity must be estimated according to usage.
+
+Communication requirements
+--------------------------
+
+- | The client must be able to access the container environment of the deployment destination.
+- | Two communication ports are used: one for Platform administrators and one for general users.
+- | The container environment must be able to connect to Docker Hub to obtain container images.
+
+External components
+-------------------
+
+- | MariaDB or MySQL server
+- | A GitLab repository and the ability to issue accounts
+
+..  include:: ../../include/kubernetes_tested_component_version.rst
+
+.. warning::
+  | If the GitLab environment is built on the same cluster, additional resources that meet the minimum requirements corresponding to the GitLab system requirements must be prepared.
+  | If the Database environment is built on the same cluster, the minimum requirements corresponding to the system requirements of the Database to be used must be defined.
+
+
+Building the Kubernetes cluster
+===============================
+
+| This section explains how to build the Kubernetes cluster, which is the deployment destination of the Exastro system, using Kubespray.
+| This procedure is based on the steps on the official website. It may differ from the actual steps due to Kubernetes version upgrades, etc.
+| Official site: https://kubernetes.io/ja/docs/setup/production-environment/tools/kubespray/
+
+Prerequisites
+-------------
+
+- An Ansible execution environment that can use Kubespray.
+- An environment where the Kubernetes cluster is to be built (this guide uses the following OS: :kbd:`Red Hat Enterprise Linux 8`).
+
 
 Preparing the Ansible environment
 ---------------------------------
@@ -92,7 +128,7 @@ Create SSH key
    ssh-keygen -t rsa
 
 
-| Deploy the SSH key ( :file:`/root/.ssh/id_ras.pub` ) in the cluster.
+| Deploy the SSH key ( :file:`/root/.ssh/id_rsa.pub` ) in the cluster.
 
 
 Install Kubespray

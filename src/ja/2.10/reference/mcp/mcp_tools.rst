@@ -12,7 +12,7 @@ MCPツール一覧
 
 .. list-table:: MCPツール一覧
    :header-rows: 1
-   :widths: 20 20 20 35
+   :widths: 25 20 20 35
 
    * - ツール名
      - ツール
@@ -54,6 +54,34 @@ MCPツール一覧
      - ``get-menu-definition``
      - メニュー・パラメータシート操作
      - パラメータシートの定義情報を取得
+   * - Conductorクラス新規作成
+     - ``create-conductor``
+     - Conductor管理
+     - Conductorクラスを新規作成
+   * - Conductorクラス更新
+     - ``update-conductor``
+     - Conductor管理
+     - Conductorクラスを更新
+   * - Conductorクラス取得
+     - ``get-conductor-class``
+     - Conductor管理
+     - Conductorクラスの定義を取得
+   * - Conductor実行
+     - ``execute-conductor``
+     - Conductor管理
+     - Conductorを実行（Conductor実行インスタンスの生成）
+   * - Conductor実行インスタンス詳細取得
+     - ``get-conductor-instance``
+     - Conductor管理
+     - Conductor実行インスタンスの詳細情報を取得
+   * - Conductor実行インスタンス入力データ取得
+     - ``get-conductor-input-data``
+     - Conductor管理
+     - Conductor実行インスタンスの入力データを取得
+   * - Conductor実行インスタンス結果データ取得
+     - ``get-conductor-result-data``
+     - Conductor管理
+     - Conductor実行インスタンスの結果データを取得
    * - Movement本番実行
      - ``execute-driver``
      - Movement 実行
@@ -66,6 +94,18 @@ MCPツール一覧
      - ``get-driver-status``
      - Movement 実行
      - 実行番号から実行状況を取得
+   * - パラメータ集 プリセット（検索条件）取得
+     - ``get-parameter-collection-filter``
+     - パラメータ集
+     - パラメータ集の登録済みプリセット（検索条件）を取得
+   * - パラメータ集 プリセット（検索条件）登録
+     - ``register-parameter-collection-filter``
+     - パラメータ集
+     - パラメータ集のプリセット（検索条件）を登録
+   * - パラメータ集 プリセット（検索条件）削除
+     - ``delete-parameter-collection-filter``
+     - パラメータ集
+     - パラメータ集のプリセット（検索条件）を削除
    * - ドキュメント検索
      - ``search-docs``
      - ドキュメント検索
@@ -102,3 +142,6 @@ MCPツール一覧
      - ``base64-decode``
      - 添付ファイル操作
      - Base64 をテキストにデコード
+
+.. note::
+   | Conductor管理、パラメータ集の分類に属するツールは、ITAのバージョン 2.10.1 以降で使用可能です。

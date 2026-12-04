@@ -32,75 +32,13 @@ Features
 Prerequisites
 =============
 
+| For the system requirements of the Kubernetes cluster, refer to the :doc:`Configuration and Construction Guide<../../../configuration/kubernetes/kubernetes>`.
+
 - Client requirements
 
   | The following describes confirmed compatible client application as well as their versions.
 
-  .. list-table:: Client requirements
-   :widths: 20, 20
-   :header-rows: 1
-
-   * - Application
-     - Version
-   * - Helm
-     - v3.9.x
-   * - kubectl
-     - 1.23
-
-- Deploy environment
-
-  | The following describes confirmed compatible operation systems as well as their versions.
-
-  .. list-table:: Hardware requirements (minimum requirements)
-   :widths: 20, 20
-   :header-rows: 1
-
-   * - Resource type
-     - Required resource
-   * - CPU
-     - 2 Cores (3.0 GHz, x86_64)
-   * - Memory
-     - 4GB
-   * - Storage (Container image size)
-     - 10GB
-   * - Kubernetes (Container image size)
-     - 1.23 or later
-
-  .. list-table:: Hardware requirements (Recommended requirements)
-   :widths: 20, 20
-   :header-rows: 1
-
-   * - Resource type
-     - Required resource
-   * - CPU
-     - 4 Cores (3.0 GHz, x86_64)
-   * - Memory
-     - 16GB
-   * - Storage (Container image size)
-     - 120GB
-   * - Kubernetes (Container image size)
-     - 1.23 or later
-
-  .. warning::
-    | The required resources for the minimum configuration are for Exastro IT Automation's core functions. Additional resources will be required if you are planning to deploy external systems, such as GitLab and Ansible Automation Platform.
-    | Users will have to prepare an additional storage area if they wish to persist databases or files.
-    | The storage space is only an estimate and varies based on the user's needs. Make sure to take that into account when securing storage space.
-
-- Communication Protocols
-
-  - The client must be able to access the deploying container environment.
-  - The user will need 2 ports. One for the Platform administrator and one for normal users.
-  - The user must be able to connect to Docker Hub in order to acquire the container image from the container environment.
-
-- External components
-
-  - MariaDB or MySQL server
-  - Must be able to create Gitlab accounts and repositories.
-
-  .. warning::
-    | If the user is construcing the GitLab environment on the same cluster, the GitLab's minimum system requirements changes in order to support the additional load.
-    | If the user is construcing the Database environment on the same cluster, the Database's minimum system requirements changes in order to support the additional load.
-
+..  include:: ../../../include/kubernetes_tested_version.rst
 
 Preparation
 ==================
@@ -590,6 +528,66 @@ GitLab link settings
    :caption: exastro.yaml
    :language: yaml
 
+..  include:: ../../../include/aap_cloud_gitlab.rst
+
+.. _installation_kubernetes_ssl_verify:
+
+SSL certificate verification settings for external communication
+-----------------------------------------------------------------
+
+.. list-table:: Optional parameters for SSL certificate verification of external communication
+   :widths: 25 25 10 20
+   :header-rows: 1
+   :align: left
+   :class: filter-table
+
+   * - Parameter
+     - Description
+     - Changeable
+     - Default value / Selectable values
+   * - | exastro-it-automation.<container name>.extraEnv.ANSIBLE_AAP_SSL_VERIFY_ENABLED
+       |
+       | Target containers:
+       |   ita-api-organization
+       |   ita-by-ansible-execute
+       |   ita-by-ansible-towermaster-sync
+       |   ita-by-conductor-synchronize
+     - | Whether to verify the SSL certificate when communicating with Ansible Automation Platform.
+     - Yes
+     - | :program:`"FALSE"` (default): Do not verify
+       | :program:`"TRUE"`: Verify
+   * - | exastro-it-automation.<container name>.extraEnv.TERRAFORM_SSL_VERIFY_ENABLED
+       |
+       | Target containers:
+       |   ita-api-organization
+       |   ita-by-conductor-synchronize
+       |   ita-by-excel-export-import
+       |   ita-by-terraform-cloud-ep-execute
+     - | Whether to verify the SSL certificate when communicating with HCP Terraform.
+     - Yes
+     - | :program:`"FALSE"` (default): Do not verify
+       | :program:`"TRUE"`: Verify
+   * - | exastro-it-automation.<container name>.extraEnv.CONDUCTOR_NOTICE_SSL_VERIFY_ENABLED
+       |
+       | Target containers:
+       |   ita-api-organization
+       |   ita-by-conductor-synchronize
+     - | Whether to verify the SSL certificate when communicating with Conductor notification destinations.
+     - Yes
+     - | :program:`"FALSE"` (default): Do not verify
+       | :program:`"TRUE"`: Verify
+   * - exastro-platform.platform-job.extraEnv.JOB_NOTIFICATION_STARTTLS_SSL_VERIFY_ENABLED
+     - | Whether to verify the SSL certificate when the notification job communicates via SMTP (STARTTLS).
+     - Yes
+     - | :program:`"FALSE"` (default): Do not verify
+       | :program:`"TRUE"`: Verify
+
+| When configuring, set the same value in :kbd:`extraEnv` of all containers listed under "Target containers" for each environment variable you use.
+
+.. warning::
+   | This setting is available in Ver.2.10.1 and later.
+   | If "TRUE" is set, communication that fails SSL certificate verification will result in an error.
+
 .. _installation_kubernetes_proxy_settings:
 
 Proxy settings
@@ -600,6 +598,7 @@ Proxy settings
 .. include:: ../../../include/helm_option_proxyDefinition.rst
 
 .. _create_system_manager:
+.. _install_helm:
 
 Create Exastro system admin
 ----------------------------
@@ -776,13 +775,13 @@ Create Persistent volumes
     # pv-gitlab.yaml ※Not required if using external GitLab
     kubectl apply -f pv-gitlab.yaml
 
-    # pv-pf-auditlog.yaml ※Not required 監査ログを永続ボリュームに出力しない場合は設定不要
+    # pv-pf-auditlog.yaml (Not required if you do not output audit logs to a persistent volume)
     kubectl apply -f pv-pf-auditlog.yaml
 
 
 .. code-block:: bash
 
-    # 確認
+    # Verify
     kubectl get pv
 
 .. code-block:: bash
@@ -1158,6 +1157,20 @@ Update
 | This section describes how to update the Exastro system.
 
 
+Pre-upgrade checks
+------------------
+
+.. danger::
+   | For system configurations that use Ansible Core as the execution engine, the system requirements of the target devices may change with the upgrade.
+   | Before upgrading, check the system requirements of the target devices in :doc:`../../../configuration/ansible/ansible_core`.
+
+.. warning::
+   | During the upgrade process, the system logs in to Keycloak as the user specified by :kbd:`SYSTEM_ADMIN` and :kbd:`SYSTEM_ADMIN_PASSWORD`.
+   | If two-factor authentication is configured for this user, the upgrade will fail.
+   | When upgrading, specify a user with administrator privileges who does not have two-factor authentication configured.
+   | If you do not want to keep a user without two-factor authentication enabled at all times, disable that user normally and enable it only during upgrades.
+
+
 Update preparation
 --------------------
 
@@ -1305,6 +1318,13 @@ Update
   | Do not run :ref:`delete_data`.
   | Deleting persistent data will delete all data before the update.
 
+Enter maintenance mode
+^^^^^^^^^^^^^^^^^^^^^^
+
+| Enter maintenance mode to prevent errors caused by inconsistencies during the update.
+| For how to enter maintenance mode, refer to :doc:`../../../manuals/maintenance/maintenance_mode`.
+
+
 Stop service
 ^^^^^^^^^^^^
 
@@ -1381,6 +1401,13 @@ Confirm Update status.
 ^^^^^^^^^^^^^^^^^^^^^^
 
 .. include:: ../../../include/check_installation_status.rst
+
+
+Exit maintenance mode
+^^^^^^^^^^^^^^^^^^^^^
+
+| Exit the maintenance mode that was entered before the update.
+| For how to exit maintenance mode, refer to :doc:`../../../manuals/maintenance/maintenance_mode`.
 
 
 .. _ita_uninstall:
@@ -1522,7 +1549,7 @@ For Databases
 
 
 For Files
-^^^^^^^^^^^^^^^^^^^^
+*********
 
 | The following command is an example where the hostPath is specified to :file:`/var/data/exastro-suite/exastro-it-automation/ita-common` when the Persistent Volume was created.
 

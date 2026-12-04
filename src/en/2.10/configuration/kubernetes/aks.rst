@@ -5,21 +5,82 @@ Azure Kubernetes Service
 Introduction
 ============
 
-| This guide aims to explain how to set up Azure Kubernetes Service (AKS) cluster where Exastro IT Automation will be deployed.
+| This guide explains the system requirements for the Azure Kubernetes Service (AKS) cluster, which is the deployment destination of Exastro IT Automation, and how to build it.
 
+
+System requirements
+===================
+
+Azure Kubernetes Service (AKS) cluster
+--------------------------------------
+
+.. list-table:: Hardware requirements (minimum configuration)
+ :widths: 20, 20
+ :header-rows: 1
+
+ * - Resource type
+   - Required resources
+ * - Virtual machine size
+   - Standard B4as_v2 (4 vCPU / Memory 16 GiB)
+ * - Storage (Container image size)
+   - 10GB
+ * - Kubernetes
+   - 1.34.0 or later
+ * - Number of servers
+   - 1
+
+.. list-table:: Hardware requirements (recommended configuration)
+ :widths: 20, 20
+ :header-rows: 1
+
+ * - Resource type
+   - Required resources
+ * - Virtual machine size
+   - Standard D4as v6 (4 vCPU / Memory 16 GiB)
+ * - Storage
+   - 120GB
+ * - Kubernetes
+   - 1.34.0 or later
+ * - Number of servers
+   - 2 or more
+
+.. warning::
+  | The required resources are values for the core functions of Exastro IT Automation. If external tools such as Keycloak or MariaDB are deployed on the same cluster, additional resources are required for them.
+  | A separate storage area such as NFS that can be connected with ReadWriteMany must be prepared for persisting databases and files.
+  | The storage size does not include the input/output data files used by Exastro IT Automation, so the capacity must be estimated according to usage.
+
+Communication requirements
+--------------------------
+
+- | The client must be able to access the container environment of the deployment destination.
+- | Two communication ports are used: one for Platform administrators and one for general users.
+- | The container environment must be able to connect to Docker Hub to obtain container images.
+
+External components
+-------------------
+
+- | MariaDB or MySQL server
+- | A GitLab repository and the ability to issue accounts
+
+..  include:: ../../include/Azure kubernetes_tested_component_version.rst
+
+.. warning::
+  | If the GitLab environment is built on the same cluster, additional resources that meet the minimum requirements corresponding to the GitLab system requirements must be prepared.
+  | If the Database environment is built on the same cluster, the minimum requirements corresponding to the system requirements of the Database to be used must be defined.
+
+
+Building the Azure Kubernetes Service (AKS) cluster
+===================================================
 
 Prerequisites
-=============
+-------------
 
 - Azure CLI must be available.
-- The user must have permission to do the actions written in this manual.
-
-AKS cluster configuration
-=========================
+- The user must have the permissions required to perform the following operations.
 
 
-AKS cluster example
---------------------
+Example of creating an AKS cluster
+----------------------------------
 
 | This section serves as an example on how to create an AKS cluster in order to connect to the Exastro Suite deployed to the AKS environment
 | Make sure to check settings and input values suited for your own environment.
@@ -84,9 +145,9 @@ AKS cluster example
         --resource-group ${RESOURCE_GROUP} \
         --name ${CLUSTER_NAME} \
         --generate-ssh-keys \
-        --kubernetes-version 1.23.8 \
+        --kubernetes-version 1.36.4 \
         --node-count 1 \
-        --node-vm-size Standard_D4a_v4 \
+        --node-vm-size Standard_B4as_v2 \
         --os-sku Ubuntu \
         --enable-node-public-ip \
         --node-public-ip-prefix-id ${PUBLIC_IP_PREFIX_ID} \
