@@ -111,27 +111,7 @@ Pre-requisites
 
   The following describes confirmed compatible operation systems as well as their versions.
 
-  .. list-table:: Tested environments
-   :widths: 25, 20, 20, 20
-   :header-rows: 1
-
-   * - OS version
-     - podman version
-     - Docker Compose version
-     - Docker version
-   * - Red Hat Enterprise Linux release 9.4 (Plow)
-     - podman version 4.9.4-rhel
-     - Docker Compose version v2.20.3
-     - ー
-   * - Red Hat Enterprise Linux release 8.9 (Ootpa)
-     - podman version 4.9.4-rhel
-     - Docker Compose version v2.20.3
-     - ー
-   * - AlmaLinux release 8.9 (Midnight Oncilla)
-     - ー
-     - ー
-     - Docker version 26.1.3, build b72abbb
-
+  ..  include:: ../../../include/docker_compose_tested_version.rst
 
 - Applications
 
@@ -216,6 +196,7 @@ Offline environment
 | ⑦Install docker-compose resources
 | ⑧Install Exastro resources
 | ⑨Boot Exastro ITA
+| ⑩Build a custom image (if required)
 
 
 Guide for Online environment(Environment that can connect to the internet)
@@ -289,6 +270,7 @@ Guide for Online environment(Environment that can connect to the internet)
    docker.io/exastro/exastro-it-automation-api-organization:#__ITA_VERSION__#
    docker.io/exastro/exastro-it-automation-api-admin:#__ITA_VERSION__#
    docker.io/exastro/exastro-it-automation-api-oase-receiver:#__ITA_VERSION__#
+   docker.io/exastro/exastro-it-automation-api-ansible-execution-receiver:#__ITA_VERSION__#
    docker.io/exastro/exastro-it-automation-web-server:#__ITA_VERSION__#
    docker.io/exastro/exastro-it-automation-by-ansible-agent:#__ITA_VERSION__#
    docker.io/exastro/exastro-it-automation-by-ansible-execute:#__ITA_VERSION__#
@@ -643,6 +625,7 @@ Offline environment(Environment unable to connect to the internet)
    docker.io/exastro/exastro-it-automation-api-organization:#__ITA_VERSION__#
    docker.io/exastro/exastro-it-automation-api-admin:#__ITA_VERSION__#
    docker.io/exastro/exastro-it-automation-api-oase-receiver:#__ITA_VERSION__#
+   docker.io/exastro/exastro-it-automation-api-ansible-execution-receiver:#__ITA_VERSION__#
    docker.io/exastro/exastro-it-automation-web-server:#__ITA_VERSION__#
    docker.io/exastro/exastro-it-automation-by-ansible-agent:#__ITA_VERSION__#
    docker.io/exastro/exastro-it-automation-by-ansible-execute:#__ITA_VERSION__#
@@ -747,7 +730,7 @@ Offline environment(Environment unable to connect to the internet)
          # See also:
          # https://docs.fedoraproject.org/en-US/quick-docs/getting-started-with-selinux/#getting-started-with-selinux-selinux-states-and-modes
          #
-         # NOTE: In earlier Fedora kernel buil, SELINUX=disabled would also
+         # NOTE: In earlier Fedora kernel builds, SELINUX=disabled would also
          # fully disable SELinux during boot. If you need a system with SELinux
          # fully disabled instead of SELinux running with no policy loaded, you
          # need to pass selinux=0 to the kernel command line. You can use grubby
@@ -987,6 +970,19 @@ Offline environment(Environment unable to connect to the internet)
 
       | When the required packages are installed, the user should be met with an interactible installation process where they can input setting values.
       | In order to edit detailed settings, input :command:`n` or :command:`no`  and skip the next processes.
+
+      .. tip::
+
+        When using Podman, you must configure the proxy settings in :file:`~/exastro-docker-compose/.env`.
+
+        Uncomment the proxy settings and be sure to change the sample values to match your environment.
+
+        .. code-block:: shell
+
+          # HTTP_PROXY=http://proxy.example.com:8080
+          # HTTPS_PROXY=https://proxy.example.com:8443
+
+
       | In order to boot the Exastro system container groups, input :command:`y` or :command:`yes`.
       | Deploying the Exastro system can take up to several minutes.(Depends on the server specs and the connection speeds)
 
@@ -1122,8 +1118,157 @@ Offline environment(Environment unable to connect to the internet)
          podman ps
 
 
+⑩Build a custom image (if required)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+| If you use a customized Ansible execution image for work with Ansible-Core, such as one with your own common modules pre-installed,
+| you must either build the customized image in the offline environment or transfer it in advance from the online environment,
+| and make it match the "repository name:tag" specified in the configuration file (.env).
+
+
+.. tabs::
+
+   .. group-tab:: docker
+
+      | Check that the custom image exists.
+      |
+      | - Check the current setting values.
+
+      .. code-block:: shell
+         :caption: Command to check setting values (offline environment)
+
+         cat ~/exastro-docker-compose/.env | grep -E "ANSIBLE_AGENT_IMAGE|ANSIBLE_AGENT_IMAGE_TAG"
+
+      | 　 ANSIBLE_AGENT_IMAGE: Specifies the "repository name".
+      | 　 ANSIBLE_AGENT_IMAGE_TAG: Specifies the "tag".
+      | 　 (If commented out, the default value is used.)
+
+      .. code-block:: shell
+         :caption: Example output of the setting values (offline environment)
+
+         ANSIBLE_AGENT_IMAGE=my-exastro-ansible-agent-custom
+         ANSIBLE_AGENT_IMAGE_TAG=2.5.3
+
+      | - Check that the image specified above exists.
+
+      .. code-block:: shell
+         :caption: Command to check the image (offline environment)
+
+         docker images <value of ANSIBLE_AGENT_IMAGE>:<value of ANSIBLE_AGENT_IMAGE_TAG>
+
+      .. code-block:: shell
+         :caption: Example output of the image check (offline environment)
+
+         REPOSITORY                        TAG       IMAGE ID       CREATED       SIZE
+         my-exastro-ansible-agent-custom   2.5.3     c73215585c2f   4 weeks ago   962MB
+
+      |
+      | If the image is not displayed, you must build the custom image.
+
+      .. code-block:: shell
+         :caption: Example build command (offline environment)
+
+         cd {directory containing the custom docker-compose.yaml}
+         docker compose build
+
+      | Alternatively, you can transfer the image from the online environment.
+
+      .. code-block:: shell
+         :caption: Example image export command (online environment)
+
+         docker save <value of ANSIBLE_AGENT_IMAGE>:<value of ANSIBLE_AGENT_IMAGE_TAG> | gzip -c > 2.5.3/my-exastro-ansible-agent-custom.tar.gz
+
+      .. code-block:: shell
+         :caption: Example image import command (offline environment)
+
+         docker load  < 2.5.3/my-exastro-ansible-agent-custom.tar.gz
+
+      | Check that the custom image is displayed.
+
+      .. code-block:: shell
+         :caption: Command to check the image (offline environment)
+
+         docker images <value of ANSIBLE_AGENT_IMAGE>:<value of ANSIBLE_AGENT_IMAGE_TAG>
+
+      .. code-block:: shell
+         :caption: Example output of the image check (offline environment)
+
+         REPOSITORY                        TAG       IMAGE ID       CREATED       SIZE
+         my-exastro-ansible-agent-custom   2.5.3     c73215585c2f   4 weeks ago   962MB
+
+
+   .. group-tab:: podman
+
+      | Check that the custom image exists.
+      |
+      | - Check the current setting values.
+
+      .. code-block:: shell
+         :caption: Command to check setting values (offline environment)
+
+         cat ~/exastro-docker-compose/.env | grep -E "ANSIBLE_AGENT_IMAGE|ANSIBLE_AGENT_IMAGE_TAG"
+
+      | 　 ANSIBLE_AGENT_IMAGE: Specifies the "repository name".
+      | 　 ANSIBLE_AGENT_IMAGE_TAG: Specifies the "tag".
+      | 　 (If commented out, the default value is used.)
+
+      .. code-block:: shell
+         :caption: Example output of the setting values (offline environment)
+
+         ANSIBLE_AGENT_IMAGE=my-exastro-ansible-agent-custom
+         ANSIBLE_AGENT_IMAGE_TAG=2.5.3
+
+      | - Check that the image specified above exists.
+
+      .. code-block:: shell
+         :caption: Command to check the image (offline environment)
+
+         podman images <value of ANSIBLE_AGENT_IMAGE>:<value of ANSIBLE_AGENT_IMAGE_TAG>
+
+      .. code-block:: shell
+         :caption: Example output of the image check (offline environment)
+
+         REPOSITORY                        TAG       IMAGE ID       CREATED       SIZE
+         my-exastro-ansible-agent-custom   2.5.3     c73215585c2f   4 weeks ago   962MB
+
+      |
+      | If the image is not displayed, you must build the custom image.
+
+      .. code-block:: shell
+         :caption: Example build command (offline environment)
+
+         cd {directory containing the custom docker-compose.yaml}
+         podman compose build
+
+      | Alternatively, you can transfer the image from the online environment.
+
+      .. code-block:: shell
+         :caption: Example image export command (online environment)
+
+         podman save <value of ANSIBLE_AGENT_IMAGE>:<value of ANSIBLE_AGENT_IMAGE_TAG> | gzip -c > 2.5.3/my-exastro-ansible-agent-custom.tar.gz
+
+      .. code-block:: shell
+         :caption: Example image import command (offline environment)
+
+         podman load  < 2.5.3/my-exastro-ansible-agent-custom.tar.gz
+
+      | Check that the custom image is displayed.
+
+      .. code-block:: shell
+         :caption: Command to check the image (offline environment)
+
+         podman images <value of ANSIBLE_AGENT_IMAGE>:<value of ANSIBLE_AGENT_IMAGE_TAG>
+
+      .. code-block:: shell
+         :caption: Example output of the image check (offline environment)
+
+         REPOSITORY                        TAG       IMAGE ID       CREATED       SIZE
+         my-exastro-ansible-agent-custom   2.5.3     c73215585c2f   4 weeks ago   962MB
+
+
+
 Login
-========
+=====
 
 | Confirm the username and password information of the user.
 
@@ -1148,12 +1293,37 @@ Create Organization
 ==========================
 
 | After rebooting and logging in to the system, create an organization.
-
-.. tip::
-   | When linked to GitLab, the GitLab must be running in order to create Organizations.
+| For details on organizations, see :doc:`../../../manuals/platform_management/organization`.
 
 
 Create Workspace
 ====================
 
 | After creating an organization, log in to it and create a workspace.
+| For how to create a workspace, see :doc:`../../../manuals/organization_management/workspace`.
+
+
+Switching to Maintenance Mode During Upgrades
+=============================================
+
+Before upgrading: Switch to maintenance mode
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+| Switch to maintenance mode to prevent errors caused by inconsistencies during the upgrade.
+| For the procedure to switch to maintenance mode, see :doc:`../../../manuals/maintenance/maintenance_mode`.
+
+
+After upgrading: Cancel maintenance mode
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+| Cancel the maintenance mode that you set before the upgrade.
+| For the procedure to cancel maintenance mode, see :doc:`../../../manuals/maintenance/maintenance_mode`.
+
+
+Appendix
+========
+
+Configuration without using Ansible-Core
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. include:: ../../../include/docker_compose_ansible_core_no_socket.rst

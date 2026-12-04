@@ -1,5 +1,4 @@
 
-.. _helm_option_ita-migration:
 .. list-table:: ita-migration における Values 一覧
    :widths: 25 25 10 20
    :header-rows: 1

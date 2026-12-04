@@ -140,20 +140,20 @@ Terraform driverについて
    * - list
      - 配列型。
      - ×
-     - 〇
+     - ○
      - list(string)
      - ["あ", "い", "う"]
    * - set
      - | 配列型。ユニークな値の設定が求められる。
        | ITA上では具体値がユニークか否かは判定されません。
      - ×
-     - 〇
+     - ○
      - set(number)
      - [1, 2, 3]
    * - tuple
      - | 配列型。予めn番目にどのtypeを設定するか決めておく必要があります。
        | 値の入力数が決められているため、ITA上ではメンバー変数としてプルダウンで選択します。
-     - 〇
+     - ○
      - ×
      - tuple([string, number])
      - ["あいう", 2023]
@@ -166,7 +166,7 @@ Terraform driverについて
      - {"test_key" = "test_value"}
    * - object
      - | key-value（連想配列）型。ITA上ではkey名をメンバー変数として扱います。key名に日本語は含まないでください。
-     - 〇
+     - ○
      - ×
      - object({test_key = string})
      - {"test_key" = "test_value"}

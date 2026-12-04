@@ -29,143 +29,10 @@ Features
 | This is the easiest and simplest way of installing Exastro IT Automation
 | For higher availability and service level, we recommend :doc:`Kubernetes version<kubernetes>`
 
-Pre-requisites
-==============
+Prerequisites
+=============
 
-- Deploy environment
-
-  | The hardware requirements for the Container environment are as follows.
-
-  .. list-table:: Hardware requirements(Minimum)
-   :widths: 20, 20
-   :header-rows: 1
-
-   * - Resource type
-     - Required resource
-   * - CPU
-     - 2 Cores (3.0 GHz, x86_64)
-   * - Memory
-     - 4GB
-   * - Storage (Container image size)
-     - 35GB
-
-  .. list-table:: Hardware requirements(Recommended)
-   :widths: 20, 20
-   :header-rows: 1
-
-   * - Resource type
-     - Required resource
-   * - CPU
-     - 4 Cores (3.0 GHz, x86_64)
-   * - Memory
-     - 16GB
-   * - Storage (Container image size)
-     - 120GB
-
-| ※ The system must have disk space as partitions.
-| ▼RHEL
-| ・Container image
-| /home/Username/.local  25GB
-| ・Exastro data
-| /home/Username/exastro-docker-compose 10GB(rough estimate. May change depending on usecases).
-|
-| ▼Other than RHEL
-| ・Container image
-| /var/lib/ 25GB
-| ・Exastro data
-| /home/Username/exastro-docker-compose 10GB(rough estimate. May change depending on usecases).
-|
-
-  .. warning::
-    | The required resources for the minimum configuration are for when both Gitlab Container and OASE container are not deployed. Additional resources will be required if you are planning to deploy them.
-    | Users will have to prepare an additional storage area if they wish to persist databases or files.
-    | The storage space is only an estimate and varies based on the user's needs. Make sure to take that into account when securing storage space.
-
-
-- Communication Protocols
-
-  .. list-table:: Communication Protocols
-   :widths: 15, 20, 10, 10, 5
-   :header-rows: 1
-
-   * - Use
-     - Description
-     - Source
-     - Destination
-     - Default
-   * - For Exastro service
-     - For connecting to Exastro service
-     - Client
-     - Exastro system
-     - 30080/tcp
-   * - Exastro system (management)
-     - For Exastro system management function
-     - Client
-     - Exastro system
-     - 30081/tcp
-   * - GitLab service(options)
-     - For connecting to GitLab when linked with AAP
-     - Ansible Automation Platform
-     - Exastro system
-     - 40080/tcp
-   * - For GitLab service (option)
-     - For monitoring GitLab service
-     - Exastro system
-     - Exastro system
-     - 40080/tcp
-   * - File acquisition
-     - GitHub, Container images, Packages, etc.
-     - Exastro system
-     - Internet
-     - 443/tcp
-
-- Confirmed compatible Operation systems
-
-  The following describes confirmed compatible operation systems as well as their versions.
-
-  .. list-table:: Operating systems
-   :widths: 20, 20
-   :header-rows: 1
-
-   * - Type
-     - Version
-   * - Red Hat Enterprise Linux
-     - Version	8
-   * - AlmaLinux
-     - Version	8
-   * - Ubuntu
-     - Version	22.04
-
-- Confirmed compatible Operation systems and container platforms
-
-  The following describes confirmed compatible operation systems as well as their versions.
-
-  .. list-table:: Tested environments
-   :widths: 25, 20, 20, 20
-   :header-rows: 1
-
-   * - OS version
-     - podman version
-     - Docker Compose version
-     - Docker version
-   * - Red Hat Enterprise Linux release 9.4 (Plow)
-     - podman version 4.9.4-rhel
-     - Docker Compose version v2.20.3
-     - ー
-   * - Red Hat Enterprise Linux release 8.9 (Ootpa)
-     - podman version 4.9.4-rhel
-     - Docker Compose version v2.20.3
-     - ー
-   * - AlmaLinux release 8.9 (Midnight Oncilla)
-     - ー
-     - ー
-     - Docker version 26.1.3, build b72abbb
-
-.. tip::
-   | Some users have been meeting errors where the name cannot be resolved correctly in rootless mode in RHEL 8.2 or podman 4.x. Make sure to use RHEL 8.3 or later.
-   |
-   | https://github.com/containers/podman/issues/10672
-   | https://github.com/containers/podman/issues/12565
+| For the system requirements, refer to the :doc:`Configuration and Construction Guide<../../../configuration/docker_compose/docker_compose>`.
 
 - Applications
 
@@ -228,6 +95,10 @@ Preparation
    | If the user is using HTTPS, they must use either LoadBalancer or Reverse proxy.
    | If the user plans to use LoadBalancer or Reverse proxy, they will have to prepare that themselves.
 
+..  include:: ../../../include/aap_cloud_gitlab.rst
+
+
+.. _install_docker_compose:
 
 Installation (Automatic)
 ========================
@@ -434,6 +305,20 @@ Update
 
 | This section describes how to update the Exastro system.
 
+Pre-update check
+------------------------
+
+.. danger::
+   | If the system uses Ansible Core as the execution engine, the system requirements of the target devices may change with the update.
+   | Before updating, check the system requirements of the target devices in :doc:`../../../configuration/ansible/ansible_core`.
+
+
+.. warning::
+   | During the update process, the system logs in to Keycloak with the user specified in :kbd:`SYSTEM_ADMIN` and :kbd:`SYSTEM_ADMIN_PASSWORD`.
+   | If two-factor authentication is set for this user, the update will fail.
+   | When updating, specify a user with administrative privileges who does not have two-factor authentication set.
+   | If you do not want to keep a user without two-factor authentication enabled at all times, disable that user normally and enable it only during updates.
+
 
 Update preparation
 --------------------
@@ -461,7 +346,7 @@ Check default setting values and update data
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 | Check the updated default values.
-| Compare the :file:`exastro.yaml` file pre and post update.
+| Compare the settings file :file:`~/exastro-docker-compose/.env` created during installation with the settings file after the update.
 
 .. code-block:: shell
    :caption: Command
@@ -482,6 +367,12 @@ Update setting values
 Update Execute
 --------------
 
+Enter maintenance mode
+^^^^^^^^^^^^^^^^^^^^^^
+
+| Enter maintenance mode to prevent errors caused by inconsistencies during the update.
+| For how to enter maintenance mode, refer to :doc:`../../../manuals/maintenance/maintenance_mode`.
+
 Start update
 ^^^^^^^^^^^^^^^^^^
 
@@ -492,8 +383,13 @@ Start update
 
   sh <(curl -sf https://ita.exastro.org/setup) install
 
-
 .. _docker_compose_uninstall:
+
+Exit maintenance mode
+^^^^^^^^^^^^^^^^^^^^^
+
+| Exit the maintenance mode that was entered before the update.
+| For how to exit maintenance mode, refer to :doc:`../../../manuals/maintenance/maintenance_mode`.
 
 Uninstall
 ================
@@ -509,11 +405,8 @@ Uninstall preparation
   | The backup target is :file:`~/exastro-docker-compose/.volumes`.
 
 
-Uninstall Execute
------------------
-
-Start uninstall
-^^^^^^^^^^^^^^^^^^^^
+Uninstall
+---------
 
 .. _docker_compose_uninstall_all:
 
@@ -574,3 +467,14 @@ Recreate .volumes
    cd ~/exastro-docker-compose
 
    git checkout .volumes
+
+
+Appendix
+========
+
+.. _docker_compose_ansible_core_socket:
+
+Configuration without Ansible-Core
+----------------------------------
+
+.. include:: ../../../include/docker_compose_ansible_core_no_socket.rst
