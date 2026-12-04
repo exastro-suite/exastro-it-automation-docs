@@ -51,7 +51,7 @@
 APIごとのアクセス可否
 =====================
 
-| システム管理者向けのAPI（``/api/platform/...``、``/api/ita/...``、``/api/organizations/...`` など）は、管理用ポートからのみ利用できます。
+| システム管理者向けのAPI（``/api/platform/...``、``/api/ita/...`` など）は、管理用ポートからのみ利用できます。
 
 Exastro Platform API
 --------------------
@@ -1395,6 +1395,7 @@ Exastro Platform API
 Exastro IT Automation Admin API
 -------------------------------
 
+| ``/api/organizations/...`` と ``/api/{organization_id}/workspaces/{workspace_id}/ita/`` のAPIは、Exastro Platformが内部で呼び出すため、どのロールからも利用できません。
 | ``/internal-api/...`` で始まるAPIは、Exastroの内部で使用するため、どのロールからも利用できません。
 
 .. list-table::
@@ -1418,11 +1419,11 @@ Exastro IT Automation Admin API
      - ``/api/{organization_id}/workspaces/{workspace_id}/ita/``
      - Workspaceを作成する
      - ✕
-     - ○
      - ✕
      - ✕
      - ✕
-     - ○
+     - ✕
+     - ✕
      - ✕
      - ✕
      - ✕
@@ -1431,11 +1432,11 @@ Exastro IT Automation Admin API
      - ``/api/{organization_id}/workspaces/{workspace_id}/ita/``
      - Workspaceを削除する
      - ✕
-     - ○
      - ✕
      - ✕
      - ✕
-     - ○
+     - ✕
+     - ✕
      - ✕
      - ✕
      - ✕
@@ -1444,11 +1445,11 @@ Exastro IT Automation Admin API
      - ``/api/{organization_id}/workspaces/{workspace_id}/ita/menu/{menu}/info/notifications/destinations/{column}/``
      - 指定のメニューのカラムで利用している通知先を取得する
      - ✕
-     - ○
      - ✕
      - ✕
      - ✕
-     - ○
+     - ✕
+     - ✕
      - ✕
      - ✕
      - ✕
@@ -1456,7 +1457,7 @@ Exastro IT Automation Admin API
    * - ``GET``
      - ``/api/organizations/{organization_id}/ita/``
      - Organization情報を取得する
-     - ○
+     - ✕
      - ✕
      - ✕
      - ✕
@@ -1469,7 +1470,7 @@ Exastro IT Automation Admin API
    * - ``POST``
      - ``/api/organizations/{organization_id}/ita/``
      - Organizationを作成する
-     - ○
+     - ✕
      - ✕
      - ✕
      - ✕
@@ -1482,7 +1483,7 @@ Exastro IT Automation Admin API
    * - ``PATCH``
      - ``/api/organizations/{organization_id}/ita/``
      - Organizationへドライバを追加・削除する
-     - ○
+     - ✕
      - ✕
      - ✕
      - ✕
@@ -1495,7 +1496,7 @@ Exastro IT Automation Admin API
    * - ``DELETE``
      - ``/api/organizations/{organization_id}/ita/``
      - Organizationを削除する
-     - ○
+     - ✕
      - ✕
      - ✕
      - ✕
