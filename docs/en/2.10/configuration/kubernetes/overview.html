@@ -117,6 +117,7 @@
   
   <aside class="divInner">
    <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../overview/index.html">Overview</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../index.html">Configuration and Construction guides</a><ul class="current">
 <li class="toctree-l2 current"><a class="reference internal" href="index.html">Kubernetes</a><ul class="current">
 <li class="toctree-l3 current"><a class="current reference internal" href="#">1. Overview</a><ul>
@@ -132,13 +133,24 @@
 <li class="toctree-l3"><a class="reference internal" href="aks.html">3. Azure Kubernetes Service</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="../docker_compose/index.html">Docker Compose</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../ansible/index.html">Ansible</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../OASE_agent/index.html">OASE Agent</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../terraform/index.html">Terraform</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../client_requirements/index.html">Client Requirements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logging/index.html">Log</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../security/index.html">Security</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../installation/index.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../learn/index.html">Learn</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../manuals/index.html">Manuals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../templates/index.html">Templates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../kb/index.html">Knowledge Base</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../glossary/index.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../release_notes/index.html">Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../contribute/index.html">Contribute</a></li>
 </ul>
 
    <!-- <ul>
@@ -156,7 +168,11 @@
 <li><a class="reference internal" href="#introduction">1.1. Introduction</a></li>
 <li><a class="reference internal" href="#features">1.2. Features</a></li>
 <li><a class="reference internal" href="#availability">1.3. Availability</a><ul>
-<li><a class="reference internal" href="#automatic-restoring">1.3.1. Automatic restoring</a></li>
+<li><a class="reference internal" href="#automatic-restoring">1.3.1. Automatic restoring</a><ul>
+<li><a class="reference internal" href="#probe-for-front-end-containers">Probe for front-end containers</a></li>
+<li><a class="reference internal" href="#probe-for-server-side-job-containers">Probe for server-side job containers</a></li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
@@ -206,27 +222,17 @@
 <div class="line">By configuring Probe, the container status will be checked. We can then automatically reboot the system when a backup occurs.</div>
 </div>
 <div class="line-block">
-<div class="line">Probe are configured to the following front-end type containers.</div>
+<div class="line">Probe is configured for the containers of the Exastro system.</div>
+<div class="line">For the list of containers, see <a class="reference internal" href="../../manuals/maintenance/service_list.html"><span class="doc">Service List</span></a>.</div>
 </div>
-<ul class="simple">
-<li><p>platform-auth</p></li>
-<li><p>platform-api</p></li>
-<li><p>platform-web</p></li>
-<li><p>ita-api-admin</p></li>
-<li><p>ita-api-organization</p></li>
-<li><p>ita-api-oase-receiver</p></li>
-<li><p>ita-web-server</p></li>
-</ul>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
 <div class="line-block">
-<div class="line">As Probe is a Kubernetes function, it can only be used if Exastro is  <a class="reference internal" href="../../installation/online/exastro/kubernetes.html"><span class="doc">installed using Kubernetes</span></a>.</div>
+<div class="line">As Probe is a Kubernetes function, it can only be used if Exastro is <a class="reference internal" href="../../installation/online/exastro/kubernetes.html"><span class="doc">installed using Kubernetes</span></a>.</div>
+</div>
 </div>
 <div class="line-block">
-<div class="line">There are 3 types of Probes, Startup Probe, Liveness Probe and Readiness Probe.</div>
-<div class="line">Each container runs HTTP GET request to their own endpoint every 10 seconds to health-check themselves.</div>
-<div class="line">At initial startup, the container will restart if the Startup Probe fails 30 times. After that, the container will restart if the Liveness Probe fails 3 times.</div>
-</div>
+<div class="line">There are 3 types of Probes: Startup Probe, Liveness Probe and Readiness Probe.</div>
 </div>
 <table class="docutils align-left" id="id1">
 <caption><span class="caption-number">Table 1.1 </span><span class="caption-text">Probe types</span><a class="headerlink" href="#id1" title="Link to this table">¶</a></caption>
@@ -241,16 +247,22 @@
 </thead>
 <tbody>
 <tr class="row-even"><td><p>Startup Probe</p></td>
-<td><p>The Liveness Probe and Readiness Probe checks are deactivated until the Startup Probe succeeds.</p></td>
+<td><p>The Liveness Probe and Readiness Probe checks are deactivated until the Startup Probe succeeds, so that they do not interfere with application startup.</p></td>
 </tr>
 <tr class="row-odd"><td><p>Liveness Probe</p></td>
-<td><p>Checks whether to reboot the container or not.</p></td>
+<td><p>Checks whether to restart the container or not.</p></td>
 </tr>
 <tr class="row-even"><td><p>Readiness Probe</p></td>
-<td><p>Checks if the Container is in a state to recieve traffic or not.</p></td>
+<td><p>Checks whether the container is in a state to receive traffic or not.</p></td>
 </tr>
 </tbody>
 </table>
+<section id="probe-for-front-end-containers">
+<h4>Probe for front-end containers<a class="headerlink" href="#probe-for-front-end-containers" title="Link to this heading">¶</a></h4>
+<div class="line-block">
+<div class="line">Front-end containers send an HTTP GET request to their own health-check endpoint every 10 seconds.</div>
+<div class="line">At initial startup, the container will restart if the Startup Probe fails 30 times. After startup, the container will restart if the Liveness Probe fails 3 times.</div>
+</div>
 <table class="docutils align-left" id="id2">
 <caption><span class="caption-number">Table 1.2 </span><span class="caption-text">Startup Probe setting value</span><a class="headerlink" href="#id2" title="Link to this table">¶</a></caption>
 <colgroup>
@@ -371,6 +383,98 @@
 </tr>
 </tbody>
 </table>
+</section>
+<section id="probe-for-server-side-job-containers">
+<h4>Probe for server-side job containers<a class="headerlink" href="#probe-for-server-side-job-containers" title="Link to this heading">¶</a></h4>
+<div class="line-block">
+<div class="line">Server-side job containers check every 10 seconds whether a file indicating that the container has not hung up has been updated within the last 24 hours.</div>
+<div class="line">At initial startup, the container will restart if the Startup Probe fails 30 times. After startup, the container will restart if the Liveness Probe fails 3 times.</div>
+</div>
+<table class="docutils align-left" id="id5">
+<caption><span class="caption-number">Table 1.5 </span><span class="caption-text">Startup Probe setting value</span><a class="headerlink" href="#id5" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 40.0%" />
+<col style="width: 30.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Setting value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>exec.command</p></td>
+<td><div class="line-block">
+<div class="line">Specifies the command to be executed by Probe.</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">(Command that checks whether the file indicating that the container has not hung up has been updated within the last 24 hours)</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>timeoutSeconds</p></td>
+<td><p>Specifies Probe timeout(seconds).</p></td>
+<td><p>30</p></td>
+</tr>
+<tr class="row-even"><td><p>periodSeconds</p></td>
+<td><p>Specifies Probe interval time(seconds).</p></td>
+<td><p>10</p></td>
+</tr>
+<tr class="row-odd"><td><p>successThreshold</p></td>
+<td><p>Specifies smallest number for Probe success.</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-even"><td><p>failureThreshold</p></td>
+<td><p>Specifies smallest number for Probe failure.</p></td>
+<td><p>30</p></td>
+</tr>
+</tbody>
+</table>
+<table class="docutils align-left" id="id6">
+<caption><span class="caption-number">Table 1.6 </span><span class="caption-text">Liveness Probe setting value</span><a class="headerlink" href="#id6" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 40.0%" />
+<col style="width: 30.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Setting value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>exec.command</p></td>
+<td><div class="line-block">
+<div class="line">Specifies the command to be executed by Probe.</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">(Command that checks whether the file indicating that the container has not hung up has been updated within the last 24 hours)</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>timeoutSeconds</p></td>
+<td><p>Specifies Probe timeout(seconds).</p></td>
+<td><p>30</p></td>
+</tr>
+<tr class="row-even"><td><p>periodSeconds</p></td>
+<td><p>Specifies Probe interval time(seconds).</p></td>
+<td><p>10</p></td>
+</tr>
+<tr class="row-odd"><td><p>successThreshold</p></td>
+<td><p>Specifies smallest number for Probe success.</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-even"><td><p>failureThreshold</p></td>
+<td><p>Specifies smallest number for Probe failure.</p></td>
+<td><p>3</p></td>
+</tr>
+</tbody>
+</table>
+</section>
 </section>
 </section>
 </section>

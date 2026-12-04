@@ -37,7 +37,8 @@
     <link rel="icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="prev" title="Quick Start" href="../learn/quickstart/index.html" /> 
+    <link rel="next" title="Release Notes" href="../release_notes/index.html" />
+    <link rel="prev" title="Affinity / Resource Request and Limit Configuration" href="../kb/resource_design/pod_placement/affinity_resource_request_limit.html" /> 
   </head>
 <body id="page" class="en">
 
@@ -103,7 +104,8 @@
     </div>
     <div id="toolbarNavigation">
       <ul>
-        <li class="prev"><a href="../learn/quickstart/index.html" title="Previous topic">Quick Start</a></li>
+        <li class="prev"><a href="../kb/resource_design/pod_placement/affinity_resource_request_limit.html" title="Previous topic">Affinity / Resource Request and Limit Configuration</a></li>
+        <li class="next"><a href="../release_notes/index.html" title="Next topic">Release Notes</a></li>
       </ul>
     </div>
   </div>
@@ -115,10 +117,17 @@
   
   <aside class="divInner">
    <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../overview/index.html">Overview</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../configuration/index.html">Configuration and Construction guides</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../installation/index.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../learn/index.html">Learn</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../manuals/index.html">Manuals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../templates/index.html">Templates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../kb/index.html">Knowledge Base</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../release_notes/index.html">Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contribute/index.html">Contribute</a></li>
 </ul>
 
    <!-- <ul>
@@ -148,15 +157,21 @@
   <section id="glossary">
 <h1>Glossary<a class="headerlink" href="#glossary" title="Link to this heading">¶</a></h1>
 <dl class="simple glossary">
-<dt id="term-Movement">Movement<a class="headerlink" href="#term-Movement" title="Link to this term">¶</a></dt><dd><p>This describes the smallest unit of work in ITA. A single Movement execution is the same as a single run of an Ansible Playbook.</p>
+<dt id="term-Ansible-Execution-Agent">Ansible Execution Agent<a class="headerlink" href="#term-Ansible-Execution-Agent" title="Link to this term">¶</a></dt><dd><p>An agent function for executing the work of “Ansible-Legacy”, “Ansible-Pioneer”, and “Ansible-LegacyRole” in ITA using the PULL method.</p>
 </dd>
-<dt id="term-Operation">Operation<a class="headerlink" href="#term-Operation" title="Link to this term">¶</a></dt><dd><p>The operation is associated with a target and parameters for the task to be performed.</p>
+<dt id="term-Ansible-Legacy">Ansible-Legacy<a class="headerlink" href="#term-Ansible-Legacy" title="Link to this term">¶</a></dt><dd><p>The most basic Ansible usage mode, in which Playbooks are registered as a “collection of materials” and multiple Playbooks are combined and executed as a single unit of work (Movement).</p>
 </dd>
-<dt id="term-Parameter-Sheet">Parameter Sheet<a class="headerlink" href="#term-Parameter-Sheet" title="Link to this term">¶</a></dt><dd><p>A data structure for managing system parameter information.</p>
+<dt id="term-Ansible-LegacyRole">Ansible-LegacyRole<a class="headerlink" href="#term-Ansible-LegacyRole" title="Link to this term">¶</a></dt><dd><p>An ITA-specific execution mode that uses the powerful Ansible feature “Role” to achieve more systematic and reusable automation.</p>
 </dd>
-<dt id="term-Target-Server">Target Server<a class="headerlink" href="#term-Target-Server" title="Link to this term">¶</a></dt><dd><p>The server on which Exastro IT Automation performs operations using Ansible.</p>
+<dt id="term-Ansible-Pioneer">Ansible-Pioneer<a class="headerlink" href="#term-Ansible-Pioneer" title="Link to this term">¶</a></dt><dd><p>An execution mode that automates work involving interactive exchanges of information.</p>
 </dd>
-<dt id="term-Workspace">Workspace<a class="headerlink" href="#term-Workspace" title="Link to this term">¶</a></dt><dd><p>A work area for centralizing system configuration information and design information for automation tasks.</p>
+<dt id="term-Ansible-Common-Interface-Information">Ansible Common Interface Information<a class="headerlink" href="#term-Ansible-Common-Interface-Information" title="Link to this term">¶</a></dt><dd><p>A function for selecting which execution engine (“Ansible Core”, “Ansible Automation Controller”, or “Ansible Execution Agent”) ITA uses, and for maintaining (viewing/updating) the connection interface information for the execution engine server.</p>
+</dd>
+<dt id="term-Backyard">Backyard<a class="headerlink" href="#term-Backyard" title="Link to this term">¶</a></dt><dd><p>Refers to the mechanism of function-level processing that runs in the background.</p>
+</dd>
+<dt id="term-CI-CD-for-IaC">CI/CD for IaC<a class="headerlink" href="#term-CI-CD-for-IaC" title="Link to this term">¶</a></dt><dd><p>A mechanism for automating continuous integration/continuous delivery (CI/CD) of IaC (Infrastructure as Code) by linking with a Git repository.</p>
+</dd>
+<dt id="term-CMDB-Configuration-Management-Database">CMDB (Configuration Management Database)<a class="headerlink" href="#term-CMDB-Configuration-Management-Database" title="Link to this term">¶</a></dt><dd><p>A database for centrally managing information about all the elements (configuration items) that make up an IT system and the relationships between them.</p>
 </dd>
 <dt id="term-Conductor">Conductor<a class="headerlink" href="#term-Conductor" title="Link to this term">¶</a></dt><dd><p>A function for automating complex work flows by combining multiple automation tasks in ITA, such as workflows and job flows.</p>
 </dd>
@@ -169,6 +184,141 @@
 <dt id="term-Conductor-Work-History">Conductor Work History<a class="headerlink" href="#term-Conductor-Work-History" title="Link to this term">¶</a></dt><dd><p>A function that manages the execution history of Conductor classes. It records the start time, end time, execution status, execution results, and error information for each execution instance.</p>
 </dd>
 <dt id="term-Conductor-Node-Instance">Conductor Node Instance<a class="headerlink" href="#term-Conductor-Node-Instance" title="Link to this term">¶</a></dt><dd><p>The execution entity of individual steps (nodes) generated when executing a Conductor class. It performs node status management, maintains execution results, and passes control flow to the next node during work execution.</p>
+</dd>
+<dt id="term-Exastro-Administration-Service-URL">Exastro Administration Service URL<a class="headerlink" href="#term-Exastro-Administration-Service-URL" title="Link to this term">¶</a></dt><dd><p>A dedicated URL for accessing the system administrator functions of ITA.</p>
+</dd>
+<dt id="term-IaC-Variable">IaC Variable<a class="headerlink" href="#term-IaC-Variable" title="Link to this term">¶</a></dt><dd><p>A mechanism for managing values that can be changed dynamically within IaC (Infrastructure as Code) code.</p>
+</dd>
+<dt id="term-kym-File">kym File<a class="headerlink" href="#term-kym-File" title="Link to this term">¶</a></dt><dd><p>A dedicated archive file used to migrate workspace-level configuration information of ITA between environments.</p>
+</dd>
+<dt id="term-Movement">Movement<a class="headerlink" href="#term-Movement" title="Link to this term">¶</a></dt><dd><p>This describes the smallest unit of work in ITA. A single Movement execution is the same as a single run of an Ansible Playbook.</p>
+</dd>
+<dt id="term-OASE">OASE<a class="headerlink" href="#term-OASE" title="Link to this term">¶</a></dt><dd><p>A function that analyzes event information obtained from external sources and supports the automation of responses to those events.</p>
+</dd>
+<dt id="term-OASE-TTL-Time-To-Live">OASE TTL (Time To Live)<a class="headerlink" href="#term-OASE-TTL-Time-To-Live" title="Link to this term">¶</a></dt><dd><p>The period (in seconds) during which an event obtained by an agent is treated as a target of rule evaluation.</p>
+</dd>
+<dt id="term-OASE-Action">OASE Action<a class="headerlink" href="#term-OASE-Action" title="Link to this term">¶</a></dt><dd><p>The response to a failure that OASE executes when the conditions set in a rule are met.</p>
+</dd>
+<dt id="term-OASE-Event">OASE Event<a class="headerlink" href="#term-OASE-Event" title="Link to this term">¶</a></dt><dd><p>Information about system status changes or failures that OASE receives from external systems such as monitoring systems.</p>
+</dd>
+<dt id="term-OASE-Conclusion-Event">OASE Conclusion Event<a class="headerlink" href="#term-OASE-Conclusion-Event" title="Link to this term">¶</a></dt><dd><p>An event generated in OASE to represent a specific situation or state.</p>
+</dd>
+<dt id="term-OASE-Evaluation">OASE Evaluation<a class="headerlink" href="#term-OASE-Evaluation" title="Link to this term">¶</a></dt><dd><p>The entire process in which OASE filters received events and checks them against rules.</p>
+</dd>
+<dt id="term-OASE-Filter">OASE Filter<a class="headerlink" href="#term-OASE-Filter" title="Link to this term">¶</a></dt><dd><p>A mechanism for OASE to select and narrow down received events based on specific conditions before processing them.</p>
+</dd>
+<dt id="term-OASE-Label">OASE Label<a class="headerlink" href="#term-OASE-Label" title="Link to this term">¶</a></dt><dd><p>Metadata (additional information) that OASE uses to classify and identify received events.</p>
+</dd>
+<dt id="term-OASE-Rule">OASE Rule<a class="headerlink" href="#term-OASE-Rule" title="Link to this term">¶</a></dt><dd><p>The decision criteria of OASE that link “events” and “actions”.</p>
+</dd>
+<dt id="term-Playbook">Playbook<a class="headerlink" href="#term-Playbook" title="Link to this term">¶</a></dt><dd><p>A file that describes the work procedure to be automated.</p>
+</dd>
+<dt id="term-Playbook-Material">Playbook Material<a class="headerlink" href="#term-Playbook-Material" title="Link to this term">¶</a></dt><dd><p>Individual Playbook files and related files registered in ITA for the purpose of reuse.</p>
+</dd>
+<dt id="term-Terraform-CLI">Terraform-CLI<a class="headerlink" href="#term-Terraform-CLI" title="Link to this term">¶</a></dt><dd><p>A function that enables ITA to link with “Terraform” installed in the same environment and to manage infrastructure more efficiently and safely.</p>
+</dd>
+<dt id="term-Terraform-Cloud-EP">Terraform-Cloud/EP<a class="headerlink" href="#term-Terraform-Cloud-EP" title="Link to this term">¶</a></dt><dd><p>A function that enables ITA to link with the external services “Terraform Cloud” and “Terraform Enterprise” and to manage infrastructure more efficiently and safely.</p>
+</dd>
+<dt id="term-Install-Driver-Exastro-IT-Automation-Option-Settings">Install Driver (Exastro IT Automation Option Settings)<a class="headerlink" href="#term-Install-Driver-Exastro-IT-Automation-Option-Settings" title="Link to this term">¶</a></dt><dd><p>A setting item for specifying which automation drivers are linked to a new organization when it is created.</p>
+</dd>
+<dt id="term-Organization">Organization<a class="headerlink" href="#term-Organization" title="Link to this term">¶</a></dt><dd><p>The unit of a tenant in the multi-tenant function. It is a completely private space in which data is never shared, even within the same Exastro system.</p>
+</dd>
+<dt id="term-Orchestrator">Orchestrator<a class="headerlink" href="#term-Orchestrator" title="Link to this term">¶</a></dt><dd><p>A function that integrates multiple small automation tasks and manages them as one large automation process.</p>
+</dd>
+<dt id="term-Optional-Parameter">Optional Parameter<a class="headerlink" href="#term-Optional-Parameter" title="Link to this term">¶</a></dt><dd><p>An argument that is not required (can be omitted) when executing a function, command, program, etc.</p>
+</dd>
+<dt id="term-Operation">Operation<a class="headerlink" href="#term-Operation" title="Link to this term">¶</a></dt><dd><p>The operation is associated with a target and parameters for the task to be performed.</p>
+</dd>
+<dt id="term-Environment">Environment<a class="headerlink" href="#term-Environment" title="Link to this term">¶</a></dt><dd><p>Refers to the entire execution infrastructure required to use ITA, including servers, networks, and software.</p>
+</dd>
+<dt id="term-Environment-Migration-Mode-Export">Environment Migration Mode (Export)<a class="headerlink" href="#term-Environment-Migration-Mode-Export" title="Link to this term">¶</a></dt><dd><p>A mode that exports all the data of specific menus (functions) registered in ITA together as a file.</p>
+</dd>
+<dt id="term-Common-Variable-Usage-List">Common Variable Usage List<a class="headerlink" href="#term-Common-Variable-Usage-List" title="Link to this term">¶</a></dt><dd><p>A function for centrally managing information on variables shared by multiple automation processes, and for visualizing and understanding which process refers to which variable.</p>
+</dd>
+<dt id="term-Target-Server">Target Server<a class="headerlink" href="#term-Target-Server" title="Link to this term">¶</a></dt><dd><p>The server on which Exastro IT Automation performs operations using Ansible.</p>
+</dd>
+<dt id="term-Time-specified-Mode-Export">Time-specified Mode (Export)<a class="headerlink" href="#term-Time-specified-Mode-Export" title="Link to this term">¶</a></dt><dd><p>A mode that exports only the data updated after a specified time, as a differential export.</p>
+</dd>
+<dt id="term-Collection-Function">Collection Function<a class="headerlink" href="#term-Collection-Function" title="Link to this term">¶</a></dt><dd><p>A function that automatically registers values in a parameter sheet based on the work execution results (source files output in a specified format) of ITA.</p>
+</dd>
+<dt id="term-Substitution-Value-Management">Substitution Value Management<a class="headerlink" href="#term-Substitution-Value-Management" title="Link to this term">¶</a></dt><dd><p>A function for dynamically assigning values when automation processing is executed and for managing them centrally.</p>
+</dd>
+<dt id="term-Substitution-Value-Auto-registration">Substitution Value Auto-registration<a class="headerlink" href="#term-Substitution-Value-Auto-registration" title="Link to this term">¶</a></dt><dd><p>A mechanism for automatically assigning values entered in a parameter sheet to variables used in automation processing (such as Playbooks).</p>
+</dd>
+<dt id="term-Dialog-File">Dialog File<a class="headerlink" href="#term-Dialog-File" title="Link to this term">¶</a></dt><dd><p>A file that describes the work procedure and responses for automating interactive work (Interactive Session).</p>
+</dd>
+<dt id="term-Multi-level-Variable-Array-Combination-Management">Multi-level Variable Array Combination Management<a class="headerlink" href="#term-Multi-level-Variable-Array-Combination-Management" title="Link to this term">¶</a></dt><dd><p>A mechanism for combining multiple multi-level variables (nested lists or dictionaries) and dynamically generating the necessary combinations of variables according to the execution environment or scenario.</p>
+</dd>
+<dt id="term-Multi-level-Variable-Member-Management">Multi-level Variable Member Management<a class="headerlink" href="#term-Multi-level-Variable-Member-Management" title="Link to this term">¶</a></dt><dd><p>A function for managing complex data structures with multiple levels (nested lists or dictionaries) on the ITA GUI.</p>
+</dd>
+<dt id="term-Vertical-Menu">Vertical Menu<a class="headerlink" href="#term-Vertical-Menu" title="Link to this term">¶</a></dt><dd><p>An ITA-specific input form for repeatedly entering a data set consisting of multiple items on the GUI.</p>
+</dd>
+<dt id="term-Data-Sheet">Data Sheet<a class="headerlink" href="#term-Data-Sheet" title="Link to this term">¶</a></dt><dd><p>A data structure for managing fixed-value parameters used by ITA.</p>
+</dd>
+<dt id="term-Template-Embedded-Variable">Template Embedded Variable<a class="headerlink" href="#term-Template-Embedded-Variable" title="Link to this term">¶</a></dt><dd><p>A mechanism for dynamically embedding the values of variables managed in Ansible into placeholders in a template file.</p>
+</dd>
+<dt id="term-Driver">Driver<a class="headerlink" href="#term-Driver" title="Link to this term">¶</a></dt><dd><p>A software module for linking with external IT automation tools and cloud services.</p>
+</dd>
+<dt id="term-Parameter-Sheet">Parameter Sheet<a class="headerlink" href="#term-Parameter-Sheet" title="Link to this term">¶</a></dt><dd><p>A data structure for managing system parameter information.</p>
+</dd>
+<dt id="term-Bundle">Bundle<a class="headerlink" href="#term-Bundle" title="Link to this term">¶</a></dt><dd><p>A function for packaging automation assets.</p>
+</dd>
+<dt id="term-Comparison-Function">Comparison Function<a class="headerlink" href="#term-Comparison-Function" title="Link to this term">¶</a></dt><dd><p>A function that compares parameter sheets created with the ITA parameter sheet creation function and outputs the differences.</p>
+</dd>
+<dt id="term-Link-Target-Menu">Link Target Menu<a class="headerlink" href="#term-Link-Target-Menu" title="Link to this term">¶</a></dt><dd><p>A menu that can be linked (associated) with other menus.</p>
+</dd>
+<dt id="term-File-Embedded-Variable">File Embedded Variable<a class="headerlink" href="#term-File-Embedded-Variable" title="Link to this term">¶</a></dt><dd><p>A mechanism for defining variables commonly used by multiple automation processes in a single file and embedding that file into a Playbook.</p>
+</dd>
+<dt id="term-ITA-specific-Variable">ITA-specific Variable<a class="headerlink" href="#term-ITA-specific-Variable" title="Link to this term">¶</a></dt><dd><p>Special variables that are defined in advance so that information managed inside the system can be referenced from Ansible playbooks.</p>
+</dd>
+<dt id="term-Global-Variable">Global Variable<a class="headerlink" href="#term-Global-Variable" title="Link to this term">¶</a></dt><dd><p>A variable that can be used across multiple playbooks and workspaces.</p>
+</dd>
+<dt id="term-Global-Variable-Sensitive">Global Variable (Sensitive)<a class="headerlink" href="#term-Global-Variable-Sensitive" title="Link to this term">¶</a></dt><dd><p>A variable that can be used across multiple playbooks and workspaces and that contains highly confidential information.</p>
+</dd>
+<dt id="term-Multi-level-Variable">Multi-level Variable<a class="headerlink" href="#term-Multi-level-Variable" title="Link to this term">¶</a></dt><dd><p>A variable with a hierarchical (nested) data structure.</p>
+</dd>
+<dt id="term-Normal-Variable">Normal Variable<a class="headerlink" href="#term-Normal-Variable" title="Link to this term">¶</a></dt><dd><p>Among the variables used in Ansible playbooks, a variable that holds a single value.</p>
+</dd>
+<dt id="term-Template-Embedding-Variable">Template Embedding Variable<a class="headerlink" href="#term-Template-Embedding-Variable" title="Link to this term">¶</a></dt><dd><p>A variable used to dynamically replace specific strings in a template file at execution time.</p>
+</dd>
+<dt id="term-File-Embedding-Variable">File Embedding Variable<a class="headerlink" href="#term-File-Embedding-Variable" title="Link to this term">¶</a></dt><dd><p>A function used to manage a file itself as a variable and to copy the entire file to a specific location at execution time.</p>
+</dd>
+<dt id="term-Multiple-Specific-Value-Variable">Multiple Specific Value Variable<a class="headerlink" href="#term-Multiple-Specific-Value-Variable" title="Link to this term">¶</a></dt><dd><p>A concept for managing list-type variables used in Ansible playbooks on the GUI.</p>
+</dd>
+<dt id="term-Member-Variable">Member Variable<a class="headerlink" href="#term-Member-Variable" title="Link to this term">¶</a></dt><dd><p>An item for managing variables used in Ansible playbooks on the ITA GUI.</p>
+</dd>
+<dt id="term-Unmanaged-Variable">Unmanaged Variable<a class="headerlink" href="#term-Unmanaged-Variable" title="Link to this term">¶</a></dt><dd><p>A reserved variable of Ansible.</p>
+</dd>
+<dt id="term-Unmanaged-Variable-List">Unmanaged Variable List<a class="headerlink" href="#term-Unmanaged-Variable-List" title="Link to this term">¶</a></dt><dd><p>A list showing Ansible reserved variables and which automation processes use them.</p>
+</dd>
+<dt id="term-Variable-Nesting">Variable Nesting<a class="headerlink" href="#term-Variable-Nesting" title="Link to this term">¶</a></dt><dd><p>Refers to the function for handling variables with nested data structures.</p>
+</dd>
+<dt id="term-Host-Group">Host Group<a class="headerlink" href="#term-Host-Group" title="Link to this term">¶</a></dt><dd><p>A group that organizes a set of hosts into logical units (functions or roles).</p>
+</dd>
+<dt id="term-Host-Variable-File-Host-Variable-Definition-File">Host Variable File (Host Variable Definition File)<a class="headerlink" href="#term-Host-Variable-File-Host-Variable-Definition-File" title="Link to this term">¶</a></dt><dd><p>A file generated by ITA for setting variables that differ for each host when a playbook is executed.</p>
+</dd>
+<dt id="term-Menu-Group">Menu Group<a class="headerlink" href="#term-Menu-Group" title="Link to this term">¶</a></dt><dd><p>A function for organizing the many menus of ITA into logical groups to improve operational efficiency and security.</p>
+</dd>
+<dt id="term-User">User<a class="headerlink" href="#term-User" title="Link to this term">¶</a></dt><dd><p>Refers to all users of ITA. The user types are general user, organization administrator, and system administrator.</p>
+</dd>
+<dt id="term-User-Type-Organization-Administrator">User Type: Organization Administrator<a class="headerlink" href="#term-User-Type-Organization-Administrator" title="Link to this term">¶</a></dt><dd><p>A user with independent administrative authority within a specific organization.</p>
+</dd>
+<dt id="term-User-Type-System-Administrator">User Type: System Administrator<a class="headerlink" href="#term-User-Type-System-Administrator" title="Link to this term">¶</a></dt><dd><p>A user with the highest authority who manages the entire ITA system.</p>
+</dd>
+<dt id="term-User-Type-User">User Type: User<a class="headerlink" href="#term-User-Type-User" title="Link to this term">¶</a></dt><dd><p>A user who uses ITA on a daily basis to execute automated tasks (playbooks) and manage resources.</p>
+</dd>
+<dt id="term-Service-Account-User">Service Account User<a class="headerlink" href="#term-Service-Account-User" title="Link to this term">¶</a></dt><dd><p>A user account used to link with external systems and services.</p>
+</dd>
+<dt id="term-Label">Label<a class="headerlink" href="#term-Label" title="Link to this term">¶</a></dt><dd><p>A label consists of a “key” and a “value” and represents an attribute of the event to which it is assigned.
+Events are recognized by the assigned “key” and “value”.</p>
+</dd>
+<dt id="term-Resource-Plan">Resource Plan<a class="headerlink" href="#term-Resource-Plan" title="Link to this term">¶</a></dt><dd><p>A setting for managing the amount of resources available to each organization.</p>
+</dd>
+<dt id="term-Role">Role<a class="headerlink" href="#term-Role" title="Link to this term">¶</a></dt><dd><p>A set of permissions for operations (create, update, delete) on users and resources within a workspace.</p>
+</dd>
+<dt id="term-Role-Package-File">Role Package File<a class="headerlink" href="#term-Role-Package-File" title="Link to this term">¶</a></dt><dd><p>A dedicated file format used by the Ansible-LegacyRole driver for registering Ansible roles in ITA.</p>
+</dd>
+<dt id="term-Workspace">Workspace<a class="headerlink" href="#term-Workspace" title="Link to this term">¶</a></dt><dd><p>A work area for centralizing system configuration information and design information for automation tasks.</p>
 </dd>
 </dl>
 </section>

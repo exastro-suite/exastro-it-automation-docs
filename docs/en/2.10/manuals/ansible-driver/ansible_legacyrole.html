@@ -1,0 +1,3379 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-144561796-1"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'UA-144561796-1');
+    </script>
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    
+    <title>4. Ansible-LegacyRole &#8212; Documentation  documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=fe63c2af" />
+    <link rel="stylesheet" type="text/css" href="../../_static/option.css?v=49ab891d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/exastro_documents.css?v=826bbf11" />
+    <link rel="stylesheet" type="text/css" href="../../_static/swagger/swagger-ui.css?v=ab82c586" />
+    
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=3e58b9f8"></script>
+    <script src="../../_static/jquery-3.6.3.min.js?v=25455f10"></script>
+    <script src="../../_static/exastro_documents.js?v=ff50fb31"></script>
+    <script src="../../_static/swagger/swagger-ui-bundle.js?v=ec73a32a"></script>
+    <script src="../../_static/swagger/swagger-ui-standalone-preset.js?v=88d26966"></script>
+    <link rel="icon" href="../../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="5. Collection Feature" href="collect.html" />
+    <link rel="prev" title="3. Ansible-Pioneer" href="ansible_pioneer.html" /> 
+  </head>
+<body id="page" class="en">
+
+
+<div id="container">
+
+<div id="header">
+  <header class="divInner">
+    <!-- Exastro logo -->
+    <div id="logo"><a href="https://ita.exastro.org/"><img src="../../_static/img/exastro.svg" alt="Exastro"></a></div>
+    <!-- Project name -->
+    <div id="projectName"><a href="../../index.html">Documentation</a></div>
+    <!-- Heaedr navigation -->
+    <div id="headerSearch">
+      <form class="search" action="../../search.html" method="get">
+        <input type="text" name="q" aria-labelledby="searchlabel">
+        <button type="submit" value="Go"><img src="../../_static/img/search.png" alt="Go"></button>
+      </form>
+    </div>
+  </header>
+</div><!-- End #header -->
+
+
+<div id="toolbar">
+  <div class="divInner">
+    
+    <div id="documentVersion">
+      <dl>
+        <dt>Document version</dt>
+        <dd>
+          <div>
+            <select name="version" style="height: 20px;" onchange="location.href=value;">
+              <option value="../../../../en/2.10/manuals/ansible-driver/ansible_legacyrole.html" selected>current</option>
+              <option value="../../../../en/2.10/manuals/ansible-driver/ansible_legacyrole.html" selected>2.10(current)</option>
+              <option value="../../../../en/2.9/manuals/ansible-driver/ansible_legacyrole.html">2.9</option>
+              <option value="../../../../en/2.8/manuals/ansible-driver/ansible_legacyrole.html">2.8</option>
+              <option value="../../../../en/2.7/manuals/ansible-driver/ansible_legacyrole.html">2.7</option>
+              <option value="../../../../en/2.6/manuals/ansible-driver/ansible_legacyrole.html">2.6</option>
+              <option value="../../../../en/2.5/manuals/ansible-driver/ansible_legacyrole.html">2.5</option>
+              <option value="../../../../en/2.4/manuals/ansible-driver/ansible_legacyrole.html">2.4</option>
+              <option value="../../../../en/2.3/manuals/ansible-driver/ansible_legacyrole.html">2.3</option>
+              <option value="../../../../en/2.2/manuals/ansible-driver/ansible_legacyrole.html">2.2</option>
+              <option value="../../../../en/2.1/manuals/ansible-driver/ansible_legacyrole.html">2.1</option>
+              <option value="../../../../en/2.0/manuals/ansible-driver/ansible_legacyrole.html">2.0</option>
+            </select>
+          </div>
+        </dd>
+      </dl>
+    </div>
+
+    <div id="documentLanguage">
+      <dl>
+        <dt>Language</dt>
+        <dd>
+          <div>
+            <select name="lang" style="height: 20px;" onchange="location.href=value;">
+              <option value="../../../../ja/2.10/manuals/ansible-driver/ansible_legacyrole.html">日本語</option>
+              <option value="../../../../en/2.10/manuals/ansible-driver/ansible_legacyrole.html" selected>English</option>
+            </select>
+          </div>
+        </dd>
+      </dl>
+    </div>
+    <div id="toolbarNavigation">
+      <ul>
+        <li class="prev"><a href="ansible_pioneer.html" title="Previous topic"><span class="section-number">3. </span>Ansible-Pioneer</a></li>
+        <li class="next"><a href="collect.html" title="Next topic"><span class="section-number">5. </span>Collection Feature</a></li>
+      </ul>
+    </div>
+  </div>
+</div><!-- End #toolbar -->
+
+<div id="sideMenu">
+
+  <div id="menuButton"></div>
+  
+  <aside class="divInner">
+   <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../overview/index.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../configuration/index.html">Configuration and Construction guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation/index.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../learn/index.html">Learn</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Manuals</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../platform_management/index.html">System Management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../organization_management/index.html">Organization Management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../it_automation_base/index.html">Basic Operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../create_param/index.html">Parameter Sheet Management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../host_group/index.html">Host Groups</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Ansible Driver</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="ansible_common.html">1. Ansible Common</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ansible_legacy.html">2. Ansible-Legacy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ansible_pioneer.html">3. Ansible-Pioneer</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">4. Ansible-LegacyRole</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#introduction">4.1. Introduction</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#ansible-legacyrole-overview">4.2. Ansible-LegacyRole Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#ansible-legacyrole-menu-structure">4.3. Ansible-LegacyRole Menu Structure</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#menu-screen-list">4.3.1. Menu/Screen List</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#ansible-legacyrole-usage-procedure">4.4. Ansible-LegacyRole Usage Procedure</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#ansible-legacyrole-work-flow">4.4.1. Ansible-LegacyRole Work Flow</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#ansible-legacyrole-menu-operation-instructions">4.5. Ansible-LegacyRole Menu Operation Instructions</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#basic-console">4.5.1. Basic Console</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#ansible-common">4.5.2. Ansible Common</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id1">4.5.3. Ansible-LegacyRole</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#provisioning-code-writing-guide">4.6. Provisioning Code Writing Guide</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#writing-a-role-package">4.6.1. Writing a Role Package</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#writing-the-ita-readme">4.6.2. Writing the ITA readme</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#examples-of-using-ita-readme">4.6.3. Examples of using “ita_readme”</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#appendix">4.7. Appendix</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#linkage-between-the-input-data-used-during-ansible-execution-and-ita-menus">4.7.1. Linkage between the input data used during Ansible execution and ITA menus</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#result-data-created-during-ansible-execution">4.7.2. Result data created during Ansible execution</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="collect.html">5. Collection Feature</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ansible_ee_custom.html">6. Customizing the Ansible Execution Environment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../terraform_driver/index.html">Terraform Driver</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../export_import/index.html">Export / Import</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cicd_for_iac/index.html">CI/CD for IaC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ai_assistant/index.html">AI Assistant</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../oase/index.html">OASE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/index.html">API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../maintenance/index.html">Maintenance</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../templates/index.html">Templates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../kb/index.html">Knowledge Base</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../glossary/index.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../release_notes/index.html">Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../contribute/index.html">Contribute</a></li>
+</ul>
+
+   <!-- <ul>
+      <li class="toctree-l1"><a class="reference internal" href="../../../../genindex.html">索引</a></li>
+    </ul> -->
+    
+  </aside>
+</div><!-- End #sideMenu -->
+
+
+<div id="tableOfContents">
+  <div id="tocButton"></div>
+  <ul>
+<li><a class="reference internal" href="#">4. Ansible-LegacyRole</a><ul>
+<li><a class="reference internal" href="#introduction">4.1. Introduction</a></li>
+<li><a class="reference internal" href="#ansible-legacyrole-overview">4.2. Ansible-LegacyRole Overview</a></li>
+<li><a class="reference internal" href="#ansible-legacyrole-menu-structure">4.3. Ansible-LegacyRole Menu Structure</a><ul>
+<li><a class="reference internal" href="#menu-screen-list">4.3.1. Menu/Screen List</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#ansible-legacyrole-usage-procedure">4.4. Ansible-LegacyRole Usage Procedure</a><ul>
+<li><a class="reference internal" href="#ansible-legacyrole-work-flow">4.4.1. Ansible-LegacyRole Work Flow</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#ansible-legacyrole-menu-operation-instructions">4.5. Ansible-LegacyRole Menu Operation Instructions</a><ul>
+<li><a class="reference internal" href="#basic-console">4.5.1. Basic Console</a></li>
+<li><a class="reference internal" href="#ansible-common">4.5.2. Ansible Common</a></li>
+<li><a class="reference internal" href="#id1">4.5.3. Ansible-LegacyRole</a><ul>
+<li><a class="reference internal" href="#movement-list">Movement List</a></li>
+<li><a class="reference internal" href="#role-package-list">Role Package List</a></li>
+<li><a class="reference internal" href="#movement-role-link">Movement role link</a></li>
+<li><a class="reference internal" href="#nested-variable-list">Nested variable list</a></li>
+<li><a class="reference internal" href="#substitution-value-auto-registration-settings">Substitution Value Auto-Registration Settings</a></li>
+<li><a class="reference internal" href="#execution">Execution</a></li>
+<li><a class="reference internal" href="#check-operation-status">Check operation status</a></li>
+<li><a class="reference internal" href="#execution-list">Execution List</a></li>
+<li><a class="reference internal" href="#target-hosts">Target Hosts</a></li>
+<li><a class="reference internal" href="#substitution-value-list">Substitution Value List</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#provisioning-code-writing-guide">4.6. Provisioning Code Writing Guide</a><ul>
+<li><a class="reference internal" href="#writing-a-role-package">4.6.1. Writing a Role Package</a><ul>
+<li><a class="reference internal" href="#master-playbook">Master Playbook</a></li>
+<li><a class="reference internal" href="#notes-when-role-names-in-a-role-package-are-directory-hierarchies">Notes when role names in a role package are directory hierarchies</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#writing-the-ita-readme">4.6.2. Writing the ITA readme</a><ul>
+<li><a class="reference internal" href="#naming-convention-of-the-ita-readme-file-name">Naming convention of the ITA readme file name</a></li>
+<li><a class="reference internal" href="#ita-readme-format">ITA readme format</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#examples-of-using-ita-readme">4.6.3. Examples of using “ita_readme”</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#appendix">4.7. Appendix</a><ul>
+<li><a class="reference internal" href="#linkage-between-the-input-data-used-during-ansible-execution-and-ita-menus">4.7.1. Linkage between the input data used during Ansible execution and ITA menus</a><ul>
+<li><a class="reference internal" href="#ansible-legacyrole-input-data">Ansible-LegacyRole input data</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#result-data-created-during-ansible-execution">4.7.2. Result data created during Ansible execution</a><ul>
+<li><a class="reference internal" href="#list-of-files-saved-in-ansible-legacyrole-result-data">List of files saved in Ansible-LegacyRole result data</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</div>
+
+
+<div id="contents">
+<main class="divInner">
+
+ <div id="breadcrumbs">
+  <ul>
+    <li><a href="../../index.html">HOME</a></li>
+    <li><a href="../index.html">Manuals</a></li>
+    <li><a href="index.html">Ansible Driver</a></li>
+    
+    <li><span class="section-number">4. </span>Ansible-LegacyRole</li>
+  </ul>
+</div>
+
+<div id="article">
+<article class="divInner">
+<div class="body" role="main">
+
+  <section id="ansible-legacyrole">
+<h1><span class="section-number">4. </span>Ansible-LegacyRole<a class="headerlink" href="#ansible-legacyrole" title="Link to this heading">¶</a></h1>
+<section id="introduction">
+<h2><span class="section-number">4.1. </span>Introduction<a class="headerlink" href="#introduction" title="Link to this heading">¶</a></h2>
+<div class="line-block">
+<div class="line">This document describes the LegacyRole function of the Ansible driver and how to operate it.</div>
+</div>
+</section>
+<section id="ansible-legacyrole-overview">
+<h2><span class="section-number">4.2. </span>Ansible-LegacyRole Overview<a class="headerlink" href="#ansible-legacyrole-overview" title="Link to this heading">¶</a></h2>
+<div class="line-block">
+<div class="line">As with Legacy mode, applies settings to various hosts using standard Ansible functionality.</div>
+<div class="line">Provisioning code is registered as a package, and work patterns are composed from combinations of Roles.</div>
+<div class="line">It is intended to be used for installing products and building environments using Role packages provided by product departments and others.</div>
+</div>
+</section>
+<section id="ansible-legacyrole-menu-structure">
+<h2><span class="section-number">4.3. </span>Ansible-LegacyRole Menu Structure<a class="headerlink" href="#ansible-legacyrole-menu-structure" title="Link to this heading">¶</a></h2>
+<div class="line-block">
+<div class="line">This chapter describes the menu structure of Ansible-LegacyRole.</div>
+</div>
+<section id="menu-screen-list">
+<h3><span class="section-number">4.3.1. </span>Menu/Screen List<a class="headerlink" href="#menu-screen-list" title="Link to this heading">¶</a></h3>
+<ol class="arabic">
+<li><div class="line-block">
+<div class="line"><strong>Basic Console menus</strong></div>
+</div>
+</li>
+</ol>
+<div class="line-block">
+<div class="line">The following is a list of the Basic Console menus used by Ansible-LegacyRole.</div>
+</div>
+<table class="docutils align-left" id="id2">
+<caption><span class="caption-number">Table 4.18 </span><span class="caption-text">Basic Console Menu/Screen List</span><a class="headerlink" href="#id2" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 7.1%" />
+<col style="width: 28.6%" />
+<col style="width: 64.3%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>No</p></th>
+<th class="head"><p>Menu/Screen</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>Operation List</p></td>
+<td><p>Maintain (view/register/update/discard) the operation list.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+<ol class="arabic" start="2">
+<li><div class="line-block">
+<div class="line"><strong>Ansible Common menus</strong></div>
+</div>
+</li>
+</ol>
+<div class="line-block">
+<div class="line">The list of Ansible Common menus is shown below.</div>
+</div>
+<table class="docutils align-left" id="id3">
+<caption><span class="caption-number">Table 4.19 </span><span class="caption-text">Ansible Common Menu/Screen List</span><a class="headerlink" href="#id3" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 7.1%" />
+<col style="width: 21.4%" />
+<col style="width: 71.4%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>No</p></th>
+<th class="head"><p>Menu/Screen</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>Device List</p></td>
+<td><p>Manages information on the devices targeted by jobs.</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>Interface Information</p></td>
+<td><div class="line-block">
+<div class="line">Selects which execution engine to use among Ansible Core, Ansible Automation Controller, and Ansible Execution Agent, and manages the connection interface information to the server of the execution engine.</div>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>Ansible Automation Controller Host List</p></td>
+<td><p>Manages the information required to execute the RestAPI of Ansible Automation Controller and the information required to transfer build materials to Ansible Automation Controller.</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>Global variable list</p></td>
+<td><p>Manages the variables and specific values commonly used in the Playbooks and dialog files of each mode.</p></td>
+</tr>
+<tr class="row-even"><td><p>4</p></td>
+<td><p>Global variable list (sensitiv)</p></td>
+<td><div class="line-block">
+<div class="line">Manages the variables and specific values commonly used in the Playbooks and dialog files of each mode.</div>
+<div class="line">Global variables registered here are stored encrypted and are used through ansible-vault when Ansible is executed.</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>5</p></td>
+<td><p>File list</p></td>
+<td><p>Manages the material files and embedded variables commonly used in the Playbooks and dialog files of each mode.</p></td>
+</tr>
+<tr class="row-even"><td><p>6</p></td>
+<td><p>Template Management</p></td>
+<td><p>Manages the template files and embedded variables commonly used in the Playbooks and dialog files of each mode.</p></td>
+</tr>
+<tr class="row-odd"><td><p>7</p></td>
+<td><p>Execution environment definition template list</p></td>
+<td><p>Manages the template file of the execution environment definition file (execution-environment.yml) used when building an execution environment (container) with ansible-builder in Ansible Execution Agent.</p></td>
+</tr>
+<tr class="row-even"><td><p>8</p></td>
+<td><p>Execution environment list</p></td>
+<td><p>Manages the association between the template file of the execution environment definition file (execution-environment.yml) used when building an execution environment (container) with ansible-builder in Ansible Execution Agent and the parameter sheet in which the parameters to be embedded in the template are defined.</p></td>
+</tr>
+<tr class="row-odd"><td><p>9</p></td>
+<td><p>Agent list</p></td>
+<td><p>You can view the agent name and version information of Ansible Execution Agents connected to ITA.</p></td>
+</tr>
+<tr class="row-even"><td><p>10</p></td>
+<td><p>Not managed variable list</p></td>
+<td><p>Manages variables extracted from the “variable extraction target materials” that you do not want to be displayed in <span class="menuselection">Movement name:Variable name</span> of <span class="menuselection">Each Mode ▶ Substitution Value Auto-Registration Settings</span>.</p></td>
+</tr>
+<tr class="row-odd"><td><p>11</p></td>
+<td><p>Common variable use list (*1)</p></td>
+<td><p>You can view which materials ( <span class="menuselection">Ansible-Legacy ▶ Playbook files</span> , <span class="menuselection">Ansible-Pioneer ▶ Dialog File Library</span> , <span class="menuselection">Ansible-LegacyRole ▶ Role package list</span> ) use the variables registered in <span class="menuselection">Ansible Common ▶ Global variable list</span> , <span class="menuselection">Ansible Common ▶ Global variable list (sensitiv)</span> , <span class="menuselection">Ansible Common ▶ File list</span> , and <span class="menuselection">Ansible Common ▶ Template Management</span> .</p></td>
+</tr>
+<tr class="row-even"><td><p>12</p></td>
+<td><p>Materials for Ansible Automation Platform (Cloud) Integration</p></td>
+<td><p>An internal processing menu used during job execution when Ansible Automation Platform (Cloud) is specified as the execution engine. It automatically registers and manages resources.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<div class="line-block">
+<div class="line">Note 1: Hidden menus are menus used for internal processing.</div>
+<div class="line">They are set as menus that are not displayed in the state in which ITA is installed.</div>
+<div class="line">To display a hidden menu, restore each menu from <span class="menuselection">Management Console ▶ Role-Menu Link List</span>. For details, refer to “<a class="reference internal" href="../it_automation_base/management_console.html"><span class="doc">Management Console</span></a>”.</div>
+<div class="line">Do not register anything in menus used for internal processing.</div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+<ol class="arabic" start="3">
+<li><div class="line-block">
+<div class="line"><strong>Ansible-LegacyRole menus</strong></div>
+</div>
+</li>
+</ol>
+<div class="line-block">
+<div class="line">The following is a list of the Ansible-LegacyRole menus.</div>
+</div>
+<table class="docutils align-left" id="id4">
+<caption><span class="caption-number">Table 4.20 </span><span class="caption-text">Ansible-LegacyRole Menu/Screen List</span><a class="headerlink" href="#id4" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 15.4%" />
+<col style="width: 23.1%" />
+<col style="width: 61.5%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>No</p></th>
+<th class="head"><p>Menu/Screen</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>Movement List</p></td>
+<td><p>Manages the list of Movements.</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>Role Package List</p></td>
+<td><p>Manages role packages.</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>Movement role link</p></td>
+<td><p>Manages the role packages included in a Movement.</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>Nested variable list</p></td>
+<td><p>Manages the maximum number of repetitions of arrays when a multi-level variable consists of repeated arrays.</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p>Substitution Value Auto-Registration Settings</p></td>
+<td><p>Manages the Movements and variables that are linked to the item values per operation and host registered in parameter sheets.</p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p>Execution</p></td>
+<td><p>Select the Movement and operation to execute, and instruct execution.</p></td>
+</tr>
+<tr class="row-even"><td><p>7</p></td>
+<td><p>Execution List</p></td>
+<td><p>Manages the execution history.</p></td>
+</tr>
+<tr class="row-odd"><td><p>8</p></td>
+<td><p>Check operation status</p></td>
+<td><p>Displays the execution status.</p></td>
+</tr>
+<tr class="row-even"><td><p>9</p></td>
+<td><p>Target Hosts</p></td>
+<td><p>Displays the target hosts of each execution.</p></td>
+</tr>
+<tr class="row-odd"><td><p>10</p></td>
+<td><p>Substitution Value List</p></td>
+<td><p>Displays the specific values of the variables of each execution.</p></td>
+</tr>
+<tr class="row-even"><td><p>11</p></td>
+<td><p>Role Name List (Note 1)</p></td>
+<td><p>You can view the links between the role names registered in the role package file “zip” uploaded to the Role Package List and the role packages.</p></td>
+</tr>
+<tr class="row-odd"><td><p>12</p></td>
+<td><p>Movement variable link (Note 1)</p></td>
+<td><p>Manages the variables used in a Movement.</p></td>
+</tr>
+<tr class="row-even"><td><p>13</p></td>
+<td><p>Nested variable member list (Note 1)</p></td>
+<td><p>Manages the structure of multi-level variables defined in the default variable definition files and the ITA readme file in the role package file “zip” uploaded to the Role Package List.</p></td>
+</tr>
+<tr class="row-odd"><td><p>14</p></td>
+<td><p>Nested variable array combination list (Note 1)</p></td>
+<td><p>Manages the multi-level variable array combinations defined in the default variable definition files and the ITA readme file in the role package file “zip” uploaded to the Role Package List.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<div class="line-block">
+<div class="line">Note 1: Hidden menus are menus used for internal processing.</div>
+<div class="line">They are set as menus that are not displayed in the state in which ITA is installed.</div>
+<div class="line">To display a hidden menu, restore each menu from <span class="menuselection">Management Console ▶ Role-Menu Link List</span>. For details, refer to “<a class="reference internal" href="../it_automation_base/management_console.html"><span class="doc">Management Console</span></a>”.</div>
+<div class="line">Do not register anything in menus used for internal processing.</div>
+</div>
+</div>
+</section>
+</section>
+<section id="ansible-legacyrole-usage-procedure">
+<h2><span class="section-number">4.4. </span>Ansible-LegacyRole Usage Procedure<a class="headerlink" href="#ansible-legacyrole-usage-procedure" title="Link to this heading">¶</a></h2>
+<div class="line-block">
+<div class="line">This section describes the procedure for using Ansible-LegacyRole.</div>
+</div>
+<section id="ansible-legacyrole-work-flow">
+<h3><span class="section-number">4.4.1. </span>Ansible-LegacyRole Work Flow<a class="headerlink" href="#ansible-legacyrole-work-flow" title="Link to this heading">¶</a></h3>
+<div class="line-block">
+<div class="line">The following is the flow up to executing work with Ansible-LegacyRole.</div>
+</div>
+<ul>
+<li><p><strong>Work flow details and references</strong></p>
+<ol class="arabic">
+<li><div class="line-block">
+<div class="line"><strong>Register connection information for the target</strong></div>
+<div class="line">From <span class="menuselection">Ansible Common ▶ Device List</span>, register the connection information for the target.</div>
+<div class="line">For details, refer to “<a class="reference internal" href="ansible_common.html#ansible-common-device-list"><span class="std std-ref">Device List</span></a>”.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line"><strong>Register an operation name</strong></div>
+<div class="line">From <span class="menuselection">Basic Console ▶ Operation List</span>, register an operation name for the work.</div>
+<div class="line">For details, refer to “<a class="reference internal" href="../it_automation_base/basic_console.html#basic-console-operation"><span class="std std-ref">Operation list</span></a>”.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line"><strong>Register Ansible Automation Controller host information (perform as needed)</strong></div>
+<div class="line">From <span class="menuselection">Ansible Common ▶ Ansible Automation Controller Host List</span>, register the host information of Ansible Automation Controller.</div>
+<div class="line">For details, refer to “<a class="reference internal" href="ansible_common.html#ansible-common-ansible-automation-controller-hosts"><span class="std std-ref">Ansible Automation Platform Node List</span></a>”.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line"><strong>Register interface information</strong></div>
+<div class="line">From <span class="menuselection">Ansible Common ▶ Interface Information</span>, select which execution engine to use (Ansible Core, Ansible Automation Controller, Ansible Execution Agent, or Ansible Automation Platform(Cloud)), and register the connection information for the server of the execution engine.</div>
+<div class="line">For details, refer to “<a class="reference internal" href="ansible_common.html#ansible-common-interface-information"><span class="std std-ref">Interface Information</span></a>”.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line"><strong>Register execution environment definition templates (perform as needed)</strong></div>
+<div class="line">From <span class="menuselection">Ansible Common ▶ Execution Environment Definition Template List</span>, register the template file of the execution environment definition file (execution-environment.yml) used when building an execution environment (container) with ansible-builder in Ansible Execution Agent.</div>
+<div class="line">For details, refer to “<a class="reference internal" href="ansible_common.html#ansible-execution-environment-definition-template-list"><span class="std std-ref">Execution environment definition template list</span></a>” and “<a class="reference internal" href="ansible_common.html#ansible-common-environment-definition-make"><span class="std std-ref">How to Use the Template File Registered in Ansible Common ▶ Execution environment definition template list and the Parameter Sheet “Execution Environment Parameter Definition”</span></a>”.</div>
+<div class="line">Note that when ITA is installed, template files to which Python modules and Ansible Galaxy collections can be added are registered.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line"><strong>Register the parameter sheet “Execution Environment Parameter Definition” (perform as needed)</strong></div>
+<div class="line">Register the parameters to be embedded in the template file of the execution environment definition file (execution-environment.yml) registered from <span class="menuselection">Ansible Common ▶ Execution Environment Definition Template List</span>.</div>
+<div class="line">For details, refer to “<a class="reference internal" href="ansible_common.html#ansible-common-environment-definition-make"><span class="std std-ref">How to Use the Template File Registered in Ansible Common ▶ Execution environment definition template list and the Parameter Sheet “Execution Environment Parameter Definition”</span></a>”.</div>
+<div class="line">Note that when ITA is installed, the <span class="menuselection">parameter sheet “Execution Environment Parameter Definition”</span>, in which the parameters to be embedded in the execution environment definition template file (execution-environment.yml) are registered, is registered.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line"><strong>Register the execution environment list (perform as needed)</strong></div>
+<div class="line">Register the link between the template file of the execution environment definition file (execution-environment.yml) registered in <span class="menuselection">Ansible Common ▶ Execution Environment Definition Template List</span> and the <span class="menuselection">parameter sheet “Execution Environment Parameter Definition”</span>.</div>
+<div class="line">For details, refer to “<a class="reference internal" href="ansible_common.html#ansible-execution-environment-list"><span class="std std-ref">Execution environment list</span></a>”.</div>
+<div class="line">Note that when ITA is installed, the link between the <span class="menuselection">parameter sheet “Execution Environment Parameter Definition”</span> and <span class="menuselection">Ansible Common ▶ Execution Environment Definition Template List</span> is registered.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line"><strong>Register a Movement</strong></div>
+<div class="line">From <span class="menuselection">Ansible-LegacyRole ▶ Movement List</span>, register a Movement for the work.</div>
+<div class="line">For details, refer to “<a class="reference internal" href="#ansible-legacyrole-movement-list"><span class="std std-ref">Movement List</span></a>”.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line"><strong>Register a role package</strong></div>
+<div class="line">From <span class="menuselection">Ansible-LegacyRole ▶ Role Package List</span>, register the role package used for the work.</div>
+<div class="line">For details, refer to “<a class="reference internal" href="#ansible-legacyrole-role-package-list"><span class="std std-ref">Role Package List</span></a>”.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line"><strong>Register global variables (perform as needed)</strong></div>
+<div class="line">From <span class="menuselection">Ansible Common ▶ Global Variable List</span> and <span class="menuselection">Ansible Common ▶ Global variable list (sensitiv)</span>, register the global variables used in the role package.</div>
+<div class="line">For details, refer to “<a class="reference internal" href="ansible_common.html#ansible-common-global-variable-list"><span class="std std-ref">Global variable list</span></a>” and “<a class="reference internal" href="ansible_common.html#ansible-common-global-variable-list-for-sensitiv"><span class="std std-ref">Global variable list (sensitiv)</span></a>”.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line"><strong>Register template files (perform as needed)</strong></div>
+<div class="line">From <span class="menuselection">Ansible Common ▶ Template List</span>, register the template files and template embedded variables used in the role package.</div>
+<div class="line">For details, refer to “<a class="reference internal" href="ansible_common.html#ansible-common-template-list"><span class="std std-ref">Template Management</span></a>”.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line"><strong>Register file materials (perform as needed)</strong></div>
+<div class="line">From <span class="menuselection">Ansible Common ▶ File List</span>, register the file materials and file embedded variables used in the role package.</div>
+<div class="line">For details, refer to “<a class="reference internal" href="ansible_common.html#ansible-common-file-list"><span class="std std-ref">File list</span></a>”.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line"><strong>Register unmanaged variables (perform as needed)</strong></div>
+<div class="line">From <span class="menuselection">Ansible Common ▶ Not managed variable list</span>, register variables that were extracted from the materials subject to variable extraction but that you do not want displayed in <span class="menuselection">Movement name:Variable name</span> of <span class="menuselection">Ansible-LegacyRole ▶ Substitution Value Auto-Registration Settings</span>.</div>
+<div class="line">For details, refer to “<a class="reference internal" href="ansible_common.html#ansible-common-unmanaged-var-list"><span class="std std-ref">Not managed variable list</span></a>”.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line"><strong>Register the role package in the Movement</strong></div>
+<div class="line">From <span class="menuselection">Ansible-LegacyRole ▶ Movement role link</span>, register the role package to be included in the registered Movement.</div>
+<div class="line">For details, refer to “<a class="reference internal" href="#ansible-legacyrole-movement-details"><span class="std std-ref">Movement role link</span></a>”.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line"><strong>Register the maximum number of repetitions of multi-level variables (perform as needed)</strong></div>
+<div class="line">From <span class="menuselection">Ansible-LegacyRole ▶ Nested variable list</span>, register the maximum number of repetitions of the arrays of member variables defined as arrays in multi-level variables.</div>
+<div class="line">For details, refer to “<a class="reference internal" href="#ansible-legacyrole-nested-variable-list"><span class="std std-ref">Nested variable list</span></a>”.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line"><strong>Create a parameter sheet</strong></div>
+<div class="line">From <span class="menuselection">Parameter sheet definition and creation</span>, create a parameter sheet for registering the data used to configure the target.</div>
+<div class="line">For details, refer to “<a class="reference internal" href="../create_param/menu_creation.html"><span class="doc">Parameter Sheet Creation Function</span></a>”.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line"><strong>Register data in the parameter sheet</strong></div>
+<div class="line">Register the data used to configure the target in the parameter sheet created in the previous step.</div>
+<div class="line">For details, refer to “<a class="reference internal" href="../create_param/menu_creation.html"><span class="doc">Parameter Sheet Creation Function</span></a>”.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line"><strong>Substitution value auto-registration settings</strong></div>
+<div class="line">From <span class="menuselection">Ansible-LegacyRole ▶ Substitution Value Auto-Registration Settings</span>, link the setting values of the items per operation and host registered in the parameter sheet with the variables of the Movement.</div>
+<div class="line">For details, refer to “<a class="reference internal" href="#ansible-legacyrole-substitution-value-auto-registration-setting"><span class="std std-ref">Substitution Value Auto-Registration Settings</span></a>”.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line"><strong>Execute</strong></div>
+<div class="line">From <span class="menuselection">Ansible-LegacyRole ▶ Execution</span>, select a Movement and an operation, and execute the work.</div>
+<div class="line">For details, refer to “<a class="reference internal" href="#ansible-legacyrole-execution"><span class="std std-ref">Execution</span></a>”.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line"><strong>Check the execution status</strong></div>
+<div class="line">From <span class="menuselection">Ansible-LegacyRole ▶ Check operation status</span>, you can view the status of the executed work in real time. You can also perform an emergency stop of the work and monitor the execution log and error log.</div>
+<div class="line">For details, refer to “<a class="reference internal" href="#ansible-legacyrole-check-operation-status"><span class="std std-ref">Check operation status</span></a>”.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line"><strong>Check the execution history</strong></div>
+<div class="line">From <span class="menuselection">Ansible-LegacyRole ▶ Execution List</span>, a list of executed work is displayed and you can check the history.</div>
+<div class="line">For details, refer to “<a class="reference internal" href="#ansible-legacyrole-execution-list"><span class="std std-ref">Execution List</span></a>”.</div>
+</div>
+</li>
+</ol>
+</li>
+</ul>
+</section>
+</section>
+<section id="ansible-legacyrole-menu-operation-instructions">
+<h2><span class="section-number">4.5. </span>Ansible-LegacyRole Menu Operation Instructions<a class="headerlink" href="#ansible-legacyrole-menu-operation-instructions" title="Link to this heading">¶</a></h2>
+<div class="line-block">
+<div class="line">This chapter describes the menus used by Ansible-LegacyRole.</div>
+</div>
+<section id="basic-console">
+<h3><span class="section-number">4.5.1. </span>Basic Console<a class="headerlink" href="#basic-console" title="Link to this heading">¶</a></h3>
+<div class="line-block">
+<div class="line">For operations of the Basic Console, refer to “<a class="reference internal" href="../it_automation_base/basic_console.html"><span class="doc">Basic Console</span></a>”.</div>
+</div>
+</section>
+<section id="ansible-common">
+<h3><span class="section-number">4.5.2. </span>Ansible Common<a class="headerlink" href="#ansible-common" title="Link to this heading">¶</a></h3>
+<div class="line-block">
+<div class="line">For operations of Ansible Common, refer to “<a class="reference internal" href="ansible_common.html"><span class="doc">Ansible Common</span></a>”.</div>
+</div>
+</section>
+<section id="id1">
+<h3><span class="section-number">4.5.3. </span>Ansible-LegacyRole<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h3>
+<div class="line-block">
+<div class="line">This section describes the operations of Ansible-LegacyRole.</div>
+</div>
+<section id="movement-list">
+<span id="ansible-legacyrole-movement-list"></span><h4>Movement List<a class="headerlink" href="#movement-list" title="Link to this heading">¶</a></h4>
+<ol class="arabic">
+<li><div class="line-block">
+<div class="line">Maintain (view/register/update/discard) Movement information.</div>
+</div>
+<figure class="align-default" id="id5">
+<a class="reference internal image-reference" href="../../_images/movement_list_v2_51.png"><img alt="Submenu screen (Movement List)" src="../../_images/movement_list_v2_51.png" style="width: 800px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 4.14 </span><span class="caption-text">Submenu screen (Movement List)</span><a class="headerlink" href="#id5" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</li>
+<li><div class="line-block">
+<div class="line">Register Movement information with the <span class="guilabel">Register</span> button.</div>
+</div>
+<figure class="align-default" id="id6">
+<a class="reference internal image-reference" href="../../_images/registration_movement_list_v2_51.gif"><img alt="Registration screen (Movement List)" src="../../_images/registration_movement_list_v2_51.gif" style="width: 800px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 4.15 </span><span class="caption-text">Registration screen (Movement List)</span><a class="headerlink" href="#id6" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</li>
+<li><div class="line-block">
+<div class="line">The items on the registration screen are as follows.</div>
+</div>
+<table class="docutils align-left" id="id7">
+<caption><span class="caption-number">Table 4.21 </span><span class="caption-text">Registration screen item list (Movement List)</span><a class="headerlink" href="#id7" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 7.1%" />
+<col style="width: 10.7%" />
+<col style="width: 10.7%" />
+<col style="width: 42.9%" />
+<col style="width: 7.1%" />
+<col style="width: 7.1%" />
+<col style="width: 14.3%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head" colspan="3"><p>Item</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Required</p></th>
+<th class="head"><p>Input method</p></th>
+<th class="head"><p>Constraints</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td colspan="3"><p>MovementID</p></td>
+<td><p>A 36-character string that is automatically numbered at registration is
+displayed.</p></td>
+<td><p>－</p></td>
+<td><p>Auto-input</p></td>
+<td><p>－</p></td>
+</tr>
+<tr class="row-odd"><td colspan="3"><p>Movement name</p></td>
+<td><p>Enter the name of the Movement.</p></td>
+<td><p>○</p></td>
+<td><p>Manual input</p></td>
+<td><p>Maximum length 255 bytes</p></td>
+</tr>
+<tr class="row-even"><td colspan="3"><p>Delay timer</p></td>
+<td><p>Enter a period (1 or more, in minutes) if you want the <span class="menuselection">Status</span> in
+<span class="menuselection">Ansible-LegacyRole ▶ Check operation status</span> to show a warning
+of “Running (delayed)” when the execution of the Movement is delayed beyond the
+specified period.</p>
+<p>If left blank, no warning is displayed.</p>
+</td>
+<td><p>－</p></td>
+<td><p>Manual input</p></td>
+<td><p>0 to 2,147,483,647</p></td>
+</tr>
+<tr class="row-odd"><td rowspan="8"><p>Ansible
+Dedicated
+information</p></td>
+<td colspan="2"><p>Host specific format</p></td>
+<td><p>Select “Host name” if you want to specify hosts that are not represented by IP
+addresses.</p></td>
+<td><p>○</p></td>
+<td><p>List
+selection</p></td>
+<td><p>As described in the Description column.</p></td>
+</tr>
+<tr class="row-even"><td colspan="2"><p>WinRM connection</p></td>
+<td><p>Select “True” if the target is Windows Server.</p></td>
+<td><p>－</p></td>
+<td><p>List
+selection</p></td>
+<td><p>As described in the Description column.</p></td>
+</tr>
+<tr class="row-odd"><td colspan="2"><p>Header section (Note 1)</p></td>
+<td><p>Edit the sections from the beginning of the parent Playbook automatically
+generated by ITA up to the tasks section.</p>
+<p>If left blank, the following is applied.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">hosts</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">all</span>
+<span class="w">  </span><span class="nt">remote_user</span><span class="p">:</span><span class="w"> </span><span class="s">"{{</span><span class="nv"> </span><span class="s">__loginuser__</span><span class="nv"> </span><span class="s">}}"</span>
+<span class="w">  </span><span class="nt">gather_facts</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">no</span>
+<span class="w">  </span><span class="nt">become</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">yes</span>
+<span class="w">  </span><span class="c1"># become: yes is not applied for winrm connections.</span>
+</pre></div>
+</div>
+<p>Each parameter value can also be written as a variable.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">become_user</span><span class="p">:</span><span class="w"> </span><span class="s">'{{△vvv△}}'</span>
+
+<span class="nt">△</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">half-width space</span>
+<span class="s">':</span><span class="nv"> </span><span class="s">Always</span><span class="nv"> </span><span class="s">enclose</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">single</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">double</span><span class="nv"> </span><span class="s">quotation</span><span class="nv"> </span><span class="s">marks.</span>
+</pre></div>
+</div>
+<p>For details on writing parameter values as variables, refer to
+“<a class="reference internal" href="ansible_common.html#ansible-common-option-var-listup"><span class="std std-ref">Variable Types and Formats Subject to Extraction in Parameter Values of Inventory File Additional Options and Header Section</span></a>”.</p>
+<p>The specific values of variables are registered from
+<span class="menuselection">Ansible-LegacyRole ▶  Substitution Value Auto-Registration
+Settings</span>.</p>
+</td>
+<td><p>－</p></td>
+<td><p>Manual input</p></td>
+<td><p>Maximum length 4000 bytes</p></td>
+</tr>
+<tr class="row-even"><td colspan="2"><p>Option parameters</p></td>
+<td><p>Enter option parameters specific to the Movement.</p>
+<p>For details on option parameters, refer to
+“<a class="reference internal" href="ansible_common.html#ansible-common-option-parameter-list"><span class="std std-ref">Option Parameter List</span></a>”.</p>
+<ul>
+<li><div class="line-block">
+<div class="line">If the <span class="menuselection">Execution engine</span> in
+<span class="menuselection">Ansible Common ▶ Interface Information</span>
+is “Ansible Core” or “Ansible Execution Agent”</div>
+<div class="line">Enter the option parameters of the ansible-playbook command.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line">If the <span class="menuselection">Execution engine</span> in
+<span class="menuselection">Ansible Common ▶ Interface Information</span>
+is “Ansible Automation Controller” or
+“Ansible Automation Platform(Cloud)”</div>
+</div>
+<div class="line-block">
+<div class="line">Enter the parameters of the job template.</div>
+<div class="line">For details on job templates, refer to the User Guide in the
+official Ansible Automation Controller manual.</div>
+</div>
+</li>
+</ul>
+<p>Option parameters common to all Movements are entered in <span class="menuselection">Option
+parameters</span> in <span class="menuselection">Ansible Common ▶ Interface Information</span>.</p>
+</td>
+<td><p>－</p></td>
+<td><p>Manual input</p></td>
+<td><p>Maximum length 4000 bytes</p></td>
+</tr>
+<tr class="row-odd"><td colspan="2"><p>ansible.cfg</p></td>
+<td><p>Upload the ansible.cfg used at execution.</p>
+<p>If not uploaded, the default is used.</p>
+</td>
+<td><p>－</p></td>
+<td><p>File
+selection</p></td>
+<td><p>Maximum size 100 MB</p></td>
+</tr>
+<tr class="row-even"><td rowspan="2"><p>Ansible
+Execution
+Agent Usage
+Info</p></td>
+<td><p>Execution
+Environment</p></td>
+<td><p>The <span class="menuselection">Execution environment name</span> registered in
+<span class="menuselection">Ansible Common ▶ Execution Environment Definition</span> is
+displayed. Select the execution environment name that is linked to the template
+file used when building an execution environment (container) with ansible-builder
+in Ansible Execution Agent and to the parameter sheet “Execution Environment
+Parameter Definition”.
+Required if “Ansible Execution Agent” is selected for <span class="menuselection">Execution
+engine</span> in <span class="menuselection">Ansible Common ▶ Interface Information</span>.</p></td>
+<td><p>－</p></td>
+<td><p>List
+selection</p></td>
+<td><p>As described in the Description column.</p></td>
+</tr>
+<tr class="row-odd"><td><p>ansible-builder
+parameters</p></td>
+<td><p>Enter the ansible-builder parameters used when building an execution environment
+with ansible-builder in Ansible Execution Agent.
+For details, refer to the ansible-builder manual.</p></td>
+<td><p>－</p></td>
+<td><p>Manual input</p></td>
+<td><p>Maximum length 4000 bytes</p></td>
+</tr>
+<tr class="row-even"><td><p>Ansible
+Automation
+Controller
+Usage Info</p></td>
+<td><p>Execution
+Environment
+(Note 2)</p></td>
+<td><p>The execution environments built in Ansible Automation Controller are displayed.
+Select the execution environment to use.
+If not selected, the default execution environment configured in Ansible
+Automation Controller is used.</p></td>
+<td><p>－</p></td>
+<td><p>List
+selection</p></td>
+<td><p>As described in the Description column.</p></td>
+</tr>
+<tr class="row-odd"><td colspan="3"><p>Remarks</p></td>
+<td><p>Free-form field.</p></td>
+<td><p>－</p></td>
+<td><p>Manual input</p></td>
+<td><p>Maximum length 4000 bytes</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<div class="line-block">
+<div class="line">Note 1: When “become: yes” is set in the header section</div>
+<div class="line">The following setting is required on the target.</div>
+<div class="line">Set the sudo privilege of the login user in <code class="file docutils literal notranslate"><span class="pre">/etc/sudoers</span></code> with NOPASSWD.</div>
+<div class="line"><br /></div>
+<div class="line">　　　<strong>Demo_user ALL=(ALL) NOPASSWD:ALL</strong></div>
+</div>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<div class="line-block">
+<div class="line">Note 2: Select from the data obtained by “<a class="reference internal" href="ansible_common.html#ansible-common-aac-sync"><span class="std std-ref">Ansible Automation Controller Data Synchronization</span></a>”.</div>
+</div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<div class="line-block">
+<div class="line">If “True” is selected for <span class="menuselection">WinRM connection</span>, all connected hosts are regarded as Windows Server.</div>
+</div>
+</div>
+</li>
+</ol>
+</section>
+<section id="role-package-list">
+<span id="ansible-legacyrole-role-package-list"></span><h4>Role Package List<a class="headerlink" href="#role-package-list" title="Link to this heading">¶</a></h4>
+<ol class="arabic">
+<li><div class="line-block">
+<div class="line">Maintain (view/register/update/discard) role package files (zip) created by users.</div>
+<div class="line">Register the role package file as a zip archive of the directory at the level containing “roles”. For the role package directory structure and other details, refer to “<a class="reference internal" href="#ansible-legacyrole-write-role-package-ansible-legacy-role"><span class="std std-ref">Writing a Role Package</span></a>”.</div>
+</div>
+<figure class="align-default" id="id8">
+<a class="reference internal image-reference" href="../../_images/role_package_list_v2-8.png"><img alt="Submenu screen (Role Package List)" src="../../_images/role_package_list_v2-8.png" style="width: 800px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 4.16 </span><span class="caption-text">Submenu screen (Role Package List)</span><a class="headerlink" href="#id8" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</li>
+<li><div class="line-block">
+<div class="line">Register a role package with the <span class="guilabel">Register</span> button.</div>
+</div>
+<figure class="align-default" id="id9">
+<a class="reference internal image-reference" href="../../_images/registration_role_package_list_v2-8.gif"><img alt="Registration screen (Role Package List)" src="../../_images/registration_role_package_list_v2-8.gif" style="width: 800px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 4.17 </span><span class="caption-text">Registration screen (Role Package List)</span><a class="headerlink" href="#id9" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</li>
+<li><div class="line-block">
+<div class="line">The items on the registration screen are as follows.</div>
+</div>
+<table class="docutils align-left" id="id10">
+<caption><span class="caption-number">Table 4.22 </span><span class="caption-text">Registration screen item list (Role Package List)</span><a class="headerlink" href="#id10" title="Link to this table">¶</a></caption>
+<thead>
+<tr class="row-odd"><th class="head" colspan="2"><p>Item</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Required</p></th>
+<th class="head"><p>Input method</p></th>
+<th class="head"><p>Constraints</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td colspan="2"><p>Item No.</p></td>
+<td><p>A 36-character string that is automatically numbered at registration is displayed.</p></td>
+<td><p>－</p></td>
+<td><p>Auto-input</p></td>
+<td><p>－</p></td>
+</tr>
+<tr class="row-odd"><td colspan="2"><p>Role package name</p></td>
+<td><p>Enter the name of the role package managed by ITA.</p></td>
+<td><p>○</p></td>
+<td><p>Manual input</p></td>
+<td><p>Maximum length 255
+bytes</p></td>
+</tr>
+<tr class="row-even"><td colspan="2"><p>Role package file</p></td>
+<td><p>Upload the created role package file (zip format).</p>
+<p>Create the Playbook files included in the role package file to be uploaded with
+UTF-8 character encoding without BOM.</p>
+</td>
+<td><p>○</p></td>
+<td><p>File
+selection</p></td>
+<td><p>Maximum size 100 MB</p></td>
+</tr>
+<tr class="row-odd"><td rowspan="3"><p>Target</p></td>
+<td><p>Linux</p></td>
+<td><p>Select “＊” if the Playbook can be used on Linux.</p>
+<p>Execution is not affected even if it is not selected.</p>
+</td>
+<td><p>－</p></td>
+<td><p>List
+selection</p></td>
+<td><p>As described in the
+Description column.</p></td>
+</tr>
+<tr class="row-even"><td><p>Windows</p></td>
+<td><p>Select “＊” if the Playbook can be used on Windows.</p>
+<p>Execution is not affected even if it is not selected.</p>
+</td>
+<td><p>－</p></td>
+<td><p>List
+selection</p></td>
+<td><p>As described in the
+Description column.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Other</p></td>
+<td><p>If the Playbook can be used for purposes other than Linux and Windows, enter the
+purpose of the Playbook.</p></td>
+<td><p>－</p></td>
+<td><p>Manual input</p></td>
+<td><p>Maximum length 4000
+bytes</p></td>
+</tr>
+<tr class="row-even"><td colspan="2"><p>Pyhon necessary</p></td>
+<td><p>Select “＊” if Python is required on the target device.</p>
+<p>Execution is not affected even if it is not selected.</p>
+</td>
+<td><p>－</p></td>
+<td><p>List
+selection</p></td>
+<td><p>As described in the
+Description column.</p></td>
+</tr>
+<tr class="row-odd"><td colspan="2"><p>Description</p></td>
+<td><p>Enter a description of the Playbook.</p></td>
+<td><p>－</p></td>
+<td><p>Manual input</p></td>
+<td><p>Maximum length 4000
+bytes</p></td>
+</tr>
+<tr class="row-even"><td colspan="2"><p>Description (en)</p></td>
+<td><p>Enter a description of the Playbook in English.</p></td>
+<td><p>－</p></td>
+<td><p>Manual input</p></td>
+<td><p>Maximum length 4000
+bytes</p></td>
+</tr>
+<tr class="row-odd"><td colspan="2"><p>Remarks</p></td>
+<td><p>Free-form field.</p></td>
+<td><p>－</p></td>
+<td><p>Manual input</p></td>
+<td><p>Maximum length 4000
+bytes</p></td>
+</tr>
+</tbody>
+</table>
+</li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<div class="line-block">
+<div class="line"><strong>Timing of extracting variables defined in a role package</strong></div>
+<div class="line">Variables defined in a role package are extracted by internal processing. For the extracted variables, specific values can be registered in “<a class="reference internal" href="#ansible-legacyrole-substitution-value-auto-registration-setting"><span class="std std-ref">Substitution Value Auto-Registration Settings</span></a>”.</div>
+<div class="line">The extraction is not performed in real time, so it <strong>may take time</strong> before the variables can be handled in “<a class="reference internal" href="#ansible-legacyrole-substitution-value-auto-registration-setting"><span class="std std-ref">Substitution Value Auto-Registration Settings</span></a>”.</div>
+</div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<div class="line-block">
+<div class="line">Unique management of variable names per Movement</div>
+<div class="line">In Ansible-LegacyRole, the variable names extracted from the materials subject to variable extraction are managed uniquely per Movement.</div>
+<div class="line">If the same variable name is used across roles within the same role package and the variable structures differ, registration in <span class="menuselection">Ansible-LegacyRole ▶ Role Package List</span> results in an error.</div>
+<div class="line">Specifically, using the same variable name results in a registration error if a normal variable and a multi-level variable are mixed, or if the multi-level structures of multi-level variables differ.</div>
+<div class="line">Note that if the role packages differ, registration is possible even in the above cases.</div>
+<div class="line"><br /></div>
+<div class="line">Specific examples are as follows.</div>
+</div>
+<div class="line-block">
+<div class="line">e.g.)</div>
+</div>
+<table class="docutils align-left" id="id11">
+<caption><span class="caption-number">Table 4.23 </span><span class="caption-text">Specific examples</span><a class="headerlink" href="#id11" title="Link to this table">¶</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>No.</p></th>
+<th class="head"><p>Role package</p></th>
+<th class="head"><p>Role</p></th>
+<th class="head"><p>defaults/main.yml</p></th>
+<th class="head"><p>Works</p></th>
+<th class="head"><p>Pattern</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td rowspan="2"><p>1</p></td>
+<td rowspan="2"><p>package_A</p></td>
+<td><p>role1</p></td>
+<td><div class="line-block">
+<div class="line">VAR_SAMPLE:</div>
+</div>
+<div class="line-block">
+<div class="line">- { VAR_001: “aaaa” , VAR_002:“bbbb” }</div>
+</div>
+</td>
+<td rowspan="2"><p>○</p></td>
+<td rowspan="2"><div class="line-block">
+<div class="line">- The variable names are the same</div>
+<div class="line">- The definitions of the member variables of the multi-level
+variable are the same</div>
+<div class="line">- The order in which the member variables are written differs</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>role2</p></td>
+<td><div class="line-block">
+<div class="line">VAR_SAMPLE:</div>
+</div>
+<div class="line-block">
+<div class="line">- { VAR_002: “bbbb” , VAR_001:“aaaa” }</div>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td rowspan="2"><p>2</p></td>
+<td rowspan="2"><p>package_A</p></td>
+<td><p>role1</p></td>
+<td><div class="line-block">
+<div class="line">VAR_SAMPLE:</div>
+</div>
+<div class="line-block">
+<div class="line">- { VAR_001: “aaaa” , VAR_002:“bbbb” }</div>
+</div>
+</td>
+<td rowspan="2"><p>×</p></td>
+<td rowspan="2"><div class="line-block">
+<div class="line">- The variable names are the same</div>
+<div class="line">- The definitions of the member variables of the multi-level
+variable differ</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>role2</p></td>
+<td><div class="line-block">
+<div class="line">VAR_SAMPLE:</div>
+</div>
+<div class="line-block">
+<div class="line">- { VAR_003: “aaaa” , VAR_004:“bbbb” }</div>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td rowspan="2"><p>3</p></td>
+<td rowspan="2"><p>package_A</p></td>
+<td><p>role1</p></td>
+<td><div class="line-block">
+<div class="line">VAR_SAMPLE:</div>
+</div>
+<div class="line-block">
+<div class="line">- { VAR_001: “aaaa” , VAR_002:“bbbb” }</div>
+</div>
+</td>
+<td rowspan="2"><p>×</p></td>
+<td rowspan="2"><div class="line-block">
+<div class="line">- The variable names are the same</div>
+<div class="line">- Normal variables and multi-level variables are mixed</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>role2</p></td>
+<td><div class="line-block">
+<div class="line">VAR_SAMPLE: aaaa</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="movement-role-link">
+<span id="ansible-legacyrole-movement-details"></span><h4>Movement role link<a class="headerlink" href="#movement-role-link" title="Link to this heading">¶</a></h4>
+<ol class="arabic">
+<li><div class="line-block">
+<div class="line">Maintain (view/register/update/discard) the role packages included in a Movement.</div>
+</div>
+<figure class="align-default" id="id12">
+<a class="reference internal image-reference" href="../../_images/movement_role.png"><img alt="Submenu screen (Movement role link)" src="../../_images/movement_role.png" style="width: 800px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 4.18 </span><span class="caption-text">Submenu screen (Movement role link)</span><a class="headerlink" href="#id12" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</li>
+<li><div class="line-block">
+<div class="line">Register the role package included in a Movement with the <span class="guilabel">Register</span> button.</div>
+</div>
+<figure class="align-default" id="id13">
+<a class="reference internal image-reference" href="../../_images/registration_movement_role.gif"><img alt="Registration screen (Movement role link)" src="../../_images/registration_movement_role.gif" style="width: 800px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 4.19 </span><span class="caption-text">Registration screen (Movement role link)</span><a class="headerlink" href="#id13" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</li>
+<li><div class="line-block">
+<div class="line">The items on the registration screen are as follows.</div>
+</div>
+<table class="docutils align-left" id="id14">
+<caption><span class="caption-number">Table 4.24 </span><span class="caption-text">Registration screen item list (Movement role link)</span><a class="headerlink" href="#id14" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 12.5%" />
+<col style="width: 50.0%" />
+<col style="width: 12.5%" />
+<col style="width: 12.5%" />
+<col style="width: 12.5%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Item</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Required</p></th>
+<th class="head"><p>Input method</p></th>
+<th class="head"><p>Constraints</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Item No.</p></td>
+<td><div class="line-block">
+<div class="line">A 36-character string that is automatically numbered at registration is displayed.</div>
+</div>
+</td>
+<td><p>－</p></td>
+<td><p>Auto-input</p></td>
+<td><p>－</p></td>
+</tr>
+<tr class="row-odd"><td><p>Movement</p></td>
+<td><div class="line-block">
+<div class="line">The <span class="menuselection">Movement name</span> registered in <span class="menuselection">Ansible-LegacyRole ▶ Movement List</span> is displayed.</div>
+<div class="line">Select a Movement.</div>
+</div>
+</td>
+<td><p>○</p></td>
+<td><p>List selection</p></td>
+<td><p>－</p></td>
+</tr>
+<tr class="row-even"><td><p>Role package name:Role name</p></td>
+<td><div class="line-block">
+<div class="line">The role names included in the <span class="menuselection">role package file (ZIP format)</span> registered in <span class="menuselection">Ansible-LegacyRole ▶ Role Package List</span> are displayed.</div>
+<div class="line">Select the role of the role package to be included in the Movement.</div>
+<div class="line">Multiple role packages cannot be registered for the same Movement.</div>
+</div>
+</td>
+<td><p>○</p></td>
+<td><p>List selection</p></td>
+<td><p>－</p></td>
+</tr>
+<tr class="row-odd"><td><p>Include order</p></td>
+<td><div class="line-block">
+<div class="line">Enter the execution order (1 or more) of the role.</div>
+<div class="line">The roles are executed in the entered include order (ascending).</div>
+</div>
+</td>
+<td><p>○</p></td>
+<td><p>Manual input</p></td>
+<td><p>1 to 2,147,483,647</p></td>
+</tr>
+<tr class="row-even"><td><p>Remarks</p></td>
+<td><p>Free-form field.</p></td>
+<td><p>－</p></td>
+<td><p>Manual input</p></td>
+<td><p>Maximum length 4000 bytes</p></td>
+</tr>
+</tbody>
+</table>
+</li>
+</ol>
+</section>
+<section id="nested-variable-list">
+<span id="ansible-legacyrole-nested-variable-list"></span><h4>Nested variable list<a class="headerlink" href="#nested-variable-list" title="Link to this heading">¶</a></h4>
+<ol class="arabic">
+<li><div class="line-block">
+<div class="line">Maintain (view/update) the maximum number of repetitions of the arrays of member variables for which repeated arrays are defined, among the multi-level variables defined in the <span class="menuselection">role package file (ZIP format)</span> registered in <span class="menuselection">Ansible-LegacyRole ▶ Role Package List</span>.</div>
+<div class="line">For how to use it, refer to “<a class="reference internal" href="#ansible-legacyrole-substitution-value-auto-registration-setting"><span class="std std-ref">Substitution Value Auto-Registration Settings</span></a>”.</div>
+</div>
+<figure class="align-default" id="id15">
+<a class="reference internal image-reference" href="../../_images/nested_variable_list.png"><img alt="Submenu screen (Nested variable list)" src="../../_images/nested_variable_list.png" style="width: 800px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 4.20 </span><span class="caption-text">Submenu screen (Nested variable list)</span><a class="headerlink" href="#id15" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</li>
+<li><div class="line-block">
+<div class="line">Update the maximum number of repetitions with the <span class="guilabel">Edit</span> button.</div>
+</div>
+<figure class="align-default" id="id16">
+<a class="reference internal image-reference" href="../../_images/registration_nested_variable_list.gif"><img alt="Registration screen (Nested variable list)" src="../../_images/registration_nested_variable_list.gif" style="width: 800px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 4.21 </span><span class="caption-text">Registration screen (Nested variable list)</span><a class="headerlink" href="#id16" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</li>
+<li><div class="line-block">
+<div class="line">The items on the registration screen are as follows.</div>
+</div>
+<table class="docutils align-left" id="id17">
+<caption><span class="caption-number">Table 4.25 </span><span class="caption-text">Registration screen item list (Nested variable list)</span><a class="headerlink" href="#id17" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 12.5%" />
+<col style="width: 50.0%" />
+<col style="width: 12.5%" />
+<col style="width: 12.5%" />
+<col style="width: 12.5%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Item</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Required</p></th>
+<th class="head"><p>Input method</p></th>
+<th class="head"><p>Constraints</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Item No.</p></td>
+<td><div class="line-block">
+<div class="line">A 36-character string that is automatically numbered at registration is displayed.</div>
+</div>
+</td>
+<td><p>－</p></td>
+<td><p>Auto-input</p></td>
+<td><p>－</p></td>
+</tr>
+<tr class="row-odd"><td><p>Maximum iteration count</p></td>
+<td><div class="line-block">
+<div class="line">Enter the maximum number of repetitions of the array in the range of 1 to 1,024.</div>
+<div class="line">The upper limit of the maximum number of repetitions can be changed within the range of 1 to 1024 with the setting value of the identification ID “MAXIMUM_ITERATION_ANSIBLE-LEGACYROLE” in “Management Console - <a class="reference internal" href="../it_automation_base/management_console.html#system-setting"><span class="std std-ref">System Settings</span></a>”.</div>
+</div>
+</td>
+<td><p>○</p></td>
+<td><p>Manual input</p></td>
+<td><p>Input value 1 to 1,024 (varies depending on the setting value in “<a class="reference internal" href="../it_automation_base/management_console.html#system-setting"><span class="std std-ref">System Settings</span></a>”)</p></td>
+</tr>
+<tr class="row-even"><td><p>Remarks</p></td>
+<td><p>Free-form field.</p></td>
+<td><p>－</p></td>
+<td><p>Manual input</p></td>
+<td><p>Maximum length 4000 bytes</p></td>
+</tr>
+</tbody>
+</table>
+</li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<div class="line-block">
+<div class="line"><strong>Timing of initial registration and updating of the number of repetitions</strong></div>
+<div class="line">By internal processing, the number of repetitions of member variables defined in the repeated arrays of multi-level variables defined in the role package is initially registered. After the initial registration, you can update the number of repetitions in the Nested variable list.</div>
+<div class="line">Note that the initial registration and the updating of the number of repetitions are not performed in real time, so it <strong>may take time</strong> before the variables can be handled in “<a class="reference internal" href="#ansible-legacyrole-substitution-value-auto-registration-setting"><span class="std std-ref">Substitution Value Auto-Registration Settings</span></a>”.</div>
+</div>
+</div>
+</section>
+<section id="substitution-value-auto-registration-settings">
+<span id="ansible-legacyrole-substitution-value-auto-registration-setting"></span><h4>Substitution Value Auto-Registration Settings<a class="headerlink" href="#substitution-value-auto-registration-settings" title="Link to this heading">¶</a></h4>
+<ol class="arabic">
+<li><div class="line-block">
+<div class="line">Manage (view/register/update/discard) the links between the setting values of parameter sheet items and Movement variables.</div>
+<div class="line">The registered information is reflected in <span class="menuselection">Ansible-LegacyRole ▶ Substitution Value List</span> and <span class="menuselection">Ansible-LegacyRole ▶ Target Hosts</span> when execution is performed.</div>
+</div>
+<figure class="align-default" id="id18">
+<a class="reference internal image-reference" href="../../_images/substitution_value_auto_registration_setting_role.png"><img alt="Submenu screen (Substitution Value Auto-Registration Settings)" src="../../_images/substitution_value_auto_registration_setting_role.png" style="width: 800px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 4.22 </span><span class="caption-text">Submenu screen (Substitution Value Auto-Registration Settings)</span><a class="headerlink" href="#id18" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</li>
+<li><div class="line-block">
+<div class="line">Register the link between the setting value of a parameter sheet item and a Movement variable with the <span class="guilabel">Register</span> button.</div>
+</div>
+<figure class="align-default" id="id19">
+<a class="reference internal image-reference" href="../../_images/registration_substitution_value_auto_registration_setting_role.gif"><img alt="Registration screen (Substitution Value Auto-Registration Settings)" src="../../_images/registration_substitution_value_auto_registration_setting_role.gif" style="width: 800px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 4.23 </span><span class="caption-text">Registration screen (Substitution Value Auto-Registration Settings)</span><a class="headerlink" href="#id19" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</li>
+<li><div class="line-block">
+<div class="line">The items on the registration screen are as follows.</div>
+</div>
+<table class="docutils align-left" id="id20">
+<caption><span class="caption-number">Table 4.26 </span><span class="caption-text">Registration screen item list (Substitution Value Auto-Registration Settings)</span><a class="headerlink" href="#id20" title="Link to this table">¶</a></caption>
+<thead>
+<tr class="row-odd"><th class="head" colspan="2"><p>Item</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Required</p></th>
+<th class="head"><p>Input method</p></th>
+<th class="head"><p>Constraints</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td colspan="2"><p>Item No.</p></td>
+<td><p>A 36-character string that is automatically numbered at
+registration is displayed.</p></td>
+<td><p>－</p></td>
+<td><p>Auto-input</p></td>
+<td><p>－</p></td>
+</tr>
+<tr class="row-odd"><td rowspan="2"><p>Parameter Sheet
+(From)</p></td>
+<td><p>Menu
+Group:Menu:Item</p></td>
+<td><p>The items of parameter sheets are displayed.</p>
+<p>Select the target item.</p>
+<p>The parameter sheets that can be selected are the items of
+parameter sheets created by selecting
+Parameter Sheet(Host/Operation) in
+<span class="menuselection">Parameter Sheet Creation ▶
+Parameter sheet definition and creation ▶ Target to create</span>.</p>
+</td>
+<td><p>○</p></td>
+<td><p>List
+selection</p></td>
+<td><p>As described in the
+Description column.</p></td>
+</tr>
+<tr class="row-even"><td><p>Substitution
+order</p></td>
+<td><p>If the parameter sheet is a bundle, enter the
+<span class="menuselection">Substitution order</span> registered in the parameter
+sheet.</p></td>
+<td><p><a class="reference internal" href="#ansible-legacyrole-parashi-substitution"><span class="std std-ref">Note 1</span></a></p></td>
+<td><p>Manual input</p></td>
+<td><p>1 to 2,147,483,647</p></td>
+</tr>
+<tr class="row-odd"><td colspan="2"><p>Registration method</p></td>
+<td><p>Select what to set as the specific value of the variable selected
+in <span class="menuselection">IaC Variable (To)</span>.</p>
+<ul>
+<li><div class="line-block">
+<div class="line">Value type</div>
+<div class="line">The setting value of the item becomes the specific value of
+the variable selected in <span class="menuselection">IaC Variable (To)</span>.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line">Key type</div>
+<div class="line">The name of the item becomes the specific value of the
+variable selected in <span class="menuselection">IaC Variable (To)</span>.</div>
+</div>
+</li>
+</ul>
+</td>
+<td><p>○</p></td>
+<td><p>List
+selection</p></td>
+<td><p>As described in the
+Description column.</p></td>
+</tr>
+<tr class="row-even"><td colspan="2"><p>Movement name</p></td>
+<td><p>The <span class="menuselection">Movement name</span> registered in
+<span class="menuselection">Ansible-LegacyRole ▶ Movement List</span> is
+displayed.</p>
+<p>Select a Movement.</p>
+</td>
+<td><p>○</p></td>
+<td><p>List
+selection</p></td>
+<td><p>As described in the
+Description column.</p></td>
+</tr>
+<tr class="row-odd"><td rowspan="3"><p>IaC Variable
+(To)</p></td>
+<td><p>Movement
+name:Variable
+name</p></td>
+<td><p>The variables used in the materials registered in
+<span class="menuselection">Ansible-LegacyRole ▶ Movement role link</span> are
+displayed.</p>
+<p>Select the variable to which you want to link the specific value
+of the item selected in <span class="menuselection">Parameter Sheet (From)</span>.</p>
+</td>
+<td><p>○</p></td>
+<td><p>List
+selection</p></td>
+<td><p>As described in the
+Description column.</p></td>
+</tr>
+<tr class="row-even"><td><p>Movement
+name:Variable
+name:Member
+variable</p></td>
+<td><p>If a multi-level variable is selected in <span class="menuselection">Movement
+name:Variable name</span>, the member variables of the multi-level
+variable are displayed.</p>
+<p>Select a member variable.</p>
+</td>
+<td><p><a class="reference internal" href="#ansible-legacyrole-member"><span class="std std-ref">Note 2</span></a></p></td>
+<td><p>List
+selection</p></td>
+<td><p>As described in the
+Description column.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Substitution
+order</p></td>
+<td><p>Required if the variable can have multiple specific values.</p>
+<p>Enter the substitution order (1 or more) of the specific values.
+They are substituted in ascending order of the entered values.
+Enter a substitution order (1 or more) even if there are no
+multiple specific values.</p>
+</td>
+<td><p><a class="reference internal" href="#ansible-legacyrole-substitution"><span class="std std-ref">Note 3</span></a></p></td>
+<td><p>Manual input</p></td>
+<td><p>1 to 2,147,483,647</p></td>
+</tr>
+<tr class="row-even"><td colspan="2"><p>NULL linkage</p></td>
+<td><p>Select whether to register a NULL (blank) value in
+<span class="menuselection">Ansible-LegacyRole ▶ Substitution Value List</span>
+when the specific value in the parameter sheet is NULL (blank).</p>
+<ul>
+<li><div class="line-block">
+<div class="line">True</div>
+<div class="line">Registered in <span class="menuselection">Ansible-LegacyRole ▶
+Substitution Value List</span> regardless of the value in the
+parameter sheet.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line">False</div>
+<div class="line">Registered in <span class="menuselection">Ansible-LegacyRole ▶
+Substitution Value List</span> only if a value is entered in the
+parameter sheet.</div>
+</div>
+</li>
+</ul>
+<p>If not selected, the value of <span class="menuselection">NULL linkage</span> in
+<span class="menuselection">Ansible Common ▶ Interface Information</span> is
+applied.</p>
+</td>
+<td><p>－</p></td>
+<td><p>List
+selection</p></td>
+<td><p>As described in the
+Description column.</p></td>
+</tr>
+<tr class="row-odd"><td colspan="2"><p>Remarks</p></td>
+<td><p>Free-form field.</p></td>
+<td><p>－</p></td>
+<td><p>Manual input</p></td>
+<td><p>Maximum length 4000 bytes</p></td>
+</tr>
+</tbody>
+</table>
+</li>
+</ol>
+<div class="admonition tip" id="ansible-legacyrole-parashi-substitution">
+<p class="admonition-title">Tip</p>
+<div class="line-block">
+<div class="line">Note 1: Required only when using a parameter sheet (bundle)</div>
+<div class="line">When linking an item with repeat settings in a parameter sheet (bundle) to a Movement variable, you must enter the substitution order of Parameter Sheet (From) in <span class="menuselection">Ansible-LegacyRole ▶ Substitution Value Auto-Registration Settings</span>.</div>
+<div class="line">The relationship between a parameter sheet (bundle) and the substitution value auto-registration settings is shown in the following figure.</div>
+</div>
+<figure class="align-default">
+<a class="reference internal image-reference" href="../../_images/parameter.png"><img alt="How to register substitution value auto-registration settings when using a parameter sheet (bundle)" src="../../_images/parameter.png" style="width: 600px;" />
+</a>
+</figure>
+</div>
+<div class="admonition tip" id="ansible-legacyrole-member">
+<p class="admonition-title">Tip</p>
+<div class="line-block">
+<div class="line">Note 2: Required only when the selected variable is a multi-level variable</div>
+<div class="line">Selecting a member variable is required only for multi-level variables. The variables displayed as member variables are only those that require a specific value.</div>
+<div class="line">Member variable names are displayed by connecting the variables of each level with “.”.</div>
+<div class="line">For repeated arrays, the repetition positions (0 or more) are connected with “[ ]”. The number of repetitions of an array is set in <span class="menuselection">Ansible-LegacyRole ▶ Nested variable list</span>.</div>
+<div class="line"><br /></div>
+<div class="line">e.g.) Checking the member variables that can be selected in the substitution value auto-registration settings, and the member variables that can be selected after updating the maximum number of repetitions in the Nested variable list</div>
+</div>
+<ol class="arabic">
+<li><div class="line-block">
+<div class="line">Define variables in the variable definition file (defaults/main.yml) of the role package as shown below, and register the role package in <span class="menuselection">Ansible-LegacyRole ▶ Role Package List</span>.</div>
+<div class="line"><strong>Contents of the variable definition file</strong></div>
+</div>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">VAR_aaaa</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">alice</span>
+<span class="w">    </span><span class="nt">object</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">obj1</span>
+<span class="w">    </span><span class="nt">directory</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">craete_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/dir</span>
+<span class="w">    </span><span class="nt">password</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">craete_pass</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">sample</span><span class="p">:</span>
+<span class="w">          </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">sample_pass</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pass1</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">craete_pass</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">sample</span><span class="p">:</span>
+<span class="w">          </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">sample_pass</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pass2</span>
+<span class="w">    </span><span class="nt">user</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">root</span><span class="p">:</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">craete_users</span><span class="p">:</span>
+<span class="w">          </span><span class="nt">prod</span><span class="p">:</span>
+<span class="w">            </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">prod_user</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">user1</span>
+<span class="w">          </span><span class="nt">dev</span><span class="p">:</span>
+<span class="w">            </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">dev_user</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">user2</span>
+</pre></div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line">When the role package is registered with the variables defined as in step 1, the following is registered in <span class="menuselection">Ansible-LegacyRole ▶ Nested variable list</span>, and the following member variables can be selected by default in <span class="menuselection">Ansible-LegacyRole ▶ Substitution Value Auto-Registration Settings</span>.</div>
+</div>
+<table class="docutils align-left" id="id21">
+<caption><span class="caption-number">Table 4.27 </span><span class="caption-text">Contents registered in the Nested variable list</span><a class="headerlink" href="#id21" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 40.0%" />
+<col style="width: 30.0%" />
+<col style="width: 30.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Variable name</p></th>
+<th class="head"><p>Member variable name</p></th>
+<th class="head"><p>Maximum iteration count</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>VAR_aaaa</p></td>
+<td><p>0</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-odd"><td><p>VAR_aaaa</p></td>
+<td><p>0.directory</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-even"><td><p>VAR_aaaa</p></td>
+<td><p>0.password</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-odd"><td><p>VAR_aaaa</p></td>
+<td><p>0.password.sample</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-even"><td><p>VAR_aaaa</p></td>
+<td><p>0.user.root</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-odd"><td><p>VAR_aaaa</p></td>
+<td><p>0.user.root.dev</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-even"><td><p>VAR_aaaa</p></td>
+<td><p>0.user.root.prod</p></td>
+<td><p>1</p></td>
+</tr>
+</tbody>
+</table>
+<table class="docutils align-left" id="id22">
+<caption><span class="caption-number">Table 4.28 </span><span class="caption-text">Member variables that can be selected in the substitution value auto-registration settings</span><a class="headerlink" href="#id22" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 44.4%" />
+<col style="width: 55.6%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Variable name</p></th>
+<th class="head"><p>Member variable name</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>VAR_aaaa</p></td>
+<td><p>[0].directory[0].create_dir</p></td>
+</tr>
+<tr class="row-odd"><td><p>VAR_aaaa</p></td>
+<td><p>[0].name</p></td>
+</tr>
+<tr class="row-even"><td><p>VAR_aaaa</p></td>
+<td><p>[0].object</p></td>
+</tr>
+<tr class="row-odd"><td><p>VAR_aaaa</p></td>
+<td><p>[0].password[0].create_pass</p></td>
+</tr>
+<tr class="row-even"><td><p>VAR_aaaa</p></td>
+<td><p>[0].password[0].sample[0].sample_pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>VAR_aaaa</p></td>
+<td><p>[0].user.root[0].create_users</p></td>
+</tr>
+<tr class="row-even"><td><p>VAR_aaaa</p></td>
+<td><p>[0].user.root[0].dev[0].dev_user</p></td>
+</tr>
+<tr class="row-odd"><td><p>VAR_aaaa</p></td>
+<td><p>[0].user.root[0].prod[0].prod_user</p></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li><div class="line-block">
+<div class="line">In <span class="menuselection">Ansible-LegacyRole ▶ Nested variable list</span>, update the maximum number of repetitions of the member variable “0.user.root.prod” from the initial value “1” to “3”.</div>
+</div>
+<table class="docutils align-left" id="id23">
+<caption><span class="caption-number">Table 4.29 </span><span class="caption-text">Update contents of the Nested variable list</span><a class="headerlink" href="#id23" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 40.0%" />
+<col style="width: 30.0%" />
+<col style="width: 30.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Variable name</p></th>
+<th class="head"><p>Member variable name</p></th>
+<th class="head"><p>Maximum iteration count</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>VAR_aaaa</p></td>
+<td><p>0.user.root.prod</p></td>
+<td><p>3</p></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li><div class="line-block">
+<div class="line">When the member variable is updated as in step 3, the member variables that can be selected in <span class="menuselection">Ansible-LegacyRole ▶ Substitution Value Auto-Registration Settings</span> are also updated as follows.</div>
+<div class="line">(The member variables [0].user.root[0].prod[1].prod_user and [0].user.root[0].prod[2].prod_user have been added to the pull-down.)</div>
+</div>
+<table class="docutils align-left" id="id24">
+<caption><span class="caption-number">Table 4.30 </span><span class="caption-text">Member variables that can be selected in the substitution value auto-registration settings</span><a class="headerlink" href="#id24" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 44.4%" />
+<col style="width: 55.6%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Variable name</p></th>
+<th class="head"><p>Member variable name</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>VAR_aaaa</p></td>
+<td><p>[0].directory[0].create_dir</p></td>
+</tr>
+<tr class="row-odd"><td><p>VAR_aaaa</p></td>
+<td><p>[0].name</p></td>
+</tr>
+<tr class="row-even"><td><p>VAR_aaaa</p></td>
+<td><p>[0].object</p></td>
+</tr>
+<tr class="row-odd"><td><p>VAR_aaaa</p></td>
+<td><p>[0].password[0].create_pass</p></td>
+</tr>
+<tr class="row-even"><td><p>VAR_aaaa</p></td>
+<td><p>[0].password[0].sample[0].sample_pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>VAR_aaaa</p></td>
+<td><p>[0].user.root[0].create_users</p></td>
+</tr>
+<tr class="row-even"><td><p>VAR_aaaa</p></td>
+<td><p>[0].user.root[0].dev[0].dev_user</p></td>
+</tr>
+<tr class="row-odd"><td><p>VAR_aaaa</p></td>
+<td><p>[0].user.root[0].prod[0].prod_user</p></td>
+</tr>
+<tr class="row-even"><td><p>VAR_aaaa</p></td>
+<td><p>[0].user.root[0].prod[1].prod_user</p></td>
+</tr>
+<tr class="row-odd"><td><p>VAR_aaaa</p></td>
+<td><p>[0].user.root[0].prod[2].prod_user</p></td>
+</tr>
+</tbody>
+</table>
+</li>
+</ol>
+</div>
+<div class="admonition tip" id="ansible-legacyrole-substitution">
+<p class="admonition-title">Tip</p>
+<div class="line-block">
+<div class="line">Note 3: Required only when the selected variable can have multiple specific values</div>
+<div class="line">The substitution orders for a particular variable with multiple specific values do not need to be consecutive.</div>
+<div class="line">If they are not consecutive, they are processed with the gaps closed.</div>
+<div class="line"><br /></div>
+<div class="line">e.g.) When executing with substitution orders entered for variables with multiple specific values</div>
+</div>
+<ol class="arabic">
+<li><div class="line-block">
+<div class="line">Define variables in the variable definition file (defaults/main.yml) of the role package as shown below, and register the role package in <span class="menuselection">Ansible-LegacyRole ▶ Role Package List</span>.</div>
+<div class="line"><strong>Contents of the variable definition file</strong></div>
+</div>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">VAR_substitutionA</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">user-name</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">group-name</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">meta-name</span>
+
+<span class="nt">VAR_substitutionB</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">login</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">authorized</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">space</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cluster</span>
+</pre></div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line">In <span class="menuselection">Ansible-LegacyRole ▶ Substitution Value Auto-Registration Settings</span>, link the setting values of the items registered in the parameter sheet with the variables in the Role.</div>
+</div>
+<table class="docutils align-left" id="id25">
+<caption><span class="caption-number">Table 4.31 </span><span class="caption-text">Contents registered in the parameter sheet</span><a class="headerlink" href="#id25" title="Link to this table">¶</a></caption>
+<thead>
+<tr class="row-odd"><th class="head" rowspan="2"><p><strong>Host name</strong></p></th>
+<th class="head" rowspan="2"><p><strong>Operation name</strong></p></th>
+<th class="head" colspan="4"><p><strong>Parameter</strong></p></th>
+</tr>
+<tr class="row-even"><th class="head"><p><strong>Item1</strong></p></th>
+<th class="head"><p><strong>Item2</strong></p></th>
+<th class="head"><p><strong>Item3</strong></p></th>
+<th class="head"><p><strong>Item4</strong></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-odd"><td><p>test-host</p></td>
+<td><p>test-ope</p></td>
+<td><p>value1</p></td>
+<td><p>value2</p></td>
+<td><p>value3</p></td>
+<td><p>value4</p></td>
+</tr>
+</tbody>
+</table>
+<table class="docutils align-left" id="id26">
+<caption><span class="caption-number">Table 4.32 </span><span class="caption-text">Contents registered in the substitution value auto-registration settings</span><a class="headerlink" href="#id26" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 36.4%" />
+<col style="width: 18.2%" />
+<col style="width: 27.3%" />
+<col style="width: 18.2%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Menu name</p></th>
+<th class="head"><p>Item</p></th>
+<th class="head"><p>Variable name</p></th>
+<th class="head"><p>Substitution order</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>sample-menu</p></td>
+<td><p>Item1</p></td>
+<td><p>VAR_substitutionA</p></td>
+<td><p>30</p></td>
+</tr>
+<tr class="row-odd"><td><p>sample-menu</p></td>
+<td><p>Item2</p></td>
+<td><p>VAR_substitutionA</p></td>
+<td><p>10</p></td>
+</tr>
+<tr class="row-even"><td><p>sample-menu</p></td>
+<td><p>Item3</p></td>
+<td><p>VAR_substitutionA</p></td>
+<td><p>20</p></td>
+</tr>
+<tr class="row-odd"><td><p>sample-menu</p></td>
+<td><p>Item1</p></td>
+<td><p>VAR_substitutionB</p></td>
+<td><p>2</p></td>
+</tr>
+<tr class="row-even"><td><p>sample-menu</p></td>
+<td><p>Item2</p></td>
+<td><p>VAR_substitutionB</p></td>
+<td><p>4</p></td>
+</tr>
+<tr class="row-odd"><td><p>sample-menu</p></td>
+<td><p>Item3</p></td>
+<td><p>VAR_substitutionB</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-even"><td><p>sample-menu</p></td>
+<td><p>Item4</p></td>
+<td><p>VAR_substitutionB</p></td>
+<td><p>3</p></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li><div class="line-block">
+<div class="line">At execution, the variables registered in the substitution value auto-registration settings are output to the host variable file (host_vars/test-host) as follows.</div>
+<div class="line"><strong>Contents output to the host variable file</strong></div>
+</div>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">VAR_substitutionA</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">value2</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">value3</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">value1</span>
+<span class="nt">VAR_substitutionB</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">value3</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">value1</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">value4</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">value2</span>
+</pre></div>
+</div>
+</li>
+</ol>
+</div>
+<div class="admonition tip" id="host">
+<p class="admonition-title">Tip</p>
+<div class="line-block">
+<div class="line"><strong>Output to the host variable file</strong></div>
+<div class="line">Only the variables registered in the substitution value auto-registration settings are output to the host variable file at execution.</div>
+<div class="line">The same applies to multi-level variables: only the member variables for which specific values are registered are output.</div>
+<div class="line"><br /></div>
+<div class="line">e.g.) Checking the variables for which specific values are registered in the substitution value auto-registration settings and the variables output to the host variable file at execution</div>
+</div>
+<ol class="arabic">
+<li><div class="line-block">
+<div class="line">Define variables in the variable definition file (defaults/main.yml) of the role package as shown below, and register the role package in <span class="menuselection">Ansible-LegacyRole ▶ Role Package List</span>.</div>
+<div class="line"><strong>Contents of the variable definition file</strong></div>
+</div>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">VAR_output</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">alice</span>
+<span class="w">    </span><span class="nt">group</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">root</span>
+<span class="w">    </span><span class="nt">user</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">root</span><span class="p">:</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">craete_users</span><span class="p">:</span>
+<span class="w">          </span><span class="nt">prod</span><span class="p">:</span>
+<span class="w">            </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">prod_user</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">user1</span>
+<span class="w">          </span><span class="nt">dev</span><span class="p">:</span>
+<span class="w">            </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">dev_user</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">user2</span>
+</pre></div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line">In <span class="menuselection">Ansible-LegacyRole ▶ Substitution Value Auto-Registration Settings</span>, link the setting values of the items registered in the parameter sheet with the variables in the Role.</div>
+</div>
+<table class="docutils align-left" id="id27">
+<caption><span class="caption-number">Table 4.33 </span><span class="caption-text">Contents registered in the parameter sheet</span><a class="headerlink" href="#id27" title="Link to this table">¶</a></caption>
+<thead>
+<tr class="row-odd"><th class="head" rowspan="2"><p>Host name</p></th>
+<th class="head" rowspan="2"><p>Operation name</p></th>
+<th class="head" colspan="2"><p>Parameter</p></th>
+</tr>
+<tr class="row-even"><th class="head"><p>Item1</p></th>
+<th class="head"><p>Item2</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-odd"><td><p>test-host</p></td>
+<td><p>test-ope</p></td>
+<td><p>value1</p></td>
+<td><p>value2</p></td>
+</tr>
+</tbody>
+</table>
+<table class="docutils align-left" id="id28">
+<caption><span class="caption-number">Table 4.34 </span><span class="caption-text">Contents registered in the substitution value auto-registration settings</span><a class="headerlink" href="#id28" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 24.0%" />
+<col style="width: 12.0%" />
+<col style="width: 24.0%" />
+<col style="width: 40.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Menu name</p></th>
+<th class="head"><p>Item</p></th>
+<th class="head"><p>Variable name</p></th>
+<th class="head"><p>Member variable name</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>sample-menu</p></td>
+<td><p>Item1</p></td>
+<td><p>VAR_output</p></td>
+<td><p>[0].name</p></td>
+</tr>
+<tr class="row-odd"><td><p>sample-menu</p></td>
+<td><p>Item2</p></td>
+<td><p>VAR_output</p></td>
+<td><p>[0].user.root[0].dev[0].dev_user</p></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li><div class="line-block">
+<div class="line">At execution, the variables registered in the substitution value auto-registration settings are output to the host variable file (host_vars/test-host) as follows.</div>
+<div class="line"><strong>Contents output to the host variable file</strong></div>
+</div>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">VAR_output</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">value1</span>
+<span class="w">    </span><span class="nt">user</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">root</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">dev</span><span class="p">:</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">dev_user</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">value2</span>
+</pre></div>
+</div>
+</li>
+</ol>
+</div>
+<div class="admonition tip" id="ansible-legacyrole-file-and-templete">
+<p class="admonition-title">Tip</p>
+<div class="line-block">
+<div class="line"><strong>Example of linking a file embedded variable and a template embedded variable to Playbook variables</strong></div>
+<div class="line">e.g.) When a file embedded variable CPF_test and a template embedded variable TPF_sample are linked to Playbook variables in the substitution value auto-registration settings</div>
+</div>
+<ol class="arabic">
+<li><div class="line-block">
+<div class="line">Register as follows in <span class="menuselection">Ansible Common ▶ File List</span> / <span class="menuselection">Ansible Common ▶ Template List</span>.</div>
+</div>
+<table class="docutils align-left" id="id29">
+<caption><span class="caption-number">Table 4.35 </span><span class="caption-text">Contents registered in the File List</span><a class="headerlink" href="#id29" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 55.6%" />
+<col style="width: 44.4%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>File embedded variable name</p></th>
+<th class="head"><p>File material</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>CPF_test</p></td>
+<td><p>test_file.txt</p></td>
+</tr>
+</tbody>
+</table>
+<table class="docutils align-left" id="id30">
+<caption><span class="caption-number">Table 4.36 </span><span class="caption-text">Contents registered in the Template List</span><a class="headerlink" href="#id30" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 55.6%" />
+<col style="width: 44.4%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Template embedded variable name</p></th>
+<th class="head"><p>Template material</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>TPF_sample</p></td>
+<td><p>sample.tpl</p></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li><div class="line-block">
+<div class="line">In <span class="menuselection">Parameter sheet definition and creation</span>, create a parameter sheet that has “Ansible Common:File List:File embedded variable name” and “Ansible Common:Template List:Template embedded variable name” as items, and then register the file embedded variable and the template embedded variable as the setting values of the items in the parameter sheet.</div>
+</div>
+<figure class="align-default" id="id31">
+<a class="reference internal image-reference" href="../../_images/menu_create.png"><img alt="Parameter sheet definition and creation screen" src="../../_images/menu_create.png" style="width: 800px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 4.24 </span><span class="caption-text">Parameter sheet definition and creation screen</span><a class="headerlink" href="#id31" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<table class="docutils align-left" id="id32">
+<caption><span class="caption-number">Table 4.37 </span><span class="caption-text">Contents registered in the sample parameter sheet</span><a class="headerlink" href="#id32" title="Link to this table">¶</a></caption>
+<thead>
+<tr class="row-odd"><th class="head" rowspan="2"><p><strong>Host name</strong></p></th>
+<th class="head" rowspan="2"><p><strong>Operation name</strong></p></th>
+<th class="head" colspan="2"><p><strong>Parameter</strong></p></th>
+</tr>
+<tr class="row-even"><th class="head"><p><strong>File List</strong></p></th>
+<th class="head"><p><strong>Template List</strong></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-odd"><td><p>test-host</p></td>
+<td><p>test-ope</p></td>
+<td><p>CPF_test</p></td>
+<td><p>TPF_sample</p></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li><div class="line-block">
+<div class="line">In <span class="menuselection">Ansible-LegacyRole ▶ Substitution Value Auto-Registration Settings</span>, link the setting values of the items registered in the parameter sheet of step 2 with the Playbook variables, and execute from <span class="menuselection">Ansible-LegacyRole ▶ Execution</span>.</div>
+</div>
+<table class="docutils align-left" id="id33">
+<caption><span class="caption-number">Table 4.38 </span><span class="caption-text">Contents registered in the substitution value auto-registration settings</span><a class="headerlink" href="#id33" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 45.5%" />
+<col style="width: 27.3%" />
+<col style="width: 27.3%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Menu name</p></th>
+<th class="head"><p>Item</p></th>
+<th class="head"><p>Variable name</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Sample parameter sheet</p></td>
+<td><p>File List</p></td>
+<td><p>VAR_filetest</p></td>
+</tr>
+<tr class="row-odd"><td><p>Sample parameter sheet</p></td>
+<td><p>Template List</p></td>
+<td><p>VAR_temptest</p></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li><div class="line-block">
+<div class="line">With the <span class="guilabel">Check Substitution Values</span> button in <span class="menuselection">Ansible-LegacyRole ▶ Check operation status</span>, you can confirm that ‘{{ CPF_test }}’ and ‘{{ TPF_sample }}’ are reflected in the specific values.</div>
+</div>
+<figure class="align-default" id="id34">
+<a class="reference internal image-reference" href="../../_images/general_operations_note.png"><img alt="Substitution Value List in Check operation status" src="../../_images/general_operations_note.png" style="width: 800px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 4.25 </span><span class="caption-text">Substitution Value List in Check operation status</span><a class="headerlink" href="#id34" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</li>
+</ol>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>For the items subject to linkage in the substitution value auto-registration settings, refer to <a class="reference internal" href="../create_param/menu_creation.html#about-linkage-target-items-for-substitution-value-auto-registration-setting"><span class="std std-ref">About the items subject to linkage in the substitution value auto-registration settings</span></a>.</p>
+</div>
+</section>
+<section id="execution">
+<span id="ansible-legacyrole-execution"></span><h4>Execution<a class="headerlink" href="#execution" title="Link to this heading">¶</a></h4>
+<div class="line-block">
+<div class="line">Select the target Movement from the Movement List.</div>
+<div class="line">Select the target operation from the Operation List.</div>
+<div class="line">There are three execution types. Clicking the button for the execution type moves to <span class="menuselection">Ansible-LegacyRoleRole ▶ Check operation status</span>, where the execution is performed.</div>
+</div>
+<figure class="align-default" id="id35">
+<a class="reference internal image-reference" href="../../_images/execution_screen_v2_51.gif"><img alt="Execution screen" src="../../_images/execution_screen_v2_51.gif" style="width: 800px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 4.26 </span><span class="caption-text">Execution screen</span><a class="headerlink" href="#id35" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<div class="line-block">
+<div class="line">The execution types are described below.</div>
+</div>
+<ol class="arabic">
+<li><div class="line-block">
+<div class="line"><strong>Execute</strong></div>
+<div class="line">Clicking the <span class="guilabel">Execute</span> button performs the provisioning work on the target.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line"><strong>Dry run</strong></div>
+<div class="line">Clicking the <span class="guilabel">Dry run</span> button performs a dry run without actually performing the provisioning work on the target.</div>
+<div class="line">A dry run is executed with the –check parameter of the ansible-playbook command specified.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line"><strong>Check parameters</strong></div>
+<div class="line">Clicking the <span class="guilabel">Check parameters</span> button does not actually perform the provisioning work on the target. Instead, the information linked to the target operation and Movement, from the information registered in <span class="menuselection">Ansible-LegacyRoleRole ▶ Substitution Value Auto-Registration Settings</span>, is reflected in <span class="menuselection">Ansible-LegacyRoleRole ▶ Substitution Value List</span> and <span class="menuselection">Ansible-LegacyRoleRole ▶ Target Hosts</span> so that you can check it.</div>
+</div>
+</li>
+</ol>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<div class="line-block">
+<div class="line-block">
+<div class="line"><strong>Specifying a reserved date and time</strong></div>
+</div>
+<div class="line">You can reserve an execution by entering a “Reserved date and time”.</div>
+<div class="line">Only a future date and time can be entered for the “Reserved date and time”.</div>
+</div>
+</div>
+</section>
+<section id="check-operation-status">
+<span id="ansible-legacyrole-check-operation-status"></span><h4>Check operation status<a class="headerlink" href="#check-operation-status" title="Link to this heading">¶</a></h4>
+<div class="line-block">
+<div class="line">Monitor the execution status of the work.</div>
+</div>
+<figure class="align-default" id="id36">
+<a class="reference internal image-reference" href="../../_images/check_operation_status_v2_91.png"><img alt="Submenu screen (Check operation status)" src="../../_images/check_operation_status_v2_91.png" style="width: 800px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 4.27 </span><span class="caption-text">Submenu screen (Check operation status)</span><a class="headerlink" href="#id36" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<ol class="arabic">
+<li><div class="line-block">
+<div class="line"><strong>Execution status display</strong></div>
+<div class="line">The “Status” corresponding to the execution status is displayed.</div>
+<div class="line">Details of the execution status are also displayed in the execution log and error log.</div>
+<div class="line">“Execution type” displays “Normal” for execution, “Dry run” for a dry run, and “Check parameters” for a parameter check.</div>
+<div class="line">If the status ends with an unexpected error, a message is displayed in the error log.</div>
+<div class="line">“Caller conductor” displays which Conductor executed the work when it was executed from a Conductor. It is blank when executed directly from Ansible-LegacyRoleRole.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line"><strong>Check target hosts</strong></div>
+<div class="line">The <span class="guilabel">Check Target Hosts</span> button displays <span class="menuselection">Ansible-LegacyRoleRole ▶ Target Hosts</span>, showing the hosts filtered by the target operation and Movement.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line"><strong>Check substitution values</strong></div>
+<div class="line">The <span class="guilabel">Check Substitution Values</span> button displays <span class="menuselection">Ansible-LegacyRoleRole ▶ Substitution Value List</span>, showing the variables and specific values filtered by the target operation and Movement.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line"><strong>Emergency stop/Cancel reservation</strong></div>
+<div class="line">The <span class="guilabel">Emergency Stop</span> button stops the provisioning work.</div>
+<div class="line">For work with a “reserved execution” that has not yet been executed, the <span class="guilabel">Cancel Reservation</span> button is displayed. The <span class="guilabel">Cancel Reservation</span> button cancels the reserved execution.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line"><strong>Execution log display</strong></div>
+<div class="line">When executed with Ansible Automation Controller, the Playbook is executed per target unit grouped by the item values of <span class="menuselection">User</span>, <span class="menuselection">Password</span>, <span class="menuselection">SSH private key file</span>, <span class="menuselection">Passphrase</span>, <span class="menuselection">Connection type</span>, and <span class="menuselection">Instance group</span> in <span class="menuselection">Ansible Common ▶ Device List</span> of the target, and the Ansible execution log is split.</div>
+<div class="line">Furthermore, if you specify the number of job slices in <span class="menuselection">Option parameters</span> in <span class="menuselection">Ansible Common ▶ Interface Information</span> or <span class="menuselection">Ansible-LegacyRoleRole ▶ Movement List</span>, the grouped targets are further split by the number of job slices, the Playbook is executed, and the Ansible execution log is also split.</div>
+<div class="line">When the execution log is split, the execution logs are displayed on separate tabs, and you can select the execution log you want to display.</div>
+</div>
+<div class="line-block">
+<div class="line">The names displayed on the execution log tabs are of the following two kinds.</div>
+<div class="line">exec.log: A log file that combines all execution logs.</div>
+<div class="line">Other than exec.log: Split execution log files. The file naming convention is as follows.</div>
+<div class="line">exec_&lt;group number&gt;_&lt;serial number&gt;</div>
+</div>
+<table class="docutils align-left" id="id37">
+<caption><span class="caption-number">Table 4.39 </span><span class="caption-text">Naming elements of split execution log files</span><a class="headerlink" href="#id37" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 28.6%" />
+<col style="width: 71.4%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Element</p></th>
+<th class="head"><p>Content</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Group number</p></td>
+<td><p>A serial number starting from 1 for the groups formed by grouping by the item values of <span class="menuselection">User</span>, <span class="menuselection">Password</span>, <span class="menuselection">SSH private key file</span>, <span class="menuselection">Passphrase</span>, <span class="menuselection">Connection type</span>, and <span class="menuselection">Instance group</span> in <span class="menuselection">Ansible Common ▶ Device List</span> of the target.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Serial number</p></td>
+<td><div class="line-block">
+<div class="line">A serial number starting from 1 for the split within a group according to the job slice setting.</div>
+<div class="line">0 indicates that the group was not split by the number of job slices.</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<div class="line-block">
+<div class="line">When “Ansible Automation Platform(Cloud)” is specified as the execution engine, tasks for ITA-specific material integration are also displayed.</div>
+<div class="line">For ITA-specific material integration, see <a class="reference internal" href="../../configuration/ansible/ansible_automation_platform.html#about-ansible-automation-platform-cloud"><span class="std std-ref">About Ansible Automation Platform (Cloud)</span></a>.</div>
+</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line"><strong>Log search</strong></div>
+<div class="line">For the execution log and error log, enter the string you want to search for in the log search text box of each log, and the matching parts of the entered string are highlighted.</div>
+<div class="line">If you check the “Log search” checkbox, only the matching lines are displayed.</div>
+<div class="line">The refresh interval and the maximum number of displayed lines of the execution log and error log can be set with <span class="menuselection">Status monitoring interval (unit: milliseconds)</span> and <span class="menuselection">Number of progress display lines</span> in <span class="menuselection">Ansible Common ▶ Interface Information</span>.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line"><strong>Populated data</strong></div>
+<div class="line">You can download the executed Playbooks and other files.</div>
+<div class="line">For the structure of the input data, refer to “<a class="reference internal" href="#ansible-legacyrole-the-linkage-between-the-input-data-used-during-ansible-execution-and-ita-menu"><span class="std std-ref">Linkage between the input data used during Ansible execution and ITA menus</span></a>”.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line"><strong>Result data</strong></div>
+<div class="line">You can download the execution log, error log, and other files.</div>
+<div class="line">For the structure of the result data, refer to “<a class="reference internal" href="#ansible-legacyrole-the-linkage-between-the-output-data-used-during-ansible-execution-and-ita-menu"><span class="std std-ref">Result data created during Ansible execution</span></a>”.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line"><strong>Collection status</strong></div>
+<div class="line">The status of the collection function and the collection log are displayed.</div>
+<div class="line">“Status” displays one of “Collected”, “Collected (with notification)”, “Not applicable”, or “Collection error” depending on the execution status of the collection function.</div>
+<div class="line">From the link of the log file name displayed in “Collection log”, you can download the log of the collection function.</div>
+<div class="line">For details on the collection function and statuses, refer to “<a class="reference internal" href="collect.html#about-collect-status"><span class="std std-ref">Checking the Collection Status</span></a>”.</div>
+</div>
+</li>
+</ol>
+</section>
+<section id="execution-list">
+<span id="ansible-legacyrole-execution-list"></span><h4>Execution List<a class="headerlink" href="#execution-list" title="Link to this heading">¶</a></h4>
+<div class="line-block">
+<div class="line">You can view the history of the work.</div>
+<div class="line">Specify conditions and click the <span class="guilabel">Filter</span> button to view the history of matching work.</div>
+<div class="line">The <span class="guilabel">Details</span> button moves to <span class="menuselection">Ansible-LegacyRoleRole ▶ Check operation status</span>, where you can view the details of the execution status.</div>
+</div>
+<figure class="align-default" id="id38">
+<a class="reference internal image-reference" href="../../_images/execution_list_v2_51.png"><img alt="Submenu screen (Execution List)" src="../../_images/execution_list_v2_51.png" style="width: 800px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 4.28 </span><span class="caption-text">Submenu screen (Execution List)</span><a class="headerlink" href="#id38" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<ol class="arabic">
+<li><div class="line-block">
+<div class="line">The items on the view screen are as follows.</div>
+</div>
+<table class="docutils align-left" id="id39">
+<caption><span class="caption-number">Table 4.40 </span><span class="caption-text">View screen item list (Execution List)</span><a class="headerlink" href="#id39" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 12.5%" />
+<col style="width: 12.5%" />
+<col style="width: 12.5%" />
+<col style="width: 62.5%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head" colspan="3"><p>Item</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td colspan="3"><p>Execution No.</p></td>
+<td><p>An automatically numbered 36-character string is displayed.</p></td>
+</tr>
+<tr class="row-odd"><td colspan="3"><p>Execution type</p></td>
+<td><p>Displays the execution type.</p></td>
+</tr>
+<tr class="row-even"><td colspan="3"><p>Status</p></td>
+<td><p>Displays the status of the execution.</p></td>
+</tr>
+<tr class="row-odd"><td colspan="3"><p>Emergency stop flag</p></td>
+<td><p>Displays whether an emergency stop was performed with the
+<span class="guilabel">Emergency Stop</span> button in <span class="menuselection">Ansible-LegacyRoleRole
+▶ Check operation status</span>.</p></td>
+</tr>
+<tr class="row-even"><td colspan="3"><p>Execution engine</p></td>
+<td><p>Displays the execution engine that performed the execution.</p></td>
+</tr>
+<tr class="row-odd"><td colspan="3"><p>Caller conductor</p></td>
+<td><p>Displays the Conductor name when executed from a Conductor.</p></td>
+</tr>
+<tr class="row-even"><td colspan="3"><p>Execution user</p></td>
+<td><p>Displays the name of the user who performed the execution.</p></td>
+</tr>
+<tr class="row-odd"><td colspan="3"><p>Register time</p></td>
+<td><p>Displays the date and time when the button was clicked for the execution.</p></td>
+</tr>
+<tr class="row-even"><td rowspan="10"><p>Movement</p></td>
+<td colspan="2"><p>ID</p></td>
+<td><p>Displays the ID of the Movement selected for the execution.</p></td>
+</tr>
+<tr class="row-odd"><td colspan="2"><p>Name</p></td>
+<td><p>Displays the name of the Movement selected for the execution.</p></td>
+</tr>
+<tr class="row-even"><td colspan="2"><p>Delay timer</p></td>
+<td><p>Displays the delay timer of the Movement selected for the execution.</p></td>
+</tr>
+<tr class="row-odd"><td rowspan="4"><p>Ansible Dedicated information</p></td>
+<td><p>Host specific format</p></td>
+<td><p>Displays the host specification format of the Movement selected for the
+execution.</p></td>
+</tr>
+<tr class="row-even"><td><p>WinRM connection</p></td>
+<td><p>Displays the WinRM connection of the Movement selected for the execution.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Header section</p></td>
+<td><p>Displays the header section of the Movement selected for the execution.</p></td>
+</tr>
+<tr class="row-even"><td><p>ansible.cfg</p></td>
+<td><p>The ansible.cfg of the Movement selected for the execution can be uploaded.</p></td>
+</tr>
+<tr class="row-odd"><td rowspan="2"><p>Ansible Execution Agent usage
+info</p></td>
+<td><p>Execution environment</p></td>
+<td><p>Displays the Ansible Execution Agent execution environment of the Movement
+selected for the execution.</p></td>
+</tr>
+<tr class="row-even"><td><p>ansible-builder
+parameters</p></td>
+<td><p>Displays the ansible-builder parameters of the Movement selected for the
+execution.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Ansible Automation Controller
+usage info</p></td>
+<td><p>Execution environment</p></td>
+<td><p>Displays the execution environment of the Movement selected for the
+execution.</p></td>
+</tr>
+<tr class="row-even"><td rowspan="2"><p>Operation</p></td>
+<td colspan="2"><p>No.</p></td>
+<td><p>Displays the ID of the operation selected for the execution.</p></td>
+</tr>
+<tr class="row-odd"><td colspan="2"><p>Name</p></td>
+<td><p>Displays the name of the operation selected for the execution.</p></td>
+</tr>
+<tr class="row-even"><td colspan="3"><p>Populated data</p></td>
+<td><p>A set of input data can be uploaded in zip format.</p></td>
+</tr>
+<tr class="row-odd"><td colspan="3"><p>Result data</p></td>
+<td><p>A set of result data can be uploaded in zip format.</p></td>
+</tr>
+<tr class="row-even"><td rowspan="3"><p>Operation status</p></td>
+<td colspan="2"><p>Time book</p></td>
+<td><p>Displays the reserved date and time if one was set for the execution.</p></td>
+</tr>
+<tr class="row-odd"><td colspan="2"><p>Time start</p></td>
+<td><p>Displays the date and time when the execution started.</p></td>
+</tr>
+<tr class="row-even"><td colspan="2"><p>Time end</p></td>
+<td><p>Displays the date and time when the execution ended.</p></td>
+</tr>
+<tr class="row-odd"><td rowspan="2"><p>Collection status</p></td>
+<td colspan="2"><p>Status</p></td>
+<td><p>Displays the status of the collection function.</p></td>
+</tr>
+<tr class="row-even"><td colspan="2"><p>Collection log</p></td>
+<td><p>The log of the collection function can be downloaded.</p></td>
+</tr>
+<tr class="row-odd"><td colspan="3"><p>Conductor instance ID</p></td>
+<td><p>Displays the Conductor instance number when executed from a Conductor.</p></td>
+</tr>
+</tbody>
+</table>
+</li>
+</ol>
+</section>
+<section id="target-hosts">
+<span id="ansible-legacyrole-target-host"></span><h4>Target Hosts<a class="headerlink" href="#target-hosts" title="Link to this heading">¶</a></h4>
+<ol class="arabic">
+<li><div class="line-block">
+<div class="line">You can view the target hosts of each execution.</div>
+</div>
+<figure class="align-default" id="id40">
+<a class="reference internal image-reference" href="../../_images/target_host1.png"><img alt="Submenu screen (Target Hosts)" src="../../_images/target_host1.png" style="width: 800px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 4.29 </span><span class="caption-text">Submenu screen (Target Hosts)</span><a class="headerlink" href="#id40" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</li>
+<li><div class="line-block">
+<div class="line">The items on the view screen are as follows.</div>
+</div>
+<table class="docutils align-left" id="id41">
+<caption><span class="caption-number">Table 4.41 </span><span class="caption-text">View screen item list (Target Hosts)</span><a class="headerlink" href="#id41" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 27.3%" />
+<col style="width: 72.7%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Item</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Item No.</p></td>
+<td><p>A 36-character string that is automatically numbered at execution is displayed.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Execution No.</p></td>
+<td><p>The execution number at the time of execution is displayed.</p></td>
+</tr>
+<tr class="row-even"><td><p>Operation</p></td>
+<td><p>The operation at the time of execution is displayed.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Movement name</p></td>
+<td><p>The Movement at the time of execution is displayed.</p></td>
+</tr>
+<tr class="row-even"><td><p>Hostname</p></td>
+<td><p>The target host at the time of execution is displayed.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Remarks</p></td>
+<td><p>Free-form field.</p></td>
+</tr>
+</tbody>
+</table>
+</li>
+</ol>
+</section>
+<section id="substitution-value-list">
+<span id="ansible-legacyrole-substitution-value-list"></span><h4>Substitution Value List<a class="headerlink" href="#substitution-value-list" title="Link to this heading">¶</a></h4>
+<ol class="arabic">
+<li><div class="line-block">
+<div class="line">You can view the specific values of the variables of each execution.</div>
+</div>
+<figure class="align-default" id="id42">
+<a class="reference internal image-reference" href="../../_images/substitution_value_list1.png"><img alt="Submenu screen (Substitution Value List)" src="../../_images/substitution_value_list1.png" style="width: 800px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 4.30 </span><span class="caption-text">Submenu screen (Substitution Value List)</span><a class="headerlink" href="#id42" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</li>
+<li><div class="line-block">
+<div class="line">The items on the view screen are as follows.</div>
+</div>
+<table class="docutils align-left" id="id43">
+<caption><span class="caption-number">Table 4.42 </span><span class="caption-text">View screen item list (Substitution Value List)</span><a class="headerlink" href="#id43" title="Link to this table">¶</a></caption>
+<thead>
+<tr class="row-odd"><th class="head" colspan="3"><p>Item</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td colspan="3"><p>Item No.</p></td>
+<td><p>A 36-character string that is automatically numbered at execution is displayed.</p></td>
+</tr>
+<tr class="row-odd"><td colspan="3"><p>Execution No.</p></td>
+<td><p>The execution number at the time of execution is displayed.</p></td>
+</tr>
+<tr class="row-even"><td colspan="3"><p>Operation</p></td>
+<td><p>The operation at the time of execution is displayed.</p></td>
+</tr>
+<tr class="row-odd"><td colspan="3"><p>Movement name</p></td>
+<td><p>The Movement at the time of execution is displayed.</p></td>
+</tr>
+<tr class="row-even"><td colspan="3"><p>Hostname</p></td>
+<td><p>The target host at the time of execution is displayed.</p></td>
+</tr>
+<tr class="row-odd"><td colspan="3"><p>Movement name:Variable name</p></td>
+<td><p>The variable at the time of execution is displayed.</p></td>
+</tr>
+<tr class="row-even"><td colspan="3"><p>Movement name:Variable name:Member
+variable</p></td>
+<td><p>The member variables of a multi-level variable are displayed.</p></td>
+</tr>
+<tr class="row-odd"><td rowspan="3"><p>Specific
+value</p></td>
+<td rowspan="2"><p>String</p></td>
+<td><p>Sensitive
+setting</p></td>
+<td><p>“True” or “False” is displayed.</p></td>
+</tr>
+<tr class="row-even"><td><p>Value</p></td>
+<td><p>The specific value of the variable at the time of execution is displayed.</p>
+<ul>
+<li><div class="line-block">
+<div class="line">If <span class="menuselection">Sensitive setting</span> is “True”</div>
+<div class="line">The specific value entered in the parameter sheet is encrypted and is not displayed in ITA.
+The specific value of the variable is set to the content encrypted with ansible-vault.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line">If <span class="menuselection">Sensitive setting</span> is “False”</div>
+<div class="line">The specific value entered in the parameter sheet is displayed.</div>
+</div>
+</li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td colspan="2"><p>File</p></td>
+<td><p>The file name linked to the variable of the execution is displayed.</p></td>
+</tr>
+<tr class="row-even"><td colspan="3"><p>Substitution order</p></td>
+<td><p>For a variable with multiple specific values, the substitution order is displayed.</p></td>
+</tr>
+<tr class="row-odd"><td colspan="3"><p>Remarks</p></td>
+<td><p>Free-form field.</p></td>
+</tr>
+</tbody>
+</table>
+</li>
+</ol>
+</section>
+</section>
+</section>
+<section id="provisioning-code-writing-guide">
+<h2><span class="section-number">4.6. </span>Provisioning Code Writing Guide<a class="headerlink" href="#provisioning-code-writing-guide" title="Link to this heading">¶</a></h2>
+<section id="writing-a-role-package">
+<span id="ansible-legacyrole-write-role-package-ansible-legacy-role"></span><h3><span class="section-number">4.6.1. </span>Writing a Role Package<a class="headerlink" href="#writing-a-role-package" title="Link to this heading">¶</a></h3>
+<div class="line-block">
+<div class="line">For the basic format of role packages, refer to the Ansible Best Practices in the official Ansible manual.</div>
+<div class="line">This section describes the directories that should be included in the zip of the role package file uploaded in “<a class="reference internal" href="#ansible-legacyrole-role-package-list"><span class="std std-ref">Role Package List</span></a>”, and how ITA handles them.</div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>(Top-level directory)
+│
+├─── site.yml                                             ........................ (1)
+│
+├─── hosts                                                ........................ (2)
+│
+├─── group_vars                                           ........................ (3)
+│
+├─── host_vars                                            ........................ (4)
+│
+├─── ITA readme                                           ........................ (5)
+│
+└─── roles                                                ........................ (6)
+        │
+        ├─ [role name 1]                                  ........................ (7)
+        │     │
+        │     ├── readme.md                               ........................ (8)
+        │     │
+        │     ├── tasks                                   ........................ (9)
+        │     │      ├── main.yml
+        │     │      └── user_files
+        │     │      └── user.yml
+        │     │
+        │     ├── handlers                                ........................ (10)
+        │     │      ├── main.yml
+        │     │      └── user_files
+        │     │      └── user.yml
+        │     │
+        │     ├── templates                               ........................ (11)
+        │     │      ├── hosts.j2
+        │     │      └── user_files
+        │     │      └── user.j2
+        │     │
+        │     ├── files                                   ........................ (12)
+        │     │      └── sudoers
+        │     │
+        │     ├── vars                                    ........................ (13)
+        │     │      └─ main.yml
+        │     │
+        │     ├── defaults                                ........................ (14)
+        │     │      ├── main.yml
+        │     │      └── user_files
+        │     │              └── user.yml
+        │     │
+        │     ├── meta                                    ........................ (15)
+        │     │      └── main.yml
+        │     │
+        │     If other directories or files exist, ITA does not handle them.
+        │
+        └─ [role name 2] There is no particular limit on the number of roles.
+</pre></div>
+</div>
+<table class="docutils align-left">
+<colgroup>
+<col style="width: 31.2%" />
+<col style="width: 18.8%" />
+<col style="width: 50.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"></th>
+<th class="head"><div class="line-block">
+<div class="line">File to include</div>
+<div class="line">○: Required</div>
+<div class="line">△: Optional</div>
+</div>
+</th>
+<th class="head"><p>How ITA handles it</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>(1) site.yml (master Playbook)</p></td>
+<td><p>△</p></td>
+<td><p>It is created by ITA, so if it exists it is overwritten.</p></td>
+</tr>
+<tr class="row-odd"><td><p>(2) hosts</p></td>
+<td><p>△</p></td>
+<td><p>It is created by ITA, so if it exists it is overwritten.</p></td>
+</tr>
+<tr class="row-even"><td><p>(3) group_vars</p></td>
+<td><p>△</p></td>
+<td><p>It is not handled by ITA, so if it exists it is deleted.</p></td>
+</tr>
+<tr class="row-odd"><td><p>(4) host_vars</p></td>
+<td><p>△</p></td>
+<td><p>It is created by ITA, so if it exists it is overwritten.</p></td>
+</tr>
+<tr class="row-even"><td><p>(5) ITA readme</p></td>
+<td><p>△</p></td>
+<td><div class="line-block">
+<div class="line">The ITA readme is defined per role. It is not an error if it does not exist.</div>
+<div class="line">Create the ITA readme with UTF-8 character encoding without BOM.</div>
+<div class="line">For details, refer to “<a class="reference internal" href="#ansible-legacyrole-write-ita-readme-ansible-legacy-role-only"><span class="std std-ref">Writing the ITA readme</span></a>”.</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>(6) roles</p></td>
+<td><p>○</p></td>
+<td><p>If the roles directory does not exist, the upload results in an error.</p></td>
+</tr>
+<tr class="row-even"><td><p>(7) roles/[role name 1]</p></td>
+<td><p>○</p></td>
+<td><div class="line-block">
+<div class="line">If the role name directory does not exist, the upload results in an error.</div>
+<div class="line">A directory that contains a tasks directory is treated as a role.</div>
+<div class="line">The directory hierarchy may be deep.</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>(8) roles/[role name 1]/readme.md</p></td>
+<td><p>△</p></td>
+<td><p>ITA does not handle it.</p></td>
+</tr>
+<tr class="row-even"><td><p>(9) roles/[role name 1]/tasks</p></td>
+<td><p>○</p></td>
+<td><div class="line-block">
+<div class="line">The tasks directory is required.</div>
+<div class="line">Create Playbook files with UTF-8 character encoding without BOM.</div>
+<div class="line">If main.yml does not exist, the upload results in an error.</div>
+<div class="line">Files other than main.yml can also be placed.</div>
+<div class="line">Files other than main.yml can be placed in subdirectories.</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>(10) roles/[role name 1]/handlers</p></td>
+<td><p>△</p></td>
+<td><div class="line-block">
+<div class="line">ITA does not care whether the handlers directory exists.</div>
+<div class="line">Create Playbook files with UTF-8 character encoding without BOM.</div>
+<div class="line">ITA does not care whether main.yml exists.</div>
+<div class="line">Files other than main.yml can also be placed.</div>
+<div class="line">Files can be placed in subdirectories.</div>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td><p>(11) roles/[role name 1]/templates</p></td>
+<td><p>△</p></td>
+<td><div class="line-block">
+<div class="line">ITA does not care whether the templates directory exists.</div>
+<div class="line">Create files with UTF-8 character encoding without BOM.</div>
+<div class="line">Files can be placed in subdirectories.</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>(12) roles/[role name 1]/files</p></td>
+<td><p>△</p></td>
+<td><div class="line-block">
+<div class="line">ITA does not care whether the files directory exists.</div>
+<div class="line">ITA does not care whether files and subdirectories exist.</div>
+<div class="line">ITA does not care about the file contents.</div>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td><p>(13) roles/[role name 1]/vars</p></td>
+<td><p>△</p></td>
+<td><div class="line-block">
+<div class="line">ITA does not care whether the vars directory exists.</div>
+<div class="line">Create Playbook files with UTF-8 character encoding without BOM.</div>
+<div class="line">ITA does not care whether files and subdirectories exist.</div>
+<div class="line">ITA does not care about the file contents.</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>(14) roles/[role name 1]/defaults</p></td>
+<td><p>△</p></td>
+<td><div class="line-block">
+<div class="line">ITA does not care whether the defaults directory exists.</div>
+<div class="line">Create Playbook files with UTF-8 character encoding without BOM.</div>
+<div class="line">ITA does not care whether main.yml exists.</div>
+<div class="line">Files other than main.yml can also be placed.</div>
+<div class="line">Files other than main.yml can be placed in subdirectories.</div>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td><p>(15) roles/[role name 1]/meta</p></td>
+<td><p>△</p></td>
+<td><div class="line-block">
+<div class="line">ITA does not care whether the meta directory exists.</div>
+<div class="line">Create Playbook files with UTF-8 character encoding without BOM.</div>
+<div class="line">ITA does not care whether files and subdirectories exist.</div>
+<div class="line">ITA does not care about the file contents.</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<section id="master-playbook">
+<h4>Master Playbook<a class="headerlink" href="#master-playbook" title="Link to this heading">¶</a></h4>
+<div class="line-block">
+<div class="line">The master Playbook created by ITA consists of a header section and a roles section.</div>
+</div>
+<ol class="arabic">
+<li><div class="line-block">
+<div class="line">Header section</div>
+<div class="line">The header section has default values, but they can be changed in <span class="menuselection">Header section</span> in <span class="menuselection">Ansible-LegacyRole ▶ Movement List</span>.</div>
+</div>
+<div class="line-block">
+<div class="line">▼Default values of the header section</div>
+</div>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">hosts</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">all</span>
+<span class="w">  </span><span class="nt">remote_user</span><span class="p">:</span><span class="w"> </span><span class="s">"{{</span><span class="nv"> </span><span class="s">__loginuser__</span><span class="nv"> </span><span class="s">}}"</span>
+<span class="w">  </span><span class="nt">gather_facts</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">no</span>
+<span class="w">  </span><span class="nt">become</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">yes</span>
+<span class="c1"># "become: yes" is omitted for winrm connections.</span>
+</pre></div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line">roles section</div>
+<div class="line">The roles in the uploaded role package are executed as roles according to the <span class="menuselection">Include order</span> in <span class="menuselection">Ansible-LegacyRole ▶ Movement role link</span>.</div>
+</div>
+<figure class="align-center">
+<a class="reference internal image-reference" href="../../_images/role_session.png"><img alt="../../_images/role_session.png" src="../../_images/role_session.png" style="width: 8.85417in; height: 6.67187in;" />
+</a>
+</figure>
+</li>
+</ol>
+</section>
+<section id="notes-when-role-names-in-a-role-package-are-directory-hierarchies">
+<h4>Notes when role names in a role package are directory hierarchies<a class="headerlink" href="#notes-when-role-names-in-a-role-package-are-directory-hierarchies" title="Link to this heading">¶</a></h4>
+<div class="line-block">
+<div class="line">The explanation uses a role package with the following directory hierarchy as an example.</div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>└── roles
+       ├── parent
+       │     ├── sample_role1
+       │     │ ├── defaults
+       │     │ └── tasks
+       │     └── sample_role2
+       │            ├── defaults
+       │            ├── sample_role3
+       │            │     ├── defaults
+       │            │     └── tasks
+       │            ├── sample_role4
+       │            │     ├── defaults
+       │            │     └── tasks
+       │            └── tasks
+       ├── sample_role5
+       │     └── defaults
+       └── sample_role6
+              ├── defaults
+              └── tasks
+</pre></div>
+</div>
+<ol class="arabic">
+<li><div class="line-block">
+<div class="line">A directory that contains a tasks directory is recognized as a role.</div>
+<div class="line">In this example, the following three directory hierarchies (role names) are treated as roles.</div>
+</div>
+<ul class="simple">
+<li><p>parent/sample_role1</p></li>
+<li><p>parent/sample_role2</p></li>
+<li><p>sample_role6</p></li>
+</ul>
+</li>
+<li><div class="line-block">
+<div class="line">Exclusion of directory hierarchies with multiple tasks directories</div>
+<div class="line">parent/sample_role2/sample_role3 and parent/sample_role2/sample_role4 also have tasks directories, but because parent/sample_role2 has a tasks directory and is recognized as a role, they are not treated as roles.</div>
+</div>
+</li>
+</ol>
+</section>
+</section>
+<section id="writing-the-ita-readme">
+<span id="ansible-legacyrole-write-ita-readme-ansible-legacy-role-only"></span><h3><span class="section-number">4.6.2. </span>Writing the ITA readme<a class="headerlink" href="#writing-the-ita-readme" title="Link to this heading">¶</a></h3>
+<div class="line-block">
+<div class="line">When you do not want to define variables directly in the Playbook, or when variables are not defined in the defaults variable definition file, you can specify variable values in the Substitution Value List function by defining the variables in the ITA readme file.</div>
+</div>
+<section id="naming-convention-of-the-ita-readme-file-name">
+<h4>Naming convention of the ITA readme file name<a class="headerlink" href="#naming-convention-of-the-ita-readme-file-name" title="Link to this heading">¶</a></h4>
+<div class="line-block">
+<div class="line">　ita_readme_[role name].yml</div>
+<div class="line">　e.g.)</div>
+</div>
+<table class="docutils align-left">
+<colgroup>
+<col style="width: 33.3%" />
+<col style="width: 66.7%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Role name</p></th>
+<th class="head"><p>File name to create</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>mysql</p></td>
+<td><p>ita_readme_mysql.yml</p></td>
+</tr>
+<tr class="row-odd"><td><p>mysql/install</p></td>
+<td><p>ita_readme_mysql%install.yml</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<div class="line-block">
+<div class="line">If the role directory hierarchy is deep, the / contained in the role name must be replaced with %.</div>
+</div>
+</div>
+</section>
+<section id="ita-readme-format">
+<h4>ITA readme format<a class="headerlink" href="#ita-readme-format" title="Link to this heading">¶</a></h4>
+<div class="line-block">
+<div class="line">The format is YAML.</div>
+<div class="line">Create it with UTF-8 character encoding without BOM.</div>
+<div class="line">The flow until the specific values of the variables defined in the ITA readme are output to the host variable file is hereinafter referred to as the “<a class="reference internal" href="ansible_common.html#ansible-common-legacy-role-var-value"><span class="std std-ref">Substitution value management function.</span></a>”.</div>
+<div class="line">If variable definitions overlap between the ITA readme and the defaults variable definition file, the variable structure of the ITA readme is applied.</div>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<div class="line-block">
+<div class="line">When variable definitions overlap between the ITA readme and the defaults variable definition file, they are processed according to the following rules.</div>
+</div>
+<table class="docutils align-left" id="id44">
+<caption><span class="caption-number">Table 4.43 </span><span class="caption-text">Variable adoption rules</span><a class="headerlink" href="#id44" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 27.3%" />
+<col style="width: 27.3%" />
+<col style="width: 45.5%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>defaults variable definition file</p></th>
+<th class="head"><p>ITA readme</p></th>
+<th class="head"><p>Where the variable structure is applied from</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Defined</p></td>
+<td><p>Not defined</p></td>
+<td><p>Default variable definition file</p></td>
+</tr>
+<tr class="row-odd"><td><p>Not defined</p></td>
+<td><p>Defined</p></td>
+<td><p>ITA readme</p></td>
+</tr>
+<tr class="row-even"><td><p>Defined</p></td>
+<td><p>Defined</p></td>
+<td><p>ITA readme</p></td>
+</tr>
+</tbody>
+</table>
+<div class="line-block">
+<div class="line">The ITA readme is separated from the role package at execution.</div>
+<div class="line">The variables and specific values written in the ITA readme are never passed to Ansible.</div>
+</div>
+</div>
+</section>
+</section>
+<section id="examples-of-using-ita-readme">
+<h3><span class="section-number">4.6.3. </span>Examples of using “ita_readme”<a class="headerlink" href="#examples-of-using-ita-readme" title="Link to this heading">¶</a></h3>
+<div class="line-block">
+<div class="line">This section lists Points 1 to 7 as examples of using “ita_readme” in Ansible-LegacyRole.</div>
+<div class="line"><br /></div>
+<div class="line">As a premise, Ansible-LegacyRole (the “roles” directory) is assumed to be obtained from an external source.</div>
+<div class="line">The following is an overall diagram showing the process from upload to checking the results using “ita_readme”.</div>
+</div>
+<figure class="align-default" id="id45">
+<a class="reference internal image-reference" href="../../_images/ansible-legacyrole_usage_base.png"><img alt="Overall diagram" src="../../_images/ansible-legacyrole_usage_base.png" style="width: 1000px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 4.31 </span><span class="caption-text">Overall diagram</span><a class="headerlink" href="#id45" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<div class="line-block">
+<div class="line">Based on the above diagram, Points 1 to 7 are explored in more detail below.</div>
+</div>
+<table class="docutils align-left" id="id46">
+<caption><span class="caption-number">Table 4.44 </span><span class="caption-text">Ansible Automation Controller System Requirements</span><a class="headerlink" href="#id46" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 30.4%" />
+<col style="width: 69.6%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>No.</p></th>
+<th class="head"><p>Point</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>Use Ansible-LegacyRole obtained externally without editing it</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>The role of “ita_readme”</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>Variable definitions and default values described in “defaults/main.yml”</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>The “host_vars file” and the “ITA parameter sheet”</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p>Workaround when you want to add to “defaults/main.yml”</p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p>Application to length evaluation in a playbook</p></td>
+</tr>
+<tr class="row-even"><td><p>7</p></td>
+<td><p>Application to defined evaluation in a playbook</p></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><div class="line-block">
+<div class="line"><strong>Point 1: Use Ansible-LegacyRole obtained externally without editing it</strong></div>
+<div class="line">Ansible-LegacyRole (the “roles” directory) obtained from an external source (such as Galaxy) can be used without any edits.</div>
+<div class="line">Therefore, by placing “ita_readme” outside the “roles” directory, you can give parameters to the variables used in Ansible-LegacyRole (the “roles” directory).</div>
+</div>
+</li>
+</ul>
+<figure class="align-default" id="id47">
+<a class="reference internal image-reference" href="../../_images/ansible-legacyrole_usage_example1.png"><img alt="Diagram for Point 1" src="../../_images/ansible-legacyrole_usage_example1.png" style="width: 1000px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 4.32 </span><span class="caption-text">Diagram for Point 1</span><a class="headerlink" href="#id47" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<ul>
+<li><div class="line-block">
+<div class="line"><strong>Point 2: The role of “ita_readme”</strong></div>
+<div class="line">“ita_readme” is a function for telling ITA the variable names and variable types.</div>
+<div class="line">In other words, “ita_readme” is not a function for defining the specific values (parameters) of variables (even if you write specific values, ITA does not recognize them).</div>
+<div class="line"><br /></div>
+<div class="line">How to give specific values is explained in the following points.</div>
+</div>
+</li>
+</ul>
+<figure class="align-default" id="id48">
+<a class="reference internal image-reference" href="../../_images/ansible-legacyrole_usage_example2.png"><img alt="Diagram for Point 2" src="../../_images/ansible-legacyrole_usage_example2.png" style="width: 1000px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 4.33 </span><span class="caption-text">Diagram for Point 2</span><a class="headerlink" href="#id48" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<ul>
+<li><div class="line-block">
+<div class="line"><strong>Point 3: Variable definitions and default values described in “defaults/main.yml”</strong></div>
+<div class="line">“defaults/main.yml” under “roles” is passed to Ansible as is, without any changes.</div>
+<div class="line">The variable definitions and default values are effective unless they are defined in host_vars. (Example: ‘VAR_A: aaa’)</div>
+</div>
+</li>
+</ul>
+<figure class="align-default" id="id49">
+<a class="reference internal image-reference" href="../../_images/ansible-legacyrole_usage_example3.png"><img alt="Diagram for Point 3" src="../../_images/ansible-legacyrole_usage_example3.png" style="width: 1000px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 4.34 </span><span class="caption-text">Diagram for Point 3</span><a class="headerlink" href="#id49" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<ul>
+<li><div class="line-block">
+<div class="line"><strong>Point 4: The “host_vars file” and the “ITA parameter sheet”</strong></div>
+<div class="line">The host_vars file is created automatically for each execution from the ITA parameter sheet.</div>
+</div>
+</li>
+</ul>
+<figure class="align-default" id="id50">
+<a class="reference internal image-reference" href="../../_images/ansible-legacyrole_usage_example4.png"><img alt="Diagram for Point 4" src="../../_images/ansible-legacyrole_usage_example4.png" style="width: 1000px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 4.35 </span><span class="caption-text">Diagram for Point 4</span><a class="headerlink" href="#id50" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<ul>
+<li><div class="line-block">
+<div class="line"><strong>Point 5: Workaround when you want to add to “defaults/main.yml”</strong></div>
+<div class="line">If you want to make changes to Ansible-LegacyRole (the “roles” directory), as a workaround you can write variable names and types in “ita_readme”.</div>
+<div class="line"><br /></div>
+<div class="line">There is no need to define again in “ita_readme” a variable that is already written in “defaults/main.yml”.</div>
+<div class="line">If the same variable is defined in both files, the “ita_readme” side takes precedence.</div>
+<div class="line"><br /></div>
+<div class="line">Note: As shown in the figure below, a variable can be added by writing the variable “VAR_H” in “ita_readme”</div>
+</div>
+</li>
+</ul>
+<figure class="align-default" id="id51">
+<a class="reference internal image-reference" href="../../_images/ansible-legacyrole_usage_example5.png"><img alt="Diagram for Point 5" src="../../_images/ansible-legacyrole_usage_example5.png" style="width: 1000px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 4.36 </span><span class="caption-text">Diagram for Point 5</span><a class="headerlink" href="#id51" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<ul>
+<li><div class="line-block">
+<div class="line"><strong>Point 6: Application to length evaluation in a playbook</strong></div>
+<div class="line">Depending on whether a variable has a specific value, you can use it for conditional branching in length evaluation.</div>
+<div class="line">For example, if “defaults/main.yml” has ‘VAR_C:[]’ and you execute without giving a specific value to the variable “VAR_C”, length = 0.</div>
+<div class="line">Conversely, if you execute with some specific value given, length &gt; 0. (Example: ‘VAR_X:sss’)</div>
+</div>
+</li>
+</ul>
+<figure class="align-default" id="id52">
+<a class="reference internal image-reference" href="../../_images/ansible-legacyrole_usage_example6.png"><img alt="Diagram for Point 6" src="../../_images/ansible-legacyrole_usage_example6.png" style="width: 1000px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 4.37 </span><span class="caption-text">Diagram for Point 6</span><a class="headerlink" href="#id52" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<ul>
+<li><div class="line-block">
+<div class="line"><strong>Point 7: Application to defined evaluation in a playbook</strong></div>
+<div class="line">Depending on whether a specific value is defined for a variable, you can use it for conditional branching in defined evaluation.</div>
+<div class="line">For example, the variables “VAR_G” and “VAR_H”, which are not defined in “defaults/main.yml”, are defined in “ita_readme”. By writing them in “ita_readme”, they can be handled in the ITA parameter sheet.</div>
+<div class="line"><br /></div>
+<div class="line">If you execute without assigning a specific value to the variable “VAR_G”, it operates without being defined in “defaults/main.yml” or “host_vars”, so defined -&gt; false.</div>
+<div class="line">Conversely, if you execute with the specific value “kkk” assigned to the variable “VAR_H”, it operates with the value defined in “host_vars”, so defined -&gt; true.</div>
+</div>
+</li>
+</ul>
+<figure class="align-default" id="id53">
+<a class="reference internal image-reference" href="../../_images/ansible-legacyrole_usage_example7.png"><img alt="Diagram for Point 7" src="../../_images/ansible-legacyrole_usage_example7.png" style="width: 1000px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 4.38 </span><span class="caption-text">Diagram for Point 7</span><a class="headerlink" href="#id53" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</section>
+</section>
+<section id="appendix">
+<h2><span class="section-number">4.7. </span>Appendix<a class="headerlink" href="#appendix" title="Link to this heading">¶</a></h2>
+<section id="linkage-between-the-input-data-used-during-ansible-execution-and-ita-menus">
+<span id="ansible-legacyrole-the-linkage-between-the-input-data-used-during-ansible-execution-and-ita-menu"></span><h3><span class="section-number">4.7.1. </span>Linkage between the input data used during Ansible execution and ITA menus<a class="headerlink" href="#linkage-between-the-input-data-used-during-ansible-execution-and-ita-menus" title="Link to this heading">¶</a></h3>
+<div class="line-block">
+<div class="line">Information is extracted from each ITA menu to create the input data required for Ansible execution. At this time, the <span class="menuselection">Password</span> in <span class="menuselection">Ansible Common ▶ Device List</span> and the specific values of variables whose <span class="menuselection">Sensitive setting</span> is set to “True” in <span class="menuselection">Ansible-LegacyRole ▶ Substitution Value List</span> are encrypted with ansible-vault.</div>
+<div class="line">The “input data” can be downloaded in ZIP format from <span class="menuselection">Populated data</span> in <span class="menuselection">Ansible-LegacyRole ▶ Check operation status</span>.</div>
+<div class="line">By extracting the downloaded input data to a specified directory, you can also run Ansible directly.</div>
+<div class="line"><br /></div>
+<div class="line">The relationship between the various data and ITA menus is as follows.</div>
+</div>
+<section id="ansible-legacyrole-input-data">
+<h4>Ansible-LegacyRole input data<a class="headerlink" href="#ansible-legacyrole-input-data" title="Link to this heading">¶</a></h4>
+<table class="docutils align-left" id="id54">
+<caption><span class="caption-number">Table 4.45 </span><span class="caption-text">Ansible-LegacyRole input data</span><a class="headerlink" href="#id54" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 15.4%" />
+<col style="width: 15.4%" />
+<col style="width: 23.1%" />
+<col style="width: 30.8%" />
+<col style="width: 15.4%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Menu group</p></th>
+<th class="head"><p>Menu</p></th>
+<th class="head"><p>Item</p></th>
+<th class="head"><p>Path when extracted to a directory</p></th>
+<th class="head"><p>Remarks</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Ansible-LegacyRole</p></td>
+<td><p>Role Package List</p></td>
+<td><p>Role package</p></td>
+<td><p>/roles</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>Ansible Common</p></td>
+<td><p>Template List</p></td>
+<td><p>Template material</p></td>
+<td><p>/template_files</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>Ansible Common</p></td>
+<td><p>File List</p></td>
+<td><p>File material</p></td>
+<td><p>/copy_files</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>Ansible-LegacyRole</p></td>
+<td><p>Substitution Value List</p></td>
+<td><p>Specific value (file)</p></td>
+<td><p>/upload_files</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>Ansible Common</p></td>
+<td><p>Global Variable List</p></td>
+<td><p>Variable name/Specific value</p></td>
+<td><p>/host_vars</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>Ansible Common</p></td>
+<td><p>Global variable list (sensitiv)</p></td>
+<td><p>Variable name/Specific value</p></td>
+<td><p>/host_vars</p></td>
+<td><p>Note: Encrypted with ansible-vault</p></td>
+</tr>
+<tr class="row-even"><td><p>Ansible-LegacyRole</p></td>
+<td><p>Substitution Value List</p></td>
+<td><p>Variable name/Specific value</p></td>
+<td><p>/host_vars</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>Ansible-LegacyRole</p></td>
+<td><p>Template List</p></td>
+<td><p>Template embedded variable</p></td>
+<td><p>/host_vars</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>Ansible-LegacyRole</p></td>
+<td><p>File List</p></td>
+<td><p>File embedded variable</p></td>
+<td><p>/host_vars</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>Ansible Common</p></td>
+<td><p>Device List</p></td>
+<td><div class="line-block">
+<div class="line">Login user ID</div>
+<div class="line">Login password   Note: Encrypted with ansible-vault</div>
+<div class="line">Host name</div>
+<div class="line">DNS host name</div>
+<div class="line">IP address</div>
+</div>
+</td>
+<td><p>/host_vars</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>Ansible Common</p></td>
+<td><p>Device List</p></td>
+<td><p>SSH authentication key file</p></td>
+<td><p>/ssh_key_files</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>Ansible Common</p></td>
+<td><p>Device List</p></td>
+<td><div class="line-block">
+<div class="line">WinRM public key file</div>
+<div class="line">WinRM private key file</div>
+</div>
+</td>
+<td><p>/winrm_key_files</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>Ansible Common</p></td>
+<td><p>Device List</p></td>
+<td><p>Server certificate</p></td>
+<td><p>/winrm_ca_files</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>Ansible Common</p></td>
+<td><p>Interface Information</p></td>
+<td><p>Option parameters</p></td>
+<td><div class="line-block">
+<div class="line">If the <span class="menuselection">Execution engine</span> in <span class="menuselection">Ansible Common ▶ Interface Information</span> is “Ansible Core”, “Ansible Automation Controller”, or “Ansible Automation Platform(Cloud)”</div>
+<div class="line">/AnsibleExecOption.txt</div>
+<div class="line">If the <span class="menuselection">Execution engine</span> in <span class="menuselection">Ansible Common ▶ Interface Information</span> is “Ansible Execution Agent”</div>
+<div class="line">/env/cmdline</div>
+</div>
+</td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>Ansible-LegacyRole</p></td>
+<td><p>Movement List</p></td>
+<td><p>Option parameters</p></td>
+<td><div class="line-block">
+<div class="line">If the <span class="menuselection">Execution engine</span> in <span class="menuselection">Ansible Common ▶ Interface Information</span> is “Ansible Core”, “Ansible Automation Controller”, or “Ansible Automation Platform(Cloud)”</div>
+<div class="line">/AnsibleExecOption.txt</div>
+<div class="line">If the <span class="menuselection">Execution engine</span> in <span class="menuselection">Ansible Common ▶ Interface Information</span> is “Ansible Execution Agent”</div>
+<div class="line">/env/cmdline</div>
+</div>
+</td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>Ansible Common</p></td>
+<td><p>Device List</p></td>
+<td><div class="line-block">
+<div class="line">Login user ID</div>
+<div class="line">Login password  Note: Encrypted with ansible-vault</div>
+<div class="line">Host name</div>
+<div class="line">DNS host name</div>
+<div class="line">IP address</div>
+<div class="line">Additional inventory file options</div>
+<div class="line">WinRM connection information</div>
+<div class="line">Connection options</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">If the <span class="menuselection">Execution engine</span> in <span class="menuselection">Ansible Common ▶ Interface Information</span> is “Ansible Core”, “Ansible Automation Controller”, or “Ansible Automation Platform(Cloud)”</div>
+<div class="line">/hosts</div>
+<div class="line">If the <span class="menuselection">Execution engine</span> in <span class="menuselection">Ansible Common ▶ Interface Information</span> is “Ansible Execution Agent”</div>
+<div class="line">/inventory/hosts</div>
+</div>
+</td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>Ansible-LegacyRole</p></td>
+<td><p>Movement role link</p></td>
+<td><p>Role name/Include order</p></td>
+<td><p>/site.yml</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>Ansible Common</p></td>
+<td><p>Execution Environment Definition Template List</p></td>
+<td><p>Template file</p></td>
+<td><p>builder_executable_files/execution-environment.yml</p></td>
+<td><p>Only if the <span class="menuselection">Execution engine</span> in <span class="menuselection">Ansible Common ▶ Interface Information</span> is “Ansible Execution Agent”</p></td>
+</tr>
+<tr class="row-even"><td><p>Ansible Common</p></td>
+<td><p>Parameter sheet “Execution Environment Parameter Definition”</p></td>
+<td><p>Various uploaded files</p></td>
+<td><p>builder_executable_files/{{Item name for REST API}}_uploaded file name</p></td>
+<td><p>Only if the <span class="menuselection">Execution engine</span> in <span class="menuselection">Ansible Common ▶ Interface Information</span> is “Ansible Execution Agent”</p></td>
+</tr>
+<tr class="row-odd"><td><p>Ansible Common</p></td>
+<td><p>Execution Environment List</p></td>
+<td><p>Tag name</p></td>
+<td><div class="line-block">
+<div class="line">builder_executable_files/builder.sh</div>
+<div class="line">runner_executable_files/start.sh</div>
+</div>
+</td>
+<td><p>Only if the <span class="menuselection">Execution engine</span> in <span class="menuselection">Ansible Common ▶ Interface Information</span> is “Ansible Execution Agent”</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="result-data-created-during-ansible-execution">
+<span id="ansible-legacyrole-the-linkage-between-the-output-data-used-during-ansible-execution-and-ita-menu"></span><h3><span class="section-number">4.7.2. </span>Result data created during Ansible execution<a class="headerlink" href="#result-data-created-during-ansible-execution" title="Link to this heading">¶</a></h3>
+<div class="line-block">
+<div class="line">The result of running the “input data” with Ansible is saved as “result data” in ZIP format.</div>
+<div class="line">The “result data” can be downloaded in ZIP format from <span class="menuselection">Result data</span> in <span class="menuselection">Ansible-LegacyRole ▶ Check operation status</span>.</div>
+</div>
+<section id="list-of-files-saved-in-ansible-legacyrole-result-data">
+<h4>List of files saved in Ansible-LegacyRole result data<a class="headerlink" href="#list-of-files-saved-in-ansible-legacyrole-result-data" title="Link to this heading">¶</a></h4>
+<table class="docutils align-left" id="id55">
+<caption><span class="caption-number">Table 4.46 </span><span class="caption-text">List of files saved in Ansible-LegacyRole result data</span><a class="headerlink" href="#id55" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 15.4%" />
+<col style="width: 30.8%" />
+<col style="width: 15.4%" />
+<col style="width: 23.1%" />
+<col style="width: 15.4%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>File name</p></th>
+<th class="head"><p>Recorded content</p></th>
+<th class="head"><p>Ansible Core</p></th>
+<th class="head"><div class="line-block">
+<div class="line">Ansible Automation Controller/</div>
+<div class="line">Ansible Automation Platform(Cloud)</div>
+</div>
+</th>
+<th class="head"><p>Ansible Execution Agent</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>result.txt</p></td>
+<td><p>Records the Ansible execution result</p></td>
+<td><p>○</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>error.log</p></td>
+<td><div class="line-block">
+<div class="line">Output destination file for error messages during execution</div>
+<div class="line">Output destination file for the standard error output of the ansible-playbook command</div>
+<div class="line">Content displayed in the error log of Check operation status</div>
+</div>
+</td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+</tr>
+<tr class="row-even"><td><p>exec.log.org</p></td>
+<td><p>Output destination file for the standard output of the ansible-playbook command</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+</tr>
+<tr class="row-odd"><td><p>exec.log</p></td>
+<td><div class="line-block">
+<div class="line">File created by processing exec.log.org</div>
+<div class="line">Content displayed in the execution log of Check operation status</div>
+</div>
+</td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+</tr>
+<tr class="row-even"><td><p>exec_&lt;execution number&gt;_&lt;group number&gt;</p></td>
+<td><div class="line-block">
+<div class="line">Split execution log files</div>
+<div class="line">For the file naming convention, refer to the execution log display in “<a class="reference internal" href="#ansible-legacyrole-check-operation-status"><span class="std std-ref">Check operation status</span></a>”.</div>
+</div>
+</td>
+<td></td>
+<td><p>○</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>forced.txt</p></td>
+<td><p>Record file when an emergency stop is performed</p></td>
+<td><p>○</p></td>
+<td></td>
+<td><p>○</p></td>
+</tr>
+<tr class="row-even"><td><p>user_files</p></td>
+<td><p>Output destination directory when files are output to the ITA-specific variable “__workflowdir__&quot; in the executed Playbook.</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line">child_exec.log</div>
+<div class="line">child_error.log</div>
+</div>
+</td>
+<td><p>Execution log of ansible-builder</p></td>
+<td></td>
+<td></td>
+<td><p>○</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+</section>
+
+
+</div>
+
+
+<div id="articleNavigation">
+  <ul>
+    <li class="prev"><a href="ansible_pioneer.html" title="Previous topic"><span>Previous topic</span><span class="section-number">3. </span>Ansible-Pioneer</a></li>
+    <li class="next"><a href="collect.html" title="Next topic"><span>Next topic</span><span class="section-number">5. </span>Collection Feature</a></li>
+  </ul>
+</div>
+
+
+<div id="pageTopLink">
+  <a href="#container"><i>↑</i> Page Top</a>
+</div>
+
+</article>
+</div>
+</main>
+</div><!-- End #contents -->
+<div id="footer">
+  <footer class="divInner">
+    <small>Copyright © 2019-2026 NEC Corporation</small>
+    <small><a href="/en/2.10/terms/en.html">サイト規約</a></small>
+  </footer>
+</div><!-- End #footer -->
+
+<div id="overlay"></div>
+<div id="grayBack"></div>
+
+</div><!-- End #container -->
+  </body>
+</html>

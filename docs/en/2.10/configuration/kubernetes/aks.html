@@ -37,7 +37,7 @@
     <link rel="icon" href="../../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Ansible" href="../ansible/index.html" />
+    <link rel="next" title="Docker Compose" href="../docker_compose/index.html" />
     <link rel="prev" title="2. Kubernetes cluster" href="kubernetes.html" /> 
   </head>
 <body id="page" class="en">
@@ -105,7 +105,7 @@
     <div id="toolbarNavigation">
       <ul>
         <li class="prev"><a href="kubernetes.html" title="Previous topic"><span class="section-number">2. </span>Kubernetes cluster</a></li>
-        <li class="next"><a href="../ansible/index.html" title="Next topic">Ansible</a></li>
+        <li class="next"><a href="../docker_compose/index.html" title="Next topic">Docker Compose</a></li>
       </ul>
     </div>
   </div>
@@ -117,29 +117,47 @@
   
   <aside class="divInner">
    <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../overview/index.html">Overview</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../index.html">Configuration and Construction guides</a><ul class="current">
 <li class="toctree-l2 current"><a class="reference internal" href="index.html">Kubernetes</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="overview.html">1. Overview</a></li>
 <li class="toctree-l3"><a class="reference internal" href="kubernetes.html">2. Kubernetes cluster</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">3. Azure Kubernetes Service</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#introduction">3.1. Introduction</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#prerequisites">3.2. Prerequisites</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#aks-cluster-configuration">3.3. AKS cluster configuration</a><ul>
-<li class="toctree-l5"><a class="reference internal" href="#aks-cluster-example">3.3.1. AKS cluster example</a></li>
-<li class="toctree-l5"><a class="reference internal" href="#confirm-domain-name">3.3.2. Confirm Domain name</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#system-requirements">3.2. System requirements</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#azure-kubernetes-service-aks-cluster">3.2.1. Azure Kubernetes Service (AKS) cluster</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#communication-requirements">3.2.2. Communication requirements</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#external-components">3.2.3. External components</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#building-the-azure-kubernetes-service-aks-cluster">3.3. Building the Azure Kubernetes Service (AKS) cluster</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#prerequisites">3.3.1. Prerequisites</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#example-of-creating-an-aks-cluster">3.3.2. Example of creating an AKS cluster</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#confirm-domain-name">3.3.3. Confirm Domain name</a></li>
 </ul>
 </li>
 </ul>
 </li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="../docker_compose/index.html">Docker Compose</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../ansible/index.html">Ansible</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../OASE_agent/index.html">OASE Agent</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../terraform/index.html">Terraform</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../client_requirements/index.html">Client Requirements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logging/index.html">Log</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../security/index.html">Security</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../installation/index.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../learn/index.html">Learn</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../manuals/index.html">Manuals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../templates/index.html">Templates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../kb/index.html">Knowledge Base</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../glossary/index.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../release_notes/index.html">Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../contribute/index.html">Contribute</a></li>
 </ul>
 
    <!-- <ul>
@@ -155,10 +173,16 @@
   <ul>
 <li><a class="reference internal" href="#">3. Azure Kubernetes Service</a><ul>
 <li><a class="reference internal" href="#introduction">3.1. Introduction</a></li>
-<li><a class="reference internal" href="#prerequisites">3.2. Prerequisites</a></li>
-<li><a class="reference internal" href="#aks-cluster-configuration">3.3. AKS cluster configuration</a><ul>
-<li><a class="reference internal" href="#aks-cluster-example">3.3.1. AKS cluster example</a></li>
-<li><a class="reference internal" href="#confirm-domain-name">3.3.2. Confirm Domain name</a></li>
+<li><a class="reference internal" href="#system-requirements">3.2. System requirements</a><ul>
+<li><a class="reference internal" href="#azure-kubernetes-service-aks-cluster">3.2.1. Azure Kubernetes Service (AKS) cluster</a></li>
+<li><a class="reference internal" href="#communication-requirements">3.2.2. Communication requirements</a></li>
+<li><a class="reference internal" href="#external-components">3.2.3. External components</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#building-the-azure-kubernetes-service-aks-cluster">3.3. Building the Azure Kubernetes Service (AKS) cluster</a><ul>
+<li><a class="reference internal" href="#prerequisites">3.3.1. Prerequisites</a></li>
+<li><a class="reference internal" href="#example-of-creating-an-aks-cluster">3.3.2. Example of creating an AKS cluster</a></li>
+<li><a class="reference internal" href="#confirm-domain-name">3.3.3. Confirm Domain name</a></li>
 </ul>
 </li>
 </ul>
@@ -190,20 +214,147 @@
 <section id="introduction">
 <h2><span class="section-number">3.1. </span>Introduction<a class="headerlink" href="#introduction" title="Link to this heading">¶</a></h2>
 <div class="line-block">
-<div class="line">This guide aims to explain how to set up Azure Kubernetes Service (AKS) cluster where Exastro IT Automation will be deployed.</div>
+<div class="line">This guide explains the system requirements for the Azure Kubernetes Service (AKS) cluster, which is the deployment destination of Exastro IT Automation, and how to build it.</div>
 </div>
 </section>
-<section id="prerequisites">
-<h2><span class="section-number">3.2. </span>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading">¶</a></h2>
-<ul class="simple">
-<li><p>Azure CLI must be available.</p></li>
-<li><p>The user must have permission to do the actions written in this manual.</p></li>
+<section id="system-requirements">
+<h2><span class="section-number">3.2. </span>System requirements<a class="headerlink" href="#system-requirements" title="Link to this heading">¶</a></h2>
+<section id="azure-kubernetes-service-aks-cluster">
+<h3><span class="section-number">3.2.1. </span>Azure Kubernetes Service (AKS) cluster<a class="headerlink" href="#azure-kubernetes-service-aks-cluster" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default" id="id1">
+<caption><span class="caption-number">Table 3.1 </span><span class="caption-text">Hardware requirements (minimum configuration)</span><a class="headerlink" href="#id1" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 50.0%" />
+<col style="width: 50.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Resource type</p></th>
+<th class="head"><p>Required resources</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Virtual machine size</p></td>
+<td><p>Standard B4as_v2 (4 vCPU / Memory 16 GiB)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Storage (Container image size)</p></td>
+<td><p>10GB</p></td>
+</tr>
+<tr class="row-even"><td><p>Kubernetes</p></td>
+<td><p>1.34.0 or later</p></td>
+</tr>
+<tr class="row-odd"><td><p>Number of servers</p></td>
+<td><p>1</p></td>
+</tr>
+</tbody>
+</table>
+<table class="docutils align-default" id="id2">
+<caption><span class="caption-number">Table 3.2 </span><span class="caption-text">Hardware requirements (recommended configuration)</span><a class="headerlink" href="#id2" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 50.0%" />
+<col style="width: 50.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Resource type</p></th>
+<th class="head"><p>Required resources</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Virtual machine size</p></td>
+<td><p>Standard D4as v6 (4 vCPU / Memory 16 GiB)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Storage</p></td>
+<td><p>120GB</p></td>
+</tr>
+<tr class="row-even"><td><p>Kubernetes</p></td>
+<td><p>1.34.0 or later</p></td>
+</tr>
+<tr class="row-odd"><td><p>Number of servers</p></td>
+<td><p>2 or more</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<div class="line-block">
+<div class="line">The required resources are values for the core functions of Exastro IT Automation. If external tools such as Keycloak or MariaDB are deployed on the same cluster, additional resources are required for them.</div>
+<div class="line">A separate storage area such as NFS that can be connected with ReadWriteMany must be prepared for persisting databases and files.</div>
+<div class="line">The storage size does not include the input/output data files used by Exastro IT Automation, so the capacity must be estimated according to usage.</div>
+</div>
+</div>
+</section>
+<section id="communication-requirements">
+<h3><span class="section-number">3.2.2. </span>Communication requirements<a class="headerlink" href="#communication-requirements" title="Link to this heading">¶</a></h3>
+<ul>
+<li><div class="line-block">
+<div class="line">The client must be able to access the container environment of the deployment destination.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line">Two communication ports are used: one for Platform administrators and one for general users.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line">The container environment must be able to connect to Docker Hub to obtain container images.</div>
+</div>
+</li>
 </ul>
 </section>
-<section id="aks-cluster-configuration">
-<h2><span class="section-number">3.3. </span>AKS cluster configuration<a class="headerlink" href="#aks-cluster-configuration" title="Link to this heading">¶</a></h2>
-<section id="aks-cluster-example">
-<h3><span class="section-number">3.3.1. </span>AKS cluster example<a class="headerlink" href="#aks-cluster-example" title="Link to this heading">¶</a></h3>
+<section id="external-components">
+<h3><span class="section-number">3.2.3. </span>External components<a class="headerlink" href="#external-components" title="Link to this heading">¶</a></h3>
+<ul>
+<li><div class="line-block">
+<div class="line">MariaDB or MySQL server</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line">A GitLab repository and the ability to issue accounts</div>
+</div>
+</li>
+</ul>
+<table class="docutils align-default" id="id3">
+<caption><span class="caption-number">Table 3.3 </span><span class="caption-text">Verified environments</span><a class="headerlink" href="#id3" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 30.8%" />
+<col style="width: 38.5%" />
+<col style="width: 30.8%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>DB version (MariaDB/MySQL)</p></th>
+<th class="head"><p>GitLab version</p></th>
+<th class="head"><p>Mongo version</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>MySQL:8.0.21</p></td>
+<td><p>GitLab-ce:15.3.2 / GitLab-ce:19.5.8</p></td>
+<td><p>MongoDB:4.2</p></td>
+</tr>
+<tr class="row-odd"><td><p>MySQL:8.4</p></td>
+<td><p>GitLab-ce:15.3.2 / GitLab-ce:19.5.8</p></td>
+<td><p>MongoDB:7.0</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<div class="line-block">
+<div class="line">If the GitLab environment is built on the same cluster, additional resources that meet the minimum requirements corresponding to the GitLab system requirements must be prepared.</div>
+<div class="line">If the Database environment is built on the same cluster, the minimum requirements corresponding to the system requirements of the Database to be used must be defined.</div>
+</div>
+</div>
+</section>
+</section>
+<section id="building-the-azure-kubernetes-service-aks-cluster">
+<h2><span class="section-number">3.3. </span>Building the Azure Kubernetes Service (AKS) cluster<a class="headerlink" href="#building-the-azure-kubernetes-service-aks-cluster" title="Link to this heading">¶</a></h2>
+<section id="prerequisites">
+<h3><span class="section-number">3.3.1. </span>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>Azure CLI must be available.</p></li>
+<li><p>The user must have the permissions required to perform the following operations.</p></li>
+</ul>
+</section>
+<section id="example-of-creating-an-aks-cluster">
+<h3><span class="section-number">3.3.2. </span>Example of creating an AKS cluster<a class="headerlink" href="#example-of-creating-an-aks-cluster" title="Link to this heading">¶</a></h3>
 <div class="line-block">
 <div class="line">This section serves as an example on how to create an AKS cluster in order to connect to the Exastro Suite deployed to the AKS environment</div>
 <div class="line">Make sure to check settings and input values suited for your own environment.</div>
@@ -286,9 +437,9 @@ az<span class="w"> </span>aks<span class="w"> </span>create<span class="w"> </sp
 <span class="w">  </span>--resource-group<span class="w"> </span><span class="si">${</span><span class="nv">RESOURCE_GROUP</span><span class="si">}</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--name<span class="w"> </span><span class="si">${</span><span class="nv">CLUSTER_NAME</span><span class="si">}</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--generate-ssh-keys<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--kubernetes-version<span class="w"> </span><span class="m">1</span>.23.8<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--kubernetes-version<span class="w"> </span><span class="m">1</span>.36.4<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--node-count<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--node-vm-size<span class="w"> </span>Standard_D4a_v4<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--node-vm-size<span class="w"> </span>Standard_B4as_v2<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--os-sku<span class="w"> </span>Ubuntu<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--enable-node-public-ip<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--node-public-ip-prefix-id<span class="w"> </span><span class="si">${</span><span class="nv">PUBLIC_IP_PREFIX_ID</span><span class="si">}</span><span class="w"> </span><span class="se">\</span>
@@ -300,7 +451,7 @@ az<span class="w"> </span>aks<span class="w"> </span>create<span class="w"> </sp
 </ol>
 </section>
 <section id="confirm-domain-name">
-<span id="aks-dns"></span><h3><span class="section-number">3.3.2. </span>Confirm Domain name<a class="headerlink" href="#confirm-domain-name" title="Link to this heading">¶</a></h3>
+<span id="aks-dns"></span><h3><span class="section-number">3.3.3. </span>Confirm Domain name<a class="headerlink" href="#confirm-domain-name" title="Link to this heading">¶</a></h3>
 <div class="line-block">
 <div class="line">Check the domain name in order to connect to the AKS cluster from the internet.</div>
 </div>
@@ -330,7 +481,7 @@ az<span class="w"> </span>aks<span class="w"> </span>show<span class="w"> </span
 <div id="articleNavigation">
   <ul>
     <li class="prev"><a href="kubernetes.html" title="Previous topic"><span>Previous topic</span><span class="section-number">2. </span>Kubernetes cluster</a></li>
-    <li class="next"><a href="../ansible/index.html" title="Next topic"><span>Next topic</span>Ansible</a></li>
+    <li class="next"><a href="../docker_compose/index.html" title="Next topic"><span>Next topic</span>Docker Compose</a></li>
   </ul>
 </div>
 

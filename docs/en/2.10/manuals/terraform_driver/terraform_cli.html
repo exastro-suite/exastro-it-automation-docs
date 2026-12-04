@@ -1,0 +1,1854 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-144561796-1"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'UA-144561796-1');
+    </script>
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    
+    <title>3. Terraform CLI driver &#8212; Documentation  documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=fe63c2af" />
+    <link rel="stylesheet" type="text/css" href="../../_static/option.css?v=49ab891d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/exastro_documents.css?v=826bbf11" />
+    <link rel="stylesheet" type="text/css" href="../../_static/swagger/swagger-ui.css?v=ab82c586" />
+    
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=3e58b9f8"></script>
+    <script src="../../_static/jquery-3.6.3.min.js?v=25455f10"></script>
+    <script src="../../_static/exastro_documents.js?v=ff50fb31"></script>
+    <script src="../../_static/swagger/swagger-ui-bundle.js?v=ec73a32a"></script>
+    <script src="../../_static/swagger/swagger-ui-standalone-preset.js?v=88d26966"></script>
+    <link rel="icon" href="../../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Export / Import" href="../export_import/index.html" />
+    <link rel="prev" title="2. Terraform Cloud/EP driver" href="terraform_cloud_ep.html" /> 
+  </head>
+<body id="page" class="en">
+
+
+<div id="container">
+
+<div id="header">
+  <header class="divInner">
+    <!-- Exastro logo -->
+    <div id="logo"><a href="https://ita.exastro.org/"><img src="../../_static/img/exastro.svg" alt="Exastro"></a></div>
+    <!-- Project name -->
+    <div id="projectName"><a href="../../index.html">Documentation</a></div>
+    <!-- Heaedr navigation -->
+    <div id="headerSearch">
+      <form class="search" action="../../search.html" method="get">
+        <input type="text" name="q" aria-labelledby="searchlabel">
+        <button type="submit" value="Go"><img src="../../_static/img/search.png" alt="Go"></button>
+      </form>
+    </div>
+  </header>
+</div><!-- End #header -->
+
+
+<div id="toolbar">
+  <div class="divInner">
+    
+    <div id="documentVersion">
+      <dl>
+        <dt>Document version</dt>
+        <dd>
+          <div>
+            <select name="version" style="height: 20px;" onchange="location.href=value;">
+              <option value="../../../../en/2.10/manuals/terraform_driver/terraform_cli.html" selected>current</option>
+              <option value="../../../../en/2.10/manuals/terraform_driver/terraform_cli.html" selected>2.10(current)</option>
+              <option value="../../../../en/2.9/manuals/terraform_driver/terraform_cli.html">2.9</option>
+              <option value="../../../../en/2.8/manuals/terraform_driver/terraform_cli.html">2.8</option>
+              <option value="../../../../en/2.7/manuals/terraform_driver/terraform_cli.html">2.7</option>
+              <option value="../../../../en/2.6/manuals/terraform_driver/terraform_cli.html">2.6</option>
+              <option value="../../../../en/2.5/manuals/terraform_driver/terraform_cli.html">2.5</option>
+              <option value="../../../../en/2.4/manuals/terraform_driver/terraform_cli.html">2.4</option>
+              <option value="../../../../en/2.3/manuals/terraform_driver/terraform_cli.html">2.3</option>
+              <option value="../../../../en/2.2/manuals/terraform_driver/terraform_cli.html">2.2</option>
+              <option value="../../../../en/2.1/manuals/terraform_driver/terraform_cli.html">2.1</option>
+              <option value="../../../../en/2.0/manuals/terraform_driver/terraform_cli.html">2.0</option>
+            </select>
+          </div>
+        </dd>
+      </dl>
+    </div>
+
+    <div id="documentLanguage">
+      <dl>
+        <dt>Language</dt>
+        <dd>
+          <div>
+            <select name="lang" style="height: 20px;" onchange="location.href=value;">
+              <option value="../../../../ja/2.10/manuals/terraform_driver/terraform_cli.html">日本語</option>
+              <option value="../../../../en/2.10/manuals/terraform_driver/terraform_cli.html" selected>English</option>
+            </select>
+          </div>
+        </dd>
+      </dl>
+    </div>
+    <div id="toolbarNavigation">
+      <ul>
+        <li class="prev"><a href="terraform_cloud_ep.html" title="Previous topic"><span class="section-number">2. </span>Terraform Cloud/EP driver</a></li>
+        <li class="next"><a href="../export_import/index.html" title="Next topic">Export / Import</a></li>
+      </ul>
+    </div>
+  </div>
+</div><!-- End #toolbar -->
+
+<div id="sideMenu">
+
+  <div id="menuButton"></div>
+  
+  <aside class="divInner">
+   <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../overview/index.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../configuration/index.html">Configuration and Construction guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation/index.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../learn/index.html">Learn</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Manuals</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../platform_management/index.html">System Management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../organization_management/index.html">Organization Management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../it_automation_base/index.html">Basic Operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../create_param/index.html">Parameter Sheet Management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../host_group/index.html">Host Groups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ansible-driver/index.html">Ansible Driver</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Terraform Driver</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="terraform_common.html">1. Terraform driver Common</a></li>
+<li class="toctree-l3"><a class="reference internal" href="terraform_cloud_ep.html">2. Terraform Cloud/EP driver</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">3. Terraform CLI driver</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#introduction">3.1. Introduction</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#console-menu-structure">3.2. Console menu structure</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#menu-screen-list">3.2.1. Menu / screen list</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#usage-procedures">3.3. Usage procedures</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#terraform-cli-work-flow">3.3.1. Terraform CLI work flow</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#description-of-functions-and-operation-methods">3.4. Description of functions and operation methods</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#basic-console">3.4.1. Basic Console</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#terraform-cli-driver-menu">3.4.2. Terraform CLI driver menu</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../export_import/index.html">Export / Import</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cicd_for_iac/index.html">CI/CD for IaC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ai_assistant/index.html">AI Assistant</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../oase/index.html">OASE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/index.html">API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../maintenance/index.html">Maintenance</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../templates/index.html">Templates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../kb/index.html">Knowledge Base</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../glossary/index.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../release_notes/index.html">Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../contribute/index.html">Contribute</a></li>
+</ul>
+
+   <!-- <ul>
+      <li class="toctree-l1"><a class="reference internal" href="../../../../genindex.html">索引</a></li>
+    </ul> -->
+    
+  </aside>
+</div><!-- End #sideMenu -->
+
+
+<div id="tableOfContents">
+  <div id="tocButton"></div>
+  <ul>
+<li><a class="reference internal" href="#">3. Terraform CLI driver</a><ul>
+<li><a class="reference internal" href="#introduction">3.1. Introduction</a></li>
+<li><a class="reference internal" href="#console-menu-structure">3.2. Console menu structure</a><ul>
+<li><a class="reference internal" href="#menu-screen-list">3.2.1. Menu / screen list</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#usage-procedures">3.3. Usage procedures</a><ul>
+<li><a class="reference internal" href="#terraform-cli-work-flow">3.3.1. Terraform CLI work flow</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#description-of-functions-and-operation-methods">3.4. Description of functions and operation methods</a><ul>
+<li><a class="reference internal" href="#basic-console">3.4.1. Basic Console</a><ul>
+<li><a class="reference internal" href="#operation-list">Operation List</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#terraform-cli-driver-menu">3.4.2. Terraform CLI driver menu</a><ul>
+<li><a class="reference internal" href="#interface-information">Interface Information</a></li>
+<li><a class="reference internal" href="#workspace-list">Workspace list</a></li>
+<li><a class="reference internal" href="#movement-list">Movement List</a></li>
+<li><a class="reference internal" href="#module-materials">Module Materials</a></li>
+<li><a class="reference internal" href="#movement-module-link">Movement-Module Link</a></li>
+<li><a class="reference internal" href="#nested-variable-list">Nested variable list</a></li>
+<li><a class="reference internal" href="#substitution-value-auto-registration-settings">Substitution Value Auto-Registration Settings</a></li>
+<li><a class="reference internal" href="#work-execution">Work Execution</a></li>
+<li><a class="reference internal" href="#check-operation-status">Check operation status</a></li>
+<li><a class="reference internal" href="#execution-list">Execution list</a></li>
+<li><a class="reference internal" href="#substitution-value-list">Substitution value list</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</div>
+
+
+<div id="contents">
+<main class="divInner">
+
+ <div id="breadcrumbs">
+  <ul>
+    <li><a href="../../index.html">HOME</a></li>
+    <li><a href="../index.html">Manuals</a></li>
+    <li><a href="index.html">Terraform Driver</a></li>
+    
+    <li><span class="section-number">3. </span>Terraform CLI driver</li>
+  </ul>
+</div>
+
+<div id="article">
+<article class="divInner">
+<div class="body" role="main">
+
+  <section id="terraform-cli-driver">
+<h1><span class="section-number">3. </span>Terraform CLI driver<a class="headerlink" href="#terraform-cli-driver" title="Link to this heading">¶</a></h1>
+<section id="introduction">
+<h2><span class="section-number">3.1. </span>Introduction<a class="headerlink" href="#introduction" title="Link to this heading">¶</a></h2>
+<div class="line-block">
+<div class="line">This document describes the functions and operation methods of the Terraform CLI driver.</div>
+<div class="line">For an overview of Terraform and the Terraform driver, and for functions common to the Terraform Cloud/EP driver, see <a class="reference internal" href="terraform_common.html"><span class="doc">Terraform driver Common</span></a>.</div>
+</div>
+</section>
+<section id="console-menu-structure">
+<h2><span class="section-number">3.2. </span>Console menu structure<a class="headerlink" href="#console-menu-structure" title="Link to this heading">¶</a></h2>
+<div class="line-block">
+<div class="line">This chapter describes the menu structure used by the Terraform CLI driver.</div>
+</div>
+<section id="menu-screen-list">
+<h3><span class="section-number">3.2.1. </span>Menu / screen list<a class="headerlink" href="#menu-screen-list" title="Link to this heading">¶</a></h3>
+<ol class="arabic">
+<li><div class="line-block">
+<div class="line"><strong>Basic Console menu</strong></div>
+<div class="line">The following lists the Basic Console menu used by the Terraform CLI driver.</div>
+</div>
+<table class="docutils align-left" id="id1">
+<caption><span class="caption-number">Table 3.81 </span><span class="caption-text">Basic Console menu / screen list</span><a class="headerlink" href="#id1" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 10.0%" />
+<col style="width: 20.0%" />
+<col style="width: 20.0%" />
+<col style="width: 50.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>No</p></th>
+<th class="head"><p>Menu group</p></th>
+<th class="head"><p>Menu / screen</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>Basic Console</p></td>
+<td><p>Operation List</p></td>
+<td><p>You can maintain (view / register / update / discard) the Operation List.</p></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li><div class="line-block">
+<div class="line"><strong>Terraform CLI driver menu</strong></div>
+<div class="line">The following lists the Terraform CLI driver menu.</div>
+</div>
+<table class="docutils align-left" id="id2">
+<caption><span class="caption-number">Table 3.82 </span><span class="caption-text">Terraform CLI driver menu / screen list</span><a class="headerlink" href="#id2" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 10.0%" />
+<col style="width: 20.0%" />
+<col style="width: 20.0%" />
+<col style="width: 50.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>No</strong></p></th>
+<th class="head"><p><strong>Menu group</strong></p></th>
+<th class="head"><p><strong>Menu / screen</strong></p></th>
+<th class="head"><p><strong>Description</strong></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td rowspan="15"><p>Terraform CLI</p></td>
+<td><p>Interface
+Information</p></td>
+<td><p>Manages the information for work execution.</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>Workspace list</p></td>
+<td><p>Manages the information of the Workspaces
+used by Terraform.</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>Movement List</p></td>
+<td><p>Manages the Movement list.</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>Module Materials</p></td>
+<td><p>Manages Module files.</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p>Movement-Module Link</p></td>
+<td><p>Manages the links between Movements and
+Module materials.</p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p>Nested variable
+list</p></td>
+<td><p>Manages the maximum number of repetitions of
+member variables when the type of a variable
+defined in a tf file registered in Module
+Materials is list or set, and list, set,
+tuple, or object is defined within that
+variable.</p></td>
+</tr>
+<tr class="row-even"><td><p>7</p></td>
+<td><p>Substitution Value
+Auto-Registration
+Settings</p></td>
+<td><p>Manages the Movements and variables to which
+the items and values for each Operation
+registered in the parameter sheet menus are
+linked.</p></td>
+</tr>
+<tr class="row-odd"><td><p>8</p></td>
+<td><p>Work Execution</p></td>
+<td><p>Select a Movement and an Operation to
+execute and instruct execution.</p></td>
+</tr>
+<tr class="row-even"><td><p>9</p></td>
+<td><p>Execution list</p></td>
+<td><p>Manages the work execution history.</p></td>
+</tr>
+<tr class="row-odd"><td><p>10</p></td>
+<td><p>Check operation status</p></td>
+<td><p>Displays the work execution status.</p></td>
+</tr>
+<tr class="row-even"><td><p>11</p></td>
+<td><p>Substitution value
+list</p></td>
+<td><p>Manages the substitution values of
+variables.</p></td>
+</tr>
+<tr class="row-odd"><td><p>12</p></td>
+<td><p>Module-Variable Link
+(*1)</p></td>
+<td><p>Manages the links between Module variables
+and Module materials.</p></td>
+</tr>
+<tr class="row-even"><td><p>13</p></td>
+<td><p>Member Variable
+Management (*1)</p></td>
+<td><p>Manages member variables.</p></td>
+</tr>
+<tr class="row-odd"><td><p>14</p></td>
+<td><p>Movement-Variable
+Link (*1)</p></td>
+<td><p>Manages the links between Movements and
+variables.</p></td>
+</tr>
+<tr class="row-even"><td><p>15</p></td>
+<td><p>Movement-Member
+Variable Link (*1)</p></td>
+<td><p>Manages the links between Movements and
+member variables.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<div class="line-block">
+<div class="line">*1 Hidden menus are menus in which data is registered and updated by internal functions.</div>
+<div class="line">They are set as menus that are not displayed when the Terraform CLI driver function is installed.</div>
+<div class="line">To display hidden menus, perform the restore process for each menu in <span class="menuselection">Management Console▶Role/Menu Link Management</span>. For details, see <a class="reference internal" href="../it_automation_base/management_console.html"><span class="doc">Management Console</span></a>.</div>
+</div>
+</div>
+</li>
+</ol>
+</section>
+</section>
+<section id="usage-procedures">
+<h2><span class="section-number">3.3. </span>Usage procedures<a class="headerlink" href="#usage-procedures" title="Link to this heading">¶</a></h2>
+<div class="line-block">
+<div class="line">This section describes the usage procedures for each Terraform CLI menu.</div>
+</div>
+<section id="terraform-cli-work-flow">
+<h3><span class="section-number">3.3.1. </span>Terraform CLI work flow<a class="headerlink" href="#terraform-cli-work-flow" title="Link to this heading">¶</a></h3>
+<div class="line-block">
+<div class="line">The standard work flow for each Terraform CLI menu is as follows.</div>
+<div class="line">Details of each task are described in the following sections.</div>
+</div>
+<figure class="align-left">
+<a class="reference internal image-reference" href="../../_images/work_flow.png"><img alt="Work flow" src="../../_images/work_flow.png" style="width: 600px;" />
+</a>
+</figure>
+<ul>
+<li><p><strong>Work flow details and references</strong></p>
+<ol class="arabic">
+<li><div class="line-block">
+<div class="line"><strong>Register the input Operation name</strong></div>
+<div class="line">From the Operation List screen of the Basic Console, register the input Operation name for the work.</div>
+<div class="line">For details, see <a class="reference internal" href="#terraform-cli-operation-list"><span class="std std-ref">Operation List</span></a>.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line"><strong>Register interface information</strong></div>
+<div class="line">Set the information for work execution.</div>
+<div class="line">For details, see <a class="reference internal" href="#terraform-cli-interface-information"><span class="std std-ref">Interface Information</span></a>.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line"><strong>Register and link a Workspace</strong></div>
+<div class="line">Register the information of the Workspace used by Terraform.</div>
+<div class="line">For details, see <a class="reference internal" href="#terraform-cli-workspace-list"><span class="std std-ref">Workspace list</span></a>.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line"><strong>Register a Movement</strong></div>
+<div class="line">Register a Movement for the work.</div>
+<div class="line">For details, see <a class="reference internal" href="#terraform-cli-movement-list"><span class="std std-ref">Movement List</span></a>.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line"><strong>Register Module materials</strong></div>
+<div class="line">Register the Module files to be executed in the work.</div>
+<div class="line">For details, see <a class="reference internal" href="#terraform-cli-module-list"><span class="std std-ref">Module Materials</span></a>.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line"><strong>Specify Module materials for the Movement</strong></div>
+<div class="line">Specify Module materials for the registered Movement.</div>
+<div class="line">For details, see <a class="reference internal" href="#terraform-cli-movement-module-link"><span class="std std-ref">Movement-Module Link</span></a>.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line"><strong>Set the maximum number of repetitions (as necessary)</strong></div>
+<div class="line">Set the maximum number of repetitions of member variables.</div>
+<div class="line">For details, see <a class="reference internal" href="#terraform-cli-nested-variable"><span class="std std-ref">Nested variable list</span></a>.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line"><strong>Create a parameter sheet</strong></div>
+<div class="line">From the “Parameter sheet definition and creation” screen of Parameter sheet create, create a parameter sheet for registering the data used to configure the target servers of the work.</div>
+<div class="line">For details, see <a class="reference internal" href="../create_param/menu_creation.html"><span class="doc">Parameter Sheet Creation Function</span></a>.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line"><strong>Register data in the parameter sheet</strong></div>
+<div class="line">From the parameter sheet screen created in the previous step in the Menu group for input, register the data used to configure the target servers of the work.</div>
+<div class="line">For details, see <a class="reference internal" href="../create_param/menu_creation.html"><span class="doc">Parameter Sheet Creation Function</span></a>.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line"><strong>Substitution value auto-registration settings</strong></div>
+<div class="line">From the Substitution Value Auto-Registration Settings screen, link the setting values of the items for each Operation registered in the parameter sheet with the variables of the Movement.</div>
+<div class="line">For details, see <a class="reference internal" href="#terraform-cli-substitution-value-auto-registration-setting"><span class="std std-ref">Substitution Value Auto-Registration Settings</span></a>.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line"><strong>Execute the work</strong></div>
+<div class="line">From the Work Execution screen, select a Movement and an input Operation and execute the process.</div>
+<div class="line">For details, see <a class="reference internal" href="#terraform-cli-execution"><span class="std std-ref">Work Execution</span></a>.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line"><strong>Check the work status</strong></div>
+<div class="line">From the Check operation status screen, the status of the executed work is displayed in real time. You can also perform an emergency stop of the work and monitor the execution log and the error log.</div>
+<div class="line">For details, see <a class="reference internal" href="#terraform-cli-check-operation-status"><span class="std std-ref">Check operation status</span></a>.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line"><strong>Check the work history</strong></div>
+<div class="line">From the Execution list screen, a list of executed work is displayed and you can check the history.</div>
+<div class="line">For details, see <a class="reference internal" href="#terraform-cli-execution-list"><span class="std std-ref">Execution list</span></a>.</div>
+</div>
+</li>
+</ol>
+</li>
+</ul>
+</section>
+</section>
+<section id="description-of-functions-and-operation-methods">
+<h2><span class="section-number">3.4. </span>Description of functions and operation methods<a class="headerlink" href="#description-of-functions-and-operation-methods" title="Link to this heading">¶</a></h2>
+<div class="line-block">
+<div class="line">This chapter describes the functions of each menu used by the Terraform CLI driver.</div>
+</div>
+<section id="basic-console">
+<h3><span class="section-number">3.4.1. </span>Basic Console<a class="headerlink" href="#basic-console" title="Link to this heading">¶</a></h3>
+<div class="line-block">
+<div class="line">This section describes operations in the Basic Console.</div>
+<div class="line">For this task, refer to <a class="reference internal" href="../it_automation_base/basic_console.html"><span class="doc">Basic Console</span></a> and perform the task within the Basic Console screens.</div>
+</div>
+<section id="operation-list">
+<span id="terraform-cli-operation-list"></span><h4>Operation List<a class="headerlink" href="#operation-list" title="Link to this heading">¶</a></h4>
+<div class="line-block">
+<div class="line">In <span class="menuselection">Basic Console▶Operation List</span>, you manage the Operations executed by the orchestrator. Select the task from the menu within the Basic Console.</div>
+<div class="line">For details on the registration method, see <a class="reference internal" href="../it_automation_base/basic_console.html"><span class="doc">Basic Console</span></a> in the related manuals.</div>
+</div>
+<figure class="align-default" id="id3">
+<a class="reference internal image-reference" href="../../_images/register.png"><img alt="Submenu screen (Operation List)" src="../../_images/register.png" style="width: 800px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 3.58 </span><span class="caption-text">Submenu screen (Operation List)</span><a class="headerlink" href="#id3" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</section>
+</section>
+<section id="terraform-cli-driver-menu">
+<h3><span class="section-number">3.4.2. </span>Terraform CLI driver menu<a class="headerlink" href="#terraform-cli-driver-menu" title="Link to this heading">¶</a></h3>
+<div class="line-block">
+<div class="line">This section describes operations in the Terraform CLI driver menu.</div>
+</div>
+<section id="interface-information">
+<span id="terraform-cli-interface-information"></span><h4>Interface Information<a class="headerlink" href="#interface-information" title="Link to this heading">¶</a></h4>
+<ol class="arabic">
+<li><div class="line-block">
+<div class="line">In <span class="menuselection">Terraform CLI▶Interface Information</span>, you can maintain (view / update) the information for work execution.</div>
+</div>
+<figure class="align-default" id="id4">
+<a class="reference internal image-reference" href="../../_images/interface_information_menu.png"><img alt="Submenu screen (Interface Information)" src="../../_images/interface_information_menu.png" style="width: 800px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 3.59 </span><span class="caption-text">Submenu screen (Interface Information)</span><a class="headerlink" href="#id4" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</li>
+<li><div class="line-block">
+<div class="line">Register the interface information with the <span class="guilabel">Edit</span> button.</div>
+</div>
+<figure class="align-default" id="id5">
+<a class="reference internal image-reference" href="../../_images/interface_information_register.gif"><img alt="Registration screen (Interface Information)" src="../../_images/interface_information_register.gif" style="width: 800px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 3.60 </span><span class="caption-text">Registration screen (Interface Information)</span><a class="headerlink" href="#id5" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</li>
+<li><div class="line-block">
+<div class="line">The items on the Interface Information screen are as follows.</div>
+<div class="line">If work is executed while the interface information is not registered, or while multiple records are registered, the work execution results in an unexpected error.</div>
+</div>
+<table class="docutils align-left" id="id6">
+<caption><span class="caption-number">Table 3.83 </span><span class="caption-text">Registration screen item list (Interface Information)</span><a class="headerlink" href="#id6" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 10.0%" />
+<col style="width: 60.0%" />
+<col style="width: 10.0%" />
+<col style="width: 10.0%" />
+<col style="width: 10.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Item</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Required</p></th>
+<th class="head"><p>Input method</p></th>
+<th class="head"><p>Constraints</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>NULL linkage</p></td>
+<td><div class="line-block">
+<div class="line">Sets whether, when the specific value in the parameter sheet is NULL (blank) in the substitution value auto-registration settings, the registration to Substitution value list is performed with a NULL (blank) value.</div>
+<div class="line">This value is applied when “NULL linkage” in the Substitution Value Auto-Registration Settings menu is blank.</div>
+<div class="line">If “Enabled”, registration to Substitution value list is performed regardless of the value in the parameter sheet.</div>
+<div class="line">If “Disabled”, registration to Substitution value list is performed only when a value is entered in the parameter sheet.</div>
+</div>
+</td>
+<td><p>○</p></td>
+<td><p>List selection</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-odd"><td><p>Status monitoring interval (unit: milliseconds)</p></td>
+<td><div class="line-block">
+<div class="line">Enter the refresh interval of the logs displayed in <a class="reference internal" href="#terraform-cli-check-operation-status"><span class="std std-ref">Check operation status</span></a>.</div>
+<div class="line">About 3000 milliseconds is normally recommended.</div>
+</div>
+</td>
+<td><p>○</p></td>
+<td><p>Manual input</p></td>
+<td><p>Minimum value 1000 milliseconds</p></td>
+</tr>
+<tr class="row-even"><td><p>Number of progress display lines</p></td>
+<td><div class="line-block">
+<div class="line">Enter the maximum number of lines of the progress log and error log displayed in <a class="reference internal" href="#terraform-cli-check-operation-status"><span class="std std-ref">Check operation status</span></a>.</div>
+<div class="line">When the status is [Not executed], [Preparing], [Running], or [Running (delayed)], the logs are output with the specified number of lines.</div>
+<div class="line">When the status is [Completed], [Completed (error)], [Unexpected error], [Emergency stop], [Not executed (reserved)], or [Reservation cancelled], all logs are output regardless of the specified number of lines.</div>
+<div class="line">Tuning is required for each environment, but about 1000 lines is normally recommended.</div>
+</div>
+</td>
+<td><p>○</p></td>
+<td><p>Manual input</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-odd"><td><p>Remarks</p></td>
+<td><p>Free description field.</p></td>
+<td><p>-</p></td>
+<td><p>Manual input</p></td>
+<td><p>Maximum length 4000 bytes</p></td>
+</tr>
+</tbody>
+</table>
+</li>
+</ol>
+</section>
+<section id="workspace-list">
+<span id="terraform-cli-workspace-list"></span><h4>Workspace list<a class="headerlink" href="#workspace-list" title="Link to this heading">¶</a></h4>
+<ol class="arabic">
+<li><div class="line-block">
+<div class="line">In <span class="menuselection">Terraform CLI▶Workspace list</span>, you maintain (view / register / update / delete resources of discarded items) the Workspaces used by Terraform.</div>
+<div class="line">A Workspace is used as the directory in which Terraform commands are executed.</div>
+<div class="line">When work is executed for the same Workspace, the state file generated by Terraform is managed per Workspace, which maintains idempotency.</div>
+</div>
+<figure class="align-default" id="id7">
+<a class="reference internal image-reference" href="../../_images/workspace_list_menu.png"><img alt="Submenu screen (Workspace list)" src="../../_images/workspace_list_menu.png" style="width: 800px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 3.61 </span><span class="caption-text">Submenu screen (Workspace list)</span><a class="headerlink" href="#id7" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</li>
+<li><div class="line-block">
+<div class="line">Register the Workspace information with the <span class="guilabel">+ Register</span> button.</div>
+</div>
+<figure class="align-default" id="id8">
+<a class="reference internal image-reference" href="../../_images/workspace_list_register.gif"><img alt="Registration screen (Workspace list)" src="../../_images/workspace_list_register.gif" style="width: 800px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 3.62 </span><span class="caption-text">Registration screen (Workspace list)</span><a class="headerlink" href="#id8" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</li>
+<li><div class="line-block">
+<div class="line">Clicking the “Delete resources” button moves to <a class="reference internal" href="#terraform-cli-check-operation-status"><span class="std std-ref">Check operation status</span></a>, and resource deletion (terraform destroy) is executed for the target Workspace.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line">The items on the Workspace list screen are as follows.</div>
+</div>
+<table class="docutils align-left" id="id9">
+<caption><span class="caption-number">Table 3.84 </span><span class="caption-text">Registration screen item list (Workspace list)</span><a class="headerlink" href="#id9" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 10.0%" />
+<col style="width: 10.0%" />
+<col style="width: 10.0%" />
+<col style="width: 40.0%" />
+<col style="width: 10.0%" />
+<col style="width: 10.0%" />
+<col style="width: 10.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head" colspan="3"><p><strong>Item</strong></p></th>
+<th class="head"><p><strong>Description</strong></p></th>
+<th class="head"><p><strong>Required</strong></p></th>
+<th class="head"><p><strong>Input
+method</strong></p></th>
+<th class="head"><p><strong>Constraints</strong></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td colspan="3"><p>Workspace name</p></td>
+<td><p>Enter the name of the Workspace.</p>
+<p>Only single-byte alphanumeric characters and
+the symbols _ and - (underscore and hyphen)
+can be used.</p>
+</td>
+<td><p>○</p></td>
+<td><p>Manual input</p></td>
+<td><p>Maximum length 90
+bytes</p></td>
+</tr>
+<tr class="row-odd"><td><p>Work execution</p></td>
+<td colspan="2"><p>Delete resources</p></td>
+<td><p>A button that deletes the resources configured
+and managed per Workspace.</p>
+<p>Clicking it displays a confirmation dialog,
+and clicking [OK] moves to
+<a class="reference internal" href="#terraform-cli-check-operation-status"><span class="std std-ref">Check operation status</span></a>,
+where the resources configured and managed for
+the target Workspace are deleted.</p>
+</td>
+<td><p>-</p></td>
+<td><p>Button</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-even"><td colspan="3"><p>Remarks</p></td>
+<td><p>Free description field.</p></td>
+<td><p>-</p></td>
+<td><p>Manual input</p></td>
+<td><p>Maximum length
+4000 bytes</p></td>
+</tr>
+</tbody>
+</table>
+</li>
+</ol>
+</section>
+<section id="movement-list">
+<span id="terraform-cli-movement-list"></span><h4>Movement List<a class="headerlink" href="#movement-list" title="Link to this heading">¶</a></h4>
+<ol class="arabic">
+<li><div class="line-block">
+<div class="line">In <span class="menuselection">Terraform CLI▶Movement List</span>, you maintain (view / register / update / discard) Movement names.</div>
+<div class="line">A Movement must be linked to a Workspace as Terraform Dedicated information, so the target must first be registered in <a class="reference internal" href="#terraform-cli-workspace-list"><span class="std std-ref">Workspace list</span></a>.</div>
+</div>
+<figure class="align-default" id="id10">
+<a class="reference internal image-reference" href="../../_images/movement_list_menu.png"><img alt="Submenu screen (Movement List)" src="../../_images/movement_list_menu.png" style="width: 800px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 3.63 </span><span class="caption-text">Submenu screen (Movement List)</span><a class="headerlink" href="#id10" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</li>
+<li><div class="line-block">
+<div class="line">Register the Movement information with the <span class="guilabel">+ Register</span> button.</div>
+</div>
+<figure class="align-default" id="id11">
+<a class="reference internal image-reference" href="../../_images/movement_list_register.gif"><img alt="Registration screen (Movement List)" src="../../_images/movement_list_register.gif" style="width: 800px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 3.64 </span><span class="caption-text">Registration screen (Movement List)</span><a class="headerlink" href="#id11" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</li>
+<li><div class="line-block">
+<div class="line">The items on the Movement List screen are as follows.</div>
+</div>
+<table class="docutils align-left" id="id12">
+<caption><span class="caption-number">Table 3.85 </span><span class="caption-text">Registration screen item list (Movement List)</span><a class="headerlink" href="#id12" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 10.0%" />
+<col style="width: 40.0%" />
+<col style="width: 10.0%" />
+<col style="width: 10.0%" />
+<col style="width: 10.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head" colspan="2"><p>Item</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Required</p></th>
+<th class="head"><p>Input method</p></th>
+<th class="head"><p>Constraints</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td colspan="2"><p>Movement name</p></td>
+<td><p>Enter the name of the Movement.</p></td>
+<td><p>○</p></td>
+<td><p>Manual input</p></td>
+<td><p>Maximum length 256
+bytes</p></td>
+</tr>
+<tr class="row-odd"><td colspan="2"><p>Orchestrator</p></td>
+<td><p>“Terraform CLI” is entered automatically.</p></td>
+<td><p>-</p></td>
+<td><p>Automatic
+input</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-even"><td colspan="2"><p>Delay timer</p></td>
+<td><p>Enter the specified period (1 or more, unit:
+minutes) if you want a warning to be
+displayed with the status Delayed when the
+Movement is delayed for the specified
+period.</p>
+<p>If left blank, no warning is displayed.</p>
+</td>
+<td><p>-</p></td>
+<td><p>Manual input</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-odd"><td><p>Terraform
+usage
+information</p></td>
+<td><p>Workspace</p></td>
+<td><p>Select the Workspace registered in
+<a class="reference internal" href="#terraform-cli-workspace-list"><span class="std std-ref">Workspace list</span></a>.</p></td>
+<td><p>○</p></td>
+<td><p>List selection</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td colspan="2"><p>Remarks</p></td>
+<td><p>Free description field.</p></td>
+<td><p>-</p></td>
+<td><p>Manual input</p></td>
+<td><p>Maximum length 4000
+bytes</p></td>
+</tr>
+</tbody>
+</table>
+</li>
+</ol>
+</section>
+<section id="module-materials">
+<span id="terraform-cli-module-list"></span><h4>Module Materials<a class="headerlink" href="#module-materials" title="Link to this heading">¶</a></h4>
+<ol class="arabic">
+<li><div class="line-block">
+<div class="line">In <span class="menuselection">Terraform CLI▶Module Materials</span>, you maintain (view / register / update / discard) the Modules created by the user.</div>
+<div class="line">For how to write Modules, see <a class="reference internal" href="terraform_common.html#terraform-common-module-description"><span class="std std-ref">Writing a Module</span></a>.</div>
+</div>
+<figure class="align-default" id="id13">
+<a class="reference internal image-reference" href="../../_images/module_list_menu.png"><img alt="Submenu screen (Module Materials)" src="../../_images/module_list_menu.png" style="width: 800px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 3.65 </span><span class="caption-text">Submenu screen (Module Materials)</span><a class="headerlink" href="#id13" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</li>
+<li><div class="line-block">
+<div class="line">Register the Module material information with the <span class="guilabel">+ Register</span> button.</div>
+</div>
+<figure class="align-default" id="id14">
+<a class="reference internal image-reference" href="../../_images/module_loist_register.gif"><img alt="Registration screen (Module Materials)" src="../../_images/module_loist_register.gif" style="width: 800px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 3.66 </span><span class="caption-text">Registration screen (Module Materials)</span><a class="headerlink" href="#id14" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</li>
+<li><div class="line-block">
+<div class="line">The items of Module Materials are as follows.</div>
+</div>
+<table class="docutils align-left" id="id15">
+<caption><span class="caption-number">Table 3.86 </span><span class="caption-text">Registration screen item list (Module Materials)</span><a class="headerlink" href="#id15" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 40.0%" />
+<col style="width: 10.0%" />
+<col style="width: 10.0%" />
+<col style="width: 20.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Item</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Required</p></th>
+<th class="head"><p>Input method</p></th>
+<th class="head"><p>Constraints</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Module material name</p></td>
+<td><p>Enter the name of the Module material managed in ITA.</p></td>
+<td><p>○</p></td>
+<td><p>Manual input</p></td>
+<td><p>Maximum length 255 bytes</p></td>
+</tr>
+<tr class="row-odd"><td><p>Module material</p></td>
+<td><p>Upload the created Module material.</p></td>
+<td><p>○</p></td>
+<td><p>File selection</p></td>
+<td><p>Maximum size 100 megabytes</p></td>
+</tr>
+<tr class="row-even"><td><p>Remarks</p></td>
+<td><p>Free description field.</p></td>
+<td><p>-</p></td>
+<td><p>Manual input</p></td>
+<td><p>Maximum length 4000 bytes</p></td>
+</tr>
+</tbody>
+</table>
+</li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<div class="line-block">
+<div class="line"><strong>Timing of extracting the variables defined in Module files (files with the .tf extension)</strong></div>
+<div class="line">By internal processing, the variables defined in the registered Module files (files with the .tf extension) are extracted.</div>
+<div class="line">Once extracted, specific values can be registered for the variables in <a class="reference internal" href="#terraform-cli-substitution-value-auto-registration-setting"><span class="std std-ref">Substitution Value Auto-Registration Settings</span></a>.</div>
+<div class="line">The extraction does not happen in real time, so it <strong>may take time</strong> before the variables can be handled in <a class="reference internal" href="#terraform-cli-substitution-value-auto-registration-setting"><span class="std std-ref">Substitution Value Auto-Registration Settings</span></a>.</div>
+</div>
+</div>
+</section>
+<section id="movement-module-link">
+<span id="terraform-cli-movement-module-link"></span><h4>Movement-Module Link<a class="headerlink" href="#movement-module-link" title="Link to this heading">¶</a></h4>
+<ol class="arabic">
+<li><div class="line-block">
+<div class="line">In <span class="menuselection">Terraform CLI▶Movement-Module Link</span>, you maintain (view / register / update / discard) the links between the Movements registered in <a class="reference internal" href="#terraform-cli-movement-list"><span class="std std-ref">Movement List</span></a> and the Module materials registered in <a class="reference internal" href="#terraform-cli-module-list"><span class="std std-ref">Module Materials</span></a>.</div>
+<div class="line">When the Movement is executed, the linked Module materials are applied.</div>
+<div class="line">Multiple Module materials can be linked to a Movement.</div>
+</div>
+<figure class="align-default" id="id16">
+<a class="reference internal image-reference" href="../../_images/movement_module_link_menu.png"><img alt="Submenu screen (Movement-Module Link)" src="../../_images/movement_module_link_menu.png" style="width: 800px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 3.67 </span><span class="caption-text">Submenu screen (Movement-Module Link)</span><a class="headerlink" href="#id16" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</li>
+<li><div class="line-block">
+<div class="line">Register the Movement-Module link with the <span class="guilabel">+ Register</span> button.</div>
+</div>
+<figure class="align-default" id="id17">
+<a class="reference internal image-reference" href="../../_images/movement_module_link_register.gif"><img alt="Registration screen (Movement-Module Link)" src="../../_images/movement_module_link_register.gif" style="width: 800px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 3.68 </span><span class="caption-text">Registration screen (Movement-Module Link)</span><a class="headerlink" href="#id17" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</li>
+<li><div class="line-block">
+<div class="line">The items of Movement-Module Link are as follows.</div>
+</div>
+<table class="docutils align-left" id="id18">
+<caption><span class="caption-number">Table 3.87 </span><span class="caption-text">Registration screen item list (Movement-Module Link)</span><a class="headerlink" href="#id18" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 40.0%" />
+<col style="width: 10.0%" />
+<col style="width: 10.0%" />
+<col style="width: 20.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Item</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Required</p></th>
+<th class="head"><p>Input method</p></th>
+<th class="head"><p>Constraints</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Movement name</p></td>
+<td><div class="line-block">
+<div class="line">Select the Movement name registered in <a class="reference internal" href="#terraform-cli-movement-list"><span class="std std-ref">Movement List</span></a>.</div>
+</div>
+</td>
+<td><p>○</p></td>
+<td><p>List selection</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-odd"><td><p>Module material</p></td>
+<td><div class="line-block">
+<div class="line">Select the Module material registered in <a class="reference internal" href="#terraform-cli-module-list"><span class="std std-ref">Module Materials</span></a>.</div>
+</div>
+</td>
+<td><p>○</p></td>
+<td><p>List selection</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-even"><td><p>Remarks</p></td>
+<td><p>Free description field.</p></td>
+<td><p>-</p></td>
+<td><p>Manual input</p></td>
+<td><p>Maximum length 4000 bytes</p></td>
+</tr>
+</tbody>
+</table>
+</li>
+</ol>
+</section>
+<section id="nested-variable-list">
+<span id="terraform-cli-nested-variable"></span><h4>Nested variable list<a class="headerlink" href="#nested-variable-list" title="Link to this heading">¶</a></h4>
+<ol class="arabic">
+<li><div class="line-block">
+<div class="line">In <span class="menuselection">Terraform CLI▶Nested variable list</span>, when the type of a variable defined in a tf file registered in Module Materials is list or set, and list, set, tuple, or object is defined within that variable, you can view and update the maximum number of repetitions of the member variables.</div>
+<div class="line">Because this menu is managed by internal functions based on Module Materials, records cannot be registered, discarded, or restored.</div>
+<div class="line">For an example of the variable nest management flow, see <a class="reference internal" href="terraform_common.html#terraform-nested-example"><span class="std std-ref">Nested variable list flow examples</span></a>.</div>
+</div>
+<figure class="align-default" id="id19">
+<a class="reference internal image-reference" href="../../_images/nested_variable_list_menu.png"><img alt="Submenu screen (Nested variable list)" src="../../_images/nested_variable_list_menu.png" style="width: 800px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 3.69 </span><span class="caption-text">Submenu screen (Nested variable list)</span><a class="headerlink" href="#id19" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</li>
+<li><div class="line-block">
+<div class="line">Update the maximum number of repetitions with the <span class="guilabel">+ Update</span> button.</div>
+</div>
+<figure class="align-default" id="id20">
+<a class="reference internal image-reference" href="../../_images/nested_variable_list_register.gif"><img alt="Registration screen (Nested variable list)" src="../../_images/nested_variable_list_register.gif" style="width: 800px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 3.70 </span><span class="caption-text">Registration screen (Nested variable list)</span><a class="headerlink" href="#id20" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</li>
+<li><div class="line-block">
+<div class="line">The items of Nested variable list are as follows.</div>
+</div>
+<table class="docutils align-left" id="id21">
+<caption><span class="caption-number">Table 3.88 </span><span class="caption-text">Registration screen item list (Nested variable list)</span><a class="headerlink" href="#id21" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 40.0%" />
+<col style="width: 10.0%" />
+<col style="width: 10.0%" />
+<col style="width: 20.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Item</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Required</p></th>
+<th class="head"><p>Input method</p></th>
+<th class="head"><p>Constraints</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Variable name</p></td>
+<td><p>The variables used in the Module materials registered in <a class="reference internal" href="#terraform-cli-module-list"><span class="std std-ref">Module Materials</span></a> are displayed.</p></td>
+<td><p>-</p></td>
+<td><p>Cannot be entered</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-odd"><td><p>Member variable name (with repetition)</p></td>
+<td><p>If the target of variable nest management is a member variable, the member variable name is displayed. The member variable name is displayed by joining the variables of each level with “.”.</p></td>
+<td><p>-</p></td>
+<td><p>Cannot be entered</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-even"><td><p>Maximum iteration count</p></td>
+<td><div class="line-block">
+<div class="line">Enter the maximum number of repetitions of the array in the range of 1 to 1024.</div>
+<div class="line">The upper limit of the maximum number of repetitions can be changed within the range of 1 to 1024 with the setting value of the identification ID “MAXIMUM_ITERATION_TERRAFORM-CLI” in “Management Console - <a class="reference internal" href="../it_automation_base/management_console.html#system-setting"><span class="std std-ref">System Settings</span></a>”.</div>
+<div class="line">The initial value is set to the number of repetitions obtained from the value described in the default of the tf file.</div>
+<div class="line">If there is no default in the tf file, 1 is set.</div>
+<div class="line">If the Last updated by is not “Terraform CLI variable update function”, the value is not changed by updates of the Module material.</div>
+</div>
+</td>
+<td><p>○</p></td>
+<td><p>Manual input</p></td>
+<td><p>Input value 1 to 1,024 (varies depending on the setting value in <a class="reference internal" href="../it_automation_base/management_console.html#system-setting"><span class="std std-ref">System Settings</span></a>)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Remarks</p></td>
+<td><p>Free description field.</p></td>
+<td><p>-</p></td>
+<td><p>Manual input</p></td>
+<td><p>Maximum length 4000 bytes</p></td>
+</tr>
+</tbody>
+</table>
+</li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<div class="line-block">
+<div class="line">* The initial registration and the update of the number of repetitions do not happen in real time, so it <strong>may take time</strong> before the variables can be handled in <a class="reference internal" href="#terraform-cli-substitution-value-auto-registration-setting"><span class="std std-ref">Substitution Value Auto-Registration Settings</span></a>.</div>
+</div>
+</div>
+</section>
+<section id="substitution-value-auto-registration-settings">
+<span id="terraform-cli-substitution-value-auto-registration-setting"></span><h4>Substitution Value Auto-Registration Settings<a class="headerlink" href="#substitution-value-auto-registration-settings" title="Link to this heading">¶</a></h4>
+<ol class="arabic">
+<li><div class="line-block">
+<div class="line">In <span class="menuselection">Terraform CLI▶Substitution Value Auto-Registration Settings</span>, you link the Parameter Sheet(Operation) sheets created with the parameter sheet creation function to the variables of Movements.</div>
+<div class="line">The registered information is reflected in <a class="reference internal" href="#terraform-cli-substitution-value-list"><span class="std std-ref">Substitution value list</span></a> at work execution by internal processing.</div>
+</div>
+<figure class="align-default" id="id22">
+<a class="reference internal image-reference" href="../../_images/substitution_value_auto_registration_menu.png"><img alt="Submenu screen (Substitution Value Auto-Registration Settings)" src="../../_images/substitution_value_auto_registration_menu.png" style="width: 800px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 3.71 </span><span class="caption-text">Submenu screen (Substitution Value Auto-Registration Settings)</span><a class="headerlink" href="#id22" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</li>
+<li><div class="line-block">
+<div class="line">Register the substitution value auto-registration settings with the <span class="guilabel">+ Register</span> button.</div>
+</div>
+<figure class="align-default" id="id23">
+<a class="reference internal image-reference" href="../../_images/substitution_value_auto_registration_register.gif"><img alt="Registration screen (Substitution Value Auto-Registration Settings)" src="../../_images/substitution_value_auto_registration_register.gif" style="width: 800px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 3.72 </span><span class="caption-text">Registration screen (Substitution Value Auto-Registration Settings)</span><a class="headerlink" href="#id23" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</li>
+<li><div class="line-block">
+<div class="line">The items on the registration screen are as follows.</div>
+</div>
+<table class="docutils align-left" id="id24">
+<caption><span class="caption-number">Table 3.89 </span><span class="caption-text">Registration screen item list (Substitution Value Auto-Registration Settings)</span><a class="headerlink" href="#id24" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 10.0%" />
+<col style="width: 10.0%" />
+<col style="width: 10.0%" />
+<col style="width: 40.0%" />
+<col style="width: 10.0%" />
+<col style="width: 10.0%" />
+<col style="width: 10.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head" colspan="3"><p><strong>Item</strong></p></th>
+<th class="head"><p><strong>Description</strong></p></th>
+<th class="head"><p><strong>Required</strong></p></th>
+<th class="head"><p><strong>Input
+method</strong></p></th>
+<th class="head"><p><strong>Constraints</strong></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td rowspan="2"><p>Parameter
+sheet (From)</p></td>
+<td colspan="2"><p>Menu
+group:Menu:Item</p></td>
+<td><p>The items of the parameter sheets (with
+Operation) created with the parameter sheet
+creation function are displayed.</p>
+<p>Select the target item.</p>
+<p>The selectable parameter sheets are the items
+of the parameter sheets created as parameter
+sheets (with Operation) in
+<span class="menuselection">Parameter sheet create ▶
+Parameter sheet definition and creation ▶
+Target to create</span>.</p>
+</td>
+<td><p>○</p></td>
+<td><p>List selection</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-odd"><td colspan="2"><p>Substitution order</p></td>
+<td><p>When the bundle of the parameter sheet (with
+Operation) created with the parameter sheet
+creation function is enabled, enter the
+substitution order registered in the parameter
+sheet.</p></td>
+<td><p>*1</p></td>
+<td><p>Manual input</p></td>
+<td><p>Integer from 1 to
+2147483647</p></td>
+</tr>
+<tr class="row-even"><td colspan="3"><p>Registration method</p></td>
+<td><p>Value type: Select when the setting value of
+the item is to be the specific value of the
+linked variable.</p>
+<p>Key type: Select when the name of the item is
+to be the specific value of the linked
+variable.</p>
+</td>
+<td><p>○</p></td>
+<td><p>List selection</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-odd"><td colspan="3"><p>Movement name</p></td>
+<td><p>The Movements registered in
+<a class="reference internal" href="#terraform-cli-movement-list"><span class="std std-ref">Movement List</span></a> are
+displayed.</p></td>
+<td><p>○</p></td>
+<td><p>List selection</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-even"><td rowspan="4"><p>IaC variable
+(To)</p></td>
+<td colspan="2"><p>Movement
+name:Variable name</p></td>
+<td><p>The variables used in the materials registered
+in <a class="reference internal" href="#terraform-cli-movement-module-link"><span class="std std-ref">Movement-Module Link</span></a>
+are displayed.</p>
+<p>Select the variable to link to the specific
+value.</p>
+</td>
+<td><p>○</p></td>
+<td><p>List selection</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-odd"><td colspan="2"><p>HCL setting</p></td>
+<td><p>Select “False” or “True”.</p>
+<p>By setting the HCL setting to “True”, the
+input value (specific value) of the parameter
+sheet can be set 1:1 regardless of the
+variable type.</p>
+<p>When the HCL setting is “True”, “Member
+variable” and “Substitution order” cannot be
+entered.</p>
+<p>The selected value is carried over when it is
+reflected in
+<a class="reference internal" href="#terraform-cli-substitution-value-list"><span class="std std-ref">Substitution value list</span></a>
+by internal processing.</p>
+</td>
+<td><p>○</p></td>
+<td><p>List selection</p></td>
+<td><p>If the selected
+variable is of map
+type, it must be set
+to “True”.</p>
+<p>If the Operation,
+Movement, and
+variable name match
+those of other
+records, the HCL
+setting value must
+be the same.</p>
+</td>
+</tr>
+<tr class="row-even"><td colspan="2"><p>Movement
+name:Variable
+name:Member
+variable</p></td>
+<td><p>Member variables are displayed according to
+the format of the variables used in the
+materials registered in
+<a class="reference internal" href="#terraform-cli-movement-module-link"><span class="std std-ref">Movement-Module Link</span></a>.</p>
+<p>Select the member variable to link to the
+specific value.</p>
+</td>
+<td><p>*2</p></td>
+<td><p>List selection</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-odd"><td colspan="2"><p>Substitution order</p></td>
+<td><p>Required only for variable names and member
+variables to which multiple specific values
+can be set.</p>
+<p>Enter the substitution order (1 or more) of
+the specific values. They are substituted in
+ascending order of the entered values.</p>
+</td>
+<td><p>*3</p></td>
+<td><p>Manual input</p></td>
+<td><p>Blank, or an integer
+from 1 to 2147483647</p></td>
+</tr>
+<tr class="row-even"><td colspan="3"><p>NULL linkage</p></td>
+<td><p>Sets whether, when the specific value in the
+parameter sheet is NULL (blank), the
+registration to Substitution value list
+is performed with a NULL (blank) value.</p>
+<ul class="simple">
+<li><p>If “Enabled”, registration to Substitution
+Value Management is performed regardless of
+the value in the parameter sheet.</p></li>
+<li><p>If “Disabled”, registration to Substitution
+Value Management is performed only when a
+value is entered in the parameter sheet.</p></li>
+<li><p>If blank, the “NULL linkage” value set in
+<a class="reference internal" href="#terraform-cli-interface-information"><span class="std std-ref">Interface Information</span></a>
+is applied.</p></li>
+</ul>
+</td>
+<td><p>-</p></td>
+<td><p>List selection</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-odd"><td colspan="3"><p>Remarks</p></td>
+<td><p>Free description field.</p></td>
+<td><p>-</p></td>
+<td><p>Manual input</p></td>
+<td><p>Maximum length 4000
+bytes</p></td>
+</tr>
+</tbody>
+</table>
+</li>
+</ol>
+<div class="line-block">
+<div class="line">*1: Required only when the bundle of the parameter sheet is enabled.</div>
+<div class="line">*2: Required only when the selected “Movement name:Variable name” has member variables and “HCL setting” is “False”.</div>
+<div class="line">*3: Required only when the selected “Movement name:Variable name” and “Movement Name:Member variable name” are in a format that requires a substitution order.</div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<div class="line-block">
+<div class="line"><strong>For parameter sheets with the bundle enabled</strong></div>
+<div class="line">When linking an item of a parameter sheet with the bundle enabled to a variable of a Movement, you must enter the substitution order of the Parameter sheet(From) in <span class="menuselection">Terraform CLI▶Substitution Value Auto-Registration Settings</span>.</div>
+<div class="line">The following diagram shows the relationship between a parameter sheet with the bundle enabled and the substitution value auto-registration settings.</div>
+</div>
+<figure class="align-default" id="id25">
+<a class="reference internal image-reference" href="../../_images/parameter_no_host.png"><img alt="How to register substitution value auto-registration settings when using a parameter sheet with the bundle enabled" src="../../_images/parameter_no_host.png" style="width: 600px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 3.73 </span><span class="caption-text">How to register substitution value auto-registration settings when using a parameter sheet with the bundle enabled</span><a class="headerlink" href="#id25" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<div class="line-block">
+<div class="line"><strong>About the member variable of IaC variable (To)</strong></div>
+<div class="line">It must be set when the variable type is object or tuple.</div>
+<div class="line">When you set a member variable, also set the specific values of all the member variables within the same variable.</div>
+<div class="line">Default values are not used even for other member variables for which no substitution value is set.</div>
+<div class="line">For details and specific examples, see “*1 … Member variable target” in <a class="reference internal" href="terraform_common.html#terraform-common-variable-type"><span class="std std-ref">About variable types</span></a>.</div>
+</div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<div class="line-block">
+<div class="line"><strong>About the substitution order of IaC variable (To)</strong></div>
+<div class="line">It must be set when the variable type is list or set.</div>
+<div class="line">For details and specific examples, see “*2 … Substitution order target” in <a class="reference internal" href="terraform_common.html#terraform-common-variable-type"><span class="std std-ref">About variable types</span></a>.</div>
+</div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<div class="line-block">
+<div class="line"><strong>About the HCL setting</strong></div>
+<div class="line">By setting the HCL setting to True, the input value (specific value) of the parameter sheet can be set 1:1 regardless of the variable type.</div>
+<div class="line">Also, when the variable type is map, registration is possible only with True.</div>
+</div>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>For the items that can be linked in the substitution value auto-registration settings, see <a class="reference internal" href="../create_param/menu_creation.html#about-linkage-target-items-for-substitution-value-auto-registration-setting"><span class="std std-ref">About the linkage target items for the substitution value auto-registration settings</span></a>.</p>
+</div>
+</section>
+<section id="work-execution">
+<span id="terraform-cli-execution"></span><h4>Work Execution<a class="headerlink" href="#work-execution" title="Link to this heading">¶</a></h4>
+<div class="line-block">
+<div class="line">In <span class="menuselection">Terraform CLI▶Work Execution</span>, you instruct work execution.</div>
+<div class="line">Select a Movement from the Movement list and an Operation from the Operation list with the radio buttons, then press the <span class="guilabel">Execute work</span> button to move to <a class="reference internal" href="#terraform-cli-check-operation-status"><span class="std std-ref">Check operation status</span></a> and execute the work.</div>
+</div>
+<figure class="align-default" id="id26">
+<a class="reference internal image-reference" href="../../_images/execution_menu.gif"><img alt="Submenu screen (Work Execution)" src="../../_images/execution_menu.gif" style="width: 800px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 3.74 </span><span class="caption-text">Submenu screen (Work Execution)</span><a class="headerlink" href="#id26" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<ol class="arabic">
+<li><div class="line-block">
+<div class="line"><strong>Specifying the reservation date and time</strong></div>
+<div class="line">By entering the “Time book”, you can reserve execution or Plan confirmation.</div>
+<div class="line">Only future dates and times can be registered in “Time book”.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line"><strong>Specifying the Movement</strong></div>
+<div class="line">Select the Movement registered in <a class="reference internal" href="#terraform-cli-movement-list"><span class="std std-ref">Movement List</span></a>.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line"><strong>Specifying the Operation</strong></div>
+<div class="line">Select the Operation registered in <a class="reference internal" href="#terraform-cli-operation-list"><span class="std std-ref">Operation List</span></a>.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line"><strong>Execute</strong></div>
+<div class="line">Clicking the “Execute” button moves to “5.2.10 Check operation status” and the work is executed.</div>
+<div class="line">Terraform Apply is executed automatically after Terraform Plan is completed.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line"><strong>Confirm Plan</strong></div>
+<div class="line">Clicking the “Confirm Plan” button starts work execution in the same way as the “Execute” button, but only Terraform Plan is executed and Terraform Apply is not executed.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line"><strong>Confirm parameters</strong></div>
+<div class="line">Clicking the “Confirm parameters” button lets you check the values of the parameters to be input. Neither Terraform Plan nor Terraform Apply is executed.</div>
+</div>
+</li>
+</ol>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<div class="line-block">
+<div class="line"><strong>About the Output block</strong></div>
+<div class="line">When work using a Module material that contains an Output block is executed from a Conductor, the contents written in the Output block are saved as a JSON file in the Conductor work directory path.</div>
+<div class="line">By using this file, a value output by Terraform in one Movement of the same Conductor can be used in another Movement.</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>File path</strong></div>
+<div class="line">[Conductor work directory path]/[Conductor instance ID]/terraform_output_[Execution No.].json</div>
+<div class="line">Conductor work directory path … The Conductor work directory path in the data linkage of Ansible ITA-specific variables</div>
+<div class="line">Conductor instance ID … The Conductor instance ID in <a class="reference internal" href="../it_automation_base/conductor.html#conductor-conductor-job-list"><span class="std std-ref">Conductor history</span></a></div>
+<div class="line">Execution No. … The Execution No. in <a class="reference internal" href="terraform_cloud_ep.html#terraform-cloud-ep-execution-list"><span class="std std-ref">Execution list</span></a></div>
+</div>
+<div class="line-block">
+<div class="line">Description example</div>
+</div>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p>variable “VAR_sample” {</p>
+<blockquote>
+<div><p>type = string</p>
+<p>default = “sample_string”</p>
+</div></blockquote>
+<p>}</p>
+<p>output “output_sample” {</p>
+<blockquote>
+<div><p>value = “${var.VAR_sample}”</p>
+</div></blockquote>
+<p>}</p>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="line-block">
+<div class="line">Output example</div>
+</div>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p>{</p>
+<blockquote>
+<div><p>“output_sample”: {</p>
+<blockquote>
+<div><p>“sensitive”: false,</p>
+<p>“type”: “string”,</p>
+<p>“value”: “sample_string”</p>
+</div></blockquote>
+<p>}</p>
+</div></blockquote>
+<p>}</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="check-operation-status">
+<span id="terraform-cli-check-operation-status"></span><h4>Check operation status<a class="headerlink" href="#check-operation-status" title="Link to this heading">¶</a></h4>
+<div class="line-block">
+<div class="line">In <span class="menuselection">Terraform CLI▶Check operation status</span>, you monitor the execution status of work.</div>
+</div>
+<figure class="align-default" id="id27">
+<a class="reference internal image-reference" href="../../_images/operation_status_menu.png"><img alt="Submenu screen (Check operation status)" src="../../_images/operation_status_menu.png" style="width: 800px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 3.75 </span><span class="caption-text">Submenu screen (Check operation status)</span><a class="headerlink" href="#id27" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<ol class="arabic">
+<li><div class="line-block">
+<div class="line"><strong>Execution status display</strong></div>
+<div class="line">The status is displayed according to the execution state.</div>
+<div class="line">Details of the execution state are displayed in the execution log and the error log.</div>
+<div class="line">“Execution type” shows “Confirm Plan” for Plan confirmation, “Delete resources” for deletion of the resources configured and managed per Workspace (executed from <a class="reference internal" href="#terraform-cli-workspace-list"><span class="std std-ref">Workspace list</span></a>), and “Normal” in all other cases.</div>
+<div class="line">If the status ends with an unexpected error, a message is displayed in the error log when the cause is an incomplete registration in <a class="reference internal" href="#terraform-cli-interface-information"><span class="std std-ref">Interface Information</span></a> or in other web content.</div>
+<div class="line">For other errors, no message is displayed in the error log. In this case, the error information is recorded in the application log. Check the application log as necessary.</div>
+</div>
+<div class="line-block">
+<div class="line">“Caller conductor” shows which Conductor executed the work. It is blank when the work was executed directly from the Terraform CLI driver.</div>
+<div class="line">“Execution user” shows the logged-in user who pressed the “Execute” button in the Work Execution menu.</div>
+<div class="line">* When “Execution type” is “Delete resources”, the following items are not set.</div>
+</div>
+<ul class="simple">
+<li><p>Caller conductor</p></li>
+<li><p>Movement</p></li>
+<li><p>Operation</p></li>
+<li><p>Populated data</p></li>
+</ul>
+</li>
+<li><div class="line-block">
+<div class="line"><strong>Check substitution values</strong></div>
+<div class="line">The <span class="guilabel">Check substitution values</span> button displays <a class="reference internal" href="#terraform-cli-substitution-value-list"><span class="std std-ref">Substitution value list</span></a>, narrowed down to the substitution values of the target Operation and Movement of the work.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line"><strong>Emergency stop / cancel reservation</strong></div>
+<div class="line">The <span class="guilabel">Emergency stop</span> button can stop the construction work.</div>
+<div class="line">For work with a “reserved execution” that has not yet started, the <span class="guilabel">Cancel reservation</span> button is displayed. The <span class="guilabel">Cancel reservation</span> button cancels the reserved execution.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line"><strong>Execution log display</strong></div>
+<div class="line">The following three types of log file names are shown in the execution log pull-down.</div>
+<div class="line">init.log: Execution log of Terraform Init</div>
+<div class="line">plan.log: Execution log of Terraform Plan</div>
+<div class="line">apply.log: Execution log of Terraform Apply</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line"><strong>Log search</strong></div>
+<div class="line">The execution log and error log can be filtered.</div>
+<div class="line">Enter the string to search for in the filter text box of each log and check the “Show matching lines only” check box to display only the matching lines.</div>
+<div class="line">The refresh interval and the maximum number of displayed lines of the execution log and error log can be set with “Status monitoring interval (unit: milliseconds)” and “Number of progress display lines” in <a class="reference internal" href="#terraform-cli-interface-information"><span class="std std-ref">Interface Information</span></a>.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line"><strong>Populated data</strong></div>
+<div class="line">You can download a zip file that contains files, in JSON format, listing the executed Module materials and the substitution values that were set.</div>
+<div class="line">The stored files are as follows.</div>
+</div>
+<table class="docutils align-left" id="id28">
+<caption><span class="caption-number">Table 3.90 </span><span class="caption-text">Files stored in the input data</span><a class="headerlink" href="#id28" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 20.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Folder name</p></th>
+<th class="head"><p>File name</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>-</p></td>
+<td><div class="line-block">
+<div class="line">(Input Module material file name)</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">All input Module material files are stored directly under the zip file.</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>-</p></td>
+<td><div class="line-block">
+<div class="line">terraform.tfvars</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">A file that lists the “variable name (key)” and “specific value (value)” of each substitution value that was set.</div>
+<div class="line">Items whose Secure setting is True are not listed.</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li><div class="line-block">
+<div class="line"><strong>Result data</strong></div>
+<div class="line">You can download a zip file that contains the execution log, the error log, and the state file generated by Terraform.</div>
+<div class="line">The stored files are as follows.</div>
+</div>
+<table class="docutils align-left" id="id29">
+<caption><span class="caption-number">Table 3.91 </span><span class="caption-text">Files stored in the result data</span><a class="headerlink" href="#id29" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 20.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Folder name</p></th>
+<th class="head"><p>File name</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>-</p></td>
+<td><div class="line-block">
+<div class="line">init.log</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">A log file containing the contents output to the execution log (init.log).</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>-</p></td>
+<td><div class="line-block">
+<div class="line">plan.log</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">A log file containing the contents output to the execution log (plan.log).</div>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td><p>-</p></td>
+<td><div class="line-block">
+<div class="line">apply.log</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">A log file containing the contents output to the execution log (apply.log).</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>-</p></td>
+<td><div class="line-block">
+<div class="line">error.log</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">A log file containing the contents output to the error log.</div>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td><p>-</p></td>
+<td><div class="line-block">
+<div class="line">result.txt</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">A file that records the progress used by internal functions during work execution.</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>-</p></td>
+<td><div class="line-block">
+<div class="line">.terraform.lock.hcl</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">A file generated by Terraform. Information about providers and modules is recorded in it.</div>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td><p>-</p></td>
+<td><div class="line-block">
+<div class="line">terraform.tfstate</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">The state file generated by Terraform.</div>
+<div class="line">It is saved in an encrypted state.</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>-</p></td>
+<td><div class="line-block">
+<div class="line">terraform.tfstate.backup</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">A backup of the state file generated by Terraform.</div>
+<div class="line">It is saved in an encrypted state.</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ol>
+</section>
+<section id="execution-list">
+<span id="terraform-cli-execution-list"></span><h4>Execution list<a class="headerlink" href="#execution-list" title="Link to this heading">¶</a></h4>
+<ol class="arabic">
+<li><div class="line-block">
+<div class="line">In <span class="menuselection">Terraform CLI▶Execution list</span>, you can view the history of work.</div>
+<div class="line">Specify conditions and click the <span class="guilabel">Filter</span> button to display the work list table.</div>
+<div class="line">The <span class="guilabel">Details</span> button moves to <a class="reference internal" href="#terraform-cli-check-operation-status"><span class="std std-ref">Check operation status</span></a>, where you can see the details of the execution state.</div>
+</div>
+<figure class="align-default" id="id30">
+<a class="reference internal image-reference" href="../../_images/execution_list_menu.png"><img alt="Submenu screen (Execution list)" src="../../_images/execution_list_menu.png" style="width: 800px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 3.76 </span><span class="caption-text">Submenu screen (Execution list)</span><a class="headerlink" href="#id30" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</li>
+<li><div class="line-block">
+<div class="line">The items on the Execution list screen are as follows.</div>
+</div>
+<table class="docutils align-left" id="id31">
+<caption><span class="caption-number">Table 3.92 </span><span class="caption-text">Screen item list (Execution list)</span><a class="headerlink" href="#id31" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 14.3%" />
+<col style="width: 14.3%" />
+<col style="width: 14.3%" />
+<col style="width: 57.1%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head" colspan="3"><p><strong>Item</strong></p></th>
+<th class="head"><p><strong>Description</strong></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td colspan="3"><p>Execution No.</p></td>
+<td><p>A 36-character string automatically assigned at work execution is
+displayed.</p></td>
+</tr>
+<tr class="row-odd"><td colspan="3"><p>Details</p></td>
+<td><p>Pressing the button moves to
+<a class="reference internal" href="#terraform-cli-check-operation-status"><span class="std std-ref">Check operation status</span></a>, where you can check the
+details of the execution state.</p></td>
+</tr>
+<tr class="row-even"><td colspan="3"><p>Execution type</p></td>
+<td><p>The execution type at work execution is displayed.</p>
+<p>There are “Normal”, “Confirm Plan”, and “Confirm Parameter Sheet”.</p>
+</td>
+</tr>
+<tr class="row-odd"><td colspan="3"><p>Status</p></td>
+<td><p>The status of the work execution is displayed.</p>
+<p>There are “Not executed”, “Not executed (reserved)”, “Preparing”,
+“Running”, “Running (delayed)”, “Completed”, “Completed (error)”,
+“Unexpected error”, “Emergency stop”, and “Reservation cancelled”.</p>
+</td>
+</tr>
+<tr class="row-even"><td colspan="3"><p>Execution user</p></td>
+<td><p>The name of the user who executed the work is displayed.</p></td>
+</tr>
+<tr class="row-odd"><td colspan="3"><p>Register time</p></td>
+<td><p>The date and time when the work was registered are displayed.</p></td>
+</tr>
+<tr class="row-even"><td rowspan="5"><p>Movement</p></td>
+<td colspan="2"><p>ID</p></td>
+<td><p>The ID of the Movement is displayed.</p></td>
+</tr>
+<tr class="row-odd"><td colspan="2"><p>Name</p></td>
+<td><p>The name of the Movement is displayed.</p></td>
+</tr>
+<tr class="row-even"><td colspan="2"><p>Delay timer</p></td>
+<td><p>The value of the delay timer set for the Movement is displayed.</p></td>
+</tr>
+<tr class="row-odd"><td rowspan="2"><p>Terraform
+usage
+information</p></td>
+<td><p>Workspace ID</p></td>
+<td><p>The ID of the Terraform Workspace set for the Movement is displayed.</p></td>
+</tr>
+<tr class="row-even"><td><p>Workspace Name</p></td>
+<td><p>The name of the Terraform Workspace set for the Movement is
+displayed.</p></td>
+</tr>
+<tr class="row-odd"><td rowspan="2"><p>Operation</p></td>
+<td colspan="2"><p>No.</p></td>
+<td><p>The No. of the Operation is displayed.</p></td>
+</tr>
+<tr class="row-even"><td colspan="2"><p>Name</p></td>
+<td><p>The name of the Operation is displayed.</p></td>
+</tr>
+<tr class="row-odd"><td colspan="3"><p>Populated data</p></td>
+<td><p>The set of input data can be downloaded as a zip file.</p></td>
+</tr>
+<tr class="row-even"><td colspan="3"><p>Result data</p></td>
+<td><p>The set of result data can be downloaded as a zip file.</p></td>
+</tr>
+<tr class="row-odd"><td rowspan="3"><p>Operation status</p></td>
+<td colspan="2"><p>Time book</p></td>
+<td><p>If the work was executed with a reservation, the reservation date
+and time are displayed.</p></td>
+</tr>
+<tr class="row-even"><td colspan="2"><p>Time start</p></td>
+<td><p>The start date and time of the work are displayed.</p></td>
+</tr>
+<tr class="row-odd"><td colspan="2"><p>Time end</p></td>
+<td><p>The end date and time of the work are displayed.</p></td>
+</tr>
+<tr class="row-even"><td colspan="3"><p>Remarks</p></td>
+<td><p>Free description field.</p></td>
+</tr>
+</tbody>
+</table>
+</li>
+</ol>
+</section>
+<section id="substitution-value-list">
+<span id="terraform-cli-substitution-value-list"></span><h4>Substitution value list<a class="headerlink" href="#substitution-value-list" title="Link to this heading">¶</a></h4>
+<ol class="arabic">
+<li><div class="line-block">
+<div class="line">In <span class="menuselection">Terraform CLI▶Substitution value list</span>, you can view the specific values substituted for the variables of the Module materials used by the Movement linked to an Operation.</div>
+</div>
+<figure class="align-default" id="id32">
+<a class="reference internal image-reference" href="../../_images/substitution_value_list_menu.png"><img alt="Submenu screen (Substitution value list)" src="../../_images/substitution_value_list_menu.png" style="width: 800px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 3.77 </span><span class="caption-text">Submenu screen (Substitution value list)</span><a class="headerlink" href="#id32" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</li>
+<li><div class="line-block">
+<div class="line">The items on the Substitution value list screen are as follows.</div>
+</div>
+<table class="docutils align-left" id="id33">
+<caption><span class="caption-number">Table 3.93 </span><span class="caption-text">Screen item list (Substitution value list)</span><a class="headerlink" href="#id33" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 14.3%" />
+<col style="width: 14.3%" />
+<col style="width: 14.3%" />
+<col style="width: 57.1%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head" colspan="3"><p><strong>Item</strong></p></th>
+<th class="head"><p><strong>Description</strong></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td colspan="3"><p>Execution No.</p></td>
+<td><p>A 36-character string automatically assigned at work execution is
+displayed.</p></td>
+</tr>
+<tr class="row-odd"><td colspan="3"><p>Operation</p></td>
+<td><p>The Operation selected at work execution is displayed.</p></td>
+</tr>
+<tr class="row-even"><td colspan="3"><p>Movement name</p></td>
+<td><p>The Movement selected at work execution is displayed.</p></td>
+</tr>
+<tr class="row-odd"><td colspan="3"><p>Movement name:Variable name</p></td>
+<td><p>The name of the variable attached to the Movement selected in
+<a class="reference internal" href="#terraform-cli-substitution-value-auto-registration-setting"><span class="std std-ref">Substitution Value Auto-Registration Settings</span></a> is
+displayed.</p></td>
+</tr>
+<tr class="row-even"><td colspan="3"><p>HCL setting</p></td>
+<td><p>The HCL setting “False” or “True” selected in
+<a class="reference internal" href="#terraform-cli-substitution-value-auto-registration-setting"><span class="std std-ref">Substitution Value Auto-Registration Settings</span></a> is
+displayed.</p>
+<p>A hierarchical variable for which “Member variable” and
+“Substitution order” were entered is “True”.</p>
+</td>
+</tr>
+<tr class="row-odd"><td colspan="3"><p>Movement Name:Member variable name</p></td>
+<td><p>The name of the member variable attached to the Movement selected in
+<a class="reference internal" href="#terraform-cli-substitution-value-auto-registration-setting"><span class="std std-ref">Substitution Value Auto-Registration Settings</span></a> is
+displayed.</p></td>
+</tr>
+<tr class="row-even"><td colspan="3"><p>Substitution order</p></td>
+<td><p>The substitution order for the variable name and member variable
+attached to the Movement selected in
+<a class="reference internal" href="#terraform-cli-substitution-value-auto-registration-setting"><span class="std std-ref">Substitution Value Auto-Registration Settings</span></a> is
+displayed.</p></td>
+</tr>
+<tr class="row-odd"><td rowspan="2"><p>Specific value</p></td>
+<td colspan="2"><p>Sensitive setting</p></td>
+<td><p>“True” or “False” is displayed.</p>
+<p>If “True”, the value is not stored in the input data that can be
+obtained in <a class="reference internal" href="#terraform-cli-check-operation-status"><span class="std std-ref">Check operation status</span></a>.</p>
+</td>
+</tr>
+<tr class="row-even"><td colspan="2"><p>Value</p></td>
+<td><p>The specific value of the variable used by the Operation / Movement
+is displayed.</p></td>
+</tr>
+<tr class="row-odd"><td colspan="3"><p>Remarks</p></td>
+<td><p>Free description field.</p></td>
+</tr>
+</tbody>
+</table>
+</li>
+</ol>
+</section>
+</section>
+</section>
+</section>
+
+
+</div>
+
+
+<div id="articleNavigation">
+  <ul>
+    <li class="prev"><a href="terraform_cloud_ep.html" title="Previous topic"><span>Previous topic</span><span class="section-number">2. </span>Terraform Cloud/EP driver</a></li>
+    <li class="next"><a href="../export_import/index.html" title="Next topic"><span>Next topic</span>Export / Import</a></li>
+  </ul>
+</div>
+
+
+<div id="pageTopLink">
+  <a href="#container"><i>↑</i> Page Top</a>
+</div>
+
+</article>
+</div>
+</main>
+</div><!-- End #contents -->
+<div id="footer">
+  <footer class="divInner">
+    <small>Copyright © 2019-2026 NEC Corporation</small>
+    <small><a href="/en/2.10/terms/en.html">サイト規約</a></small>
+  </footer>
+</div><!-- End #footer -->
+
+<div id="overlay"></div>
+<div id="grayBack"></div>
+
+</div><!-- End #container -->
+  </body>
+</html>

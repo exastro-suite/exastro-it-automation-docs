@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-144561796-1"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'UA-144561796-1');
+    </script>
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    
+    <title>4. Ansible Execution Agent &#8212; Documentation  documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=fe63c2af" />
+    <link rel="stylesheet" type="text/css" href="../../_static/option.css?v=49ab891d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/exastro_documents.css?v=826bbf11" />
+    <link rel="stylesheet" type="text/css" href="../../_static/swagger/swagger-ui.css?v=ab82c586" />
+    
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=3e58b9f8"></script>
+    <script src="../../_static/jquery-3.6.3.min.js?v=25455f10"></script>
+    <script src="../../_static/exastro_documents.js?v=ff50fb31"></script>
+    <script src="../../_static/swagger/swagger-ui-bundle.js?v=ec73a32a"></script>
+    <script src="../../_static/swagger/swagger-ui-standalone-preset.js?v=88d26966"></script>
+    <link rel="icon" href="../../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="OASE Agent" href="../OASE_agent/index.html" />
+    <link rel="prev" title="3. Ansible Automation Platform" href="ansible_automation_platform.html" /> 
+  </head>
+<body id="page" class="en">
+
+
+<div id="container">
+
+<div id="header">
+  <header class="divInner">
+    <!-- Exastro logo -->
+    <div id="logo"><a href="https://ita.exastro.org/"><img src="../../_static/img/exastro.svg" alt="Exastro"></a></div>
+    <!-- Project name -->
+    <div id="projectName"><a href="../../index.html">Documentation</a></div>
+    <!-- Heaedr navigation -->
+    <div id="headerSearch">
+      <form class="search" action="../../search.html" method="get">
+        <input type="text" name="q" aria-labelledby="searchlabel">
+        <button type="submit" value="Go"><img src="../../_static/img/search.png" alt="Go"></button>
+      </form>
+    </div>
+  </header>
+</div><!-- End #header -->
+
+
+<div id="toolbar">
+  <div class="divInner">
+    
+    <div id="documentVersion">
+      <dl>
+        <dt>Document version</dt>
+        <dd>
+          <div>
+            <select name="version" style="height: 20px;" onchange="location.href=value;">
+              <option value="../../../../en/2.10/configuration/ansible/ansible_execution_agent.html" selected>current</option>
+              <option value="../../../../en/2.10/configuration/ansible/ansible_execution_agent.html" selected>2.10(current)</option>
+              <option value="../../../../en/2.9/configuration/ansible/ansible_execution_agent.html">2.9</option>
+              <option value="../../../../en/2.8/configuration/ansible/ansible_execution_agent.html">2.8</option>
+              <option value="../../../../en/2.7/configuration/ansible/ansible_execution_agent.html">2.7</option>
+              <option value="../../../../en/2.6/configuration/ansible/ansible_execution_agent.html">2.6</option>
+              <option value="../../../../en/2.5/configuration/ansible/ansible_execution_agent.html">2.5</option>
+              <option value="../../../../en/2.4/configuration/ansible/ansible_execution_agent.html">2.4</option>
+              <option value="../../../../en/2.3/configuration/ansible/ansible_execution_agent.html">2.3</option>
+              <option value="../../../../en/2.2/configuration/ansible/ansible_execution_agent.html">2.2</option>
+              <option value="../../../../en/2.1/configuration/ansible/ansible_execution_agent.html">2.1</option>
+              <option value="../../../../en/2.0/configuration/ansible/ansible_execution_agent.html">2.0</option>
+            </select>
+          </div>
+        </dd>
+      </dl>
+    </div>
+
+    <div id="documentLanguage">
+      <dl>
+        <dt>Language</dt>
+        <dd>
+          <div>
+            <select name="lang" style="height: 20px;" onchange="location.href=value;">
+              <option value="../../../../ja/2.10/configuration/ansible/ansible_execution_agent.html">日本語</option>
+              <option value="../../../../en/2.10/configuration/ansible/ansible_execution_agent.html" selected>English</option>
+            </select>
+          </div>
+        </dd>
+      </dl>
+    </div>
+    <div id="toolbarNavigation">
+      <ul>
+        <li class="prev"><a href="ansible_automation_platform.html" title="Previous topic"><span class="section-number">3. </span>Ansible Automation Platform</a></li>
+        <li class="next"><a href="../OASE_agent/index.html" title="Next topic">OASE Agent</a></li>
+      </ul>
+    </div>
+  </div>
+</div><!-- End #toolbar -->
+
+<div id="sideMenu">
+
+  <div id="menuButton"></div>
+  
+  <aside class="divInner">
+   <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../overview/index.html">Overview</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Configuration and Construction guides</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../kubernetes/index.html">Kubernetes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../docker_compose/index.html">Docker Compose</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Ansible</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="ansible_overview.html">1. Overview</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ansible_core.html">2. Ansible Core</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ansible_automation_platform.html">3. Ansible Automation Platform</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">4. Ansible Execution Agent</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#introduction">4.1. Introduction</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#system-configuration">4.2. System Configuration</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#configuration-patterns">4.2.1. Configuration Patterns</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#system-configuration-image">4.2.2. System Configuration Image</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#system-requirements">4.3. System Requirements</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#hardware-requirements">4.3.1. Hardware Requirements</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#os-requirements">4.3.2. OS Requirements</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#software-requirements">4.3.3. Software Requirements</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#communication-requirements">4.3.4. Communication Requirements</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#other-requirements">4.3.5. Other Requirements</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../OASE_agent/index.html">OASE Agent</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../terraform/index.html">Terraform</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../client_requirements/index.html">Client Requirements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logging/index.html">Log</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../security/index.html">Security</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation/index.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../learn/index.html">Learn</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../manuals/index.html">Manuals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../templates/index.html">Templates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../kb/index.html">Knowledge Base</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../glossary/index.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../release_notes/index.html">Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../contribute/index.html">Contribute</a></li>
+</ul>
+
+   <!-- <ul>
+      <li class="toctree-l1"><a class="reference internal" href="../../../../genindex.html">索引</a></li>
+    </ul> -->
+    
+  </aside>
+</div><!-- End #sideMenu -->
+
+
+<div id="tableOfContents">
+  <div id="tocButton"></div>
+  <ul>
+<li><a class="reference internal" href="#">4. Ansible Execution Agent</a><ul>
+<li><a class="reference internal" href="#introduction">4.1. Introduction</a></li>
+<li><a class="reference internal" href="#system-configuration">4.2. System Configuration</a><ul>
+<li><a class="reference internal" href="#configuration-patterns">4.2.1. Configuration Patterns</a></li>
+<li><a class="reference internal" href="#system-configuration-image">4.2.2. System Configuration Image</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#system-requirements">4.3. System Requirements</a><ul>
+<li><a class="reference internal" href="#hardware-requirements">4.3.1. Hardware Requirements</a></li>
+<li><a class="reference internal" href="#os-requirements">4.3.2. OS Requirements</a></li>
+<li><a class="reference internal" href="#software-requirements">4.3.3. Software Requirements</a><ul>
+<li><a class="reference internal" href="#list-of-packages-to-install">List of Packages to Install</a></li>
+<li><a class="reference internal" href="#when-using-a-rhel-license-with-support">When Using a RHEL License with Support</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#communication-requirements">4.3.4. Communication Requirements</a></li>
+<li><a class="reference internal" href="#other-requirements">4.3.5. Other Requirements</a><ul>
+<li><a class="reference internal" href="#verified-base-images-used-by-ansible-builder">Verified Base Images Used by Ansible Builder</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</div>
+
+
+<div id="contents">
+<main class="divInner">
+
+ <div id="breadcrumbs">
+  <ul>
+    <li><a href="../../index.html">HOME</a></li>
+    <li><a href="../index.html">Configuration and Construction guides</a></li>
+    <li><a href="index.html">Ansible</a></li>
+    
+    <li><span class="section-number">4. </span>Ansible Execution Agent</li>
+  </ul>
+</div>
+
+<div id="article">
+<article class="divInner">
+<div class="body" role="main">
+
+  <section id="ansible-execution-agent">
+<h1><span class="section-number">4. </span>Ansible Execution Agent<a class="headerlink" href="#ansible-execution-agent" title="Link to this heading">¶</a></h1>
+<section id="introduction">
+<h2><span class="section-number">4.1. </span>Introduction<a class="headerlink" href="#introduction" title="Link to this heading">¶</a></h2>
+<div class="line-block">
+<div class="line">This document describes the system configuration and system requirements for operating the Ansible integration function (hereinafter, Ansible driver) of Exastro IT Automation (hereinafter also referred to as ITA).</div>
+<div class="line">This document explains the system configuration and system requirements when Ansible Execution Agent is used as the execution engine.</div>
+</div>
+<div class="line-block">
+<div class="line">Ansible Execution Agent is an agent function for executing jobs run in Exastro IT Automation, such as <strong>“Ansible-Legacy”, “Ansible-Pioneer”, and “Ansible-LegacyRole”</strong>, in a PULL manner.</div>
+</div>
+</section>
+<section id="system-configuration">
+<h2><span class="section-number">4.2. </span>System Configuration<a class="headerlink" href="#system-configuration" title="Link to this heading">¶</a></h2>
+<div class="line-block">
+<div class="line">Ansible driver is available as a standard function by installing Exastro IT Automation.</div>
+<div class="line">For how to install Exastro IT Automation, see <a class="reference internal" href="../../installation/index.html"><span class="doc">Installation</span></a>.</div>
+<div class="line"><br /></div>
+<div class="line">If you want to run Ansible in a closed environment, this is possible with a configuration using Ansible Execution Agent.</div>
+<div class="line"><br /></div>
+<div class="line">The configuration patterns and configuration image for Ansible Execution Agent are shown below.</div>
+</div>
+<section id="configuration-patterns">
+<h3><span class="section-number">4.2.1. </span>Configuration Patterns<a class="headerlink" href="#configuration-patterns" title="Link to this heading">¶</a></h3>
+<table class="docutils align-left" id="id1">
+<caption><span class="caption-number">Table 4.1 </span><span class="caption-text">System configuration patterns</span><a class="headerlink" href="#id1" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 33.3%" />
+<col style="width: 33.3%" />
+<col style="width: 33.3%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><div class="line-block">
+<div class="line">Configuration</div>
+</div>
+</th>
+<th class="head"><div class="line-block">
+<div class="line">Description</div>
+</div>
+</th>
+<th class="head"><div class="line-block">
+<div class="line">Ansible scale-out support</div>
+</div>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><div class="line-block">
+<div class="line">Ansible Execution Agent</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">The Exastro IT Automation system and Ansible Execution Agent can be configured in separate environments (closed environments)</div>
+<div class="line">Dynamic generation of Ansible job execution environments using Ansible Builder and Ansible Runner (any environment and modules can be used)</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">Yes (Kubernetes environments only)</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="system-configuration-image">
+<h3><span class="section-number">4.2.2. </span>System Configuration Image<a class="headerlink" href="#system-configuration-image" title="Link to this heading">¶</a></h3>
+<figure class="align-center">
+<img alt="Ansible Execution Agent system configuration image" src="../../_images/ansible_overview_ansible_execution_agent_diagram.drawio.png" />
+</figure>
+</section>
+</section>
+<section id="system-requirements">
+<span id="ansible-execution-agent-system-requirements"></span><h2><span class="section-number">4.3. </span>System Requirements<a class="headerlink" href="#system-requirements" title="Link to this heading">¶</a></h2>
+<div class="line-block">
+<div class="line">Ansible driver conforms to the system requirements of the Exastro IT Automation system. See <a class="reference internal" href="../kubernetes/kubernetes.html"><span class="doc">System requirements of the Kubernetes cluster</span></a>.</div>
+</div>
+<div class="line-block">
+<div class="line">This section describes the system requirements for Ansible Execution Agent.</div>
+<div class="line">To use Ansible Execution Agent, the following requirements must be met.</div>
+</div>
+<ul class="simple">
+<li><p><a class="reference internal" href="#ansible-execution-agent-hardware-requirements"><span class="std std-ref">Hardware Requirements</span></a></p></li>
+<li><p><a class="reference internal" href="#ansible-execution-agent-os-requirements"><span class="std std-ref">OS Requirements</span></a></p></li>
+<li><p><a class="reference internal" href="#ansible-execution-agent-software-requirements"><span class="std std-ref">Software Requirements</span></a></p></li>
+<li><p><a class="reference internal" href="#ansible-execution-agent-communication-requirements"><span class="std std-ref">Communication Requirements</span></a></p></li>
+<li><p><a class="reference internal" href="#ansible-execution-agent-other-requirements"><span class="std std-ref">Other Requirements</span></a></p></li>
+</ul>
+<section id="hardware-requirements">
+<span id="ansible-execution-agent-hardware-requirements"></span><h3><span class="section-number">4.3.1. </span>Hardware Requirements<a class="headerlink" href="#hardware-requirements" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>Verified configurations</p></li>
+</ul>
+<table class="docutils align-left" id="id2">
+<caption><span class="caption-number">Table 4.2 </span><span class="caption-text">Verified minimum configuration</span><a class="headerlink" href="#id2" title="Link to this table">¶</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>Resource type</p></th>
+<th class="head"><p>Required resources</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>CPU</p></td>
+<td><p>2 Cores (3.0 GHz, x86_64)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Memory</p></td>
+<td><p>6GB</p></td>
+</tr>
+<tr class="row-even"><td><p>Storage</p></td>
+<td><p>40GB</p></td>
+</tr>
+</tbody>
+</table>
+<table class="docutils align-left" id="id3">
+<caption><span class="caption-number">Table 4.3 </span><span class="caption-text">Verified recommended configuration</span><a class="headerlink" href="#id3" title="Link to this table">¶</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>Resource type</p></th>
+<th class="head"><p>Required resources</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>CPU</p></td>
+<td><p>4 Cores (3.0 GHz, x86_64)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Memory</p></td>
+<td><p>8GB</p></td>
+</tr>
+<tr class="row-even"><td><p>Storage</p></td>
+<td><p>80GB</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<div class="line-block">
+<div class="line">* Disk capacity depends on the number of agent services, the deletion settings for job execution results, and the size of the images to be built.</div>
+<div class="line">Perform sizing and maintenance (for Docker images, build cache, etc.) as necessary.</div>
+</div>
+</div>
+</section>
+<section id="os-requirements">
+<span id="ansible-execution-agent-os-requirements"></span><h3><span class="section-number">4.3.2. </span>OS Requirements<a class="headerlink" href="#os-requirements" title="Link to this heading">¶</a></h3>
+<div class="line-block">
+<div class="line">The verified operating systems are as follows.</div>
+</div>
+<table class="docutils align-left" id="id4">
+<caption><span class="caption-number">Table 4.4 </span><span class="caption-text">Verified operating systems</span><a class="headerlink" href="#id4" title="Link to this table">¶</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>OS type</p></th>
+<th class="head"><p>Version</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>RHEL9</p></td>
+<td><p>Red Hat Enterprise Linux release 9.7 (Plow)</p></td>
+</tr>
+<tr class="row-odd"><td><p>RHEL10</p></td>
+<td><p>Red Hat Enterprise Linux release 10.1 (Coughlan)</p></td>
+</tr>
+<tr class="row-even"><td><p>Almalinux9</p></td>
+<td><p>AlmaLinux release 9.7 (Moss Jungle Cat)</p></td>
+</tr>
+</tbody>
+</table>
+<div class="line-block">
+<div class="line">Even on the verified operating systems, the following setting is required.</div>
+</div>
+<ul>
+<li><div class="line-block">
+<div class="line">SELinux must be changed to Permissive.</div>
+</div>
+</li>
+</ul>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>sudo<span class="w"> </span>vi<span class="w"> </span>/etc/selinux/config
+<span class="nv">SELINUX</span><span class="o">=</span>Permissive
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>getenforce
+Permissive
+</pre></div>
+</div>
+</section>
+<section id="software-requirements">
+<span id="ansible-execution-agent-software-requirements"></span><h3><span class="section-number">4.3.3. </span>Software Requirements<a class="headerlink" href="#software-requirements" title="Link to this heading">¶</a></h3>
+<p>The following conditions must be met.</p>
+<ul class="simple">
+<li><p>A verified version of Python must be installed</p></li>
+<li><p>The <strong class="command">python3</strong> and <strong class="command">pip3</strong> commands must be executable by the user performing the installation</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<div class="line-block">
+<div class="line">On Almalinux, the <strong class="command">python3</strong> and <strong class="command">pip3</strong> commands must be linked to Python 3.11.</div>
+</div>
+</div>
+<div class="line-block">
+<div class="line">The following versions of Ansible-builder/Ansible-runner were used when verifying Ansible Execution Agent.</div>
+</div>
+<table class="docutils align-left" id="id5">
+<caption><span class="caption-number">Table 4.5 </span><span class="caption-text">Verified version information (RHEL9/Almalinux9)</span><a class="headerlink" href="#id5" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 27.3%" />
+<col style="width: 36.4%" />
+<col style="width: 36.4%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><div class="line-block">
+<div class="line">Software</div>
+</div>
+</th>
+<th class="head"><div class="line-block">
+<div class="line">Version (Community edition)</div>
+</div>
+</th>
+<th class="head"><div class="line-block">
+<div class="line">Version (RHEL licensed edition with support)</div>
+</div>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><div class="line-block">
+<div class="line">OS type</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">RHEL9/Almalinux9</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">RHEL9</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line">Python</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">3.11</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">3.11</div>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td><div class="line-block">
+<div class="line">ansible-builder</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">3.1.1</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">3.1.1-1.2.el9ap</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line">ansible-runner</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">2.4.3</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">2.4.2-3.el9ap</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<table class="docutils align-left" id="id6">
+<caption><span class="caption-number">Table 4.6 </span><span class="caption-text">Verified version information (RHEL10)</span><a class="headerlink" href="#id6" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 27.3%" />
+<col style="width: 36.4%" />
+<col style="width: 36.4%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><div class="line-block">
+<div class="line">Software</div>
+</div>
+</th>
+<th class="head"><div class="line-block">
+<div class="line">Version (Community edition)</div>
+</div>
+</th>
+<th class="head"><div class="line-block">
+<div class="line">Version (RHEL licensed edition with support)</div>
+</div>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><div class="line-block">
+<div class="line">OS type</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">RHEL10</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">RHEL10</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line">Python</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">3.12</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">3.12</div>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td><div class="line-block">
+<div class="line">ansible-builder</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">3.1.1</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">3.1.1-2.el10ap</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line">ansible-runner</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">2.4.3</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">2.4.2-2.el10ap</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<section id="list-of-packages-to-install">
+<span id="ansible-execution-agent-rhel-support-requirements"></span><h4>List of Packages to Install<a class="headerlink" href="#list-of-packages-to-install" title="Link to this heading">¶</a></h4>
+<div class="line-block">
+<div class="line">The following is the list of packages required to introduce Ansible Execution Agent to Exastro IT Automation.</div>
+<div class="line">For installation in an offline environment, each package must be installed.</div>
+<div class="line">For details, see <a class="reference internal" href="../../installation/offline/ansible_execution_agent/setup.html"><span class="doc">Ansible Execution Agent - Offline</span></a>.</div>
+</div>
+<blockquote>
+<div><ul class="simple">
+<li><p>List of packages</p></li>
+</ul>
+<table class="docutils align-left" id="id7">
+<caption><span class="caption-number">Table 4.7 </span><span class="caption-text">Red Hat Enterprise Linux</span><a class="headerlink" href="#id7" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 13.1%" />
+<col style="width: 73.8%" />
+<col style="width: 6.5%" />
+<col style="width: 6.5%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Package name</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>RHEL 9</p></th>
+<th class="head"><p>RHEL 10</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>yum-utils</p></td>
+<td><p>Package for running the dnf download / yumdownloader commands</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td><p>createrepo</p></td>
+<td><p>Local repository (required for offline work)</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td><p>gcc</p></td>
+<td><p>C compiler</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td><p>gcc-c++</p></td>
+<td><p>C++ compiler</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td><p>make</p></td>
+<td><p>Build control tool</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td><p>kernel-headers</p></td>
+<td><p>Kernel header files</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td><p>glibc</p></td>
+<td><p>glibc library itself</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td><p>glibc-common</p></td>
+<td><p>glibc common files</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td><p>glibc-headers</p></td>
+<td><p>glibc headers</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td><p>glibc-devel</p></td>
+<td><p>glibc standard headers</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td><p>langpacks-en</p></td>
+<td><p>English locale</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td><p>python3.11</p></td>
+<td><p>Python 3.11 runtime environment</p></td>
+<td><p>Yes</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>python3.11-pip</p></td>
+<td><p>Python package management</p></td>
+<td><p>Yes</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>python3.11-devel</p></td>
+<td><p>Python development headers (for building)</p></td>
+<td><p>Yes</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>python3.12</p></td>
+<td><p>Python 3.12 runtime environment</p></td>
+<td></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td><p>python3.12-pip</p></td>
+<td><p>Python package management</p></td>
+<td></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td><p>python3.12-devel</p></td>
+<td><p>Python development headers (for building)</p></td>
+<td></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td><p>keyrings.alt</p></td>
+<td><p>Python package for root</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td><p>pip</p></td>
+<td><p>pip upgrade</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td><p>requests</p></td>
+<td><p>REST API communication with Exastro ITA</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td><p>poetry (version1.6.0)</p></td>
+<td><p>Python dependency management</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td><p>cryptography</p></td>
+<td><p>Encryption library</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td><p>git</p></td>
+<td><p>Source code management and version control</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td><p>docker-compose</p></td>
+<td><p>Container orchestration (v2.20.3 recommended)</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td><p>ansible-builder</p></td>
+<td><p>Container image build tool</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td><p>ansible-runner</p></td>
+<td><p>Ansible execution environment</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+</tr>
+</tbody>
+</table>
+<table class="docutils align-left" id="id8">
+<caption><span class="caption-number">Table 4.8 </span><span class="caption-text">AlmaLinux</span><a class="headerlink" href="#id8" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 13.1%" />
+<col style="width: 76.2%" />
+<col style="width: 10.7%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Package name</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>AlmaLinux 9</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>yum-utils</p></td>
+<td><p>Package for running the yumdownloader command</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td><p>createrepo</p></td>
+<td><p>Local repository (required for offline work)</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td><p>gcc</p></td>
+<td><p>C compiler</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td><p>gcc-c++</p></td>
+<td><p>C++ compiler</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td><p>make</p></td>
+<td><p>Build control tool</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td><p>kernel-headers</p></td>
+<td><p>Kernel header files</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td><p>glibc</p></td>
+<td><p>glibc library itself</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td><p>glibc-common</p></td>
+<td><p>glibc common files</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td><p>glibc-headers</p></td>
+<td><p>glibc headers</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td><p>glibc-devel</p></td>
+<td><p>glibc standard headers</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td><p>langpacks-en</p></td>
+<td><p>English locale</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td><p>python3.11</p></td>
+<td><p>Python 3.11 runtime environment</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td><p>python3.11-pip</p></td>
+<td><p>Python package management</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td><p>python3.11-devel</p></td>
+<td><p>Python development headers (for building)</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td><p>python3.12</p></td>
+<td><p>Python 3.12 runtime environment</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>python3.12-pip</p></td>
+<td><p>Python package management</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>python3.12-devel</p></td>
+<td><p>Python development headers (for building)</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>keyrings.alt</p></td>
+<td><p>Python package for root</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td><p>pip</p></td>
+<td><p>pip upgrade</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td><p>requests</p></td>
+<td><p>REST API communication with Exastro ITA</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td><p>poetry (version1.6.0)</p></td>
+<td><p>Python dependency management</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td><p>cryptography</p></td>
+<td><p>Encryption library</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td><p>git</p></td>
+<td><p>Source code management and version control</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td><p>docker-compose</p></td>
+<td><p>Container orchestration (v2.20.3 recommended)</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td><p>ansible-builder</p></td>
+<td><p>Container image build tool</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td><p>ansible-runner</p></td>
+<td><p>Ansible execution environment</p></td>
+<td><p>Yes</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>* For the versions of ansible-builder/ansible-runner, see</strong> <a class="reference internal" href="#ansible-execution-agent-software-requirements"><span class="std std-ref">Verified version information (RHEL9/RHEL10/Almalinux9)</span></a>.</p>
+</div></blockquote>
+</section>
+<section id="when-using-a-rhel-license-with-support">
+<h4>When Using a RHEL License with Support<a class="headerlink" href="#when-using-a-rhel-license-with-support" title="Link to this heading">¶</a></h4>
+<div class="line-block">
+<div class="line">When using the paid versions of Ansible-builder and Ansible-runner, be sure to complete subscription registration and repository enablement before running the installer.</div>
+</div>
+<ul>
+<li><p>Authentication to the Red Hat container registry</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>podman<span class="w"> </span>login<span class="w"> </span>registry.redhat.io
+</pre></div>
+</div>
+</li>
+<li><p>Repositories to use</p>
+<p>For RHEL9:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>rhel-9-for-x86_64-baseos-rpms
+rhel-9-for-x86_64-appstream-rpms
+ansible-automation-platform-2.5-for-rhel-9-x86_64-rpms
+</pre></div>
+</div>
+<p>For RHEL10:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>rhel-10-for-x86_64-baseos-rpms
+rhel-10-for-x86_64-appstream-rpms
+ansible-automation-platform-2.6-for-rhel-10-x86_64-rpms
+</pre></div>
+</div>
+</li>
+<li><p>Checking the enabled repositories and enabling repositories</p>
+<p>For RHEL9:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>subscription-manager<span class="w"> </span>repos<span class="w"> </span>--list-enabled
+sudo<span class="w"> </span>subscription-manager<span class="w"> </span>repos<span class="w"> </span>--enable<span class="o">=</span>rhel-9-for-x86_64-baseos-rpms
+sudo<span class="w"> </span>subscription-manager<span class="w"> </span>repos<span class="w"> </span>--enable<span class="o">=</span>rhel-9-for-x86_64-appstream-rpms
+sudo<span class="w"> </span>subscription-manager<span class="w"> </span>repos<span class="w"> </span>--enable<span class="o">=</span>ansible-automation-platform-2.5-for-rhel-9-x86_64-rpms
+</pre></div>
+</div>
+<p>For RHEL10:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>subscription-manager<span class="w"> </span>repos<span class="w"> </span>--list-enabled
+sudo<span class="w"> </span>subscription-manager<span class="w"> </span>repos<span class="w"> </span>--enable<span class="o">=</span>rhel-10-for-x86_64-baseos-rpms
+sudo<span class="w"> </span>subscription-manager<span class="w"> </span>repos<span class="w"> </span>--enable<span class="o">=</span>rhel-10-for-x86_64-appstream-rpms
+sudo<span class="w"> </span>subscription-manager<span class="w"> </span>repos<span class="w"> </span>--enable<span class="o">=</span>ansible-automation-platform-2.6-for-rhel-10-x86_64-rpms
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+</section>
+<section id="communication-requirements">
+<span id="ansible-execution-agent-communication-requirements"></span><h3><span class="section-number">4.3.4. </span>Communication Requirements<a class="headerlink" href="#communication-requirements" title="Link to this heading">¶</a></h3>
+<div class="line-block">
+<div class="line">The agent server must be able to communicate with external networks.</div>
+</div>
+<ul class="simple">
+<li><p>The destination ITA</p></li>
+<li><p>Sources for various installations, modules, base images, etc. (including connection to the Internet)</p></li>
+<li><p>Target servers of jobs</p></li>
+</ul>
+<figure class="align-center">
+<img alt="Ansible Execution Agent communication requirements" src="../../_images/ansible_execution_agent_communication_requirements.drawio.png" />
+</figure>
+</section>
+<section id="other-requirements">
+<span id="ansible-execution-agent-other-requirements"></span><h3><span class="section-number">4.3.5. </span>Other Requirements<a class="headerlink" href="#other-requirements" title="Link to this heading">¶</a></h3>
+<section id="verified-base-images-used-by-ansible-builder">
+<span id="ansible-execution-agent-base-images"></span><h4>Verified Base Images Used by Ansible Builder<a class="headerlink" href="#verified-base-images-used-by-ansible-builder" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p>Verified base images for builds</p></li>
+</ul>
+<table class="docutils align-left" id="id9">
+<caption><span class="caption-number">Table 4.9 </span><span class="caption-text">Verified base images for builds</span><a class="headerlink" href="#id9" title="Link to this table">¶</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>Base image type</p></th>
+<th class="head"><p>Image source</p></th>
+<th class="head"><p>Remarks</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>ubi9</p></td>
+<td><p>registry.access.redhat.com/ubi9/ubi-init:latest</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>rhel9</p></td>
+<td><p>registry.redhat.io/ansible-automation-platform-24/ee-supported-rhel9:latest</p></td>
+<td><p>When using a license with support</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+</section>
+
+
+</div>
+
+
+<div id="articleNavigation">
+  <ul>
+    <li class="prev"><a href="ansible_automation_platform.html" title="Previous topic"><span>Previous topic</span><span class="section-number">3. </span>Ansible Automation Platform</a></li>
+    <li class="next"><a href="../OASE_agent/index.html" title="Next topic"><span>Next topic</span>OASE Agent</a></li>
+  </ul>
+</div>
+
+
+<div id="pageTopLink">
+  <a href="#container"><i>↑</i> Page Top</a>
+</div>
+
+</article>
+</div>
+</main>
+</div><!-- End #contents -->
+<div id="footer">
+  <footer class="divInner">
+    <small>Copyright © 2019-2026 NEC Corporation</small>
+    <small><a href="/en/2.10/terms/en.html">サイト規約</a></small>
+  </footer>
+</div><!-- End #footer -->
+
+<div id="overlay"></div>
+<div id="grayBack"></div>
+
+</div><!-- End #container -->
+  </body>
+</html>

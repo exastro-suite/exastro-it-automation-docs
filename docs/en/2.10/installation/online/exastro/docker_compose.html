@@ -119,6 +119,7 @@
   
   <aside class="divInner">
    <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../overview/index.html">Overview</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../configuration/index.html">Configuration and Construction guides</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../../index.html">Installation</a><ul class="current">
 <li class="toctree-l2 current"><a class="reference internal" href="../index.html">Online</a><ul class="current">
@@ -127,7 +128,7 @@
 <li class="toctree-l4 current"><a class="current reference internal" href="#">Docker Compose - Online</a><ul>
 <li class="toctree-l5"><a class="reference internal" href="#introduction">Introduction</a></li>
 <li class="toctree-l5"><a class="reference internal" href="#features">Features</a></li>
-<li class="toctree-l5"><a class="reference internal" href="#pre-requisites">Pre-requisites</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#prerequisites">Prerequisites</a></li>
 <li class="toctree-l5"><a class="reference internal" href="#preparation">Preparation</a></li>
 <li class="toctree-l5"><a class="reference internal" href="#installation-automatic">Installation (Automatic)</a></li>
 <li class="toctree-l5"><a class="reference internal" href="#create-organization">Create Organization</a></li>
@@ -135,6 +136,7 @@
 <li class="toctree-l5"><a class="reference internal" href="#let-s-give-it-a-try">Let’s give it a Try!!</a></li>
 <li class="toctree-l5"><a class="reference internal" href="#update">Update</a></li>
 <li class="toctree-l5"><a class="reference internal" href="#uninstall">Uninstall</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#appendix">Appendix</a></li>
 </ul>
 </li>
 </ul>
@@ -147,7 +149,13 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../../learn/index.html">Learn</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../manuals/index.html">Manuals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../templates/index.html">Templates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../kb/index.html">Knowledge Base</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../glossary/index.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../release_notes/index.html">Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../contribute/index.html">Contribute</a></li>
 </ul>
 
    <!-- <ul>
@@ -164,13 +172,14 @@
 <li><a class="reference internal" href="#">Docker Compose - Online</a><ul>
 <li><a class="reference internal" href="#introduction">Introduction</a></li>
 <li><a class="reference internal" href="#features">Features</a></li>
-<li><a class="reference internal" href="#pre-requisites">Pre-requisites</a></li>
+<li><a class="reference internal" href="#prerequisites">Prerequisites</a></li>
 <li><a class="reference internal" href="#preparation">Preparation</a></li>
 <li><a class="reference internal" href="#installation-automatic">Installation (Automatic)</a></li>
 <li><a class="reference internal" href="#create-organization">Create Organization</a></li>
 <li><a class="reference internal" href="#create-workspace">Create Workspace</a></li>
 <li><a class="reference internal" href="#let-s-give-it-a-try">Let’s give it a Try!!</a></li>
 <li><a class="reference internal" href="#update">Update</a><ul>
+<li><a class="reference internal" href="#pre-update-check">Pre-update check</a></li>
 <li><a class="reference internal" href="#update-preparation">Update preparation</a><ul>
 <li><a class="reference internal" href="#update-repository">Update repository</a></li>
 <li><a class="reference internal" href="#check-default-setting-values-and-update-data">Check default setting values and update data</a></li>
@@ -178,15 +187,16 @@
 </ul>
 </li>
 <li><a class="reference internal" href="#update-execute">Update Execute</a><ul>
+<li><a class="reference internal" href="#enter-maintenance-mode">Enter maintenance mode</a></li>
 <li><a class="reference internal" href="#start-update">Start update</a></li>
+<li><a class="reference internal" href="#exit-maintenance-mode">Exit maintenance mode</a></li>
 </ul>
 </li>
 </ul>
 </li>
 <li><a class="reference internal" href="#uninstall">Uninstall</a><ul>
 <li><a class="reference internal" href="#uninstall-preparation">Uninstall preparation</a></li>
-<li><a class="reference internal" href="#uninstall-execute">Uninstall Execute</a><ul>
-<li><a class="reference internal" href="#start-uninstall">Start uninstall</a></li>
+<li><a class="reference internal" href="#id1">Uninstall</a><ul>
 <li><a class="reference internal" href="#deleting-container-and-data">Deleting Container and Data</a></li>
 <li><a class="reference internal" href="#leaving-the-container-image">Leaving the Container image</a><ul>
 <li><a class="reference internal" href="#delete-container">Delete Container</a></li>
@@ -197,6 +207,10 @@
 </li>
 </ul>
 </li>
+</ul>
+</li>
+<li><a class="reference internal" href="#appendix">Appendix</a><ul>
+<li><a class="reference internal" href="#configuration-without-ansible-core">Configuration without Ansible-Core</a></li>
 </ul>
 </li>
 </ul>
@@ -251,210 +265,10 @@ $(window).on('load', function () {
 <div class="line">For higher availability and service level, we recommend <a class="reference internal" href="kubernetes.html"><span class="doc">Kubernetes version</span></a></div>
 </div>
 </section>
-<section id="pre-requisites">
-<h2>Pre-requisites<a class="headerlink" href="#pre-requisites" title="Link to this heading">¶</a></h2>
-<ul>
-<li><p>Deploy environment</p>
+<section id="prerequisites">
+<h2>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading">¶</a></h2>
 <div class="line-block">
-<div class="line">The hardware requirements for the Container environment are as follows.</div>
-</div>
-<table class="docutils align-default" id="id1">
-<caption><span class="caption-number">Table 25 </span><span class="caption-text">Hardware requirements(Minimum)</span><a class="headerlink" href="#id1" title="Link to this table">¶</a></caption>
-<colgroup>
-<col style="width: 50.0%" />
-<col style="width: 50.0%" />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>Resource type</p></th>
-<th class="head"><p>Required resource</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>CPU</p></td>
-<td><p>2 Cores (3.0 GHz, x86_64)</p></td>
-</tr>
-<tr class="row-odd"><td><p>Memory</p></td>
-<td><p>4GB</p></td>
-</tr>
-<tr class="row-even"><td><p>Storage (Container image size)</p></td>
-<td><p>35GB</p></td>
-</tr>
-</tbody>
-</table>
-<table class="docutils align-default" id="id2">
-<caption><span class="caption-number">Table 26 </span><span class="caption-text">Hardware requirements(Recommended)</span><a class="headerlink" href="#id2" title="Link to this table">¶</a></caption>
-<colgroup>
-<col style="width: 50.0%" />
-<col style="width: 50.0%" />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>Resource type</p></th>
-<th class="head"><p>Required resource</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>CPU</p></td>
-<td><p>4 Cores (3.0 GHz, x86_64)</p></td>
-</tr>
-<tr class="row-odd"><td><p>Memory</p></td>
-<td><p>16GB</p></td>
-</tr>
-<tr class="row-even"><td><p>Storage (Container image size)</p></td>
-<td><p>120GB</p></td>
-</tr>
-</tbody>
-</table>
-</li>
-</ul>
-<div class="line-block">
-<div class="line">※ The system must have disk space as partitions.</div>
-<div class="line">▼RHEL</div>
-<div class="line">・Container image</div>
-<div class="line">/home/Username/.local  25GB</div>
-<div class="line">・Exastro data</div>
-<div class="line">/home/Username/exastro-docker-compose 10GB(rough estimate. May change depending on usecases).</div>
-<div class="line"><br /></div>
-<div class="line">▼Other than RHEL</div>
-<div class="line">・Container image</div>
-<div class="line">/var/lib/ 25GB</div>
-<div class="line">・Exastro data</div>
-<div class="line">/home/Username/exastro-docker-compose 10GB(rough estimate. May change depending on usecases).</div>
-<div class="line"><br /></div>
-</div>
-<blockquote>
-<div><div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<div class="line-block">
-<div class="line">The required resources for the minimum configuration are for when both Gitlab Container and OASE container are not deployed. Additional resources will be required if you are planning to deploy them.</div>
-<div class="line">Users will have to prepare an additional storage area if they wish to persist databases or files.</div>
-<div class="line">The storage space is only an estimate and varies based on the user’s needs. Make sure to take that into account when securing storage space.</div>
-</div>
-</div>
-</div></blockquote>
-<ul>
-<li><p>Communication Protocols</p>
-<table class="docutils align-default" id="id3">
-<caption><span class="caption-number">Table 27 </span><span class="caption-text">Communication Protocols</span><a class="headerlink" href="#id3" title="Link to this table">¶</a></caption>
-<colgroup>
-<col style="width: 25.0%" />
-<col style="width: 33.3%" />
-<col style="width: 16.7%" />
-<col style="width: 16.7%" />
-<col style="width: 8.3%" />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>Use</p></th>
-<th class="head"><p>Description</p></th>
-<th class="head"><p>Source</p></th>
-<th class="head"><p>Destination</p></th>
-<th class="head"><p>Default</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>For Exastro service</p></td>
-<td><p>For connecting to Exastro service</p></td>
-<td><p>Client</p></td>
-<td><p>Exastro system</p></td>
-<td><p>30080/tcp</p></td>
-</tr>
-<tr class="row-odd"><td><p>Exastro system (management)</p></td>
-<td><p>For Exastro system management function</p></td>
-<td><p>Client</p></td>
-<td><p>Exastro system</p></td>
-<td><p>30081/tcp</p></td>
-</tr>
-<tr class="row-even"><td><p>GitLab service(options)</p></td>
-<td><p>For connecting to GitLab when linked with AAP</p></td>
-<td><p>Ansible Automation Platform</p></td>
-<td><p>Exastro system</p></td>
-<td><p>40080/tcp</p></td>
-</tr>
-<tr class="row-odd"><td><p>For GitLab service (option)</p></td>
-<td><p>For monitoring GitLab service</p></td>
-<td><p>Exastro system</p></td>
-<td><p>Exastro system</p></td>
-<td><p>40080/tcp</p></td>
-</tr>
-<tr class="row-even"><td><p>File acquisition</p></td>
-<td><p>GitHub, Container images, Packages, etc.</p></td>
-<td><p>Exastro system</p></td>
-<td><p>Internet</p></td>
-<td><p>443/tcp</p></td>
-</tr>
-</tbody>
-</table>
-</li>
-<li><p>Confirmed compatible Operation systems</p>
-<p>The following describes confirmed compatible operation systems as well as their versions.</p>
-<table class="docutils align-default" id="id4">
-<caption><span class="caption-number">Table 28 </span><span class="caption-text">Operating systems</span><a class="headerlink" href="#id4" title="Link to this table">¶</a></caption>
-<colgroup>
-<col style="width: 50.0%" />
-<col style="width: 50.0%" />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>Type</p></th>
-<th class="head"><p>Version</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Red Hat Enterprise Linux</p></td>
-<td><p>Version  8</p></td>
-</tr>
-<tr class="row-odd"><td><p>AlmaLinux</p></td>
-<td><p>Version  8</p></td>
-</tr>
-<tr class="row-even"><td><p>Ubuntu</p></td>
-<td><p>Version  22.04</p></td>
-</tr>
-</tbody>
-</table>
-</li>
-<li><p>Confirmed compatible Operation systems and container platforms</p>
-<p>The following describes confirmed compatible operation systems as well as their versions.</p>
-<table class="docutils align-default" id="id5">
-<caption><span class="caption-number">Table 29 </span><span class="caption-text">Tested environments</span><a class="headerlink" href="#id5" title="Link to this table">¶</a></caption>
-<colgroup>
-<col style="width: 29.4%" />
-<col style="width: 23.5%" />
-<col style="width: 23.5%" />
-<col style="width: 23.5%" />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>OS version</p></th>
-<th class="head"><p>podman version</p></th>
-<th class="head"><p>Docker Compose version</p></th>
-<th class="head"><p>Docker version</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Red Hat Enterprise Linux release 9.4 (Plow)</p></td>
-<td><p>podman version 4.9.4-rhel</p></td>
-<td><p>Docker Compose version v2.20.3</p></td>
-<td><p>ー</p></td>
-</tr>
-<tr class="row-odd"><td><p>Red Hat Enterprise Linux release 8.9 (Ootpa)</p></td>
-<td><p>podman version 4.9.4-rhel</p></td>
-<td><p>Docker Compose version v2.20.3</p></td>
-<td><p>ー</p></td>
-</tr>
-<tr class="row-even"><td><p>AlmaLinux release 8.9 (Midnight Oncilla)</p></td>
-<td><p>ー</p></td>
-<td><p>ー</p></td>
-<td><p>Docker version 26.1.3, build b72abbb</p></td>
-</tr>
-</tbody>
-</table>
-</li>
-</ul>
-<div class="admonition tip">
-<p class="admonition-title">Tip</p>
-<div class="line-block">
-<div class="line">Some users have been meeting errors where the name cannot be resolved correctly in rootless mode in RHEL 8.2 or podman 4.x. Make sure to use RHEL 8.3 or later.</div>
-<div class="line"><br /></div>
-<div class="line"><a class="reference external" href="https://github.com/containers/podman/issues/10672">https://github.com/containers/podman/issues/10672</a></div>
-<div class="line"><a class="reference external" href="https://github.com/containers/podman/issues/12565">https://github.com/containers/podman/issues/12565</a></div>
-</div>
+<div class="line">For the system requirements, refer to the <a class="reference internal" href="../../../configuration/docker_compose/docker_compose.html"><span class="doc">Configuration and Construction Guide</span></a>.</div>
 </div>
 <ul>
 <li><p>Applications</p>
@@ -476,8 +290,8 @@ $(window).on('load', function () {
 <div class="line-block">
 <div class="line">The user must prepare an URL for releasing the service.</div>
 </div>
-<table class="docutils align-default" id="id6">
-<caption><span class="caption-number">Table 30 </span><span class="caption-text">Example 1) Releasing service through LoadBalancer</span><a class="headerlink" href="#id6" title="Link to this table">¶</a></caption>
+<table class="docutils align-default" id="id2">
+<caption><span class="caption-number">Table 24 </span><span class="caption-text">Example 1) Releasing service through LoadBalancer</span><a class="headerlink" href="#id2" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 42.9%" />
 <col style="width: 57.1%" />
@@ -499,8 +313,8 @@ $(window).on('load', function () {
 </tr>
 </tbody>
 </table>
-<table class="docutils align-default" id="id7">
-<caption><span class="caption-number">Table 31 </span><span class="caption-text">Example 2) Releasing service with IP Address</span><a class="headerlink" href="#id7" title="Link to this table">¶</a></caption>
+<table class="docutils align-default" id="id3">
+<caption><span class="caption-number">Table 25 </span><span class="caption-text">Example 2) Releasing service with IP Address</span><a class="headerlink" href="#id3" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 42.9%" />
 <col style="width: 57.1%" />
@@ -522,8 +336,8 @@ $(window).on('load', function () {
 </tr>
 </tbody>
 </table>
-<table class="docutils align-default" id="id8">
-<caption><span class="caption-number">Table 32 </span><span class="caption-text">Example 3) Releasing service with Domain</span><a class="headerlink" href="#id8" title="Link to this table">¶</a></caption>
+<table class="docutils align-default" id="id4">
+<caption><span class="caption-number">Table 26 </span><span class="caption-text">Example 3) Releasing service with Domain</span><a class="headerlink" href="#id4" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 42.9%" />
 <col style="width: 57.1%" />
@@ -552,9 +366,18 @@ $(window).on('load', function () {
 <div class="line">If the user plans to use LoadBalancer or Reverse proxy, they will have to prepare that themselves.</div>
 </div>
 </div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<div class="line-block">
+<div class="line">To use Ansible Automation Platform(Cloud) as the Ansible execution engine,</div>
+<div class="line">configure a GitLab that can be reached from both ITA and the Ansible Automation Platform you use.</div>
+<div class="line">For the communication requirements of each execution engine, see <a class="reference internal" href="../../../configuration/ansible/ansible_automation_platform.html#aap-system-design"><span class="std std-ref">System configuration pattern</span></a>.</div>
+<div class="line">For details on each execution engine, see <a class="reference internal" href="../../../configuration/ansible/ansible_overview.html#ansible-execution-engine-features"><span class="std std-ref">Characteristics of Each Ansible Execution Engine</span></a>.</div>
+</div>
+</div>
 </section>
 <section id="installation-automatic">
-<h2>Installation (Automatic)<a class="headerlink" href="#installation-automatic" title="Link to this heading">¶</a></h2>
+<span id="install-docker-compose"></span><h2>Installation (Automatic)<a class="headerlink" href="#installation-automatic" title="Link to this heading">¶</a></h2>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <div class="line-block">
@@ -564,7 +387,7 @@ $(window).on('load', function () {
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <div class="line-block">
-<div class="line">If the installer fails, run <a class="reference internal" href="#docker-compose-uninstall"><span class="std std-ref">Uninstall</span></a>’s <a class="reference internal" href="#docker-compose-uninstall-all"><span class="std std-ref">Deleting Container and Data</span></a> or <a class="reference internal" href="#docker-compose-uninstall-container"><span class="std std-ref">Leaving the Container image</span></a> and try installing again.</div>
+<div class="line">If the installer fails, run <a class="reference internal" href="#docker-compose-uninstall"><span class="std std-ref">Exit maintenance mode</span></a>’s <a class="reference internal" href="#docker-compose-uninstall-all"><span class="std std-ref">Deleting Container and Data</span></a> or <a class="reference internal" href="#docker-compose-uninstall-container"><span class="std std-ref">Leaving the Container image</span></a> and try installing again.</div>
 </div>
 </div>
 <div class="line-block">
@@ -572,8 +395,8 @@ $(window).on('load', function () {
 <div class="line">This allows users to start the installation process with 1 command.</div>
 <div class="line">The following is an example where the user is “test_user” and the home directory is “/home/test_user”.</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id9">
-<div class="code-block-caption"><span class="caption-number">Listing 104 </span><span class="caption-text">Install command</span><a class="headerlink" href="#id9" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id5">
+<div class="code-block-caption"><span class="caption-number">Listing 104 </span><span class="caption-text">Install command</span><a class="headerlink" href="#id5" title="Link to this code">¶</a></div>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>sh<span class="w"> </span>&lt;<span class="o">(</span>curl<span class="w"> </span>-sf<span class="w"> </span>https://ita.exastro.org/setup<span class="o">)</span><span class="w"> </span>install
 </pre></div>
 </div>
@@ -582,28 +405,28 @@ $(window).on('load', function () {
 <div class="line">After the install command is run, the system will check that the system requirements are met before starting the Container construction process.</div>
 <div class="line">When all the required packages are installed, the user will be able to customize the installation with the following values:</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id10">
-<div class="code-block-caption"><span class="caption-number">Listing 105 </span><span class="caption-text">Confirm OASE container deployment</span><a class="headerlink" href="#id10" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id6">
+<div class="code-block-caption"><span class="caption-number">Listing 105 </span><span class="caption-text">Confirm OASE container deployment</span><a class="headerlink" href="#id6" title="Link to this code">¶</a></div>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>Deploy<span class="w"> </span>OASE<span class="w"> </span>containers?<span class="w"> </span><span class="o">(</span>y/n<span class="o">)</span><span class="w"> </span><span class="o">[</span>default:<span class="w"> </span>y<span class="o">]</span>:
 </pre></div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id11">
-<div class="code-block-caption"><span class="caption-number">Listing 106 </span><span class="caption-text">Confirm GitLab container deployment</span><a class="headerlink" href="#id11" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id7">
+<div class="code-block-caption"><span class="caption-number">Listing 106 </span><span class="caption-text">Confirm GitLab container deployment</span><a class="headerlink" href="#id7" title="Link to this code">¶</a></div>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>Deploy<span class="w"> </span>GitLab<span class="w"> </span>container?<span class="w"> </span><span class="o">(</span>y/n<span class="o">)</span><span class="w"> </span><span class="o">[</span>default:<span class="w"> </span>n<span class="o">]</span>:
 </pre></div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id12">
-<div class="code-block-caption"><span class="caption-number">Listing 107 </span><span class="caption-text">Confirm automatic password generation?</span><a class="headerlink" href="#id12" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id8">
+<div class="code-block-caption"><span class="caption-number">Listing 107 </span><span class="caption-text">Confirm automatic password generation?</span><a class="headerlink" href="#id8" title="Link to this code">¶</a></div>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1"># Asks to automatically generate Maria DB and System admin password.</span>
 Generate<span class="w"> </span>all<span class="w"> </span>password<span class="w"> </span>and<span class="w"> </span>token<span class="w"> </span>automatically?<span class="w"> </span><span class="o">(</span>y/n<span class="o">)</span><span class="w"> </span><span class="o">[</span>default:<span class="w"> </span>y<span class="o">]</span>:
 </pre></div>
 </div>
 </div>
 <div class="sphinx-tabs docutils container">
-<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-0-aHR0cHMgZW5jcnlwdGVkIGNvbm5lY3Rpb24=" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-0-aHR0cHMgZW5jcnlwdGVkIGNvbm5lY3Rpb24=" name="aHR0cHMgZW5jcnlwdGVkIGNvbm5lY3Rpb24=" role="tab" tabindex="0">https encrypted connection</button><button aria-controls="panel-0-aHR0cCBjb25uZWN0aW9u" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-aHR0cCBjb25uZWN0aW9u" name="aHR0cCBjb25uZWN0aW9u" role="tab" tabindex="-1">http connection</button></div><div aria-labelledby="tab-0-aHR0cHMgZW5jcnlwdGVkIGNvbm5lY3Rpb24=" class="sphinx-tabs-panel group-tab" id="panel-0-aHR0cHMgZW5jcnlwdGVkIGNvbm5lY3Rpb24=" name="aHR0cHMgZW5jcnlwdGVkIGNvbm5lY3Rpb24=" role="tabpanel" tabindex="0"><div class="literal-block-wrapper docutils container" id="id13">
-<div class="code-block-caption"><span class="caption-number">Listing 108 </span><span class="caption-text">Exastro service URL</span><a class="headerlink" href="#id13" title="Link to this code">¶</a></div>
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-0-aHR0cHMgZW5jcnlwdGVkIGNvbm5lY3Rpb24=" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-0-aHR0cHMgZW5jcnlwdGVkIGNvbm5lY3Rpb24=" name="aHR0cHMgZW5jcnlwdGVkIGNvbm5lY3Rpb24=" role="tab" tabindex="0">https encrypted connection</button><button aria-controls="panel-0-aHR0cCBjb25uZWN0aW9u" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-aHR0cCBjb25uZWN0aW9u" name="aHR0cCBjb25uZWN0aW9u" role="tab" tabindex="-1">http connection</button></div><div aria-labelledby="tab-0-aHR0cHMgZW5jcnlwdGVkIGNvbm5lY3Rpb24=" class="sphinx-tabs-panel group-tab" id="panel-0-aHR0cHMgZW5jcnlwdGVkIGNvbm5lY3Rpb24=" name="aHR0cHMgZW5jcnlwdGVkIGNvbm5lY3Rpb24=" role="tabpanel" tabindex="0"><div class="literal-block-wrapper docutils container" id="id9">
+<div class="code-block-caption"><span class="caption-number">Listing 108 </span><span class="caption-text">Exastro service URL</span><a class="headerlink" href="#id9" title="Link to this code">¶</a></div>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>Input<span class="w"> </span>the<span class="w"> </span>Exastro<span class="w"> </span>service<span class="w"> </span>URL<span class="w"> </span><span class="o">(</span>e.g.<span class="w"> </span>https://ita.example.com:30080<span class="o">)</span>:
 </pre></div>
 </div>
@@ -616,8 +439,8 @@ Generate<span class="w"> </span>all<span class="w"> </span>password<span class="
 <div class="line">However, if you use HTTPS on port 443, you don’t need to specify the port number.</div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id14">
-<div class="code-block-caption"><span class="caption-number">Listing 109 </span><span class="caption-text">Exastro management service URL</span><a class="headerlink" href="#id14" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id10">
+<div class="code-block-caption"><span class="caption-number">Listing 109 </span><span class="caption-text">Exastro management service URL</span><a class="headerlink" href="#id10" title="Link to this code">¶</a></div>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>Input<span class="w"> </span>the<span class="w"> </span>Exastro<span class="w"> </span>management<span class="w"> </span>URL<span class="w"> </span><span class="o">(</span>e.g.<span class="w"> </span>https://ita.example.com:30081<span class="o">)</span>:
 </pre></div>
 </div>
@@ -629,14 +452,14 @@ Generate<span class="w"> </span>all<span class="w"> </span>password<span class="
 <div class="line">If the OS is Red Hat Enterprise Linux, specify 30081 as the port number. For any other OS, specify 8443.</div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id15">
-<div class="code-block-caption"><span class="caption-number">Listing 110 </span><span class="caption-text">Self-signed SSL/TSL certificate generation (If Exastro service URL/Exastro management service URL is set to https)</span><a class="headerlink" href="#id15" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id11">
+<div class="code-block-caption"><span class="caption-number">Listing 110 </span><span class="caption-text">Self-signed SSL/TSL certificate generation (If Exastro service URL/Exastro management service URL is set to https)</span><a class="headerlink" href="#id11" title="Link to this code">¶</a></div>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>Generate<span class="w"> </span>self-signed<span class="w"> </span>SSL<span class="w"> </span>certificate?<span class="w"> </span><span class="o">(</span>y/n<span class="o">)</span><span class="w"> </span><span class="o">[</span>default:<span class="w"> </span>y<span class="o">]</span>:
 </pre></div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id16">
-<div class="code-block-caption"><span class="caption-number">Listing 111 </span><span class="caption-text">Server certificate/Secret key file path (If Self-signed SSL/TSL certificate generation is set to “n”)</span><a class="headerlink" href="#id16" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id12">
+<div class="code-block-caption"><span class="caption-number">Listing 111 </span><span class="caption-text">Server certificate/Secret key file path (If Self-signed SSL/TSL certificate generation is set to “n”)</span><a class="headerlink" href="#id12" title="Link to this code">¶</a></div>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1">#Specify the server certificate file path for the certificate file path and the secret key file's file path for the private-key file path.</span>
 Input<span class="w"> </span>path<span class="w"> </span>to<span class="w"> </span>your<span class="w"> </span>SSL<span class="w"> </span>certificate<span class="w"> </span>file.
 certificate<span class="w"> </span>file<span class="w"> </span>path:
@@ -644,8 +467,8 @@ private-key<span class="w"> </span>file<span class="w"> </span>path:
 </pre></div>
 </div>
 </div>
-</div><div aria-labelledby="tab-0-aHR0cCBjb25uZWN0aW9u" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-0-aHR0cCBjb25uZWN0aW9u" name="aHR0cCBjb25uZWN0aW9u" role="tabpanel" tabindex="0"><div class="literal-block-wrapper docutils container" id="id17">
-<div class="code-block-caption"><span class="caption-number">Listing 112 </span><span class="caption-text">Exastro service URL</span><a class="headerlink" href="#id17" title="Link to this code">¶</a></div>
+</div><div aria-labelledby="tab-0-aHR0cCBjb25uZWN0aW9u" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-0-aHR0cCBjb25uZWN0aW9u" name="aHR0cCBjb25uZWN0aW9u" role="tabpanel" tabindex="0"><div class="literal-block-wrapper docutils container" id="id13">
+<div class="code-block-caption"><span class="caption-number">Listing 112 </span><span class="caption-text">Exastro service URL</span><a class="headerlink" href="#id13" title="Link to this code">¶</a></div>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>Input<span class="w"> </span>the<span class="w"> </span>Exastro<span class="w"> </span>service<span class="w"> </span>URL<span class="w"> </span><span class="o">(</span>e.g.<span class="w"> </span>https://ita.example.com:30080<span class="o">)</span>:
 </pre></div>
 </div>
@@ -657,8 +480,8 @@ private-key<span class="w"> </span>file<span class="w"> </span>path:
 <div class="line">If the OS is Red Hat Enterprise Linux, specify 30080 as the port number. For any other OS, specify 443.</div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id18">
-<div class="code-block-caption"><span class="caption-number">Listing 113 </span><span class="caption-text">Exastro management service URL</span><a class="headerlink" href="#id18" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id14">
+<div class="code-block-caption"><span class="caption-number">Listing 113 </span><span class="caption-text">Exastro management service URL</span><a class="headerlink" href="#id14" title="Link to this code">¶</a></div>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>Input<span class="w"> </span>the<span class="w"> </span>Exastro<span class="w"> </span>management<span class="w"> </span>URL<span class="w"> </span><span class="o">(</span>e.g.<span class="w"> </span>https://ita.example.com:30081<span class="o">)</span>:
 </pre></div>
 </div>
@@ -671,8 +494,8 @@ private-key<span class="w"> </span>file<span class="w"> </span>path:
 </div>
 </div>
 </div></div>
-<div class="literal-block-wrapper docutils container" id="id19">
-<div class="code-block-caption"><span class="caption-number">Listing 114 </span><span class="caption-text">Gitlab container URL(Required if deploying Gitlab container).</span><a class="headerlink" href="#id19" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id15">
+<div class="code-block-caption"><span class="caption-number">Listing 114 </span><span class="caption-text">Gitlab container URL(Required if deploying Gitlab container).</span><a class="headerlink" href="#id15" title="Link to this code">¶</a></div>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>Input<span class="w"> </span>the<span class="w"> </span>external<span class="w"> </span>URL<span class="w"> </span>of<span class="w"> </span>GitLab<span class="w"> </span>container<span class="w"> </span><span class="o">[</span>default:<span class="w"> </span><span class="o">(</span>nothing<span class="o">)]</span>:
 </pre></div>
 </div>
@@ -684,20 +507,20 @@ private-key<span class="w"> </span>file<span class="w"> </span>path:
 <div class="line">Specify 40080 for the port number.</div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id20">
-<div class="code-block-caption"><span class="caption-number">Listing 115 </span><span class="caption-text">Exastro service URL</span><a class="headerlink" href="#id20" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id16">
+<div class="code-block-caption"><span class="caption-number">Listing 115 </span><span class="caption-text">Exastro service URL</span><a class="headerlink" href="#id16" title="Link to this code">¶</a></div>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>Service<span class="w"> </span>URL?<span class="w"> </span><span class="o">[</span>default:<span class="w"> </span>http://127.0.0.1:30080<span class="o">]</span>:<span class="w"> </span>http://ita.example.com:30080
 </pre></div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id21">
-<div class="code-block-caption"><span class="caption-number">Listing 116 </span><span class="caption-text">Exastro management service URL</span><a class="headerlink" href="#id21" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id17">
+<div class="code-block-caption"><span class="caption-number">Listing 116 </span><span class="caption-text">Exastro management service URL</span><a class="headerlink" href="#id17" title="Link to this code">¶</a></div>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>Management<span class="w"> </span>URL?<span class="w"> </span><span class="o">[</span>default:<span class="w"> </span>http://127.0.0.1:30081<span class="o">]</span>:<span class="w"> </span>http://ita.example.com:30081
 </pre></div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id22">
-<div class="code-block-caption"><span class="caption-number">Listing 117 </span><span class="caption-text">Confirm generated settings file</span><a class="headerlink" href="#id22" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id18">
+<div class="code-block-caption"><span class="caption-number">Listing 117 </span><span class="caption-text">Confirm generated settings file</span><a class="headerlink" href="#id18" title="Link to this code">¶</a></div>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>System<span class="w"> </span>parametes<span class="w"> </span>are<span class="w"> </span>bellow.
 
 System<span class="w"> </span>administrator<span class="w"> </span>password:<span class="w">    </span>********
@@ -717,8 +540,8 @@ Generate<span class="w"> </span>.env<span class="w"> </span>file<span class="w">
 <div class="line-block">
 <div class="line">Inputting either <strong class="command">y</strong> or <strong class="command">yes</strong> will download all Docker Compose files needed to run Exastro from GitHub and change the firewall settings.</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id23">
-<div class="code-block-caption"><span class="caption-number">Listing 118 </span><span class="caption-text">Check Exastro container deployment</span><a class="headerlink" href="#id23" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id19">
+<div class="code-block-caption"><span class="caption-number">Listing 118 </span><span class="caption-text">Check Exastro container deployment</span><a class="headerlink" href="#id19" title="Link to this code">¶</a></div>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>Deploy<span class="w"> </span>Exastro<span class="w"> </span>containers<span class="w"> </span>now?<span class="w"> </span><span class="o">(</span>y/n<span class="o">)</span><span class="w"> </span><span class="o">[</span>default:<span class="w"> </span>n<span class="o">]</span>:
 </pre></div>
 </div>
@@ -728,8 +551,8 @@ Generate<span class="w"> </span>.env<span class="w"> </span>file<span class="w">
 <div class="line">Input either <strong class="command">y</strong> or <strong class="command">yes</strong> to run the Exastro system container group.</div>
 <div class="line">The Exastro system deployment process may take several minutes (Depends on the network situation and server specs).</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id24">
-<div class="code-block-caption"><span class="caption-number">Listing 119 </span><span class="caption-text">Running Exastro container deployment</span><a class="headerlink" href="#id24" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id20">
+<div class="code-block-caption"><span class="caption-number">Listing 119 </span><span class="caption-text">Running Exastro container deployment</span><a class="headerlink" href="#id20" title="Link to this code">¶</a></div>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>Please<span class="w"> </span><span class="nb">wait</span><span class="w"> </span><span class="k">for</span><span class="w"> </span>a<span class="w"> </span>little<span class="w"> </span><span class="k">while</span>.<span class="w"> </span>It<span class="w"> </span>will<span class="w"> </span>take<span class="w"> </span><span class="m">10</span><span class="w"> </span>minutes<span class="w"> </span>or<span class="w"> </span>later..........
 </pre></div>
 </div>
@@ -737,8 +560,8 @@ Generate<span class="w"> </span>.env<span class="w"> </span>file<span class="w">
 <div class="line-block">
 <div class="line">When the Exastro system deployment is finnished, the service connection information will be output.</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id25">
-<div class="code-block-caption"><span class="caption-number">Listing 120 </span><span class="caption-text">Service connection information outpu</span><a class="headerlink" href="#id25" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id21">
+<div class="code-block-caption"><span class="caption-number">Listing 120 </span><span class="caption-text">Service connection information outpu</span><a class="headerlink" href="#id21" title="Link to this code">¶</a></div>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>System<span class="w"> </span>manager<span class="w"> </span>page:
 <span class="w">  </span>URL:<span class="w">                </span>https://ita.example.com:30081/
 <span class="w">  </span>Login<span class="w"> </span>user:<span class="w">         </span>admin
@@ -804,6 +627,25 @@ Reboot<span class="w"> </span>now?<span class="w"> </span><span class="o">(</spa
 <div class="line-block">
 <div class="line">This section describes how to update the Exastro system.</div>
 </div>
+<section id="pre-update-check">
+<h3>Pre-update check<a class="headerlink" href="#pre-update-check" title="Link to this heading">¶</a></h3>
+<div class="admonition danger">
+<p class="admonition-title">Danger</p>
+<div class="line-block">
+<div class="line">If the system uses Ansible Core as the execution engine, the system requirements of the target devices may change with the update.</div>
+<div class="line">Before updating, check the system requirements of the target devices in <a class="reference internal" href="../../../configuration/ansible/ansible_core.html"><span class="doc">Ansible Core</span></a>.</div>
+</div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<div class="line-block">
+<div class="line">During the update process, the system logs in to Keycloak with the user specified in <kbd class="kbd docutils literal notranslate">SYSTEM_ADMIN</kbd> and <kbd class="kbd docutils literal notranslate">SYSTEM_ADMIN_PASSWORD</kbd>.</div>
+<div class="line">If two-factor authentication is set for this user, the update will fail.</div>
+<div class="line">When updating, specify a user with administrative privileges who does not have two-factor authentication set.</div>
+<div class="line">If you do not want to keep a user without two-factor authentication enabled at all times, disable that user normally and enable it only during updates.</div>
+</div>
+</div>
+</section>
 <section id="update-preparation">
 <h3>Update preparation<a class="headerlink" href="#update-preparation" title="Link to this heading">¶</a></h3>
 <div class="admonition warning">
@@ -818,8 +660,8 @@ Reboot<span class="w"> </span>now?<span class="w"> </span><span class="o">(</spa
 <div class="line-block">
 <div class="line">Update the exastro-docker-compose repository.</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id26">
-<div class="code-block-caption"><span class="caption-number">Listing 121 </span><span class="caption-text">Command</span><a class="headerlink" href="#id26" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id22">
+<div class="code-block-caption"><span class="caption-number">Listing 121 </span><span class="caption-text">Command</span><a class="headerlink" href="#id22" title="Link to this code">¶</a></div>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="c1"># Check exastro-docker-compose repository</span>
 <span class="linenos">2</span><span class="nb">cd</span><span class="w"> </span>~/exastro-docker-compose
 <span class="linenos">3</span>git<span class="w"> </span>pull
@@ -831,10 +673,10 @@ Reboot<span class="w"> </span>now?<span class="w"> </span><span class="o">(</spa
 <h4>Check default setting values and update data<a class="headerlink" href="#check-default-setting-values-and-update-data" title="Link to this heading">¶</a></h4>
 <div class="line-block">
 <div class="line">Check the updated default values.</div>
-<div class="line">Compare the <code class="file docutils literal notranslate"><span class="pre">exastro.yaml</span></code> file pre and post update.</div>
+<div class="line">Compare the settings file <code class="file docutils literal notranslate"><span class="pre">~/exastro-docker-compose/.env</span></code> created during installation with the settings file after the update.</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id27">
-<div class="code-block-caption"><span class="caption-number">Listing 122 </span><span class="caption-text">Command</span><a class="headerlink" href="#id27" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id23">
+<div class="code-block-caption"><span class="caption-number">Listing 122 </span><span class="caption-text">Command</span><a class="headerlink" href="#id23" title="Link to this code">¶</a></div>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~/exastro-docker-compose
 
 <span class="c1"># For AlmaLinux or Ubuntu OS</span>
@@ -855,22 +697,36 @@ diff<span class="w"> </span>.env<span class="w"> </span>.env.podman.sample
 </section>
 <section id="update-execute">
 <h3>Update Execute<a class="headerlink" href="#update-execute" title="Link to this heading">¶</a></h3>
+<section id="enter-maintenance-mode">
+<h4>Enter maintenance mode<a class="headerlink" href="#enter-maintenance-mode" title="Link to this heading">¶</a></h4>
+<div class="line-block">
+<div class="line">Enter maintenance mode to prevent errors caused by inconsistencies during the update.</div>
+<div class="line">For how to enter maintenance mode, refer to <a class="reference internal" href="../../../manuals/maintenance/maintenance_mode.html"><span class="doc">Maintenance Mode</span></a>.</div>
+</div>
+</section>
 <section id="start-update">
 <h4>Start update<a class="headerlink" href="#start-update" title="Link to this heading">¶</a></h4>
 <div class="line-block">
 <div class="line">Start the update.</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id28">
-<div class="code-block-caption"><span class="caption-number">Listing 123 </span><span class="caption-text">Command</span><a class="headerlink" href="#id28" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id24">
+<div class="code-block-caption"><span class="caption-number">Listing 123 </span><span class="caption-text">Command</span><a class="headerlink" href="#id24" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sh<span class="w"> </span>&lt;<span class="o">(</span>curl<span class="w"> </span>-sf<span class="w"> </span>https://ita.exastro.org/setup<span class="o">)</span><span class="w"> </span>install
 </pre></div>
 </div>
 </div>
 </section>
+<section id="exit-maintenance-mode">
+<span id="docker-compose-uninstall"></span><h4>Exit maintenance mode<a class="headerlink" href="#exit-maintenance-mode" title="Link to this heading">¶</a></h4>
+<div class="line-block">
+<div class="line">Exit the maintenance mode that was entered before the update.</div>
+<div class="line">For how to exit maintenance mode, refer to <a class="reference internal" href="../../../manuals/maintenance/maintenance_mode.html"><span class="doc">Maintenance Mode</span></a>.</div>
+</div>
+</section>
 </section>
 </section>
 <section id="uninstall">
-<span id="docker-compose-uninstall"></span><h2>Uninstall<a class="headerlink" href="#uninstall" title="Link to this heading">¶</a></h2>
+<h2>Uninstall<a class="headerlink" href="#uninstall" title="Link to this heading">¶</a></h2>
 <div class="line-block">
 <div class="line">This section explains how to uninstall Exastro.</div>
 </div>
@@ -884,18 +740,15 @@ diff<span class="w"> </span>.env<span class="w"> </span>.env.podman.sample
 </div>
 </div>
 </section>
-<section id="uninstall-execute">
-<h3>Uninstall Execute<a class="headerlink" href="#uninstall-execute" title="Link to this heading">¶</a></h3>
-<section id="start-uninstall">
-<h4>Start uninstall<a class="headerlink" href="#start-uninstall" title="Link to this heading">¶</a></h4>
-</section>
+<section id="id1">
+<h3>Uninstall<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h3>
 <section id="deleting-container-and-data">
 <span id="docker-compose-uninstall-all"></span><h4>Deleting Container and Data<a class="headerlink" href="#deleting-container-and-data" title="Link to this heading">¶</a></h4>
 <div class="line-block">
 <div class="line">Deletes the Container image as well.</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id29">
-<div class="code-block-caption"><span class="caption-number">Listing 124 </span><span class="caption-text">Command</span><a class="headerlink" href="#id29" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id25">
+<div class="code-block-caption"><span class="caption-number">Listing 124 </span><span class="caption-text">Command</span><a class="headerlink" href="#id25" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sh<span class="w"> </span>&lt;<span class="o">(</span>curl<span class="w"> </span>-sf<span class="w"> </span>https://ita.exastro.org/setup<span class="o">)</span><span class="w"> </span>remove<span class="w"> </span>-c
 </pre></div>
 </div>
@@ -905,8 +758,8 @@ diff<span class="w"> </span>.env<span class="w"> </span>.env.podman.sample
 <span id="docker-compose-uninstall-container"></span><h4>Leaving the Container image<a class="headerlink" href="#leaving-the-container-image" title="Link to this heading">¶</a></h4>
 <section id="delete-container">
 <h5>Delete Container<a class="headerlink" href="#delete-container" title="Link to this heading">¶</a></h5>
-<div class="literal-block-wrapper docutils container" id="id30">
-<div class="code-block-caption"><span class="caption-number">Listing 125 </span><span class="caption-text">Command</span><a class="headerlink" href="#id30" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id26">
+<div class="code-block-caption"><span class="caption-number">Listing 125 </span><span class="caption-text">Command</span><a class="headerlink" href="#id26" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sh<span class="w"> </span>&lt;<span class="o">(</span>curl<span class="w"> </span>-sf<span class="w"> </span>https://ita.exastro.org/setup<span class="o">)</span><span class="w"> </span>remove
 </pre></div>
 </div>
@@ -914,8 +767,8 @@ diff<span class="w"> </span>.env<span class="w"> </span>.env.podman.sample
 </section>
 <section id="delete-volume">
 <h5>Delete Volume<a class="headerlink" href="#delete-volume" title="Link to this heading">¶</a></h5>
-<div class="literal-block-wrapper docutils container" id="id31">
-<div class="code-block-caption"><span class="caption-number">Listing 126 </span><span class="caption-text">Command</span><a class="headerlink" href="#id31" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id27">
+<div class="code-block-caption"><span class="caption-number">Listing 126 </span><span class="caption-text">Command</span><a class="headerlink" href="#id27" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>volume<span class="w"> </span>rm<span class="w"> </span><span class="k">$(</span>docker<span class="w"> </span>volume<span class="w"> </span>ls<span class="w"> </span>-qf<span class="w"> </span><span class="nv">dangling</span><span class="o">=</span><span class="nb">true</span><span class="k">)</span>
 
 <span class="c1"># Confirm that the Volume has been deleted</span>
@@ -926,8 +779,8 @@ docker<span class="w"> </span>volume<span class="w"> </span>ls
 </section>
 <section id="delete-volumes">
 <h5>Delete .volumes<a class="headerlink" href="#delete-volumes" title="Link to this heading">¶</a></h5>
-<div class="literal-block-wrapper docutils container" id="id32">
-<div class="code-block-caption"><span class="caption-number">Listing 127 </span><span class="caption-text">Command</span><a class="headerlink" href="#id32" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id28">
+<div class="code-block-caption"><span class="caption-number">Listing 127 </span><span class="caption-text">Command</span><a class="headerlink" href="#id28" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~/exastro-docker-compose
 
 sudo<span class="w"> </span>rm<span class="w"> </span>-rf<span class="w"> </span>.volumes
@@ -943,8 +796,8 @@ sudo<span class="w"> </span>rm<span class="w"> </span>-rf<span class="w"> </span
 <div class="line">Make sure to run the command below if re-installing.</div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id33">
-<div class="code-block-caption"><span class="caption-number">Listing 128 </span><span class="caption-text">Command</span><a class="headerlink" href="#id33" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id29">
+<div class="code-block-caption"><span class="caption-number">Listing 128 </span><span class="caption-text">Command</span><a class="headerlink" href="#id29" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~/exastro-docker-compose
 
 git<span class="w"> </span>checkout<span class="w"> </span>.volumes
@@ -953,6 +806,60 @@ git<span class="w"> </span>checkout<span class="w"> </span>.volumes
 </div>
 </section>
 </section>
+</section>
+</section>
+<section id="appendix">
+<h2>Appendix<a class="headerlink" href="#appendix" title="Link to this heading">¶</a></h2>
+<section id="configuration-without-ansible-core">
+<span id="docker-compose-ansible-core-socket"></span><h3>Configuration without Ansible-Core<a class="headerlink" href="#configuration-without-ansible-core" title="Link to this heading">¶</a></h3>
+<div class="line-block">
+<div class="line">To execute jobs of <a class="reference internal" href="../../../configuration/ansible/ansible_core.html"><span class="doc">Ansible-Core</span></a>, the Docker or Podman socket file of the host is mounted on the ita-by-ansible-execute container.</div>
+<div class="line">If you do not use Ansible-Core, uncomment <code class="file docutils literal notranslate"><span class="pre">HOST_DOCKER_SOCKET_PATH=/dev/null</span></code> in <code class="file docutils literal notranslate"><span class="pre">~/exastro-docker-compose/.env</span></code>.</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id30">
+<div class="code-block-caption"><span class="caption-number">Listing 129 </span><span class="caption-text">Example .env settings (for Docker)</span><a class="headerlink" href="#id30" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># HOST_DOCKER_SOCKET_PATH=/var/run/docker.sock</span>
+<span class="nv">HOST_DOCKER_SOCKET_PATH</span><span class="o">=</span>/dev/null
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id31">
+<div class="code-block-caption"><span class="caption-number">Listing 130 </span><span class="caption-text">Example .env settings (for Podman)</span><a class="headerlink" href="#id31" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># HOST_DOCKER_SOCKET_PATH=/run/user/1000/podman/podman.sock</span>
+<span class="nv">HOST_DOCKER_SOCKET_PATH</span><span class="o">=</span>/dev/null
+</pre></div>
+</div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<div class="line-block">
+<div class="line">If <code class="file docutils literal notranslate"><span class="pre">/dev/null</span></code> is set, job execution of Ansible-Core does not work.</div>
+<div class="line">Job execution of Ansible Automation Platform and Ansible Execution Agent does not use the socket file and is therefore not affected by this setting.</div>
+</div>
+</div>
+<div class="line-block">
+<div class="line">* The following steps are for applying the settings to an environment where Exastro IT Automation is already installed.</div>
+</div>
+<div class="line-block">
+<div class="line">To ensure that no jobs are running, switch to <a class="reference internal" href="../../../manuals/maintenance/maintenance_mode.html"><span class="doc">maintenance mode</span></a> before applying the settings.</div>
+</div>
+<div class="line-block">
+<div class="line">Restart the containers to apply the settings.</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id32">
+<div class="code-block-caption"><span class="caption-number">Listing 131 </span><span class="caption-text">When using the docker command (Docker environment)</span><a class="headerlink" href="#id32" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~/exastro-docker-compose
+docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id33">
+<div class="code-block-caption"><span class="caption-number">Listing 132 </span><span class="caption-text">When using the podman command (Podman environment)</span><a class="headerlink" href="#id33" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~/exastro-docker-compose
+podman<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d
+</pre></div>
+</div>
+</div>
 </section>
 </section>
 </section>

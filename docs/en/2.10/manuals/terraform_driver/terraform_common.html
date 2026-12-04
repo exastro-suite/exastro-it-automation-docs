@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-144561796-1"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'UA-144561796-1');
+    </script>
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    
+    <title>1. Terraform driver Common &#8212; Documentation  documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=fe63c2af" />
+    <link rel="stylesheet" type="text/css" href="../../_static/option.css?v=49ab891d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/exastro_documents.css?v=826bbf11" />
+    <link rel="stylesheet" type="text/css" href="../../_static/swagger/swagger-ui.css?v=ab82c586" />
+    
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=3e58b9f8"></script>
+    <script src="../../_static/jquery-3.6.3.min.js?v=25455f10"></script>
+    <script src="../../_static/exastro_documents.js?v=ff50fb31"></script>
+    <script src="../../_static/swagger/swagger-ui-bundle.js?v=ec73a32a"></script>
+    <script src="../../_static/swagger/swagger-ui-standalone-preset.js?v=88d26966"></script>
+    <link rel="icon" href="../../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="2. Terraform Cloud/EP driver" href="terraform_cloud_ep.html" />
+    <link rel="prev" title="Terraform Driver" href="index.html" /> 
+  </head>
+<body id="page" class="en">
+
+
+<div id="container">
+
+<div id="header">
+  <header class="divInner">
+    <!-- Exastro logo -->
+    <div id="logo"><a href="https://ita.exastro.org/"><img src="../../_static/img/exastro.svg" alt="Exastro"></a></div>
+    <!-- Project name -->
+    <div id="projectName"><a href="../../index.html">Documentation</a></div>
+    <!-- Heaedr navigation -->
+    <div id="headerSearch">
+      <form class="search" action="../../search.html" method="get">
+        <input type="text" name="q" aria-labelledby="searchlabel">
+        <button type="submit" value="Go"><img src="../../_static/img/search.png" alt="Go"></button>
+      </form>
+    </div>
+  </header>
+</div><!-- End #header -->
+
+
+<div id="toolbar">
+  <div class="divInner">
+    
+    <div id="documentVersion">
+      <dl>
+        <dt>Document version</dt>
+        <dd>
+          <div>
+            <select name="version" style="height: 20px;" onchange="location.href=value;">
+              <option value="../../../../en/2.10/manuals/terraform_driver/terraform_common.html" selected>current</option>
+              <option value="../../../../en/2.10/manuals/terraform_driver/terraform_common.html" selected>2.10(current)</option>
+              <option value="../../../../en/2.9/manuals/terraform_driver/terraform_common.html">2.9</option>
+              <option value="../../../../en/2.8/manuals/terraform_driver/terraform_common.html">2.8</option>
+              <option value="../../../../en/2.7/manuals/terraform_driver/terraform_common.html">2.7</option>
+              <option value="../../../../en/2.6/manuals/terraform_driver/terraform_common.html">2.6</option>
+              <option value="../../../../en/2.5/manuals/terraform_driver/terraform_common.html">2.5</option>
+              <option value="../../../../en/2.4/manuals/terraform_driver/terraform_common.html">2.4</option>
+              <option value="../../../../en/2.3/manuals/terraform_driver/terraform_common.html">2.3</option>
+              <option value="../../../../en/2.2/manuals/terraform_driver/terraform_common.html">2.2</option>
+              <option value="../../../../en/2.1/manuals/terraform_driver/terraform_common.html">2.1</option>
+              <option value="../../../../en/2.0/manuals/terraform_driver/terraform_common.html">2.0</option>
+            </select>
+          </div>
+        </dd>
+      </dl>
+    </div>
+
+    <div id="documentLanguage">
+      <dl>
+        <dt>Language</dt>
+        <dd>
+          <div>
+            <select name="lang" style="height: 20px;" onchange="location.href=value;">
+              <option value="../../../../ja/2.10/manuals/terraform_driver/terraform_common.html">日本語</option>
+              <option value="../../../../en/2.10/manuals/terraform_driver/terraform_common.html" selected>English</option>
+            </select>
+          </div>
+        </dd>
+      </dl>
+    </div>
+    <div id="toolbarNavigation">
+      <ul>
+        <li class="prev"><a href="index.html" title="Previous topic">Terraform Driver</a></li>
+        <li class="next"><a href="terraform_cloud_ep.html" title="Next topic"><span class="section-number">2. </span>Terraform Cloud/EP driver</a></li>
+      </ul>
+    </div>
+  </div>
+</div><!-- End #toolbar -->
+
+<div id="sideMenu">
+
+  <div id="menuButton"></div>
+  
+  <aside class="divInner">
+   <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../overview/index.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../configuration/index.html">Configuration and Construction guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation/index.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../learn/index.html">Learn</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Manuals</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../platform_management/index.html">System Management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../organization_management/index.html">Organization Management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../it_automation_base/index.html">Basic Operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../create_param/index.html">Parameter Sheet Management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../host_group/index.html">Host Groups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ansible-driver/index.html">Ansible Driver</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Terraform Driver</a><ul class="current">
+<li class="toctree-l3 current"><a class="current reference internal" href="#">1. Terraform driver Common</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#introduction">1.1. Introduction</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#overview">1.2. Overview</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#about-terraform">1.2.1. About Terraform</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#about-the-terraform-driver">1.2.2. About the Terraform driver</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#handling-of-variables">1.3. Handling of variables</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#types-of-variables">1.3.1. Types of variables</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#extracting-variables-and-registering-specific-values">1.3.2. Extracting variables and registering specific values</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#about-variable-types">1.3.3. About variable types</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#how-to-write-construction-code">1.4. How to write construction code</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#writing-a-module">1.4.1. Writing a Module</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#writing-a-policy">1.4.2. Writing a Policy</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#appendix">1.5. Appendix</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#entry-and-registration-examples-for-the-module-material-variable-block">1.5.1. Entry and registration examples for the Module material “Variable block”</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#nested-variable-list-flow-examples">1.5.2. Nested variable list flow examples</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="terraform_cloud_ep.html">2. Terraform Cloud/EP driver</a></li>
+<li class="toctree-l3"><a class="reference internal" href="terraform_cli.html">3. Terraform CLI driver</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../export_import/index.html">Export / Import</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cicd_for_iac/index.html">CI/CD for IaC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ai_assistant/index.html">AI Assistant</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../oase/index.html">OASE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/index.html">API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../maintenance/index.html">Maintenance</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../templates/index.html">Templates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../kb/index.html">Knowledge Base</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../glossary/index.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../release_notes/index.html">Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../contribute/index.html">Contribute</a></li>
+</ul>
+
+   <!-- <ul>
+      <li class="toctree-l1"><a class="reference internal" href="../../../../genindex.html">索引</a></li>
+    </ul> -->
+    
+  </aside>
+</div><!-- End #sideMenu -->
+
+
+<div id="tableOfContents">
+  <div id="tocButton"></div>
+  <ul>
+<li><a class="reference internal" href="#">1. Terraform driver Common</a><ul>
+<li><a class="reference internal" href="#introduction">1.1. Introduction</a></li>
+<li><a class="reference internal" href="#overview">1.2. Overview</a><ul>
+<li><a class="reference internal" href="#about-terraform">1.2.1. About Terraform</a></li>
+<li><a class="reference internal" href="#about-the-terraform-driver">1.2.2. About the Terraform driver</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#handling-of-variables">1.3. Handling of variables</a><ul>
+<li><a class="reference internal" href="#types-of-variables">1.3.1. Types of variables</a></li>
+<li><a class="reference internal" href="#extracting-variables-and-registering-specific-values">1.3.2. Extracting variables and registering specific values</a></li>
+<li><a class="reference internal" href="#about-variable-types">1.3.3. About variable types</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#how-to-write-construction-code">1.4. How to write construction code</a><ul>
+<li><a class="reference internal" href="#writing-a-module">1.4.1. Writing a Module</a></li>
+<li><a class="reference internal" href="#writing-a-policy">1.4.2. Writing a Policy</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#appendix">1.5. Appendix</a><ul>
+<li><a class="reference internal" href="#entry-and-registration-examples-for-the-module-material-variable-block">1.5.1. Entry and registration examples for the Module material “Variable block”</a></li>
+<li><a class="reference internal" href="#nested-variable-list-flow-examples">1.5.2. Nested variable list flow examples</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</div>
+
+
+<div id="contents">
+<main class="divInner">
+
+ <div id="breadcrumbs">
+  <ul>
+    <li><a href="../../index.html">HOME</a></li>
+    <li><a href="../index.html">Manuals</a></li>
+    <li><a href="index.html">Terraform Driver</a></li>
+    
+    <li><span class="section-number">1. </span>Terraform driver Common</li>
+  </ul>
+</div>
+
+<div id="article">
+<article class="divInner">
+<div class="body" role="main">
+
+  <section id="terraform-driver-common">
+<h1><span class="section-number">1. </span>Terraform driver Common<a class="headerlink" href="#terraform-driver-common" title="Link to this heading">¶</a></h1>
+<section id="introduction">
+<h2><span class="section-number">1.1. </span>Introduction<a class="headerlink" href="#introduction" title="Link to this heading">¶</a></h2>
+<div class="line-block">
+<div class="line">This document describes the functions common to the <a class="reference internal" href="terraform_cloud_ep.html"><span class="doc">Terraform Cloud/EP driver</span></a> and the <a class="reference internal" href="terraform_cli.html"><span class="doc">Terraform CLI driver</span></a> (hereinafter, “Terraform driver”).</div>
+</div>
+</section>
+<section id="overview">
+<h2><span class="section-number">1.2. </span>Overview<a class="headerlink" href="#overview" title="Link to this heading">¶</a></h2>
+<div class="line-block">
+<div class="line">This chapter describes Terraform and the Terraform driver.</div>
+</div>
+<section id="about-terraform">
+<h3><span class="section-number">1.2.1. </span>About Terraform<a class="headerlink" href="#about-terraform" title="Link to this heading">¶</a></h3>
+<div class="line-block">
+<div class="line">Terraform is an orchestration tool provided by HashiCorp that streamlines infrastructure.</div>
+<div class="line">For infrastructure configurations coded in a language called HCL (HashiCorp Configuration Language), it generates an execution plan and then executes the construction.</div>
+<div class="line">In addition, Terraform Cloud and Terraform Enterprise can manage access policies as code by using Policy as Code.</div>
+<div class="line">For detailed information about Terraform, refer to the Terraform product manual.</div>
+</div>
+</section>
+<section id="about-the-terraform-driver">
+<h3><span class="section-number">1.2.2. </span>About the Terraform driver<a class="headerlink" href="#about-the-terraform-driver" title="Link to this heading">¶</a></h3>
+<div class="line-block">
+<div class="line">As a function of ITA, the Terraform driver can execute Terraform and retrieve execution logs.</div>
+<div class="line">Module files used for work execution (Plan / Apply) and Policy files used for PolicyCheck can be made into components on ITA and managed so that they can be reused.</div>
+<div class="line">The Terraform driver also allows you to set the variables in a Module from the screen.</div>
+<div class="line">For details, see <a class="reference internal" href="#terraform-common-variable-handling"><span class="std std-ref">Handling of variables</span></a>.</div>
+</div>
+<figure class="align-default" id="id1">
+<a class="reference internal image-reference" href="../../_images/overview.png"><img alt="ITA system overview" src="../../_images/overview.png" style="width: 800px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 1.113 </span><span class="caption-text">ITA system overview</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<div class="line-block">
+<div class="line">There are two types of Terraform driver.</div>
+</div>
+<ul>
+<li><div class="line-block">
+<div class="line"><strong>Terraform Cloud/EP driver</strong></div>
+<div class="line">For Terraform Cloud or Terraform Enterprise registered in ITA, you can create Organizations, create Workspaces, execute work (Plan / PolicyCheck / Apply), and retrieve work logs.</div>
+<div class="line">For operation methods, see <a class="reference internal" href="terraform_cloud_ep.html"><span class="doc">Terraform Cloud/EP driver</span></a>.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line"><strong>Terraform CLI driver</strong></div>
+<div class="line">For Terraform installed in the same environment as ITA, you can execute work (Plan / Apply) and retrieve work logs.</div>
+<div class="line">For operation methods, see <a class="reference internal" href="terraform_cli.html"><span class="doc">Terraform CLI driver</span></a>.</div>
+</div>
+</li>
+</ul>
+</section>
+</section>
+<section id="handling-of-variables">
+<span id="terraform-common-variable-handling"></span><h2><span class="section-number">1.3. </span>Handling of variables<a class="headerlink" href="#handling-of-variables" title="Link to this heading">¶</a></h2>
+<section id="types-of-variables">
+<h3><span class="section-number">1.3.1. </span>Types of variables<a class="headerlink" href="#types-of-variables" title="Link to this heading">¶</a></h3>
+<div class="line-block">
+<div class="line">The Terraform driver lets you set specific values for the variables in a Module from the ITA configuration screens.</div>
+</div>
+<div class="line-block">
+<div class="line">* For details on the setting method, see <a class="reference internal" href="terraform_cloud_ep.html"><span class="doc">Terraform Cloud/EP driver</span></a> -&gt; <a class="reference internal" href="terraform_cloud_ep.html#terraform-cloud-ep-substitution-value-auto-registration-setting"><span class="std std-ref">Substitution Value Auto-Registration Settings</span></a> and <a class="reference internal" href="terraform_cli.html"><span class="doc">Terraform CLI driver</span></a> -&gt; <a class="reference internal" href="terraform_cli.html#terraform-cli-substitution-value-auto-registration-setting"><span class="std std-ref">Substitution Value Auto-Registration Settings</span></a>.</div>
+<div class="line">Items defined in a Variable block in a Module file are handled as variables.</div>
+</div>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Type</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Normal variable</p></td>
+<td><p>A variable for which a specific value can be defined for
+the variable name.</p>
+<p>Write variables in a Module in the following format,
+following the rules of the HCL (HashiCorp Configuration
+Language) Variable block.</p>
+<p>In this case, “xxx” is extracted from the Module as a
+variable.</p>
+<p>You can also set a type and a default value.</p>
+<p>In this case, “&lt;type&gt;” is extracted as the type and
+“&lt;default&gt;” is extracted as the default.</p>
+<p>Setting the type and default is optional.</p>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p>variable “xxx” {</p>
+<blockquote>
+<div><p>type = &lt;type&gt;</p>
+<p>default = &lt;default&gt;</p>
+<p>~ omitted ~</p>
+</div></blockquote>
+<p>}</p>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="extracting-variables-and-registering-specific-values">
+<h3><span class="section-number">1.3.2. </span>Extracting variables and registering specific values<a class="headerlink" href="#extracting-variables-and-registering-specific-values" title="Link to this heading">¶</a></h3>
+<div class="line-block">
+<div class="line">Variables can be extracted from the Module materials uploaded to ITA, and specific values can be registered for them.</div>
+<div class="line">The specific values of the extracted variables are registered by linking them with a parameter sheet in <a class="reference internal" href="terraform_cloud_ep.html"><span class="doc">Terraform Cloud/EP driver</span></a> -&gt; <a class="reference internal" href="terraform_cloud_ep.html#terraform-cloud-ep-substitution-value-auto-registration-setting"><span class="std std-ref">Substitution Value Auto-Registration Settings</span></a> and <a class="reference internal" href="terraform_cli.html"><span class="doc">Terraform CLI driver</span></a> -&gt; <a class="reference internal" href="terraform_cli.html#terraform-cli-substitution-value-auto-registration-setting"><span class="std std-ref">Substitution Value Auto-Registration Settings</span></a>.</div>
+</div>
+<div class="line-block">
+<div class="line">In the Terraform Cloud/EP driver, the registered variables and specific values are registered, at work execution, in the Variables managed by the linked Terraform Workspace, with the “variable name” as the “Key” and the “specific value” as the “Value”.</div>
+<div class="line">In the Terraform CLI driver, the registered variables and specific values are written to the terraform.tfvars file generated at work execution, with the “variable name” as the “Key” and the “specific value” as the “Value”, and are used for work execution.</div>
+</div>
+</section>
+<section id="about-variable-types">
+<span id="terraform-common-variable-type"></span><h3><span class="section-number">1.3.3. </span>About variable types<a class="headerlink" href="#about-variable-types" title="Link to this heading">¶</a></h3>
+<div class="line-block">
+<div class="line">A type can be set within a variable.</div>
+<div class="line">Write variables in a Module following the HCL (HashiCorp Configuration Language) variable rules.</div>
+</div>
+<div class="line-block">
+<div class="line">The variable types handled in ITA are as follows.</div>
+</div>
+<table class="docutils align-left" id="id2">
+<caption><span class="caption-number">Table 1.157 </span><span class="caption-text">Variable types</span><a class="headerlink" href="#id2" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 10.0%" />
+<col style="width: 30.0%" />
+<col style="width: 10.0%" />
+<col style="width: 10.0%" />
+<col style="width: 20.0%" />
+<col style="width: 20.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>type</p></th>
+<th class="head"><p>Details</p></th>
+<th class="head"><div class="line-block">
+<div class="line">Member variable target</div>
+<div class="line">*1</div>
+</div>
+</th>
+<th class="head"><div class="line-block">
+<div class="line">Substitution order target</div>
+<div class="line">*2</div>
+</div>
+</th>
+<th class="head"><p>Example type description</p></th>
+<th class="head"><p>Example default description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>string</p></td>
+<td><p>String type.</p></td>
+<td><p>×</p></td>
+<td><p>×</p></td>
+<td><p>string</p></td>
+<td><p>abc</p></td>
+</tr>
+<tr class="row-odd"><td><p>number</p></td>
+<td><p>Number type.</p></td>
+<td><p>×</p></td>
+<td><p>×</p></td>
+<td><p>number</p></td>
+<td><p>123</p></td>
+</tr>
+<tr class="row-even"><td><p>bool</p></td>
+<td><p>Boolean type (true or false).</p></td>
+<td><p>×</p></td>
+<td><p>×</p></td>
+<td><p>bool</p></td>
+<td><p>true</p></td>
+</tr>
+<tr class="row-odd"><td><p>list</p></td>
+<td><p>Array type.</p></td>
+<td><p>×</p></td>
+<td><p>○</p></td>
+<td><p>list(string)</p></td>
+<td><p>[“a”, “b”, “c”]</p></td>
+</tr>
+<tr class="row-even"><td><p>set</p></td>
+<td><div class="line-block">
+<div class="line">Array type. Values are required to be unique.</div>
+<div class="line">ITA does not check whether the specific values are unique.</div>
+</div>
+</td>
+<td><p>×</p></td>
+<td><p>○</p></td>
+<td><p>set(number)</p></td>
+<td><p>[1, 2, 3]</p></td>
+</tr>
+<tr class="row-odd"><td><p>tuple</p></td>
+<td><div class="line-block">
+<div class="line">Array type. The type for the n-th element must be decided in advance.</div>
+<div class="line">Because the number of values to enter is fixed, they are selected from a pull-down as member variables in ITA.</div>
+</div>
+</td>
+<td><p>○</p></td>
+<td><p>×</p></td>
+<td><p>tuple([string, number])</p></td>
+<td><p>[“abc”, 2023]</p></td>
+</tr>
+<tr class="row-even"><td><p>map</p></td>
+<td><div class="line-block">
+<div class="line">Key-value (associative array) type. In ITA, if you set a type that contains one or more map types, the key values cannot be identified from the type information, so the HCL setting must be turned ON when configuring the substitution value auto-registration settings.</div>
+<div class="line">For the HCL setting, see <a class="reference internal" href="terraform_cloud_ep.html#terraform-cloud-ep-substitution-value-auto-registration-setting"><span class="std std-ref">Substitution Value Auto-Registration Settings</span></a>.</div>
+</div>
+</td>
+<td><p>×</p></td>
+<td><p>×</p></td>
+<td><p>map(string)</p></td>
+<td><p>{“test_key” = “test_value”}</p></td>
+</tr>
+<tr class="row-odd"><td><p>object</p></td>
+<td><div class="line-block">
+<div class="line">Key-value (associative array) type. In ITA, key names are handled as member variables. Do not include Japanese characters in key names.</div>
+</div>
+</td>
+<td><p>○</p></td>
+<td><p>×</p></td>
+<td><p>object({test_key = string})</p></td>
+<td><p>{“test_key” = “test_value”}</p></td>
+</tr>
+<tr class="row-even"><td><p>any</p></td>
+<td><p>A type that matches everything, but it is handled the same as the string type in ITA.</p></td>
+<td><p>×</p></td>
+<td><p>×</p></td>
+<td><p>any</p></td>
+<td><p>abc</p></td>
+</tr>
+<tr class="row-odd"><td><p>Not specified</p></td>
+<td><p>If no type is specified, it is handled the same as the string type in ITA.</p></td>
+<td><p>×</p></td>
+<td><p>×</p></td>
+<td></td>
+<td><p>abc</p></td>
+</tr>
+</tbody>
+</table>
+<ul id="terraform-common-member-vars-description">
+<li><div class="line-block">
+<div class="line"><strong>*1 … Member variable target</strong></div>
+<div class="line">The key name when the variable is of key-value type.</div>
+<div class="line">If the variable type is object, the &lt;KEY&gt; in &lt;KEY&gt; = &lt;TYPE&gt; is the member variable.</div>
+<div class="line">If the variable type is tuple, the variables defined in the tuple are numbered [0], [1], [2], … from the beginning and become the member variables.</div>
+</div>
+<div class="line-block">
+<div class="line">If the variable type is a target of registration in the Nested variable list menu, the member variables are numbered [0], [1], [2], … based on the Maximum iteration count.</div>
+<div class="line">For variable nesting, see <a class="reference internal" href="terraform_cloud_ep.html"><span class="doc">Terraform Cloud/EP driver</span></a> -&gt; <a class="reference internal" href="terraform_cloud_ep.html#terraform-cloud-ep-nested-variable"><span class="std std-ref">Nested variable list</span></a> and <a class="reference internal" href="terraform_cli.html"><span class="doc">Terraform CLI driver</span></a> -&gt; <a class="reference internal" href="terraform_cli.html#terraform-cli-nested-variable"><span class="std std-ref">Nested variable list</span></a>.</div>
+</div>
+<blockquote>
+<div><ul>
+<li><div class="line-block">
+<div class="line"><strong>Example: When the variable type is object</strong></div>
+</div>
+</li>
+</ul>
+<ol class="arabic">
+<li><div class="line-block">
+<div class="line">tf file and registered values</div>
+</div>
+<div class="highlight-hcl notranslate"><div class="highlight"><pre><span></span><span class="kr">variable</span><span class="w"> </span><span class="nv">"VAR_hoge"</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="na">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">object</span><span class="p">({</span>
+<span class="w">      </span><span class="na">NAME</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">string</span><span class="p">,</span>
+<span class="w">      </span><span class="na">IP</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">string</span>
+<span class="w">    </span><span class="p">})</span>
+<span class="w">    </span><span class="nb">default</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="s2">"NAME"</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"machine_01"</span><span class="p">,</span>
+<span class="w">      </span><span class="s2">"IP"</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"127.0.0.1"</span>
+<span class="w">   </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line">Example substitution values (substitution value auto-registration settings)</div>
+</div>
+<table class="docutils align-left">
+<colgroup>
+<col style="width: 12.5%" />
+<col style="width: 25.0%" />
+<col style="width: 25.0%" />
+<col style="width: 12.5%" />
+<col style="width: 25.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>No.</p></th>
+<th class="head"><p>Variable name</p></th>
+<th class="head"><p>Member variable</p></th>
+<th class="head"><p>Substitution order</p></th>
+<th class="head"><p>Input value in parameter sheet</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>VAR_hoge</p></td>
+<td><p>NAME</p></td>
+<td><p>Cannot be entered</p></td>
+<td><p>my_machine</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>VAR_hoge</p></td>
+<td><p>IP</p></td>
+<td><p>Cannot be entered</p></td>
+<td><p>192.168.100.1</p></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li><div class="line-block">
+<div class="line">Value sent to Terraform</div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="o">{</span>
+<span class="w">    </span><span class="nv">NAME</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"my_machine"</span>
+<span class="w">    </span><span class="nv">IP</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"192.168.100.1"</span>
+<span class="o">}</span>
+</pre></div>
+</div>
+</li>
+</ol>
+</div></blockquote>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+<blockquote>
+<div><ul>
+<li><div class="line-block">
+<div class="line"><strong>Example: When the variable type is tuple</strong></div>
+</div>
+</li>
+</ul>
+<ol class="arabic">
+<li><div class="line-block">
+<div class="line">tf file and registered values</div>
+</div>
+<div class="highlight-hcl notranslate"><div class="highlight"><pre><span></span><span class="kr">variable</span><span class="w"> </span><span class="nv">"VAR_hoge"</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="na">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">tuple</span><span class="p">([</span><span class="nb">string,number</span><span class="p">])</span>
+<span class="w">    </span><span class="na">default</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"abc"</span><span class="p">,</span><span class="m">2023</span><span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line">Example substitution values (substitution value auto-registration settings)</div>
+</div>
+<table class="docutils align-left">
+<colgroup>
+<col style="width: 12.5%" />
+<col style="width: 25.0%" />
+<col style="width: 25.0%" />
+<col style="width: 12.5%" />
+<col style="width: 25.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>No.</p></th>
+<th class="head"><p>Variable name</p></th>
+<th class="head"><p>Member variable</p></th>
+<th class="head"><p>Substitution order</p></th>
+<th class="head"><p>Input value in parameter sheet</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>VAR_hoge</p></td>
+<td><p>[0]</p></td>
+<td><p>Cannot be entered</p></td>
+<td><p>def</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>VAR_hoge</p></td>
+<td><p>[1]</p></td>
+<td><p>Cannot be entered</p></td>
+<td><p>2024</p></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li><div class="line-block">
+<div class="line">Value sent to Terraform</div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="o">[</span><span class="s2">"def"</span>,<span class="w"> </span><span class="m">2024</span><span class="o">]</span>
+</pre></div>
+</div>
+</li>
+</ol>
+</div></blockquote>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+<blockquote>
+<div><ul>
+<li><div class="line-block">
+<div class="line"><strong>Example: When the variable type is a nest management target</strong></div>
+</div>
+</li>
+</ul>
+<ol class="arabic">
+<li><div class="line-block">
+<div class="line">tf file and registered values</div>
+</div>
+<div class="highlight-hcl notranslate"><div class="highlight"><pre><span></span><span class="kr">variable</span><span class="w"> </span><span class="nv">"VAR_hoge"</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="na">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">list</span><span class="p">(</span><span class="kt">set</span><span class="p">(</span><span class="kt">string</span><span class="p">))</span>
+<span class="w">    </span><span class="na">default</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="w">      </span><span class="p">[</span><span class="s2">"aaa","bbb"</span><span class="p">]</span>
+<span class="w">      </span><span class="p">[</span><span class="s2">"ccc","ddd"</span><span class="p">]</span>
+<span class="w">    </span><span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line">Example substitution values (substitution value auto-registration settings)</div>
+</div>
+<table class="docutils align-left">
+<colgroup>
+<col style="width: 12.5%" />
+<col style="width: 25.0%" />
+<col style="width: 25.0%" />
+<col style="width: 12.5%" />
+<col style="width: 25.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>No.</p></th>
+<th class="head"><p>Variable name</p></th>
+<th class="head"><p>Member variable</p></th>
+<th class="head"><p>Substitution order</p></th>
+<th class="head"><p>Input value in parameter sheet</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>VAR_hoge</p></td>
+<td><p>[0]</p></td>
+<td><p>1</p></td>
+<td><p>aaa</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>VAR_hoge</p></td>
+<td><p>[0]</p></td>
+<td><p>2</p></td>
+<td><p>bbb</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>VAR_hoge</p></td>
+<td><p>[1]</p></td>
+<td><p>1</p></td>
+<td><p>ccc</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>VAR_hoge</p></td>
+<td><p>[1]</p></td>
+<td><p>2</p></td>
+<td><p>ddd</p></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li><div class="line-block">
+<div class="line">Value sent to Terraform</div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="o">[</span>
+<span class="w">   </span><span class="o">[</span><span class="s2">"aaa"</span>,<span class="w"> </span><span class="s2">"bbb"</span><span class="o">]</span>,
+<span class="w">   </span><span class="o">[</span><span class="s2">"ccc"</span>,<span class="w"> </span><span class="s2">"ddd"</span><span class="o">]</span>
+<span class="o">]</span>
+</pre></div>
+</div>
+</li>
+</ol>
+</div></blockquote>
+</li>
+</ul>
+<ul id="terraform-common-substitution-order-description">
+<li><div class="line-block">
+<div class="line"><strong>*2 … Substitution order target</strong></div>
+<div class="line">The order, from the beginning, in which values are substituted when multiple specific values are set for a variable.</div>
+<div class="line">When the variable, or the lowest-level variable of a hierarchical variable, is of type list or set, it can be set in <a class="reference internal" href="terraform_cloud_ep.html"><span class="doc">Terraform Cloud/EP driver</span></a> -&gt; <a class="reference internal" href="terraform_cloud_ep.html#terraform-cloud-ep-substitution-value-auto-registration-setting"><span class="std std-ref">Substitution Value Auto-Registration Settings</span></a> and <a class="reference internal" href="terraform_cli.html"><span class="doc">Terraform CLI driver</span></a> -&gt; <a class="reference internal" href="terraform_cli.html#terraform-cli-substitution-value-auto-registration-setting"><span class="std std-ref">Substitution Value Auto-Registration Settings</span></a>.</div>
+</div>
+<blockquote>
+<div><ul>
+<li><div class="line-block">
+<div class="line"><strong>Example: When the variable type is list</strong></div>
+</div>
+</li>
+</ul>
+<ol class="arabic">
+<li><div class="line-block">
+<div class="line">tf file and registered values</div>
+</div>
+<div class="highlight-hcl notranslate"><div class="highlight"><pre><span></span><span class="kr">variable</span><span class="w"> </span><span class="nv">"VAR_hoge"</span><span class="w"> </span><span class="p">{</span>
+<span class="w">   </span><span class="na">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">list</span><span class="p">(</span><span class="kt">string</span><span class="p">)</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line">Example substitution values (substitution value auto-registration settings)</div>
+</div>
+<table class="docutils align-left">
+<colgroup>
+<col style="width: 12.5%" />
+<col style="width: 25.0%" />
+<col style="width: 25.0%" />
+<col style="width: 12.5%" />
+<col style="width: 25.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>No.</p></th>
+<th class="head"><p>Variable name</p></th>
+<th class="head"><p>Member variable</p></th>
+<th class="head"><p>Substitution order</p></th>
+<th class="head"><p>Input value in parameter sheet</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>VAR_hoge</p></td>
+<td><p>Not required</p></td>
+<td><p>1</p></td>
+<td><p>abc</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>VAR_hoge</p></td>
+<td><p>Not required</p></td>
+<td><p>2</p></td>
+<td><p>def</p></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li><div class="line-block">
+<div class="line">Value sent to Terraform</div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="o">[</span><span class="s2">"abc"</span>,<span class="s2">"def"</span><span class="o">]</span>
+</pre></div>
+</div>
+</li>
+</ol>
+</div></blockquote>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+<blockquote>
+<div><ul>
+<li><div class="line-block">
+<div class="line"><strong>Example: When the lowest-level variable of a hierarchical variable is of type set</strong></div>
+</div>
+</li>
+</ul>
+<ol class="arabic">
+<li><div class="line-block">
+<div class="line">tf file and registered values</div>
+</div>
+<div class="highlight-hcl notranslate"><div class="highlight"><pre><span></span><span class="kr">variable</span><span class="w"> </span><span class="nv">"VAR_hoge"</span><span class="w"> </span><span class="p">{</span>
+<span class="w">   </span><span class="na">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">object</span><span class="p">({</span>
+<span class="w">      </span><span class="na">key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">set</span><span class="p">(</span><span class="kt">number</span><span class="p">)</span>
+<span class="w">   </span><span class="p">})</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line">Example substitution values (substitution value auto-registration settings)</div>
+</div>
+<table class="docutils align-left">
+<colgroup>
+<col style="width: 12.5%" />
+<col style="width: 25.0%" />
+<col style="width: 25.0%" />
+<col style="width: 12.5%" />
+<col style="width: 25.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>No.</p></th>
+<th class="head"><p>Variable name</p></th>
+<th class="head"><p>Member variable</p></th>
+<th class="head"><p>Substitution order</p></th>
+<th class="head"><p>Input value in parameter sheet</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>VAR_hoge</p></td>
+<td><p>key</p></td>
+<td><p>1</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>VAR_hoge</p></td>
+<td><p>key</p></td>
+<td><p>2</p></td>
+<td><p>2</p></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li><div class="line-block">
+<div class="line">Value sent to Terraform</div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="o">{</span>
+<span class="w">    </span><span class="nv">key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span><span class="m">1</span>,2<span class="o">]</span>
+<span class="o">}</span>
+</pre></div>
+</div>
+</li>
+</ol>
+</div></blockquote>
+</li>
+</ul>
+</section>
+</section>
+<section id="how-to-write-construction-code">
+<h2><span class="section-number">1.4. </span>How to write construction code<a class="headerlink" href="#how-to-write-construction-code" title="Link to this heading">¶</a></h2>
+<div class="line-block">
+<div class="line">This section describes how to write Modules and Policies for the Terraform driver.</div>
+<div class="line">Policy is a function available only in the Terraform Cloud/EP driver.</div>
+</div>
+<section id="writing-a-module">
+<span id="terraform-common-module-description"></span><h3><span class="section-number">1.4.1. </span>Writing a Module<a class="headerlink" href="#writing-a-module" title="Link to this heading">¶</a></h3>
+<div class="line-block">
+<div class="line">Module files are written in HCL (HashiCorp Configuration Language), a language developed by HashiCorp.</div>
+<div class="line">For details on HCL, refer to the Terraform product manual.</div>
+</div>
+</section>
+<section id="writing-a-policy">
+<span id="terraform-common-policy-description"></span><h3><span class="section-number">1.4.2. </span>Writing a Policy<a class="headerlink" href="#writing-a-policy" title="Link to this heading">¶</a></h3>
+<div class="line-block">
+<div class="line">Policy files are written in the Sentinel language, a language developed by HashiCorp.</div>
+<div class="line">For details on the Sentinel language, refer to the Terraform product manual.</div>
+</div>
+</section>
+</section>
+<section id="appendix">
+<h2><span class="section-number">1.5. </span>Appendix<a class="headerlink" href="#appendix" title="Link to this heading">¶</a></h2>
+<section id="entry-and-registration-examples-for-the-module-material-variable-block">
+<span id="terraform-cloud-ep-module-example"></span><h3><span class="section-number">1.5.1. </span>Entry and registration examples for the Module material “Variable block”<a class="headerlink" href="#entry-and-registration-examples-for-the-module-material-variable-block" title="Link to this heading">¶</a></h3>
+<p>Entry examples for the “Variable block” of Module materials and registration examples for the substitution value auto-registration settings are given for each variable type.</p>
+<ol class="arabic">
+<li><div class="line-block">
+<div class="line"><strong>Simple patterns</strong></div>
+</div>
+<ol class="arabic">
+<li><div class="line-block">
+<div class="line">string type</div>
+</div>
+<figure class="align-left">
+<a class="reference internal image-reference" href="../../_images/variable_string.png"><img alt="string type" src="../../_images/variable_string.png" style="width: 600px;" />
+</a>
+</figure>
+</li>
+<li><div class="line-block">
+<div class="line">number type</div>
+</div>
+<figure class="align-left">
+<a class="reference internal image-reference" href="../../_images/variable_number.png"><img alt="number type" src="../../_images/variable_number.png" style="width: 600px;" />
+</a>
+</figure>
+</li>
+<li><div class="line-block">
+<div class="line">bool type</div>
+</div>
+<figure class="align-left">
+<a class="reference internal image-reference" href="../../_images/variable_bool.png"><img alt="bool type" src="../../_images/variable_bool.png" style="width: 600px;" />
+</a>
+</figure>
+</li>
+<li><div class="line-block">
+<div class="line">list type</div>
+</div>
+<figure class="align-left">
+<a class="reference internal image-reference" href="../../_images/variable_list.png"><img alt="list type" src="../../_images/variable_list.png" style="width: 600px;" />
+</a>
+</figure>
+</li>
+<li><div class="line-block">
+<div class="line">set type</div>
+</div>
+<figure class="align-left">
+<a class="reference internal image-reference" href="../../_images/variable_set.png"><img alt="set type" src="../../_images/variable_set.png" style="width: 600px;" />
+</a>
+</figure>
+</li>
+<li><div class="line-block">
+<div class="line">tuple type</div>
+</div>
+<figure class="align-left">
+<a class="reference internal image-reference" href="../../_images/variable_tuple.png"><img alt="tuple type" src="../../_images/variable_tuple.png" style="width: 600px;" />
+</a>
+</figure>
+</li>
+<li><div class="line-block">
+<div class="line">map type</div>
+</div>
+<figure class="align-left">
+<a class="reference internal image-reference" href="../../_images/variable_map.png"><img alt="map type" src="../../_images/variable_map.png" style="width: 600px;" />
+</a>
+</figure>
+</li>
+<li><div class="line-block">
+<div class="line">object type</div>
+</div>
+<figure class="align-left">
+<a class="reference internal image-reference" href="../../_images/variable_object.png"><img alt="object type" src="../../_images/variable_object.png" style="width: 600px;" />
+</a>
+</figure>
+</li>
+<li><div class="line-block">
+<div class="line">any type</div>
+</div>
+<figure class="align-left">
+<a class="reference internal image-reference" href="../../_images/variable_any.png"><img alt="map type" src="../../_images/variable_any.png" style="width: 600px;" />
+</a>
+</figure>
+</li>
+<li><div class="line-block">
+<div class="line">No type specified</div>
+</div>
+<figure class="align-left">
+<a class="reference internal image-reference" href="../../_images/variable_no_type.png"><img alt="No type specified" src="../../_images/variable_no_type.png" style="width: 600px;" />
+</a>
+</figure>
+</li>
+</ol>
+</li>
+<li><div class="line-block">
+<div class="line"><strong>Complex patterns</strong></div>
+</div>
+<ol class="arabic">
+<li><div class="line-block">
+<div class="line">list type within list type</div>
+</div>
+<figure class="align-left">
+<a class="reference internal image-reference" href="../../_images/variable_list_list.png"><img alt="list type within list type" src="../../_images/variable_list_list.png" style="width: 600px;" />
+</a>
+</figure>
+</li>
+<li><div class="line-block">
+<div class="line">list type containing object type</div>
+</div>
+<figure class="align-left">
+<a class="reference internal image-reference" href="../../_images/variable_list_object.png"><img alt="list type containing object type" src="../../_images/variable_list_object.png" style="width: 600px;" />
+</a>
+</figure>
+</li>
+<li><div class="line-block">
+<div class="line">object type containing list type containing object type</div>
+</div>
+<figure class="align-left">
+<a class="reference internal image-reference" href="../../_images/variable_object_list_object.png"><img alt="object type containing list type containing object type" src="../../_images/variable_object_list_object.png" style="width: 600px;" />
+</a>
+</figure>
+</li>
+</ol>
+</li>
+<li><div class="line-block">
+<div class="line"><strong>Special patterns</strong></div>
+</div>
+<ol class="arabic">
+<li><div class="line-block">
+<div class="line">list type containing map type</div>
+</div>
+<figure class="align-left">
+<a class="reference internal image-reference" href="../../_images/variable_list_map.png"><img alt="list type containing map type" src="../../_images/variable_list_map.png" style="width: 600px;" />
+</a>
+</figure>
+</li>
+</ol>
+</li>
+</ol>
+</section>
+<section id="nested-variable-list-flow-examples">
+<span id="terraform-nested-example"></span><h3><span class="section-number">1.5.2. </span>Nested variable list flow examples<a class="headerlink" href="#nested-variable-list-flow-examples" title="Link to this heading">¶</a></h3>
+<p>Operation examples of Nested variable list are given.</p>
+<ol class="arabic">
+<li><div class="line-block">
+<div class="line"><strong>Increasing the Maximum iteration count</strong></div>
+</div>
+<figure class="align-left">
+<a class="reference internal image-reference" href="../../_images/nested_gain.png"><img alt="Increasing the Maximum iteration count" src="../../_images/nested_gain.png" style="width: 600px;" />
+</a>
+</figure>
+</li>
+<li><div class="line-block">
+<div class="line"><strong>Decreasing the Maximum iteration count</strong></div>
+</div>
+<figure class="align-left">
+<a class="reference internal image-reference" href="../../_images/nested_decrease.png"><img alt="Decreasing the Maximum iteration count" src="../../_images/nested_decrease.png" style="width: 600px;" />
+</a>
+</figure>
+</li>
+</ol>
+</section>
+</section>
+</section>
+
+
+</div>
+
+
+<div id="articleNavigation">
+  <ul>
+    <li class="prev"><a href="index.html" title="Previous topic"><span>Previous topic</span>Terraform Driver</a></li>
+    <li class="next"><a href="terraform_cloud_ep.html" title="Next topic"><span>Next topic</span><span class="section-number">2. </span>Terraform Cloud/EP driver</a></li>
+  </ul>
+</div>
+
+
+<div id="pageTopLink">
+  <a href="#container"><i>↑</i> Page Top</a>
+</div>
+
+</article>
+</div>
+</main>
+</div><!-- End #contents -->
+<div id="footer">
+  <footer class="divInner">
+    <small>Copyright © 2019-2026 NEC Corporation</small>
+    <small><a href="/en/2.10/terms/en.html">サイト規約</a></small>
+  </footer>
+</div><!-- End #footer -->
+
+<div id="overlay"></div>
+<div id="grayBack"></div>
+
+</div><!-- End #container -->
+  </body>
+</html>

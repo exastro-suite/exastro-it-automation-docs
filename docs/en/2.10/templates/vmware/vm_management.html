@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-144561796-1"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'UA-144561796-1');
+    </script>
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    
+    <title>4. Virtual Machine Management &#8212; Documentation  documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=fe63c2af" />
+    <link rel="stylesheet" type="text/css" href="../../_static/option.css?v=49ab891d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/exastro_documents.css?v=826bbf11" />
+    <link rel="stylesheet" type="text/css" href="../../_static/swagger/swagger-ui.css?v=ab82c586" />
+    
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=3e58b9f8"></script>
+    <script src="../../_static/jquery-3.6.3.min.js?v=25455f10"></script>
+    <script src="../../_static/exastro_documents.js?v=ff50fb31"></script>
+    <script src="../../_static/swagger/swagger-ui-bundle.js?v=ec73a32a"></script>
+    <script src="../../_static/swagger/swagger-ui-standalone-preset.js?v=88d26966"></script>
+    <link rel="icon" href="../../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="5. Guest OS Management" href="guestos_management.html" />
+    <link rel="prev" title="3. Host Management" href="host_management.html" /> 
+  </head>
+<body id="page" class="en">
+
+
+<div id="container">
+
+<div id="header">
+  <header class="divInner">
+    <!-- Exastro logo -->
+    <div id="logo"><a href="https://ita.exastro.org/"><img src="../../_static/img/exastro.svg" alt="Exastro"></a></div>
+    <!-- Project name -->
+    <div id="projectName"><a href="../../index.html">Documentation</a></div>
+    <!-- Heaedr navigation -->
+    <div id="headerSearch">
+      <form class="search" action="../../search.html" method="get">
+        <input type="text" name="q" aria-labelledby="searchlabel">
+        <button type="submit" value="Go"><img src="../../_static/img/search.png" alt="Go"></button>
+      </form>
+    </div>
+  </header>
+</div><!-- End #header -->
+
+
+<div id="toolbar">
+  <div class="divInner">
+    
+    <div id="documentVersion">
+      <dl>
+        <dt>Document version</dt>
+        <dd>
+          <div>
+            <select name="version" style="height: 20px;" onchange="location.href=value;">
+              <option value="../../../../en/2.10/templates/vmware/vm_management.html" selected>current</option>
+              <option value="../../../../en/2.10/templates/vmware/vm_management.html" selected>2.10(current)</option>
+              <option value="../../../../en/2.9/templates/vmware/vm_management.html">2.9</option>
+              <option value="../../../../en/2.8/templates/vmware/vm_management.html">2.8</option>
+              <option value="../../../../en/2.7/templates/vmware/vm_management.html">2.7</option>
+              <option value="../../../../en/2.6/templates/vmware/vm_management.html">2.6</option>
+              <option value="../../../../en/2.5/templates/vmware/vm_management.html">2.5</option>
+              <option value="../../../../en/2.4/templates/vmware/vm_management.html">2.4</option>
+              <option value="../../../../en/2.3/templates/vmware/vm_management.html">2.3</option>
+              <option value="../../../../en/2.2/templates/vmware/vm_management.html">2.2</option>
+              <option value="../../../../en/2.1/templates/vmware/vm_management.html">2.1</option>
+              <option value="../../../../en/2.0/templates/vmware/vm_management.html">2.0</option>
+            </select>
+          </div>
+        </dd>
+      </dl>
+    </div>
+
+    <div id="documentLanguage">
+      <dl>
+        <dt>Language</dt>
+        <dd>
+          <div>
+            <select name="lang" style="height: 20px;" onchange="location.href=value;">
+              <option value="../../../../ja/2.10/templates/vmware/vm_management.html">日本語</option>
+              <option value="../../../../en/2.10/templates/vmware/vm_management.html" selected>English</option>
+            </select>
+          </div>
+        </dd>
+      </dl>
+    </div>
+    <div id="toolbarNavigation">
+      <ul>
+        <li class="prev"><a href="host_management.html" title="Previous topic"><span class="section-number">3. </span>Host Management</a></li>
+        <li class="next"><a href="guestos_management.html" title="Next topic"><span class="section-number">5. </span>Guest OS Management</a></li>
+      </ul>
+    </div>
+  </div>
+</div><!-- End #toolbar -->
+
+<div id="sideMenu">
+
+  <div id="menuButton"></div>
+  
+  <aside class="divInner">
+   <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../overview/index.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../configuration/index.html">Configuration and Construction guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation/index.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../learn/index.html">Learn</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../manuals/index.html">Manuals</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Templates</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">VMWare</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="template_resource.html">1. Template Resources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cluster_management.html">2. Cluster Management</a></li>
+<li class="toctree-l3"><a class="reference internal" href="host_management.html">3. Host Management</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">4. Virtual Machine Management</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#introduction">4.1. Introduction</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#menu-items">4.2. Menu Items</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#virtual-machine">Virtual Machine</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#virtual-machine-master">Virtual Machine (Master)</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#template-master">Template (Master)</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#datastore-master">Datastore (Master)</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#network-master">Network (Master)</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#folder-master">Folder (Master)</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#cpu-master">CPU (Master)</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#memory-master">Memory (Master)</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#disk-master">Disk (Master)</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#virtual-machine-state-master">Virtual Machine State (Master)</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#usage-procedure-virtual-machine-creation">4.3. Usage Procedure (Virtual Machine Creation)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#usage-procedure-virtual-machine-state-management">4.4. Usage Procedure (Virtual Machine State Management)</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="guestos_management.html">5. Guest OS Management</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../deploymentGuide/index.html">1st Model Deployment Guide, Edition 1.0 (for ITA Version 2.5.0)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../kb/index.html">Knowledge Base</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../glossary/index.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../release_notes/index.html">Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../contribute/index.html">Contribute</a></li>
+</ul>
+
+   <!-- <ul>
+      <li class="toctree-l1"><a class="reference internal" href="../../../../genindex.html">索引</a></li>
+    </ul> -->
+    
+  </aside>
+</div><!-- End #sideMenu -->
+
+
+<div id="tableOfContents">
+  <div id="tocButton"></div>
+  <ul>
+<li><a class="reference internal" href="#">4. Virtual Machine Management</a><ul>
+<li><a class="reference internal" href="#introduction">4.1. Introduction</a></li>
+<li><a class="reference internal" href="#menu-items">4.2. Menu Items</a><ul>
+<li><a class="reference internal" href="#virtual-machine">Virtual Machine</a></li>
+<li><a class="reference internal" href="#virtual-machine-master">Virtual Machine (Master)</a></li>
+<li><a class="reference internal" href="#template-master">Template (Master)</a></li>
+<li><a class="reference internal" href="#datastore-master">Datastore (Master)</a></li>
+<li><a class="reference internal" href="#network-master">Network (Master)</a></li>
+<li><a class="reference internal" href="#folder-master">Folder (Master)</a></li>
+<li><a class="reference internal" href="#cpu-master">CPU (Master)</a></li>
+<li><a class="reference internal" href="#memory-master">Memory (Master)</a></li>
+<li><a class="reference internal" href="#disk-master">Disk (Master)</a></li>
+<li><a class="reference internal" href="#virtual-machine-state-master">Virtual Machine State (Master)</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#usage-procedure-virtual-machine-creation">4.3. Usage Procedure (Virtual Machine Creation)</a></li>
+<li><a class="reference internal" href="#usage-procedure-virtual-machine-state-management">4.4. Usage Procedure (Virtual Machine State Management)</a></li>
+</ul>
+</li>
+</ul>
+
+</div>
+
+
+<div id="contents">
+<main class="divInner">
+
+ <div id="breadcrumbs">
+  <ul>
+    <li><a href="../../index.html">HOME</a></li>
+    <li><a href="../index.html">Templates</a></li>
+    <li><a href="index.html">VMWare</a></li>
+    
+    <li><span class="section-number">4. </span>Virtual Machine Management</li>
+  </ul>
+</div>
+
+<div id="article">
+<article class="divInner">
+<div class="body" role="main">
+
+  <section id="virtual-machine-management">
+<h1><span class="section-number">4. </span>Virtual Machine Management<a class="headerlink" href="#virtual-machine-management" title="Link to this heading">¶</a></h1>
+<section id="introduction">
+<h2><span class="section-number">4.1. </span>Introduction<a class="headerlink" href="#introduction" title="Link to this heading">¶</a></h2>
+<div class="line-block">
+<div class="line">This document describes the virtual machine creation function and its operating procedure in Exastro IT Automation (hereinafter, ITA).</div>
+</div>
+</section>
+<section id="menu-items">
+<h2><span class="section-number">4.2. </span>Menu Items<a class="headerlink" href="#menu-items" title="Link to this heading">¶</a></h2>
+<section id="virtual-machine">
+<span id="vmware-vmcreate"></span><h3>Virtual Machine<a class="headerlink" href="#virtual-machine" title="Link to this heading">¶</a></h3>
+<div class="line-block">
+<div class="line">This is the central menu for creating virtual machines. Virtual machines are created based on the information registered in this menu.</div>
+<div class="line">Note: Set the host name to “localhost”. Manage virtual machines on a per-operation basis.</div>
+</div>
+<figure class="align-default">
+<a class="reference internal image-reference" href="../../_images/vm_v2_5.png"><img alt="Virtual Machine menu screen" src="../../_images/vm_v2_5.png" style="width: 800px;" />
+</a>
+</figure>
+<table class="docutils align-left" id="id1">
+<caption><span class="caption-number">Table 4.47 </span><span class="caption-text">Menu item list (Virtual Machine creation)</span><a class="headerlink" href="#id1" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 25.0%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Item</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Required</p></th>
+<th class="head"><p>Input method</p></th>
+<th class="head"><p>Constraints</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Virtual machine</p></td>
+<td><p>Select the display name of the virtual machine to be created in vCenter.</p></td>
+<td><p>○</p></td>
+<td><p>List selection</p></td>
+<td><p>ー</p></td>
+</tr>
+<tr class="row-odd"><td><p>Template</p></td>
+<td><p>Select the template name of the virtual machine to be created.</p></td>
+<td><p>○</p></td>
+<td><p>List selection</p></td>
+<td><p>ー</p></td>
+</tr>
+<tr class="row-even"><td><p>IP address</p></td>
+<td><p>Select the IP address to assign to the virtual machine to be created.</p></td>
+<td><p>○</p></td>
+<td><p>List selection</p></td>
+<td><p>ー</p></td>
+</tr>
+<tr class="row-odd"><td><p>vCenter host name</p></td>
+<td><p>Select the host name of the vCenter to connect to.</p></td>
+<td><p>○</p></td>
+<td><p>List selection</p></td>
+<td><p>ー</p></td>
+</tr>
+<tr class="row-even"><td><p>Datastore</p></td>
+<td><p>Select the name of the datastore to use in vCenter.</p></td>
+<td><p>○</p></td>
+<td><p>List selection</p></td>
+<td><p>ー</p></td>
+</tr>
+<tr class="row-odd"><td><p>Folder</p></td>
+<td><p>Select the name of the folder in which to store the virtual machine to be created.</p></td>
+<td><p>○</p></td>
+<td><p>List selection</p></td>
+<td><p>ー</p></td>
+</tr>
+<tr class="row-even"><td><p>CPU</p></td>
+<td><p>Select the number of CPUs of the virtual machine to be created.</p></td>
+<td><p>○</p></td>
+<td><p>List selection</p></td>
+<td><p>ー</p></td>
+</tr>
+<tr class="row-odd"><td><p>Memory</p></td>
+<td><p>Select the memory capacity (MB) of the virtual machine to be created.</p></td>
+<td><p>○</p></td>
+<td><p>List selection</p></td>
+<td><p>ー</p></td>
+</tr>
+<tr class="row-even"><td><p>Disk</p></td>
+<td><p>Select the disk capacity (GB) of the virtual machine to be created.</p></td>
+<td><p>○</p></td>
+<td><p>List selection</p></td>
+<td><p>ー</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="virtual-machine-master">
+<span id="vmware-vmcreate-master"></span><h3>Virtual Machine (Master)<a class="headerlink" href="#virtual-machine-master" title="Link to this heading">¶</a></h3>
+<div class="line-block">
+<div class="line">Register the virtual machine names used when creating virtual machines.</div>
+</div>
+<figure class="align-default">
+<a class="reference internal image-reference" href="../../_images/vm_master_v2_5.png"><img alt="Virtual Machine (Master) menu screen" src="../../_images/vm_master_v2_5.png" style="width: 800px;" />
+</a>
+</figure>
+<table class="docutils align-left" id="id2">
+<caption><span class="caption-number">Table 4.48 </span><span class="caption-text">Menu item list (Virtual Machine (Master))</span><a class="headerlink" href="#id2" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 25.0%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><div class="line-block">
+<div class="line">Item</div>
+</div>
+</th>
+<th class="head"><div class="line-block">
+<div class="line">Description</div>
+</div>
+</th>
+<th class="head"><div class="line-block">
+<div class="line">Required</div>
+</div>
+</th>
+<th class="head"><div class="line-block">
+<div class="line">Input method</div>
+</div>
+</th>
+<th class="head"><div class="line-block">
+<div class="line">Constraints</div>
+</div>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><div class="line-block">
+<div class="line">Virtual machine name</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">Register the display name of the virtual machine to be created in vCenter.</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">○</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">Manual entry</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">Maximum length: 64 bytes</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="template-master">
+<span id="vmware-template-master"></span><h3>Template (Master)<a class="headerlink" href="#template-master" title="Link to this heading">¶</a></h3>
+<div class="line-block">
+<div class="line">Register the template information used when creating virtual machines.</div>
+</div>
+<figure class="align-default">
+<a class="reference internal image-reference" href="../../_images/template_master_v2_5.png"><img alt="Template (Master) menu screen" src="../../_images/template_master_v2_5.png" style="width: 800px;" />
+</a>
+</figure>
+<table class="docutils align-left" id="id3">
+<caption><span class="caption-number">Table 4.49 </span><span class="caption-text">Menu item list (Template (Master))</span><a class="headerlink" href="#id3" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 25.0%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><div class="line-block">
+<div class="line">Item</div>
+</div>
+</th>
+<th class="head"><div class="line-block">
+<div class="line">Description</div>
+</div>
+</th>
+<th class="head"><div class="line-block">
+<div class="line">Required</div>
+</div>
+</th>
+<th class="head"><div class="line-block">
+<div class="line">Input method</div>
+</div>
+</th>
+<th class="head"><div class="line-block">
+<div class="line">Constraints</div>
+</div>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><div class="line-block">
+<div class="line">Template name</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">Enter the template name of the virtual machine to be created.</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">○</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">Manual entry</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">Maximum length: 128 bytes</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line">User</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">Enter the user name used to log in to the specified template.</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">○</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">Manual entry</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">Maximum length: 32 bytes</div>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td><div class="line-block">
+<div class="line">Password</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">Enter the password used to log in to the specified template.</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">○</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">Manual entry</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">Password format</div>
+<div class="line">Maximum length: 32 bytes</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="datastore-master">
+<span id="vmware-datastore-master"></span><h3>Datastore (Master)<a class="headerlink" href="#datastore-master" title="Link to this heading">¶</a></h3>
+<div class="line-block">
+<div class="line">Register the datastore information used when creating virtual machines.</div>
+</div>
+<figure class="align-default">
+<a class="reference internal image-reference" href="../../_images/datastore_master_v2_5.png"><img alt="Datastore (Master) menu screen" src="../../_images/datastore_master_v2_5.png" style="width: 800px;" />
+</a>
+</figure>
+<table class="docutils align-left" id="id4">
+<caption><span class="caption-number">Table 4.50 </span><span class="caption-text">Menu item list (Datastore (Master))</span><a class="headerlink" href="#id4" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 25.0%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><div class="line-block">
+<div class="line">Item</div>
+</div>
+</th>
+<th class="head"><div class="line-block">
+<div class="line">Description</div>
+</div>
+</th>
+<th class="head"><div class="line-block">
+<div class="line">Required</div>
+</div>
+</th>
+<th class="head"><div class="line-block">
+<div class="line">Input method</div>
+</div>
+</th>
+<th class="head"><div class="line-block">
+<div class="line">Constraints</div>
+</div>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><div class="line-block">
+<div class="line">Datastore name</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">Enter the name of the datastore to use in vCenter.</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">○</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">Manual entry</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">Maximum length: 42 bytes</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="network-master">
+<span id="vmware-nw-master"></span><h3>Network (Master)<a class="headerlink" href="#network-master" title="Link to this heading">¶</a></h3>
+<div class="line-block">
+<div class="line">Register the network information used when creating virtual machines.</div>
+</div>
+<figure class="align-default">
+<a class="reference internal image-reference" href="../../_images/nw_master_v2_5.png"><img alt="Network (Master) menu screen" src="../../_images/nw_master_v2_5.png" style="width: 800px;" />
+</a>
+</figure>
+<table class="docutils align-left" id="id5">
+<caption><span class="caption-number">Table 4.51 </span><span class="caption-text">Menu item list (Network (Master))</span><a class="headerlink" href="#id5" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 25.0%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Item</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Required</p></th>
+<th class="head"><p>Input method</p></th>
+<th class="head"><p>Constraints</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>IP address</p></td>
+<td><p>Enter the IP address to assign to the virtual machine to be created.</p></td>
+<td><p>○</p></td>
+<td><p>Manual entry</p></td>
+<td><p>Maximum length: 64 bytes</p></td>
+</tr>
+<tr class="row-odd"><td><p>Network name</p></td>
+<td><p>Enter the name of the network to use in vCenter.</p></td>
+<td><p>○</p></td>
+<td><p>Manual entry</p></td>
+<td><p>Maximum length: 64 bytes</p></td>
+</tr>
+<tr class="row-even"><td><p>Subnet mask</p></td>
+<td><p>Enter the subnet mask corresponding to the specified IP address.</p></td>
+<td><p>○</p></td>
+<td><p>Manual entry</p></td>
+<td><p>Maximum length: 64 bytes</p></td>
+</tr>
+<tr class="row-odd"><td><p>Default gateway</p></td>
+<td><p>Enter the default gateway corresponding to the specified IP address.</p></td>
+<td><p>○</p></td>
+<td><p>Manual entry</p></td>
+<td><p>Maximum length: 64 bytes</p></td>
+</tr>
+<tr class="row-even"><td><p>DNS server 1</p></td>
+<td><p>Enter the first DNS server corresponding to the specified IP address.</p></td>
+<td><p>ー</p></td>
+<td><p>Manual entry</p></td>
+<td><p>Maximum length: 64 bytes</p></td>
+</tr>
+<tr class="row-odd"><td><p>DNS server 2</p></td>
+<td><p>Enter the second DNS server corresponding to the specified IP address.</p></td>
+<td><p>ー</p></td>
+<td><p>Manual entry</p></td>
+<td><p>Maximum length: 64 bytes</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="folder-master">
+<span id="vmware-folder-master"></span><h3>Folder (Master)<a class="headerlink" href="#folder-master" title="Link to this heading">¶</a></h3>
+<div class="line-block">
+<div class="line">Register the folder information used when creating virtual machines.</div>
+</div>
+<figure class="align-default">
+<a class="reference internal image-reference" href="../../_images/folder_master_v2_5.png"><img alt="Folder (Master) menu screen" src="../../_images/folder_master_v2_5.png" style="width: 800px;" />
+</a>
+</figure>
+<table class="docutils align-left" id="id6">
+<caption><span class="caption-number">Table 4.52 </span><span class="caption-text">Menu item list (Folder)</span><a class="headerlink" href="#id6" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 25.0%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><div class="line-block">
+<div class="line">Item</div>
+</div>
+</th>
+<th class="head"><div class="line-block">
+<div class="line">Description</div>
+</div>
+</th>
+<th class="head"><div class="line-block">
+<div class="line">Required</div>
+</div>
+</th>
+<th class="head"><div class="line-block">
+<div class="line">Input method</div>
+</div>
+</th>
+<th class="head"><div class="line-block">
+<div class="line">Constraints</div>
+</div>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><div class="line-block">
+<div class="line">Folder name</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">Enter the name of the folder in which to store the virtual machine to be created.</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">○</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">Manual entry</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">Maximum length: 128 bytes</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="cpu-master">
+<span id="vmware-cpu-master"></span><h3>CPU (Master)<a class="headerlink" href="#cpu-master" title="Link to this heading">¶</a></h3>
+<div class="line-block">
+<div class="line">Register the number of CPUs used when creating virtual machines.</div>
+<div class="line">Set this according to the template specifications.</div>
+</div>
+<figure class="align-default">
+<a class="reference internal image-reference" href="../../_images/cpu_master_v2_5.png"><img alt="CPU (Master) menu screen" src="../../_images/cpu_master_v2_5.png" style="width: 800px;" />
+</a>
+</figure>
+<table class="docutils align-left" id="id7">
+<caption><span class="caption-number">Table 4.53 </span><span class="caption-text">Menu item list (CPU (Master))</span><a class="headerlink" href="#id7" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 25.0%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><div class="line-block">
+<div class="line">Item</div>
+</div>
+</th>
+<th class="head"><div class="line-block">
+<div class="line">Description</div>
+</div>
+</th>
+<th class="head"><div class="line-block">
+<div class="line">Required</div>
+</div>
+</th>
+<th class="head"><div class="line-block">
+<div class="line">Input method</div>
+</div>
+</th>
+<th class="head"><div class="line-block">
+<div class="line">Constraints</div>
+</div>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><div class="line-block">
+<div class="line">CPU</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">Enter the number of CPUs of the virtual machine to be created.</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">○</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">Manual entry</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">Maximum length: 32 bytes</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="memory-master">
+<span id="vmware-memory-master"></span><h3>Memory (Master)<a class="headerlink" href="#memory-master" title="Link to this heading">¶</a></h3>
+<div class="line-block">
+<div class="line">Register the memory capacity used when creating virtual machines.</div>
+<div class="line">Set this according to the template specifications.</div>
+</div>
+<figure class="align-default">
+<a class="reference internal image-reference" href="../../_images/memory_master_v2_5.png"><img alt="Memory (Master) menu screen" src="../../_images/memory_master_v2_5.png" style="width: 800px;" />
+</a>
+</figure>
+<table class="docutils align-left" id="id8">
+<caption><span class="caption-number">Table 4.54 </span><span class="caption-text">Menu item list (Memory (Master))</span><a class="headerlink" href="#id8" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 25.0%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><div class="line-block">
+<div class="line">Item</div>
+</div>
+</th>
+<th class="head"><div class="line-block">
+<div class="line">Description</div>
+</div>
+</th>
+<th class="head"><div class="line-block">
+<div class="line">Required</div>
+</div>
+</th>
+<th class="head"><div class="line-block">
+<div class="line">Input method</div>
+</div>
+</th>
+<th class="head"><div class="line-block">
+<div class="line">Constraints</div>
+</div>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><div class="line-block">
+<div class="line">Memory (MB)</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">Enter the memory capacity of the virtual machine to be created, in MB.</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">○</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">Manual entry</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">Maximum length: 32 bytes</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="disk-master">
+<span id="vmware-disk-master"></span><h3>Disk (Master)<a class="headerlink" href="#disk-master" title="Link to this heading">¶</a></h3>
+<div class="line-block">
+<div class="line">Register the disk capacity used when creating virtual machines.</div>
+<div class="line">Set this according to the template specifications.</div>
+</div>
+<figure class="align-default">
+<a class="reference internal image-reference" href="../../_images/disk_master_v2_5.png"><img alt="Disk (Master) menu screen" src="../../_images/disk_master_v2_5.png" style="width: 800px;" />
+</a>
+</figure>
+<table class="docutils align-left" id="id9">
+<caption><span class="caption-number">Table 4.55 </span><span class="caption-text">Menu item list (Disk (Master))</span><a class="headerlink" href="#id9" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 25.0%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><div class="line-block">
+<div class="line">Item</div>
+</div>
+</th>
+<th class="head"><div class="line-block">
+<div class="line">Description</div>
+</div>
+</th>
+<th class="head"><div class="line-block">
+<div class="line">Required</div>
+</div>
+</th>
+<th class="head"><div class="line-block">
+<div class="line">Input method</div>
+</div>
+</th>
+<th class="head"><div class="line-block">
+<div class="line">Constraints</div>
+</div>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><div class="line-block">
+<div class="line">Disk (GB)</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">Enter the disk capacity of the virtual machine to be created, in GB.</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">○</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">Manual entry</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">Maximum length: 32 bytes</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="virtual-machine-state-master">
+<span id="vmware-vmstate-master"></span><h3>Virtual Machine State (Master)<a class="headerlink" href="#virtual-machine-state-master" title="Link to this heading">¶</a></h3>
+<div class="line-block">
+<div class="line">Define the “state name” and “state” required for managing virtual machine states.</div>
+<div class="line">This menu is used by the virtual machine state Movement in ITA and serves as master data for controlling operations such as starting, stopping, restarting, and suspending virtual machines.</div>
+</div>
+<div class="line-block">
+<div class="line">Note that the start setting is already registered as master data.</div>
+</div>
+<figure class="align-default">
+<a class="reference internal image-reference" href="../../_images/vm_state_master_v2_5.png"><img alt="Virtual Machine State (Master) menu screen" src="../../_images/vm_state_master_v2_5.png" style="width: 800px;" />
+</a>
+</figure>
+<table class="docutils align-left" id="id10">
+<caption><span class="caption-number">Table 4.56 </span><span class="caption-text">Menu item list (Virtual Machine State (Master))</span><a class="headerlink" href="#id10" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 25.0%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><div class="line-block">
+<div class="line">Item</div>
+</div>
+</th>
+<th class="head"><div class="line-block">
+<div class="line">Description</div>
+</div>
+</th>
+<th class="head"><div class="line-block">
+<div class="line">Required</div>
+</div>
+</th>
+<th class="head"><div class="line-block">
+<div class="line">Input method</div>
+</div>
+</th>
+<th class="head"><div class="line-block">
+<div class="line">Constraints</div>
+</div>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><div class="line-block">
+<div class="line">State name</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">Manages the operation name of the virtual machine.</div>
+<div class="line">(Examples: start, stop, suspend)</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">○</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">Manual entry</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">Maximum length: 64 bytes</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line">State</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">Enter the state to be applied to the virtual machine.</div>
+<div class="line">(Examples: powered-On, powered-Off, suspended)</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">○</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">Manual entry</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">Maximum length: 64 bytes</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="usage-procedure-virtual-machine-creation">
+<h2><span class="section-number">4.3. </span>Usage Procedure (Virtual Machine Creation)<a class="headerlink" href="#usage-procedure-virtual-machine-creation" title="Link to this heading">¶</a></h2>
+<div class="line-block">
+<div class="line">This section describes the usage procedure for virtual machine creation.</div>
+<div class="line">Before performing this procedure, <strong>you must create a template for virtual machine creation in vCenter in advance</strong>.</div>
+</div>
+<ol class="arabic">
+<li><div class="line-block">
+<div class="line"><strong>Register the vCenter connection information</strong></div>
+<div class="line">From <span class="menuselection">VMware ▶ Cluster Management ▶ vCenter Server (Master)</span>, register the information of the target vCenter.</div>
+<div class="line">For details, refer to “<a class="reference internal" href="cluster_management.html#vcenter-server-master"><span class="std std-ref">vCenter Server (Master)</span></a>”.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line"><strong>Edit the global variable management</strong></div>
+<div class="line">From <span class="menuselection">Ansible Common ▶ Global variable list</span>, set specific values for the target global variables.</div>
+<div class="line">For details, refer to “<a class="reference internal" href="../../manuals/ansible-driver/ansible_common.html#ansible-common-global-variable-list"><span class="std std-ref">Global variable list</span></a>”.</div>
+</div>
+<figure class="align-left">
+<a class="reference internal image-reference" href="../../_images/global_variable_list_v2-4.png"><img alt="Global variable edit screen" src="../../_images/global_variable_list_v2-4.png" style="width: 800px;" />
+</a>
+</figure>
+</li>
+<li><div class="line-block">
+<div class="line"><strong>Register the virtual machine name</strong></div>
+<div class="line">From <span class="menuselection">Virtual Machine Management ▶ Virtual Machine (Master)</span>, register the name of the virtual machine to be created.</div>
+<div class="line">For details, refer to “<a class="reference internal" href="#vmware-vmcreate-master"><span class="std std-ref">Virtual Machine (Master)</span></a>”.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line"><strong>Register the template name</strong></div>
+<div class="line">From <span class="menuselection">Virtual Machine Management ▶ Template (Master)</span>, register the template name of the virtual machine to be created.</div>
+<div class="line">For details, refer to “<a class="reference internal" href="#vmware-template-master"><span class="std std-ref">Template (Master)</span></a>”.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line"><strong>Register the datastore name</strong></div>
+<div class="line">From <span class="menuselection">Virtual Machine Management ▶ Datastore (Master)</span>, register the name of the datastore in the vCenter to connect to.</div>
+<div class="line">For details, refer to “<a class="reference internal" href="#vmware-datastore-master"><span class="std std-ref">Datastore (Master)</span></a>”.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line"><strong>Register the network name</strong></div>
+<div class="line">From <span class="menuselection">Virtual Machine Management ▶ Network (Master)</span>, register the network name of the virtual machine to be created.</div>
+<div class="line">For details, refer to “<a class="reference internal" href="#vmware-nw-master"><span class="std std-ref">Network (Master)</span></a>”.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line"><strong>Register the folder name</strong></div>
+<div class="line">From <span class="menuselection">Virtual Machine Management ▶ Folder (Master)</span>, register the name of the folder in which to store the virtual machine to be created.</div>
+<div class="line">For details, refer to “<a class="reference internal" href="#vmware-folder-master"><span class="std std-ref">Folder (Master)</span></a>”.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line"><strong>Register the number of CPUs</strong></div>
+<div class="line">From <span class="menuselection">Virtual Machine Management ▶ CPU (Master)</span>, register the number of CPUs of the virtual machine to be created.</div>
+<div class="line">Set this value based on the template specifications.</div>
+<div class="line">For details, refer to “<a class="reference internal" href="#vmware-cpu-master"><span class="std std-ref">CPU (Master)</span></a>”.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line"><strong>Register the memory capacity</strong></div>
+<div class="line">From <span class="menuselection">Virtual Machine Management ▶ Memory (Master)</span>, register the memory capacity of the virtual machine to be created.</div>
+<div class="line">Set this value based on the template specifications.</div>
+<div class="line">For details, refer to “<a class="reference internal" href="#vmware-memory-master"><span class="std std-ref">Memory (Master)</span></a>”.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line"><strong>Register the disk capacity</strong></div>
+<div class="line">From <span class="menuselection">Virtual Machine Management ▶ Disk (Master)</span>, register the disk capacity of the virtual machine to be created.</div>
+<div class="line">Set this value based on the template specifications.</div>
+<div class="line">For details, refer to “<a class="reference internal" href="#vmware-disk-master"><span class="std std-ref">Disk (Master)</span></a>”.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line"><strong>Register the target virtual machine information</strong></div>
+<div class="line">From <span class="menuselection">Virtual Machine Management ▶ Virtual Machine</span>, register the information of the target virtual machine.</div>
+<div class="line">For details, refer to “<a class="reference internal" href="#vmware-vmcreate"><span class="std std-ref">Virtual Machine</span></a>”.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line"><strong>Select the Conductor</strong></div>
+</div>
+<div class="line-block">
+<div class="line">12-1 Select the <span class="menuselection">Conductor</span> menu from the main menu.</div>
+</div>
+<figure class="align-default">
+<a class="reference internal image-reference" href="../../_images/conductor_mainmenuv2_5.png"><img alt="Main menu screen" src="../../_images/conductor_mainmenuv2_5.png" style="width: 800px;" />
+</a>
+</figure>
+<div class="line-block">
+<div class="line">12-2 Select the <span class="menuselection">Conductor class list</span> menu.</div>
+</div>
+<div class="line-block">
+<div class="line">12-3 Click the Details button of <span class="menuselection">Virtual Machine Creation</span>.</div>
+</div>
+<figure class="align-default">
+<a class="reference internal image-reference" href="../../_images/conductorlist_v2_5.png"><img alt="Conductor class list screen" src="../../_images/conductorlist_v2_5.png" style="width: 800px;" />
+</a>
+</figure>
+</li>
+<li><div class="line-block">
+<div class="line"><strong>Execute the Conductor</strong></div>
+</div>
+<div class="line-block">
+<div class="line">13-1 Click the Execute button.</div>
+</div>
+<figure class="align-default">
+<a class="reference internal image-reference" href="../../_images/conductor_execute_createvmv2_5.png"><img alt="Conductor Virtual Machine Creation screen" src="../../_images/conductor_execute_createvmv2_5.png" style="width: 800px;" />
+</a>
+</figure>
+<div class="line-block">
+<div class="line">13-2 Use the Select Operation button to select the operation for which virtual machine creation is to be executed.</div>
+</div>
+<div class="line-block">
+<div class="line">13-3 Use the Execute button to execute virtual machine creation.</div>
+</div>
+<figure class="align-default">
+<a class="reference internal image-reference" href="../../_images/conductor_execute2_createvmv2_5.png"><img alt="Conductor Virtual Machine Creation screen" src="../../_images/conductor_execute2_createvmv2_5.png" style="width: 800px;" />
+</a>
+</figure>
+</li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<div class="line-block">
+<div class="line">If “Unexpected error” or “Abnormal end” is displayed in the Conductor history,</div>
+<div class="line">please check that the information entered in each menu under <span class="menuselection">Virtual Machine Management</span> and in <span class="menuselection">Ansible Common ▶ Global variable list</span> is correct.</div>
+</div>
+</div>
+</section>
+<section id="usage-procedure-virtual-machine-state-management">
+<h2><span class="section-number">4.4. </span>Usage Procedure (Virtual Machine State Management)<a class="headerlink" href="#usage-procedure-virtual-machine-state-management" title="Link to this heading">¶</a></h2>
+<div class="line-block">
+<div class="line">This section describes the usage procedure for virtual machine states.</div>
+<div class="line">From the “Server state” item of <span class="menuselection">Virtual Machine Management ▶ Virtual Machine</span>, you can control operations such as starting, stopping, restarting, and suspending virtual machines.</div>
+<div class="line">Note: This procedure assumes that the target virtual machine has already been created by executing the virtual machine creation Movement.</div>
+</div>
+<ol class="arabic">
+<li><div class="line-block">
+<div class="line"><strong>Register the power state of the target virtual machine</strong></div>
+<div class="line">From the “Server state” item of <span class="menuselection">Virtual Machine Management ▶ Virtual Machine</span>, register the power state of the target virtual machine.</div>
+</div>
+<figure class="align-left">
+<a class="reference internal image-reference" href="../../_images/vmstate_v2_5.png"><img alt="Server state edit screen" src="../../_images/vmstate_v2_5.png" style="width: 800px;" />
+</a>
+</figure>
+</li>
+<li><div class="line-block">
+<div class="line"><strong>Select the Conductor</strong></div>
+</div>
+<div class="line-block">
+<div class="line">2-1 Select the <span class="menuselection">Conductor</span> menu from the main menu.</div>
+</div>
+<figure class="align-default">
+<a class="reference internal image-reference" href="../../_images/conductor_mainmenuv2_5.png"><img alt="Main menu screen" src="../../_images/conductor_mainmenuv2_5.png" style="width: 800px;" />
+</a>
+</figure>
+<div class="line-block">
+<div class="line">2-2 Select the <span class="menuselection">Conductor class list</span> menu.</div>
+</div>
+<div class="line-block">
+<div class="line">2-3 Click the Details button of <span class="menuselection">Virtual Machine State</span>.</div>
+</div>
+<figure class="align-default">
+<a class="reference internal image-reference" href="../../_images/conductorlist_v2_5.png"><img alt="Conductor class list screen" src="../../_images/conductorlist_v2_5.png" style="width: 800px;" />
+</a>
+</figure>
+</li>
+<li><div class="line-block">
+<div class="line"><strong>Execute the Conductor</strong></div>
+</div>
+<div class="line-block">
+<div class="line">3-1 Click the Execute button.</div>
+</div>
+<figure class="align-default">
+<a class="reference internal image-reference" href="../../_images/conductor_execute_vmstatev2_5.png"><img alt="Conductor Virtual Machine State screen" src="../../_images/conductor_execute_vmstatev2_5.png" style="width: 800px;" />
+</a>
+</figure>
+<div class="line-block">
+<div class="line">3-2 Use the Select Operation button to select the operation for which the virtual machine state change is to be executed.</div>
+</div>
+<div class="line-block">
+<div class="line">3-3 Use the Execute button to execute the virtual machine state change.</div>
+</div>
+<figure class="align-default">
+<a class="reference internal image-reference" href="../../_images/conductor_execute2_vmstatev2_5.png"><img alt="Conductor Virtual Machine State screen" src="../../_images/conductor_execute2_vmstatev2_5.png" style="width: 800px;" />
+</a>
+</figure>
+</li>
+</ol>
+</section>
+</section>
+
+
+</div>
+
+
+<div id="articleNavigation">
+  <ul>
+    <li class="prev"><a href="host_management.html" title="Previous topic"><span>Previous topic</span><span class="section-number">3. </span>Host Management</a></li>
+    <li class="next"><a href="guestos_management.html" title="Next topic"><span>Next topic</span><span class="section-number">5. </span>Guest OS Management</a></li>
+  </ul>
+</div>
+
+
+<div id="pageTopLink">
+  <a href="#container"><i>↑</i> Page Top</a>
+</div>
+
+</article>
+</div>
+</main>
+</div><!-- End #contents -->
+<div id="footer">
+  <footer class="divInner">
+    <small>Copyright © 2019-2026 NEC Corporation</small>
+    <small><a href="/en/2.10/terms/en.html">サイト規約</a></small>
+  </footer>
+</div><!-- End #footer -->
+
+<div id="overlay"></div>
+<div id="grayBack"></div>
+
+</div><!-- End #container -->
+  </body>
+</html>

@@ -117,9 +117,12 @@
   
   <aside class="divInner">
    <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../overview/index.html">Overview</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../index.html">Configuration and Construction guides</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="../kubernetes/index.html">Kubernetes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../docker_compose/index.html">Docker Compose</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../ansible/index.html">Ansible</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../OASE_agent/index.html">OASE Agent</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="index.html">Terraform</a><ul class="current">
 <li class="toctree-l3 current"><a class="current reference internal" href="#">1. Terraform Cloud/EP</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#introduction">1.1. Introduction</a></li>
@@ -134,11 +137,20 @@
 <li class="toctree-l3"><a class="reference internal" href="terraform_cli.html">2. Terraform CLI</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="../client_requirements/index.html">Client Requirements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logging/index.html">Log</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../security/index.html">Security</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../installation/index.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../learn/index.html">Learn</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../manuals/index.html">Manuals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../templates/index.html">Templates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../kb/index.html">Knowledge Base</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../glossary/index.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../release_notes/index.html">Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../contribute/index.html">Contribute</a></li>
 </ul>
 
    <!-- <ul>
@@ -213,11 +225,11 @@
 <a class="reference internal image-reference" href="../../_images/terraform_cloud_ep.png"><img alt="Terraform Cloud/EP Systen configuration diagram" src="../../_images/terraform_cloud_ep.png" style="width: 800px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 1.3 </span><span class="caption-text">Terraform Cloud/EP system configuration diagram</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
+<p><span class="caption-number">Fig. 1.1 </span><span class="caption-text">Terraform Cloud/EP system configuration diagram</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
 <table class="docutils align-left" id="id2">
-<caption><span class="caption-number">Table 1.7 </span><span class="caption-text">System communication requirements</span><a class="headerlink" href="#id2" title="Link to this table">¶</a></caption>
+<caption><span class="caption-number">Table 1.10 </span><span class="caption-text">System communication requirements</span><a class="headerlink" href="#id2" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 12.5%" />
 <col style="width: 12.5%" />
@@ -336,10 +348,10 @@
 <h2><span class="section-number">1.3. </span>System requirements<a class="headerlink" href="#system-requirements" title="Link to this heading">¶</a></h2>
 <div class="line-block">
 <div class="line">The system requirements for Terraform Cloud/EP driver are based on the ITA System requirements. See <a class="reference internal" href="../../installation/online/exastro/kubernetes.html"><span class="doc">Helm chart (Kubernetes) - Online</span></a> for more information.</div>
-<div class="line">This section covers the system requirements for Terraform Enterprise and Terraform cloud.</div>
+<div class="line">This section covers the system requirements for Terraform Enterprise and Terraform Cloud.</div>
 </div>
 <table class="docutils align-left" id="id3">
-<caption><span class="caption-number">Table 1.8 </span><span class="caption-text">Confirmed compatible Terraform versions</span><a class="headerlink" href="#id3" title="Link to this table">¶</a></caption>
+<caption><span class="caption-number">Table 1.11 </span><span class="caption-text">Confirmed compatible Terraform versions</span><a class="headerlink" href="#id3" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 25.0%" />
 <col style="width: 25.0%" />
@@ -362,26 +374,11 @@
 </thead>
 <tbody>
 <tr class="row-even"><td><div class="line-block">
-<div class="line">Terraform Enterprise</div>
-</div>
-</td>
-<td><div class="line-block">
-<div class="line">・1.4.6</div>
-<div class="line">・1.1.0</div>
-</div>
-</td>
-<td><div class="line-block">
-<div class="line"><br /></div>
-</div>
-</td>
-</tr>
-<tr class="row-odd"><td><div class="line-block">
 <div class="line">Terraform Cloud</div>
 </div>
 </td>
 <td><div class="line-block">
-<div class="line">・1.4.6</div>
-<div class="line">・1.4.0</div>
+<div class="line">1.17.0</div>
 </div>
 </td>
 <td><div class="line-block">
@@ -402,7 +399,7 @@
 <a class="reference internal image-reference" href="../../_images/create_user_token.png"><img alt="Issue User token" src="../../_images/create_user_token.png" style="width: 800px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 1.4 </span><span class="caption-text">Issue User token</span><a class="headerlink" href="#id4" title="Link to this image">¶</a></p>
+<p><span class="caption-number">Fig. 1.2 </span><span class="caption-text">Issue User token</span><a class="headerlink" href="#id4" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
 <div class="line-block">

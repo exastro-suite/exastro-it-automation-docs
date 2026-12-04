@@ -117,16 +117,23 @@
   
   <aside class="divInner">
    <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../overview/index.html">Overview</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../index.html">Configuration and Construction guides</a><ul class="current">
 <li class="toctree-l2 current"><a class="reference internal" href="index.html">Kubernetes</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="overview.html">1. Overview</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">2. Kubernetes cluster</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#introduction">2.1. Introduction</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#pre-requisites">2.2. Pre-requisites</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#kubernetes-cluster-structure">2.3. Kubernetes cluster structure</a><ul>
-<li class="toctree-l5"><a class="reference internal" href="#preparing-the-ansible-environment">2.3.1. Preparing the Ansible environment</a></li>
-<li class="toctree-l5"><a class="reference internal" href="#kubernetes-cluster-preparation">2.3.2. Kubernetes cluster preparation</a></li>
-<li class="toctree-l5"><a class="reference internal" href="#install-kubernetes">2.3.3. Install Kubernetes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#system-requirements">2.2. System requirements</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#id1">2.2.1. Kubernetes cluster</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#communication-requirements">2.2.2. Communication requirements</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#external-components">2.2.3. External components</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#building-the-kubernetes-cluster">2.3. Building the Kubernetes cluster</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#prerequisites">2.3.1. Prerequisites</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#preparing-the-ansible-environment">2.3.2. Preparing the Ansible environment</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#kubernetes-cluster-preparation">2.3.3. Kubernetes cluster preparation</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#install-kubernetes">2.3.4. Install Kubernetes</a></li>
 </ul>
 </li>
 </ul>
@@ -134,13 +141,24 @@
 <li class="toctree-l3"><a class="reference internal" href="aks.html">3. Azure Kubernetes Service</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="../docker_compose/index.html">Docker Compose</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../ansible/index.html">Ansible</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../OASE_agent/index.html">OASE Agent</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../terraform/index.html">Terraform</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../client_requirements/index.html">Client Requirements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logging/index.html">Log</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../security/index.html">Security</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../installation/index.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../learn/index.html">Learn</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../manuals/index.html">Manuals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../templates/index.html">Templates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../kb/index.html">Knowledge Base</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../glossary/index.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../release_notes/index.html">Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../contribute/index.html">Contribute</a></li>
 </ul>
 
    <!-- <ul>
@@ -156,20 +174,26 @@
   <ul>
 <li><a class="reference internal" href="#">2. Kubernetes cluster</a><ul>
 <li><a class="reference internal" href="#introduction">2.1. Introduction</a></li>
-<li><a class="reference internal" href="#pre-requisites">2.2. Pre-requisites</a></li>
-<li><a class="reference internal" href="#kubernetes-cluster-structure">2.3. Kubernetes cluster structure</a><ul>
-<li><a class="reference internal" href="#preparing-the-ansible-environment">2.3.1. Preparing the Ansible environment</a><ul>
+<li><a class="reference internal" href="#system-requirements">2.2. System requirements</a><ul>
+<li><a class="reference internal" href="#id1">2.2.1. Kubernetes cluster</a></li>
+<li><a class="reference internal" href="#communication-requirements">2.2.2. Communication requirements</a></li>
+<li><a class="reference internal" href="#external-components">2.2.3. External components</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#building-the-kubernetes-cluster">2.3. Building the Kubernetes cluster</a><ul>
+<li><a class="reference internal" href="#prerequisites">2.3.1. Prerequisites</a></li>
+<li><a class="reference internal" href="#preparing-the-ansible-environment">2.3.2. Preparing the Ansible environment</a><ul>
 <li><a class="reference internal" href="#install-tools">Install tools</a></li>
 <li><a class="reference internal" href="#configure-host">Configure HOST</a></li>
 <li><a class="reference internal" href="#create-ssh-key">Create SSH key</a></li>
 <li><a class="reference internal" href="#install-kubespray">Install Kubespray</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#kubernetes-cluster-preparation">2.3.2. Kubernetes cluster preparation</a><ul>
+<li><a class="reference internal" href="#kubernetes-cluster-preparation">2.3.3. Kubernetes cluster preparation</a><ul>
 <li><a class="reference internal" href="#activating-ipv4-forwarding">Activating IPv4 forwarding</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#install-kubernetes">2.3.3. Install Kubernetes</a><ul>
+<li><a class="reference internal" href="#install-kubernetes">2.3.4. Install Kubernetes</a><ul>
 <li><a class="reference internal" href="#create-hosts-yml">Create hosts.yml</a></li>
 <li><a class="reference internal" href="#edit-the-hosts-yml-file">Edit the hosts.yml file</a></li>
 <li><a class="reference internal" href="#configure-proxy">Configure proxy</a></li>
@@ -208,22 +232,128 @@
 <section id="introduction">
 <h2><span class="section-number">2.1. </span>Introduction<a class="headerlink" href="#introduction" title="Link to this heading">¶</a></h2>
 <div class="line-block">
-<div class="line">This document aims to explain how to construct the Exastro IT Automation’s deploy destination, the Kubernetes cluster, using Kubespray.</div>
+<div class="line">This document explains the system requirements for the Kubernetes cluster, which is the deployment destination of Exastro IT Automation, and how to build it.</div>
 </div>
 </section>
-<section id="pre-requisites">
-<h2><span class="section-number">2.2. </span>Pre-requisites<a class="headerlink" href="#pre-requisites" title="Link to this heading">¶</a></h2>
-<ul class="simple">
-<li><p>The user must have an Ansible execution environment that can use Kubespray.</p></li>
-<li><p>The user must have somewhere to install the Kubernetes cluster (This guide uses the following OS: <kbd class="kbd docutils literal notranslate">Red</kbd> <kbd class="kbd docutils literal notranslate">Hat</kbd> <kbd class="kbd docutils literal notranslate">Enterprise</kbd> <kbd class="kbd docutils literal notranslate">Linux</kbd> <kbd class="kbd docutils literal notranslate">8</kbd>).</p></li>
+<section id="system-requirements">
+<h2><span class="section-number">2.2. </span>System requirements<a class="headerlink" href="#system-requirements" title="Link to this heading">¶</a></h2>
+<section id="id1">
+<h3><span class="section-number">2.2.1. </span>Kubernetes cluster<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h3>
+<div class="line-block">
+<div class="line">The minimum required resources and versions for the Kubernetes cluster environment are as follows.</div>
+</div>
+<table class="docutils align-default" id="id2">
+<caption><span class="caption-number">Table 2.1 </span><span class="caption-text">Hardware requirements (recommended configuration)</span><a class="headerlink" href="#id2" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 50.0%" />
+<col style="width: 50.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Resource type</p></th>
+<th class="head"><p>Required resources</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>CPU</p></td>
+<td><p>4 Cores (3.0 GHz, x86_64)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Memory</p></td>
+<td><p>16GB</p></td>
+</tr>
+<tr class="row-even"><td><p>Storage</p></td>
+<td><p>120GB</p></td>
+</tr>
+<tr class="row-odd"><td><p>Kubernetes</p></td>
+<td><p>1.36 or later</p></td>
+</tr>
+<tr class="row-even"><td><p>Number of servers</p></td>
+<td><p>2 or more</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<div class="line-block">
+<div class="line">The required resources are values for the core functions of Exastro IT Automation. If external tools such as Keycloak or MariaDB are deployed on the same cluster, additional resources are required for them.</div>
+<div class="line">A separate storage area such as NFS that can be connected with ReadWriteMany must be prepared for persisting databases and files.</div>
+<div class="line">The storage size does not include the input/output data files used by Exastro IT Automation, so the capacity must be estimated according to usage.</div>
+</div>
+</div>
+</section>
+<section id="communication-requirements">
+<h3><span class="section-number">2.2.2. </span>Communication requirements<a class="headerlink" href="#communication-requirements" title="Link to this heading">¶</a></h3>
+<ul>
+<li><div class="line-block">
+<div class="line">The client must be able to access the container environment of the deployment destination.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line">Two communication ports are used: one for Platform administrators and one for general users.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line">The container environment must be able to connect to Docker Hub to obtain container images.</div>
+</div>
+</li>
 </ul>
 </section>
-<section id="kubernetes-cluster-structure">
-<h2><span class="section-number">2.3. </span>Kubernetes cluster structure<a class="headerlink" href="#kubernetes-cluster-structure" title="Link to this heading">¶</a></h2>
-<p>This guide follows steps noted on the official website. The steps might change depending on the Kubernetes version.</p>
-<p>Official site: <a class="reference external" href="https://kubernetes.io/ja/docs/setup/production-environment/tools/kubespray/">https://kubernetes.io/ja/docs/setup/production-environment/tools/kubespray/</a></p>
+<section id="external-components">
+<h3><span class="section-number">2.2.3. </span>External components<a class="headerlink" href="#external-components" title="Link to this heading">¶</a></h3>
+<ul>
+<li><div class="line-block">
+<div class="line">MariaDB or MySQL server</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line">A GitLab repository and the ability to issue accounts</div>
+</div>
+</li>
+</ul>
+<table class="docutils align-default" id="id3">
+<caption><span class="caption-number">Table 2.2 </span><span class="caption-text">Verified versions</span><a class="headerlink" href="#id3" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 33.3%" />
+<col style="width: 33.3%" />
+<col style="width: 33.3%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>DB version (MariaDB/MySQL)</p></th>
+<th class="head"><p>GitLab version</p></th>
+<th class="head"><p>Mongo version</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>MariaDB:10.11.4</p></td>
+<td><p>GitLab-ce:16.0.1 / GitLab-ce:19.5.8</p></td>
+<td><p>Mongo:6.0.7</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<div class="line-block">
+<div class="line">If the GitLab environment is built on the same cluster, additional resources that meet the minimum requirements corresponding to the GitLab system requirements must be prepared.</div>
+<div class="line">If the Database environment is built on the same cluster, the minimum requirements corresponding to the system requirements of the Database to be used must be defined.</div>
+</div>
+</div>
+</section>
+</section>
+<section id="building-the-kubernetes-cluster">
+<h2><span class="section-number">2.3. </span>Building the Kubernetes cluster<a class="headerlink" href="#building-the-kubernetes-cluster" title="Link to this heading">¶</a></h2>
+<div class="line-block">
+<div class="line">This section explains how to build the Kubernetes cluster, which is the deployment destination of the Exastro system, using Kubespray.</div>
+<div class="line">This procedure is based on the steps on the official website. It may differ from the actual steps due to Kubernetes version upgrades, etc.</div>
+<div class="line">Official site: <a class="reference external" href="https://kubernetes.io/ja/docs/setup/production-environment/tools/kubespray/">https://kubernetes.io/ja/docs/setup/production-environment/tools/kubespray/</a></div>
+</div>
+<section id="prerequisites">
+<h3><span class="section-number">2.3.1. </span>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>An Ansible execution environment that can use Kubespray.</p></li>
+<li><p>An environment where the Kubernetes cluster is to be built (this guide uses the following OS: <kbd class="kbd docutils literal notranslate">Red</kbd> <kbd class="kbd docutils literal notranslate">Hat</kbd> <kbd class="kbd docutils literal notranslate">Enterprise</kbd> <kbd class="kbd docutils literal notranslate">Linux</kbd> <kbd class="kbd docutils literal notranslate">8</kbd>).</p></li>
+</ul>
+</section>
 <section id="preparing-the-ansible-environment">
-<h3><span class="section-number">2.3.1. </span>Preparing the Ansible environment<a class="headerlink" href="#preparing-the-ansible-environment" title="Link to this heading">¶</a></h3>
+<h3><span class="section-number">2.3.2. </span>Preparing the Ansible environment<a class="headerlink" href="#preparing-the-ansible-environment" title="Link to this heading">¶</a></h3>
 <section id="install-tools">
 <h4>Install tools<a class="headerlink" href="#install-tools" title="Link to this heading">¶</a></h4>
 <div class="line-block">
@@ -233,8 +363,8 @@
 <li><div class="line-block">
 <div class="line">Change to root user</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id1">
-<div class="code-block-caption"><span class="caption-number">Listing 2.1 </span><span class="caption-text">Command</span><a class="headerlink" href="#id1" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id4">
+<div class="code-block-caption"><span class="caption-number">Listing 2.1 </span><span class="caption-text">Command</span><a class="headerlink" href="#id4" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>su<span class="w"> </span>-
 </pre></div>
 </div>
@@ -243,8 +373,8 @@
 <li><div class="line-block">
 <div class="line">Install Python3.9</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id2">
-<div class="code-block-caption"><span class="caption-number">Listing 2.2 </span><span class="caption-text">Command</span><a class="headerlink" href="#id2" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id5">
+<div class="code-block-caption"><span class="caption-number">Listing 2.2 </span><span class="caption-text">Command</span><a class="headerlink" href="#id5" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>yum<span class="w"> </span>-y<span class="w"> </span>install<span class="w"> </span>python39
 </pre></div>
 </div>
@@ -253,8 +383,8 @@
 <li><div class="line-block">
 <div class="line">Install pip3.9</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id3">
-<div class="code-block-caption"><span class="caption-number">Listing 2.3 </span><span class="caption-text">Command</span><a class="headerlink" href="#id3" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id6">
+<div class="code-block-caption"><span class="caption-number">Listing 2.3 </span><span class="caption-text">Command</span><a class="headerlink" href="#id6" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip3.9<span class="w"> </span>install<span class="w"> </span>ruamel-yaml
 </pre></div>
 </div>
@@ -263,8 +393,8 @@
 <li><div class="line-block">
 <div class="line">Install git</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id4">
-<div class="code-block-caption"><span class="caption-number">Listing 2.4 </span><span class="caption-text">Command</span><a class="headerlink" href="#id4" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id7">
+<div class="code-block-caption"><span class="caption-number">Listing 2.4 </span><span class="caption-text">Command</span><a class="headerlink" href="#id7" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>yum<span class="w"> </span>-y<span class="w"> </span>install<span class="w"> </span>git
 </pre></div>
 </div>
@@ -284,8 +414,8 @@
 <div class="line">Next, we will register the destination inforamtion to the HOSTS.</div>
 <div class="line">※In this guide, we will use 3 Kubernetes clusters.</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id5">
-<div class="code-block-caption"><span class="caption-number">Listing 2.5 </span><span class="caption-text">Command</span><a class="headerlink" href="#id5" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id8">
+<div class="code-block-caption"><span class="caption-number">Listing 2.5 </span><span class="caption-text">Command</span><a class="headerlink" href="#id8" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>vi<span class="w"> </span>/etc/hosts
 </pre></div>
 </div>
@@ -308,14 +438,14 @@
 </section>
 <section id="create-ssh-key">
 <h4>Create SSH key<a class="headerlink" href="#create-ssh-key" title="Link to this heading">¶</a></h4>
-<div class="literal-block-wrapper docutils container" id="id6">
-<div class="code-block-caption"><span class="caption-number">Listing 2.7 </span><span class="caption-text">Command</span><a class="headerlink" href="#id6" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id9">
+<div class="code-block-caption"><span class="caption-number">Listing 2.7 </span><span class="caption-text">Command</span><a class="headerlink" href="#id9" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ssh-keygen<span class="w"> </span>-t<span class="w"> </span>rsa
 </pre></div>
 </div>
 </div>
 <div class="line-block">
-<div class="line">Deploy the SSH key ( <code class="file docutils literal notranslate"><span class="pre">/root/.ssh/id_ras.pub</span></code> ) in the cluster.</div>
+<div class="line">Deploy the SSH key ( <code class="file docutils literal notranslate"><span class="pre">/root/.ssh/id_rsa.pub</span></code> ) in the cluster.</div>
 </div>
 </section>
 <section id="install-kubespray">
@@ -323,8 +453,8 @@
 <div class="line-block">
 <div class="line">Install Kubespray using <kbd class="kbd docutils literal notranslate">git</kbd> <kbd class="kbd docutils literal notranslate">clone</kbd>.</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id7">
-<div class="code-block-caption"><span class="caption-number">Listing 2.8 </span><span class="caption-text">Command</span><a class="headerlink" href="#id7" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id10">
+<div class="code-block-caption"><span class="caption-number">Listing 2.8 </span><span class="caption-text">Command</span><a class="headerlink" href="#id10" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/kubernetes-sigs/kubespray.git<span class="w"> </span>-b<span class="w"> </span>release-2.23
 
 <span class="nb">cd</span><span class="w"> </span>kubespray/
@@ -337,7 +467,7 @@ pip3.9<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> 
 </section>
 </section>
 <section id="kubernetes-cluster-preparation">
-<h3><span class="section-number">2.3.2. </span>Kubernetes cluster preparation<a class="headerlink" href="#kubernetes-cluster-preparation" title="Link to this heading">¶</a></h3>
+<h3><span class="section-number">2.3.3. </span>Kubernetes cluster preparation<a class="headerlink" href="#kubernetes-cluster-preparation" title="Link to this heading">¶</a></h3>
 <div class="line-block">
 <div class="line">Follow the following steps for all the Kubernetes cluster environments.</div>
 </div>
@@ -347,8 +477,8 @@ pip3.9<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> 
 <li><div class="line-block">
 <div class="line">Change to Root user</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id8">
-<div class="code-block-caption"><span class="caption-number">Listing 2.9 </span><span class="caption-text">Command</span><a class="headerlink" href="#id8" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id11">
+<div class="code-block-caption"><span class="caption-number">Listing 2.9 </span><span class="caption-text">Command</span><a class="headerlink" href="#id11" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>su<span class="w"> </span>-
 </pre></div>
 </div>
@@ -360,8 +490,8 @@ pip3.9<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> 
 <div class="line-block">
 <div class="line">Add the following line; net.ipv4.ip_forward=1</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id9">
-<div class="code-block-caption"><span class="caption-number">Listing 2.10 </span><span class="caption-text">Command</span><a class="headerlink" href="#id9" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id12">
+<div class="code-block-caption"><span class="caption-number">Listing 2.10 </span><span class="caption-text">Command</span><a class="headerlink" href="#id12" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>vi<span class="w"> </span>/etc/sysctl.conf
 </pre></div>
 </div>
@@ -386,8 +516,8 @@ pip3.9<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> 
 <li><div class="line-block">
 <div class="line">Install/Deactivate firewall</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id10">
-<div class="code-block-caption"><span class="caption-number">Listing 2.12 </span><span class="caption-text">Command</span><a class="headerlink" href="#id10" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id13">
+<div class="code-block-caption"><span class="caption-number">Listing 2.12 </span><span class="caption-text">Command</span><a class="headerlink" href="#id13" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>dnf<span class="w"> </span>install<span class="w"> </span>firewalld
 
 disable<span class="w"> </span>firewalld
@@ -405,8 +535,8 @@ status<span class="w"> </span>firewalld
 <div class="line-block">
 <div class="line">Confirm current status</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id11">
-<div class="code-block-caption"><span class="caption-number">Listing 2.13 </span><span class="caption-text">Command</span><a class="headerlink" href="#id11" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id14">
+<div class="code-block-caption"><span class="caption-number">Listing 2.13 </span><span class="caption-text">Command</span><a class="headerlink" href="#id14" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>getenforce
 </pre></div>
 </div>
@@ -417,14 +547,14 @@ status<span class="w"> </span>firewalld
 <div class="line-block">
 <div class="line">Configure the SELINUX=disabled option</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id12">
-<div class="code-block-caption"><span class="caption-number">Listing 2.14 </span><span class="caption-text">Command</span><a class="headerlink" href="#id12" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id15">
+<div class="code-block-caption"><span class="caption-number">Listing 2.14 </span><span class="caption-text">Command</span><a class="headerlink" href="#id15" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>vi<span class="w"> </span>/etc/selinux/config
 </pre></div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id13">
-<div class="code-block-caption"><span class="caption-number">Listing 2.15 </span><span class="caption-text">sysctl.conf</span><a class="headerlink" href="#id13" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id16">
+<div class="code-block-caption"><span class="caption-number">Listing 2.15 </span><span class="caption-text">sysctl.conf</span><a class="headerlink" href="#id16" title="Link to this code">¶</a></div>
 <div class="highlight-diff notranslate"><div class="highlight"><pre><span></span># This file controls the state of SELinux on the system.
 # SELINUX= can take one of these three values:
 #       enforcing - SELinux security policy is enforced.
@@ -441,8 +571,8 @@ SELINUXTYPE=targeted
 <div class="line-block">
 <div class="line">Reboot the system after finishing configuring the settings.</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id14">
-<div class="code-block-caption"><span class="caption-number">Listing 2.16 </span><span class="caption-text">Command</span><a class="headerlink" href="#id14" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id17">
+<div class="code-block-caption"><span class="caption-number">Listing 2.16 </span><span class="caption-text">Command</span><a class="headerlink" href="#id17" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>reboot
 </pre></div>
 </div>
@@ -450,8 +580,8 @@ SELINUXTYPE=targeted
 <div class="line-block">
 <div class="line">Check that it says “Disabled”.</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id15">
-<div class="code-block-caption"><span class="caption-number">Listing 2.17 </span><span class="caption-text">Command</span><a class="headerlink" href="#id15" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id18">
+<div class="code-block-caption"><span class="caption-number">Listing 2.17 </span><span class="caption-text">Command</span><a class="headerlink" href="#id18" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>getenforce
 </pre></div>
 </div>
@@ -461,7 +591,7 @@ SELINUXTYPE=targeted
 </section>
 </section>
 <section id="install-kubernetes">
-<h3><span class="section-number">2.3.3. </span>Install Kubernetes<a class="headerlink" href="#install-kubernetes" title="Link to this heading">¶</a></h3>
+<h3><span class="section-number">2.3.4. </span>Install Kubernetes<a class="headerlink" href="#install-kubernetes" title="Link to this heading">¶</a></h3>
 <div class="line-block">
 <div class="line">In the Ansible execution environment, follow the following steps  to install Kubernetes to the Kubernetes cluster environments.</div>
 </div>
@@ -475,8 +605,8 @@ SELINUXTYPE=targeted
 <li><div class="line-block">
 <div class="line">Change to Root user</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id16">
-<div class="code-block-caption"><span class="caption-number">Listing 2.18 </span><span class="caption-text">Command</span><a class="headerlink" href="#id16" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id19">
+<div class="code-block-caption"><span class="caption-number">Listing 2.18 </span><span class="caption-text">Command</span><a class="headerlink" href="#id19" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>su<span class="w"> </span>-
 </pre></div>
 </div>
@@ -485,8 +615,8 @@ SELINUXTYPE=targeted
 <li><div class="line-block">
 <div class="line">Change the directory to the <kbd class="kbd docutils literal notranslate">git</kbd> <kbd class="kbd docutils literal notranslate">cloned</kbd> Kubespray folder.</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id17">
-<div class="code-block-caption"><span class="caption-number">Listing 2.19 </span><span class="caption-text">Command</span><a class="headerlink" href="#id17" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id20">
+<div class="code-block-caption"><span class="caption-number">Listing 2.19 </span><span class="caption-text">Command</span><a class="headerlink" href="#id20" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>kubespray/
 </pre></div>
 </div>
@@ -495,8 +625,8 @@ SELINUXTYPE=targeted
 <li><div class="line-block">
 <div class="line">Copy the sample inventory file.</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id18">
-<div class="code-block-caption"><span class="caption-number">Listing 2.20 </span><span class="caption-text">Command</span><a class="headerlink" href="#id18" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id21">
+<div class="code-block-caption"><span class="caption-number">Listing 2.20 </span><span class="caption-text">Command</span><a class="headerlink" href="#id21" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cp<span class="w"> </span>-rfp<span class="w"> </span>inventory/sample<span class="w"> </span>inventory/k8s_cluster
 </pre></div>
 </div>
@@ -505,24 +635,24 @@ SELINUXTYPE=targeted
 <li><div class="line-block">
 <div class="line">Configure the IP variable for the Kubernetes clusters</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id19">
-<div class="code-block-caption"><span class="caption-number">Listing 2.21 </span><span class="caption-text">Command</span><a class="headerlink" href="#id19" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id22">
+<div class="code-block-caption"><span class="caption-number">Listing 2.21 </span><span class="caption-text">Command</span><a class="headerlink" href="#id22" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">declare</span><span class="w"> </span>-a<span class="w"> </span><span class="nv">IPS</span><span class="o">=(</span><span class="m">192</span>.168.1.1<span class="w"> </span><span class="m">192</span>.168.1.2<span class="w"> </span><span class="m">192</span>.168.1.3<span class="o">)</span>
 </pre></div>
 </div>
 </div>
 </li>
 <li><p>Create <code class="file docutils literal notranslate"><span class="pre">hosts.yml</span></code></p>
-<div class="literal-block-wrapper docutils container" id="id20">
-<div class="code-block-caption"><span class="caption-number">Listing 2.22 </span><span class="caption-text">Command</span><a class="headerlink" href="#id20" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id23">
+<div class="code-block-caption"><span class="caption-number">Listing 2.22 </span><span class="caption-text">Command</span><a class="headerlink" href="#id23" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">CONFIG_FILE</span><span class="o">=</span>inventory/k8s_cluster/hosts.yml<span class="w"> </span>python3.9<span class="w"> </span>contrib/inventory_builder/inventory.py<span class="w"> </span><span class="si">${</span><span class="nv">IPS</span><span class="p">[@]</span><span class="si">}</span>
 </pre></div>
 </div>
 </div>
 </li>
 <li><p>Confirm <code class="file docutils literal notranslate"><span class="pre">hosts.yml</span></code></p>
-<div class="literal-block-wrapper docutils container" id="id21">
-<div class="code-block-caption"><span class="caption-number">Listing 2.23 </span><span class="caption-text">Command</span><a class="headerlink" href="#id21" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id24">
+<div class="code-block-caption"><span class="caption-number">Listing 2.23 </span><span class="caption-text">Command</span><a class="headerlink" href="#id24" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span>inventory/k8s_cluster/hosts.yml
 </pre></div>
 </div>
@@ -536,8 +666,8 @@ SELINUXTYPE=targeted
 <div class="line">Replace the contents of the <code class="file docutils literal notranslate"><span class="pre">hosts.yml</span></code> with the information that will create the Kubernetes clusters.</div>
 <div class="line">In this guide, we will configure the Kubernetes clustesr to work as Controle planes and work nodes.</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id22">
-<div class="code-block-caption"><span class="caption-number">Listing 2.24 </span><span class="caption-text">hosts.yml</span><a class="headerlink" href="#id22" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id25">
+<div class="code-block-caption"><span class="caption-number">Listing 2.24 </span><span class="caption-text">hosts.yml</span><a class="headerlink" href="#id25" title="Link to this code">¶</a></div>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="nt">all</span><span class="p">:</span>
 <span class="linenos"> 2</span><span class="w">  </span><span class="nt">hosts</span><span class="p">:</span>
 <span class="linenos"> 3</span><span class="w">    </span><span class="nt">v2ha-k8s-node1</span><span class="p">:</span>
@@ -592,8 +722,8 @@ SELINUXTYPE=targeted
 <div class="line-block">
 <div class="line">Execute Kubesparay and install Kubernetes to the Kubernetes cluster environments.</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id23">
-<div class="code-block-caption"><span class="caption-number">Listing 2.25 </span><span class="caption-text">Command</span><a class="headerlink" href="#id23" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id26">
+<div class="code-block-caption"><span class="caption-number">Listing 2.25 </span><span class="caption-text">Command</span><a class="headerlink" href="#id26" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ansible-playbook<span class="w"> </span>-i<span class="w"> </span>inventory/k8s_cluster/hosts.yml<span class="w"> </span>--become<span class="w"> </span>--become-user<span class="o">=</span>root<span class="w"> </span>cluster.yml<span class="w"> </span>--private-key<span class="o">=</span>~/.ssh/id_rsa<span class="w"> </span>-e<span class="w"> </span><span class="s2">"download_retries=10"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>tee<span class="w"> </span>~/kubespray_<span class="k">$(</span>date<span class="w"> </span>+%Y%m%d%H%M<span class="k">)</span>.log
 </pre></div>
 </div>
@@ -607,8 +737,8 @@ SELINUXTYPE=targeted
 <div class="line-block">
 <div class="line">After the previous step has finished, connect to the created Kubernetes cluster environment and run the following command to check the control planes and worker nodes.</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id24">
-<div class="code-block-caption"><span class="caption-number">Listing 2.26 </span><span class="caption-text">Command</span><a class="headerlink" href="#id24" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id27">
+<div class="code-block-caption"><span class="caption-number">Listing 2.26 </span><span class="caption-text">Command</span><a class="headerlink" href="#id27" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>get<span class="w"> </span>nodes
 </pre></div>
 </div>
@@ -616,8 +746,8 @@ SELINUXTYPE=targeted
 <div class="line-block">
 <div class="line">If the results displays something similar to the example below, you are finished.</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id25">
-<div class="code-block-caption"><span class="caption-number">Listing 2.27 </span><span class="caption-text">Results</span><a class="headerlink" href="#id25" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id28">
+<div class="code-block-caption"><span class="caption-number">Listing 2.27 </span><span class="caption-text">Results</span><a class="headerlink" href="#id28" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>NAME<span class="w">             </span>STATUS<span class="w">   </span>ROLES<span class="w">           </span>AGE<span class="w">     </span>VERSION
 v2ha-k8s-node1<span class="w">   </span>Ready<span class="w">    </span>control-plane<span class="w">   </span>8m48s<span class="w">   </span>v1.27.7
 v2ha-k8s-node2<span class="w">   </span>Ready<span class="w">    </span>control-plane<span class="w">   </span>7m28s<span class="w">   </span>v1.27.7

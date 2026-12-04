@@ -119,6 +119,7 @@
   
   <aside class="divInner">
    <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../overview/index.html">Overview</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../configuration/index.html">Configuration and Construction guides</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../../index.html">Installation</a><ul class="current">
 <li class="toctree-l2 current"><a class="reference internal" href="../index.html">Online</a><ul class="current">
@@ -144,7 +145,13 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../../learn/index.html">Learn</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../manuals/index.html">Manuals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../templates/index.html">Templates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../kb/index.html">Knowledge Base</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../glossary/index.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../release_notes/index.html">Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../contribute/index.html">Contribute</a></li>
 </ul>
 
    <!-- <ul>
@@ -176,6 +183,7 @@
 </ul>
 </li>
 <li><a class="reference internal" href="#gitlab-link-settings">GitLab link settings</a></li>
+<li><a class="reference internal" href="#ssl-certificate-verification-settings-for-external-communication">SSL certificate verification settings for external communication</a></li>
 <li><a class="reference internal" href="#proxy-settings">Proxy settings</a></li>
 <li><a class="reference internal" href="#create-exastro-system-admin">Create Exastro system admin</a></li>
 <li><a class="reference internal" href="#configure-persistent-volume">Configure Persistent volume</a></li>
@@ -188,6 +196,7 @@
 </ul>
 </li>
 <li><a class="reference internal" href="#update">Update</a><ul>
+<li><a class="reference internal" href="#pre-upgrade-checks">Pre-upgrade checks</a></li>
 <li><a class="reference internal" href="#update-preparation">Update preparation</a><ul>
 <li><a class="reference internal" href="#update-helm-repository">Update Helm repository</a></li>
 <li><a class="reference internal" href="#check-default-setting-values-and-update-data">Check default setting values and update data</a></li>
@@ -196,10 +205,12 @@
 </ul>
 </li>
 <li><a class="reference internal" href="#ita-upgrade">Update</a><ul>
+<li><a class="reference internal" href="#enter-maintenance-mode">Enter maintenance mode</a></li>
 <li><a class="reference internal" href="#stop-service">Stop service</a></li>
 <li><a class="reference internal" href="#start-update">Start Update</a></li>
 <li><a class="reference internal" href="#restart-service">Restart service</a></li>
 <li><a class="reference internal" href="#confirm-update-status">Confirm Update status.</a></li>
+<li><a class="reference internal" href="#exit-maintenance-mode">Exit maintenance mode</a></li>
 </ul>
 </li>
 </ul>
@@ -218,9 +229,7 @@
 </li>
 <li><a class="reference internal" href="#deleting-persistent-data">Deleting Persistent data</a><ul>
 <li><a class="reference internal" href="#id5">For Databases</a></li>
-</ul>
-</li>
-<li><a class="reference internal" href="#id6">For Files</a><ul>
+<li><a class="reference internal" href="#id6">For Files</a></li>
 <li><a class="reference internal" href="#id7">For OASE</a></li>
 <li><a class="reference internal" href="#id8">For GitLab</a></li>
 <li><a class="reference internal" href="#id9">For Monitoring log files</a></li>
@@ -284,13 +293,18 @@ $(window).on('load', function () {
 </section>
 <section id="prerequisites">
 <h2>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading">¶</a></h2>
+<div class="line-block">
+<div class="line">For the system requirements of the Kubernetes cluster, refer to the <a class="reference internal" href="../../../configuration/kubernetes/kubernetes.html"><span class="doc">Configuration and Construction Guide</span></a>.</div>
+</div>
 <ul>
 <li><p>Client requirements</p>
 <div class="line-block">
 <div class="line">The following describes confirmed compatible client application as well as their versions.</div>
 </div>
+</li>
+</ul>
 <table class="docutils align-default" id="id10">
-<caption><span class="caption-number">Table 1 </span><span class="caption-text">Client requirements</span><a class="headerlink" href="#id10" title="Link to this table">¶</a></caption>
+<caption><span class="caption-number">Table 1 </span><span class="caption-text">Verified versions</span><a class="headerlink" href="#id10" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 50.0%" />
 <col style="width: 50.0%" />
@@ -302,100 +316,13 @@ $(window).on('load', function () {
 </thead>
 <tbody>
 <tr class="row-even"><td><p>Helm</p></td>
-<td><p>v3.9.x</p></td>
+<td><p>v3.20.2</p></td>
 </tr>
 <tr class="row-odd"><td><p>kubectl</p></td>
-<td><p>1.23</p></td>
+<td><p>1.34.7</p></td>
 </tr>
 </tbody>
 </table>
-</li>
-<li><p>Deploy environment</p>
-<div class="line-block">
-<div class="line">The following describes confirmed compatible operation systems as well as their versions.</div>
-</div>
-<table class="docutils align-default" id="id11">
-<caption><span class="caption-number">Table 2 </span><span class="caption-text">Hardware requirements (minimum requirements)</span><a class="headerlink" href="#id11" title="Link to this table">¶</a></caption>
-<colgroup>
-<col style="width: 50.0%" />
-<col style="width: 50.0%" />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>Resource type</p></th>
-<th class="head"><p>Required resource</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>CPU</p></td>
-<td><p>2 Cores (3.0 GHz, x86_64)</p></td>
-</tr>
-<tr class="row-odd"><td><p>Memory</p></td>
-<td><p>4GB</p></td>
-</tr>
-<tr class="row-even"><td><p>Storage (Container image size)</p></td>
-<td><p>10GB</p></td>
-</tr>
-<tr class="row-odd"><td><p>Kubernetes (Container image size)</p></td>
-<td><p>1.23 or later</p></td>
-</tr>
-</tbody>
-</table>
-<table class="docutils align-default" id="id12">
-<caption><span class="caption-number">Table 3 </span><span class="caption-text">Hardware requirements (Recommended requirements)</span><a class="headerlink" href="#id12" title="Link to this table">¶</a></caption>
-<colgroup>
-<col style="width: 50.0%" />
-<col style="width: 50.0%" />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>Resource type</p></th>
-<th class="head"><p>Required resource</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>CPU</p></td>
-<td><p>4 Cores (3.0 GHz, x86_64)</p></td>
-</tr>
-<tr class="row-odd"><td><p>Memory</p></td>
-<td><p>16GB</p></td>
-</tr>
-<tr class="row-even"><td><p>Storage (Container image size)</p></td>
-<td><p>120GB</p></td>
-</tr>
-<tr class="row-odd"><td><p>Kubernetes (Container image size)</p></td>
-<td><p>1.23 or later</p></td>
-</tr>
-</tbody>
-</table>
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<div class="line-block">
-<div class="line">The required resources for the minimum configuration are for Exastro IT Automation’s core functions. Additional resources will be required if you are planning to deploy external systems, such as GitLab and Ansible Automation Platform.</div>
-<div class="line">Users will have to prepare an additional storage area if they wish to persist databases or files.</div>
-<div class="line">The storage space is only an estimate and varies based on the user’s needs. Make sure to take that into account when securing storage space.</div>
-</div>
-</div>
-</li>
-<li><p>Communication Protocols</p>
-<ul class="simple">
-<li><p>The client must be able to access the deploying container environment.</p></li>
-<li><p>The user will need 2 ports. One for the Platform administrator and one for normal users.</p></li>
-<li><p>The user must be able to connect to Docker Hub in order to acquire the container image from the container environment.</p></li>
-</ul>
-</li>
-<li><p>External components</p>
-<ul class="simple">
-<li><p>MariaDB or MySQL server</p></li>
-<li><p>Must be able to create Gitlab accounts and repositories.</p></li>
-</ul>
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<div class="line-block">
-<div class="line">If the user is construcing the GitLab environment on the same cluster, the GitLab’s minimum system requirements changes in order to support the additional load.</div>
-<div class="line">If the user is construcing the Database environment on the same cluster, the Database’s minimum system requirements changes in order to support the additional load.</div>
-</div>
-</div>
-</li>
-</ul>
 </section>
 <section id="preparation">
 <h2>Preparation<a class="headerlink" href="#preparation" title="Link to this heading">¶</a></h2>
@@ -422,8 +349,8 @@ $(window).on('load', function () {
 </tr>
 </tbody>
 </table>
-<div class="literal-block-wrapper docutils container" id="id13">
-<div class="code-block-caption"><span class="caption-number">Listing 1 </span><span class="caption-text">Cmmand</span><a class="headerlink" href="#id13" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id11">
+<div class="code-block-caption"><span class="caption-number">Listing 1 </span><span class="caption-text">Cmmand</span><a class="headerlink" href="#id11" title="Link to this code">¶</a></div>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="c1"># Register Exastro system's Helm repository.</span>
 <span class="linenos">2</span>helm<span class="w"> </span>repo<span class="w"> </span>add<span class="w"> </span>exastro<span class="w"> </span>https://exastro-suite.github.io/exastro-helm/<span class="w"> </span>--namespace<span class="w"> </span>exastro
 <span class="linenos">3</span><span class="c1"># Update repository information</span>
@@ -437,15 +364,15 @@ $(window).on('load', function () {
 <div class="line-block">
 <div class="line">The following command outputs the values.yaml default values. This makes it easier to manage the input parameters.</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id14">
-<div class="code-block-caption"><span class="caption-number">Listing 2 </span><span class="caption-text">Command</span><a class="headerlink" href="#id14" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id12">
+<div class="code-block-caption"><span class="caption-number">Listing 2 </span><span class="caption-text">Command</span><a class="headerlink" href="#id12" title="Link to this code">¶</a></div>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>helm<span class="w"> </span>show<span class="w"> </span>values<span class="w"> </span>exastro/exastro<span class="w"> </span>&gt;<span class="w"> </span>exastro.yaml
 </pre></div>
 </div>
 </div>
 <details>
-  <summary>exastro.yaml</summary><div class="literal-block-wrapper docutils container" id="id15">
-<div class="code-block-caption"><span class="caption-number">Listing 3 </span><span class="caption-text">exastro.yaml</span><a class="headerlink" href="#id15" title="Link to this code">¶</a></div>
+  <summary>exastro.yaml</summary><div class="literal-block-wrapper docutils container" id="id13">
+<div class="code-block-caption"><span class="caption-number">Listing 3 </span><span class="caption-text">exastro.yaml</span><a class="headerlink" href="#id13" title="Link to this code">¶</a></div>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="linenos">  1</span><span class="c1"># Default values for Exastro.</span>
 <span class="linenos">  2</span><span class="c1"># This is a YAML-formatted file.</span>
 <span class="linenos">  3</span><span class="c1"># Declare variables to be passed into your templates.</span>
@@ -1096,8 +1023,8 @@ $(window).on('load', function () {
 <div class="line-block">
 <div class="line">See the following for what parameters can be used.</div>
 </div>
-<table class="filter-table docutils align-left" id="id16">
-<caption><span class="caption-number">Table 4 </span><span class="caption-text">Exastro Platform authentication optional settings</span><a class="headerlink" href="#id16" title="Link to this table">¶</a></caption>
+<table class="filter-table docutils align-left" id="id14">
+<caption><span class="caption-number">Table 2 </span><span class="caption-text">Exastro Platform authentication optional settings</span><a class="headerlink" href="#id14" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 31.2%" />
 <col style="width: 31.2%" />
@@ -1314,8 +1241,8 @@ $(window).on('load', function () {
 <div class="line">The following example uses AKS’s Ingress Controller.</div>
 </div>
 <blockquote>
-<div><div class="literal-block-wrapper docutils container" id="id17">
-<div class="code-block-caption"><span class="caption-number">Listing 4 </span><span class="caption-text">exastro.yaml</span><a class="headerlink" href="#id17" title="Link to this code">¶</a></div>
+<div><div class="literal-block-wrapper docutils container" id="id15">
+<div class="code-block-caption"><span class="caption-number">Listing 4 </span><span class="caption-text">exastro.yaml</span><a class="headerlink" href="#id15" title="Link to this code">¶</a></div>
 <div class="highlight-udiff notranslate"><div class="highlight"><pre><span></span><span class="gd">--- /home/runner/work/exastro-it-automation-docs/exastro-it-automation-docs/workspace/src/en/2.10/installation/literal_includes/exastro.yaml</span>
 <span class="gi">+++ /home/runner/work/exastro-it-automation-docs/exastro-it-automation-docs/workspace/src/en/2.10/installation/literal_includes/exastro_ingress_setting.yaml</span>
 <span class="gu">@@ -36,8 +36,8 @@</span>
@@ -1360,8 +1287,8 @@ $(window).on('load', function () {
 <div class="line-block">
 <div class="line">※ Make sure to configure max time-out time (seconds) for processes where large amount of files might be uploaded.</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id18">
-<div class="code-block-caption"><span class="caption-number">Listing 5 </span><span class="caption-text">ingress - annotations</span><a class="headerlink" href="#id18" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id16">
+<div class="code-block-caption"><span class="caption-number">Listing 5 </span><span class="caption-text">ingress - annotations</span><a class="headerlink" href="#id16" title="Link to this code">¶</a></div>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>nginx.ingress.kubernetes.io/proxy-read-timeout:<span class="w"> </span><span class="s2">"300"</span>
 </pre></div>
 </div>
@@ -1369,8 +1296,8 @@ $(window).on('load', function () {
 <div class="line-block">
 <div class="line">※ If HTTPS connectivity is activated while using Ingress, the following settings must be configured.</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id19">
-<div class="code-block-caption"><span class="caption-number">Listing 6 </span><span class="caption-text">exastro.yaml</span><a class="headerlink" href="#id19" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id17">
+<div class="code-block-caption"><span class="caption-number">Listing 6 </span><span class="caption-text">exastro.yaml</span><a class="headerlink" href="#id17" title="Link to this code">¶</a></div>
 <div class="highlight-diff notranslate"><div class="highlight"><pre><span></span><span class="w"> </span>  pfGlobalDefinition:
 <span class="w"> </span>    config:
 <span class="w"> </span>      # Please set the URL to access
@@ -1441,8 +1368,8 @@ $(window).on('load', function () {
 <div class="line">The following example uses LoadBalancer.</div>
 </div>
 <blockquote>
-<div><div class="literal-block-wrapper docutils container" id="id20">
-<div class="code-block-caption"><span class="caption-number">Listing 7 </span><span class="caption-text">exastro.yaml</span><a class="headerlink" href="#id20" title="Link to this code">¶</a></div>
+<div><div class="literal-block-wrapper docutils container" id="id18">
+<div class="code-block-caption"><span class="caption-number">Listing 7 </span><span class="caption-text">exastro.yaml</span><a class="headerlink" href="#id18" title="Link to this code">¶</a></div>
 <div class="highlight-udiff notranslate"><div class="highlight"><pre><span></span><span class="gd">--- /home/runner/work/exastro-it-automation-docs/exastro-it-automation-docs/workspace/src/en/2.10/installation/literal_includes/exastro.yaml</span>
 <span class="gi">+++ /home/runner/work/exastro-it-automation-docs/exastro-it-automation-docs/workspace/src/en/2.10/installation/literal_includes/exastro_loadbalancer_setting.yaml</span>
 <span class="gu">@@ -36,8 +36,8 @@</span>
@@ -1496,8 +1423,8 @@ $(window).on('load', function () {
 <div class="line">The following example uses NodePort.</div>
 </div>
 <blockquote>
-<div><div class="literal-block-wrapper docutils container" id="id21">
-<div class="code-block-caption"><span class="caption-number">Listing 8 </span><span class="caption-text">exastro.yaml</span><a class="headerlink" href="#id21" title="Link to this code">¶</a></div>
+<div><div class="literal-block-wrapper docutils container" id="id19">
+<div class="code-block-caption"><span class="caption-number">Listing 8 </span><span class="caption-text">exastro.yaml</span><a class="headerlink" href="#id19" title="Link to this code">¶</a></div>
 <div class="highlight-udiff notranslate"><div class="highlight"><pre><span></span><span class="gd">--- /home/runner/work/exastro-it-automation-docs/exastro-it-automation-docs/workspace/src/en/2.10/installation/literal_includes/exastro.yaml</span>
 <span class="gi">+++ /home/runner/work/exastro-it-automation-docs/exastro-it-automation-docs/workspace/src/en/2.10/installation/literal_includes/exastro_nodeport_setting.yaml</span>
 <span class="gu">@@ -36,8 +36,8 @@</span>
@@ -1608,8 +1535,8 @@ $(window).on('load', function () {
 <div class="line">Configure the database’s connection information.</div>
 </div>
 </div></blockquote>
-<table class="filter-table docutils align-left" id="id22">
-<caption><span class="caption-number">Table 5 </span><span class="caption-text">Optional Parameters for Common Settings (Exastro IT Automation Database)</span><a class="headerlink" href="#id22" title="Link to this table">¶</a></caption>
+<table class="filter-table docutils align-left" id="id20">
+<caption><span class="caption-number">Table 3 </span><span class="caption-text">Optional Parameters for Common Settings (Exastro IT Automation Database)</span><a class="headerlink" href="#id20" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 31.2%" />
 <col style="width: 31.2%" />
@@ -1689,8 +1616,8 @@ $(window).on('load', function () {
 </tr>
 </tbody>
 </table>
-<div class="literal-block-wrapper docutils container" id="id23">
-<div class="code-block-caption"><span class="caption-number">Listing 9 </span><span class="caption-text">exastro.yaml</span><a class="headerlink" href="#id23" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id21">
+<div class="code-block-caption"><span class="caption-number">Listing 9 </span><span class="caption-text">exastro.yaml</span><a class="headerlink" href="#id21" title="Link to this code">¶</a></div>
 <div class="highlight-udiff notranslate"><div class="highlight"><pre><span></span><span class="gd">--- /home/runner/work/exastro-it-automation-docs/exastro-it-automation-docs/workspace/src/en/2.10/installation/literal_includes/exastro.yaml</span>
 <span class="gi">+++ /home/runner/work/exastro-it-automation-docs/exastro-it-automation-docs/workspace/src/en/2.10/installation/literal_includes/exastro_ita_database.yaml</span>
 <span class="gu">@@ -21,13 +21,13 @@</span>
@@ -1724,8 +1651,8 @@ $(window).on('load', function () {
 <div class="line">Configure database’s connection information.</div>
 </div>
 </div></blockquote>
-<table class="filter-table docutils align-left" id="id24">
-<caption><span class="caption-number">Table 6 </span><span class="caption-text">Database Configuration Options for Exastro Common Platform</span><a class="headerlink" href="#id24" title="Link to this table">¶</a></caption>
+<table class="filter-table docutils align-left" id="id22">
+<caption><span class="caption-number">Table 4 </span><span class="caption-text">Database Configuration Options for Exastro Common Platform</span><a class="headerlink" href="#id22" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 31.2%" />
 <col style="width: 31.2%" />
@@ -1805,8 +1732,8 @@ $(window).on('load', function () {
 </tr>
 </tbody>
 </table>
-<div class="literal-block-wrapper docutils container" id="id25">
-<div class="code-block-caption"><span class="caption-number">Listing 10 </span><span class="caption-text">exastro.yaml</span><a class="headerlink" href="#id25" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id23">
+<div class="code-block-caption"><span class="caption-number">Listing 10 </span><span class="caption-text">exastro.yaml</span><a class="headerlink" href="#id23" title="Link to this code">¶</a></div>
 <div class="highlight-udiff notranslate"><div class="highlight"><pre><span></span><span class="gd">--- /home/runner/work/exastro-it-automation-docs/exastro-it-automation-docs/workspace/src/en/2.10/installation/literal_includes/exastro.yaml</span>
 <span class="gi">+++ /home/runner/work/exastro-it-automation-docs/exastro-it-automation-docs/workspace/src/en/2.10/installation/literal_includes/exastro_pf_database.yaml</span>
 <span class="gu">@@ -55,13 +55,13 @@</span>
@@ -1845,8 +1772,8 @@ $(window).on('load', function () {
 <div class="line">If the user is not using Automatic payout, <strong class="command">MONGO_HOST</strong> does not need to be specified.</div>
 </div>
 </div>
-<table class="filter-table docutils align-left" id="id26">
-<caption><span class="caption-number">Table 7 </span><span class="caption-text">Exastro OASE Database Configuration Parameters</span><a class="headerlink" href="#id26" title="Link to this table">¶</a></caption>
+<table class="filter-table docutils align-left" id="id24">
+<caption><span class="caption-number">Table 5 </span><span class="caption-text">Exastro OASE Database Configuration Parameters</span><a class="headerlink" href="#id24" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 31.2%" />
 <col style="width: 31.2%" />
@@ -1897,8 +1824,8 @@ $(window).on('load', function () {
 </tr>
 </tbody>
 </table>
-<div class="literal-block-wrapper docutils container" id="id27">
-<div class="code-block-caption"><span class="caption-number">Listing 11 </span><span class="caption-text">exastro.yaml</span><a class="headerlink" href="#id27" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id25">
+<div class="code-block-caption"><span class="caption-number">Listing 11 </span><span class="caption-text">exastro.yaml</span><a class="headerlink" href="#id25" title="Link to this code">¶</a></div>
 <div class="highlight-udiff notranslate"><div class="highlight"><pre><span></span><span class="gd">--- /home/runner/work/exastro-it-automation-docs/exastro-it-automation-docs/workspace/src/en/2.10/installation/literal_includes/exastro.yaml</span>
 <span class="gi">+++ /home/runner/work/exastro-it-automation-docs/exastro-it-automation-docs/workspace/src/en/2.10/installation/literal_includes/exastro_mongo_database.yaml</span>
 <span class="gu">@@ -80,12 +80,12 @@</span>
@@ -1932,8 +1859,8 @@ $(window).on('load', function () {
 <div class="line-block">
 <div class="line">Configure the MongoDB database container so it does not start.(Not required if not using OASE)</div>
 </div>
-<table class="filter-table docutils align-left" id="id28">
-<caption><span class="caption-number">Table 8 </span><span class="caption-text">MongoDB container options parameters</span><a class="headerlink" href="#id28" title="Link to this table">¶</a></caption>
+<table class="filter-table docutils align-left" id="id26">
+<caption><span class="caption-number">Table 6 </span><span class="caption-text">MongoDB container options parameters</span><a class="headerlink" href="#id26" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 31.2%" />
 <col style="width: 31.2%" />
@@ -2041,8 +1968,8 @@ $(window).on('load', function () {
 </tr>
 </tbody>
 </table>
-<div class="literal-block-wrapper docutils container" id="id29">
-<div class="code-block-caption"><span class="caption-number">Listing 12 </span><span class="caption-text">exastro.yaml</span><a class="headerlink" href="#id29" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id27">
+<div class="code-block-caption"><span class="caption-number">Listing 12 </span><span class="caption-text">exastro.yaml</span><a class="headerlink" href="#id27" title="Link to this code">¶</a></div>
 <div class="highlight-udiff notranslate"><div class="highlight"><pre><span></span><span class="gd">--- /home/runner/work/exastro-it-automation-docs/exastro-it-automation-docs/workspace/src/en/2.10/installation/literal_includes/exastro.yaml</span>
 <span class="gi">+++ /home/runner/work/exastro-it-automation-docs/exastro-it-automation-docs/workspace/src/en/2.10/installation/literal_includes/exastro_mongodb_disabled.yaml</span>
 <span class="gu">@@ -563,7 +563,7 @@</span>
@@ -2104,8 +2031,8 @@ $(window).on('load', function () {
 <div><div class="line-block">
 <div class="line">Configure the root acount password created in the <a class="reference internal" href="#database-setup"><span class="std std-ref">Database link</span></a> section in order to make the database accessible from the Exastro IT Automation container.</div>
 </div>
-<table class="filter-table docutils align-left" id="id30">
-<caption><span class="caption-number">Table 9 </span><span class="caption-text">Optional Parameters for Common Settings (Exastro IT Automation Database)</span><a class="headerlink" href="#id30" title="Link to this table">¶</a></caption>
+<table class="filter-table docutils align-left" id="id28">
+<caption><span class="caption-number">Table 7 </span><span class="caption-text">Optional Parameters for Common Settings (Exastro IT Automation Database)</span><a class="headerlink" href="#id28" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 31.2%" />
 <col style="width: 31.2%" />
@@ -2185,8 +2112,8 @@ $(window).on('load', function () {
 </tr>
 </tbody>
 </table>
-<div class="literal-block-wrapper docutils container" id="id31">
-<div class="code-block-caption"><span class="caption-number">Listing 13 </span><span class="caption-text">exastro.yaml</span><a class="headerlink" href="#id31" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id29">
+<div class="code-block-caption"><span class="caption-number">Listing 13 </span><span class="caption-text">exastro.yaml</span><a class="headerlink" href="#id29" title="Link to this code">¶</a></div>
 <div class="highlight-udiff notranslate"><div class="highlight"><pre><span></span><span class="gd">--- /home/runner/work/exastro-it-automation-docs/exastro-it-automation-docs/workspace/src/en/2.10/installation/literal_includes/exastro.yaml</span>
 <span class="gi">+++ /home/runner/work/exastro-it-automation-docs/exastro-it-automation-docs/workspace/src/en/2.10/installation/literal_includes/exastro_database_ita_setting.yaml</span>
 <span class="gu">@@ -27,7 +27,7 @@</span>
@@ -2209,8 +2136,8 @@ $(window).on('load', function () {
 <div class="line-block">
 <div class="line">Configure the root account password created in “1. Configure Database container” in order to make the database accessible from the Exastro Platform container.</div>
 </div>
-<table class="filter-table docutils align-left" id="id32">
-<caption><span class="caption-number">Table 10 </span><span class="caption-text">Database Configuration Options for Exastro Common Platform</span><a class="headerlink" href="#id32" title="Link to this table">¶</a></caption>
+<table class="filter-table docutils align-left" id="id30">
+<caption><span class="caption-number">Table 8 </span><span class="caption-text">Database Configuration Options for Exastro Common Platform</span><a class="headerlink" href="#id30" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 31.2%" />
 <col style="width: 31.2%" />
@@ -2290,8 +2217,8 @@ $(window).on('load', function () {
 </tr>
 </tbody>
 </table>
-<div class="literal-block-wrapper docutils container" id="id33">
-<div class="code-block-caption"><span class="caption-number">Listing 14 </span><span class="caption-text">exastro.yaml</span><a class="headerlink" href="#id33" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id31">
+<div class="code-block-caption"><span class="caption-number">Listing 14 </span><span class="caption-text">exastro.yaml</span><a class="headerlink" href="#id31" title="Link to this code">¶</a></div>
 <div class="highlight-udiff notranslate"><div class="highlight"><pre><span></span><span class="gd">--- /home/runner/work/exastro-it-automation-docs/exastro-it-automation-docs/workspace/src/en/2.10/installation/literal_includes/exastro.yaml</span>
 <span class="gi">+++ /home/runner/work/exastro-it-automation-docs/exastro-it-automation-docs/workspace/src/en/2.10/installation/literal_includes/exastro_database_pf_setting.yaml</span>
 <span class="gu">@@ -61,7 +61,7 @@</span>
@@ -2320,8 +2247,8 @@ $(window).on('load', function () {
 <div class="line">If the user is not using Automatic payout, <strong class="command">MONGO_HOST</strong> does not need to be specified.</div>
 </div>
 </div>
-<table class="filter-table docutils align-left" id="id34">
-<caption><span class="caption-number">Table 11 </span><span class="caption-text">Exastro OASE Database Configuration Parameters</span><a class="headerlink" href="#id34" title="Link to this table">¶</a></caption>
+<table class="filter-table docutils align-left" id="id32">
+<caption><span class="caption-number">Table 9 </span><span class="caption-text">Exastro OASE Database Configuration Parameters</span><a class="headerlink" href="#id32" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 31.2%" />
 <col style="width: 31.2%" />
@@ -2372,8 +2299,8 @@ $(window).on('load', function () {
 </tr>
 </tbody>
 </table>
-<div class="literal-block-wrapper docutils container" id="id35">
-<div class="code-block-caption"><span class="caption-number">Listing 15 </span><span class="caption-text">exastro.yaml</span><a class="headerlink" href="#id35" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id33">
+<div class="code-block-caption"><span class="caption-number">Listing 15 </span><span class="caption-text">exastro.yaml</span><a class="headerlink" href="#id33" title="Link to this code">¶</a></div>
 <div class="highlight-udiff notranslate"><div class="highlight"><pre><span></span><span class="gd">--- /home/runner/work/exastro-it-automation-docs/exastro-it-automation-docs/workspace/src/en/2.10/installation/literal_includes/exastro.yaml</span>
 <span class="gi">+++ /home/runner/work/exastro-it-automation-docs/exastro-it-automation-docs/workspace/src/en/2.10/installation/literal_includes/exastro_database_mongo_setting.yaml</span>
 <span class="gu">@@ -84,8 +84,8 @@</span>
@@ -2406,8 +2333,8 @@ $(window).on('load', function () {
 <div class="line">If the user is not using MongoDB container, make sure to set <strong class="command">exastro-platform.mongo.enabled</strong> to false.</div>
 </div>
 </div>
-<table class="filter-table docutils align-left" id="id36">
-<caption><span class="caption-number">Table 12 </span><span class="caption-text">MongoDB container options parameters</span><a class="headerlink" href="#id36" title="Link to this table">¶</a></caption>
+<table class="filter-table docutils align-left" id="id34">
+<caption><span class="caption-number">Table 10 </span><span class="caption-text">MongoDB container options parameters</span><a class="headerlink" href="#id34" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 31.2%" />
 <col style="width: 31.2%" />
@@ -2516,8 +2443,8 @@ $(window).on('load', function () {
 </tbody>
 </table>
 <div class="sphinx-tabs docutils container">
-<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-2-2-0" aria-selected="true" class="sphinx-tabs-tab" id="tab-2-2-0" name="2-0" role="tab" tabindex="0">Using hostPath</button></div><div aria-labelledby="tab-2-2-0" class="sphinx-tabs-panel" id="panel-2-2-0" name="2-0" role="tabpanel" tabindex="0"><div class="literal-block-wrapper docutils container" id="id37">
-<div class="code-block-caption"><span class="caption-number">Listing 16 </span><span class="caption-text">exastro.yaml</span><a class="headerlink" href="#id37" title="Link to this code">¶</a></div>
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-2-2-0" aria-selected="true" class="sphinx-tabs-tab" id="tab-2-2-0" name="2-0" role="tab" tabindex="0">Using hostPath</button></div><div aria-labelledby="tab-2-2-0" class="sphinx-tabs-panel" id="panel-2-2-0" name="2-0" role="tabpanel" tabindex="0"><div class="literal-block-wrapper docutils container" id="id35">
+<div class="code-block-caption"><span class="caption-number">Listing 16 </span><span class="caption-text">exastro.yaml</span><a class="headerlink" href="#id35" title="Link to this code">¶</a></div>
 <div class="highlight-udiff notranslate"><div class="highlight"><pre><span></span><span class="gd">--- /home/runner/work/exastro-it-automation-docs/exastro-it-automation-docs/workspace/src/en/2.10/installation/literal_includes/exastro.yaml</span>
 <span class="gi">+++ /home/runner/work/exastro-it-automation-docs/exastro-it-automation-docs/workspace/src/en/2.10/installation/literal_includes/exastro_mongodb_hostpath.yaml</span>
 <span class="gu">@@ -572,7 +572,7 @@</span>
@@ -2544,8 +2471,8 @@ $(window).on('load', function () {
 <div class="line">The database container or MongoDB container’s LivenessProbe and ReadinessProbe has the following values applied by default.</div>
 </div>
 <div class="sphinx-tabs docutils container">
-<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-3-3-0" aria-selected="true" class="sphinx-tabs-tab" id="tab-3-3-0" name="3-0" role="tab" tabindex="0">Database container</button><button aria-controls="panel-3-3-1" aria-selected="false" class="sphinx-tabs-tab" id="tab-3-3-1" name="3-1" role="tab" tabindex="-1">MongoDB container</button></div><div aria-labelledby="tab-3-3-0" class="sphinx-tabs-panel" id="panel-3-3-0" name="3-0" role="tabpanel" tabindex="0"><table class="filter-table docutils align-left" id="id38">
-<caption><span class="caption-number">Table 13 </span><span class="caption-text">Probe Option Parameters for the Database Container</span><a class="headerlink" href="#id38" title="Link to this table">¶</a></caption>
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-3-3-0" aria-selected="true" class="sphinx-tabs-tab" id="tab-3-3-0" name="3-0" role="tab" tabindex="0">Database container</button><button aria-controls="panel-3-3-1" aria-selected="false" class="sphinx-tabs-tab" id="tab-3-3-1" name="3-1" role="tab" tabindex="-1">MongoDB container</button></div><div aria-labelledby="tab-3-3-0" class="sphinx-tabs-panel" id="panel-3-3-0" name="3-0" role="tabpanel" tabindex="0"><table class="filter-table docutils align-left" id="id36">
+<caption><span class="caption-number">Table 11 </span><span class="caption-text">Probe Option Parameters for the Database Container</span><a class="headerlink" href="#id36" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 31.2%" />
 <col style="width: 31.2%" />
@@ -2602,8 +2529,8 @@ $(window).on('load', function () {
 </tr>
 </tbody>
 </table>
-</div><div aria-labelledby="tab-3-3-1" class="sphinx-tabs-panel" hidden="true" id="panel-3-3-1" name="3-1" role="tabpanel" tabindex="0"><table class="filter-table docutils align-left" id="id39">
-<caption><span class="caption-number">Table 14 </span><span class="caption-text">MongoDB Container Probe Configuration Options</span><a class="headerlink" href="#id39" title="Link to this table">¶</a></caption>
+</div><div aria-labelledby="tab-3-3-1" class="sphinx-tabs-panel" hidden="true" id="panel-3-3-1" name="3-1" role="tabpanel" tabindex="0"><table class="filter-table docutils align-left" id="id37">
+<caption><span class="caption-number">Table 12 </span><span class="caption-text">MongoDB Container Probe Configuration Options</span><a class="headerlink" href="#id37" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 31.2%" />
 <col style="width: 31.2%" />
@@ -2664,8 +2591,8 @@ $(window).on('load', function () {
 <div class="line-block">
 <div class="line">In order to change setting values for the database container or MongoDB container’s LivenessProbe and ReadinessProbe, add the parameters as seen below.</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id40">
-<div class="code-block-caption"><span class="caption-number">Listing 17 </span><span class="caption-text">exastro.yaml</span><a class="headerlink" href="#id40" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id38">
+<div class="code-block-caption"><span class="caption-number">Listing 17 </span><span class="caption-text">exastro.yaml</span><a class="headerlink" href="#id38" title="Link to this code">¶</a></div>
 <div class="highlight-udiff notranslate"><div class="highlight"><pre><span></span><span class="gd">--- /home/runner/work/exastro-it-automation-docs/exastro-it-automation-docs/workspace/src/en/2.10/installation/literal_includes/exastro.yaml</span>
 <span class="gi">+++ /home/runner/work/exastro-it-automation-docs/exastro-it-automation-docs/workspace/src/en/2.10/installation/literal_includes/exastro_database_probe_setting.yaml</span>
 <span class="gu">@@ -119,17 +119,6 @@</span>
@@ -2782,8 +2709,8 @@ $(window).on('load', function () {
 </li>
 </ol>
 <blockquote>
-<div><table class="filter-table docutils align-left" id="id41">
-<caption><span class="caption-number">Table 15 </span><span class="caption-text">Optional Parameters for Common Settings (Exastro IT Automation Database)</span><a class="headerlink" href="#id41" title="Link to this table">¶</a></caption>
+<div><table class="filter-table docutils align-left" id="id39">
+<caption><span class="caption-number">Table 13 </span><span class="caption-text">Optional Parameters for Common Settings (Exastro IT Automation Database)</span><a class="headerlink" href="#id39" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 31.2%" />
 <col style="width: 31.2%" />
@@ -2863,8 +2790,8 @@ $(window).on('load', function () {
 </tr>
 </tbody>
 </table>
-<div class="literal-block-wrapper docutils container" id="id42">
-<div class="code-block-caption"><span class="caption-number">Listing 18 </span><span class="caption-text">exastro.yaml</span><a class="headerlink" href="#id42" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id40">
+<div class="code-block-caption"><span class="caption-number">Listing 18 </span><span class="caption-text">exastro.yaml</span><a class="headerlink" href="#id40" title="Link to this code">¶</a></div>
 <div class="highlight-udiff notranslate"><div class="highlight"><pre><span></span><span class="gd">--- /home/runner/work/exastro-it-automation-docs/exastro-it-automation-docs/workspace/src/en/2.10/installation/literal_includes/exastro.yaml</span>
 <span class="gi">+++ /home/runner/work/exastro-it-automation-docs/exastro-it-automation-docs/workspace/src/en/2.10/installation/literal_includes/exastro_db_user_ita.yaml</span>
 <span class="gu">@@ -28,8 +28,8 @@</span>
@@ -2890,8 +2817,8 @@ $(window).on('load', function () {
 </li>
 </ol>
 <blockquote>
-<div><table class="filter-table docutils align-left" id="id43">
-<caption><span class="caption-number">Table 16 </span><span class="caption-text">Common Settings (Optional Parameters)</span><a class="headerlink" href="#id43" title="Link to this table">¶</a></caption>
+<div><table class="filter-table docutils align-left" id="id41">
+<caption><span class="caption-number">Table 14 </span><span class="caption-text">Common Settings (Optional Parameters)</span><a class="headerlink" href="#id41" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 31.2%" />
 <col style="width: 31.2%" />
@@ -2991,8 +2918,8 @@ $(window).on('load', function () {
 </tr>
 </tbody>
 </table>
-<div class="literal-block-wrapper docutils container" id="id44">
-<div class="code-block-caption"><span class="caption-number">Listing 19 </span><span class="caption-text">exastro.yaml</span><a class="headerlink" href="#id44" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id42">
+<div class="code-block-caption"><span class="caption-number">Listing 19 </span><span class="caption-text">exastro.yaml</span><a class="headerlink" href="#id42" title="Link to this code">¶</a></div>
 <div class="highlight-udiff notranslate"><div class="highlight"><pre><span></span><span class="gd">--- /home/runner/work/exastro-it-automation-docs/exastro-it-automation-docs/workspace/src/en/2.10/installation/literal_includes/exastro.yaml</span>
 <span class="gi">+++ /home/runner/work/exastro-it-automation-docs/exastro-it-automation-docs/workspace/src/en/2.10/installation/literal_includes/exastro_db_user_keycloak.yaml</span>
 <span class="gu">@@ -68,8 +68,8 @@</span>
@@ -3018,8 +2945,8 @@ $(window).on('load', function () {
 </li>
 </ol>
 <blockquote>
-<div><table class="filter-table docutils align-left" id="id45">
-<caption><span class="caption-number">Table 17 </span><span class="caption-text">Database Configuration Options for Exastro Common Platform</span><a class="headerlink" href="#id45" title="Link to this table">¶</a></caption>
+<div><table class="filter-table docutils align-left" id="id43">
+<caption><span class="caption-number">Table 15 </span><span class="caption-text">Database Configuration Options for Exastro Common Platform</span><a class="headerlink" href="#id43" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 31.2%" />
 <col style="width: 31.2%" />
@@ -3099,8 +3026,8 @@ $(window).on('load', function () {
 </tr>
 </tbody>
 </table>
-<div class="literal-block-wrapper docutils container" id="id46">
-<div class="code-block-caption"><span class="caption-number">Listing 20 </span><span class="caption-text">exastro.yaml</span><a class="headerlink" href="#id46" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id44">
+<div class="code-block-caption"><span class="caption-number">Listing 20 </span><span class="caption-text">exastro.yaml</span><a class="headerlink" href="#id44" title="Link to this code">¶</a></div>
 <div class="highlight-udiff notranslate"><div class="highlight"><pre><span></span><span class="gd">--- /home/runner/work/exastro-it-automation-docs/exastro-it-automation-docs/workspace/src/en/2.10/installation/literal_includes/exastro.yaml</span>
 <span class="gi">+++ /home/runner/work/exastro-it-automation-docs/exastro-it-automation-docs/workspace/src/en/2.10/installation/literal_includes/exastro_db_user_pf.yaml</span>
 <span class="gu">@@ -62,8 +62,8 @@</span>
@@ -3129,8 +3056,8 @@ $(window).on('load', function () {
 <li><p>External Gitlab</p></li>
 <li><p>GitLab container</p></li>
 </ul>
-<table class="filter-table docutils align-left" id="id47">
-<caption><span class="caption-number">Table 18 </span><span class="caption-text">Optional Parameters for Common Settings (GitLab)</span><a class="headerlink" href="#id47" title="Link to this table">¶</a></caption>
+<table class="filter-table docutils align-left" id="id45">
+<caption><span class="caption-number">Table 16 </span><span class="caption-text">Optional Parameters for Common Settings (GitLab)</span><a class="headerlink" href="#id45" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 31.2%" />
 <col style="width: 31.2%" />
@@ -3186,6 +3113,12 @@ $(window).on('load', function () {
 </tr>
 </tbody>
 </table>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<div class="line-block">
+<div class="line">GitLab does not allow weak passwords. (Reference: <a class="reference external" href="https://docs.gitlab.com/user/profile/user_passwords/">GitLab Docs - Password requirements</a>)</div>
+</div>
+</div>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
 <div class="line-block">
@@ -3198,8 +3131,8 @@ $(window).on('load', function () {
 <div class="line-block">
 <div class="line">The following is an example of GitLab link configurations.</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id48">
-<div class="code-block-caption"><span class="caption-number">Listing 21 </span><span class="caption-text">exastro.yaml</span><a class="headerlink" href="#id48" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id46">
+<div class="code-block-caption"><span class="caption-number">Listing 21 </span><span class="caption-text">exastro.yaml</span><a class="headerlink" href="#id46" title="Link to this code">¶</a></div>
 <div class="highlight-udiff notranslate"><div class="highlight"><pre><span></span><span class="gd">--- /home/runner/work/exastro-it-automation-docs/exastro-it-automation-docs/workspace/src/en/2.10/installation/literal_includes/exastro.yaml</span>
 <span class="gi">+++ /home/runner/work/exastro-it-automation-docs/exastro-it-automation-docs/workspace/src/en/2.10/installation/literal_includes/exastro_gitlab_setting.yaml</span>
 <span class="gu">@@ -72,12 +72,12 @@</span>
@@ -3223,6 +3156,125 @@ $(window).on('load', function () {
 </pre></div>
 </div>
 </div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<div class="line-block">
+<div class="line">To use Ansible Automation Platform(Cloud) as the Ansible execution engine,</div>
+<div class="line">configure a GitLab that can be reached from both ITA and the Ansible Automation Platform you use.</div>
+<div class="line">For the communication requirements of each execution engine, see <a class="reference internal" href="../../../configuration/ansible/ansible_automation_platform.html#aap-system-design"><span class="std std-ref">System configuration pattern</span></a>.</div>
+<div class="line">For details on each execution engine, see <a class="reference internal" href="../../../configuration/ansible/ansible_overview.html#ansible-execution-engine-features"><span class="std std-ref">Characteristics of Each Ansible Execution Engine</span></a>.</div>
+</div>
+</div>
+</section>
+<section id="ssl-certificate-verification-settings-for-external-communication">
+<span id="installation-kubernetes-ssl-verify"></span><h3>SSL certificate verification settings for external communication<a class="headerlink" href="#ssl-certificate-verification-settings-for-external-communication" title="Link to this heading">¶</a></h3>
+<table class="filter-table docutils align-left" id="id47">
+<caption><span class="caption-number">Table 17 </span><span class="caption-text">Optional parameters for SSL certificate verification of external communication</span><a class="headerlink" href="#id47" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 31.2%" />
+<col style="width: 31.2%" />
+<col style="width: 12.5%" />
+<col style="width: 25.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Changeable</p></th>
+<th class="head"><p>Default value / Selectable values</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><div class="line-block">
+<div class="line">exastro-it-automation.&lt;container name&gt;.extraEnv.ANSIBLE_AAP_SSL_VERIFY_ENABLED</div>
+<div class="line"><br /></div>
+<div class="line">Target containers:</div>
+<div class="line-block">
+<div class="line">ita-api-organization</div>
+<div class="line">ita-by-ansible-execute</div>
+<div class="line">ita-by-ansible-towermaster-sync</div>
+<div class="line">ita-by-conductor-synchronize</div>
+</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">Whether to verify the SSL certificate when communicating with Ansible Automation Platform.</div>
+</div>
+</td>
+<td><p>Yes</p></td>
+<td><div class="line-block">
+<div class="line"><strong class="program">&quot;FALSE&quot;</strong> (default): Do not verify</div>
+<div class="line"><strong class="program">&quot;TRUE&quot;</strong>: Verify</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line">exastro-it-automation.&lt;container name&gt;.extraEnv.TERRAFORM_SSL_VERIFY_ENABLED</div>
+<div class="line"><br /></div>
+<div class="line">Target containers:</div>
+<div class="line-block">
+<div class="line">ita-api-organization</div>
+<div class="line">ita-by-conductor-synchronize</div>
+<div class="line">ita-by-excel-export-import</div>
+<div class="line">ita-by-terraform-cloud-ep-execute</div>
+</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">Whether to verify the SSL certificate when communicating with HCP Terraform.</div>
+</div>
+</td>
+<td><p>Yes</p></td>
+<td><div class="line-block">
+<div class="line"><strong class="program">&quot;FALSE&quot;</strong> (default): Do not verify</div>
+<div class="line"><strong class="program">&quot;TRUE&quot;</strong>: Verify</div>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td><div class="line-block">
+<div class="line">exastro-it-automation.&lt;container name&gt;.extraEnv.CONDUCTOR_NOTICE_SSL_VERIFY_ENABLED</div>
+<div class="line"><br /></div>
+<div class="line">Target containers:</div>
+<div class="line-block">
+<div class="line">ita-api-organization</div>
+<div class="line">ita-by-conductor-synchronize</div>
+</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">Whether to verify the SSL certificate when communicating with Conductor notification destinations.</div>
+</div>
+</td>
+<td><p>Yes</p></td>
+<td><div class="line-block">
+<div class="line"><strong class="program">&quot;FALSE&quot;</strong> (default): Do not verify</div>
+<div class="line"><strong class="program">&quot;TRUE&quot;</strong>: Verify</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>exastro-platform.platform-job.extraEnv.JOB_NOTIFICATION_STARTTLS_SSL_VERIFY_ENABLED</p></td>
+<td><div class="line-block">
+<div class="line">Whether to verify the SSL certificate when the notification job communicates via SMTP (STARTTLS).</div>
+</div>
+</td>
+<td><p>Yes</p></td>
+<td><div class="line-block">
+<div class="line"><strong class="program">&quot;FALSE&quot;</strong> (default): Do not verify</div>
+<div class="line"><strong class="program">&quot;TRUE&quot;</strong>: Verify</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="line-block">
+<div class="line">When configuring, set the same value in <kbd class="kbd docutils literal notranslate">extraEnv</kbd> of all containers listed under “Target containers” for each environment variable you use.</div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<div class="line-block">
+<div class="line">This setting is available in Ver.2.10.1 and later.</div>
+<div class="line">If “TRUE” is set, communication that fails SSL certificate verification will result in an error.</div>
+</div>
+</div>
 </section>
 <section id="proxy-settings">
 <span id="installation-kubernetes-proxy-settings"></span><h3>Proxy settings<a class="headerlink" href="#proxy-settings" title="Link to this heading">¶</a></h3>
@@ -3237,8 +3289,8 @@ $(window).on('load', function () {
 <div class="line">This setting does not apply to other features.</div>
 </div>
 </div>
-<table class="filter-table docutils align-left" id="id49">
-<caption><span class="caption-number">Table 19 </span><span class="caption-text">Optional parameters for common settings (Proxy configuration)</span><a class="headerlink" href="#id49" title="Link to this table">¶</a></caption>
+<table class="filter-table docutils align-left" id="id48">
+<caption><span class="caption-number">Table 18 </span><span class="caption-text">Optional parameters for common settings (Proxy configuration)</span><a class="headerlink" href="#id48" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 31.2%" />
 <col style="width: 31.2%" />
@@ -3313,12 +3365,12 @@ $(window).on('load', function () {
 </table>
 </section>
 <section id="create-exastro-system-admin">
-<span id="create-system-manager"></span><h3>Create Exastro system admin<a class="headerlink" href="#create-exastro-system-admin" title="Link to this heading">¶</a></h3>
+<span id="install-helm"></span><span id="create-system-manager"></span><h3>Create Exastro system admin<a class="headerlink" href="#create-exastro-system-admin" title="Link to this heading">¶</a></h3>
 <div class="line-block">
 <div class="line">Configure the infomation that will be used to create the Exastro system admin when setting up Keycloak.</div>
 </div>
-<table class="filter-table docutils align-left" id="id50">
-<caption><span class="caption-number">Table 20 </span><span class="caption-text">Common Settings (Optional Parameters)</span><a class="headerlink" href="#id50" title="Link to this table">¶</a></caption>
+<table class="filter-table docutils align-left" id="id49">
+<caption><span class="caption-number">Table 19 </span><span class="caption-text">Common Settings (Optional Parameters)</span><a class="headerlink" href="#id49" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 31.2%" />
 <col style="width: 31.2%" />
@@ -3418,8 +3470,8 @@ $(window).on('load', function () {
 </tr>
 </tbody>
 </table>
-<div class="literal-block-wrapper docutils container" id="id51">
-<div class="code-block-caption"><span class="caption-number">Listing 22 </span><span class="caption-text">exastro.yaml</span><a class="headerlink" href="#id51" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id50">
+<div class="code-block-caption"><span class="caption-number">Listing 22 </span><span class="caption-text">exastro.yaml</span><a class="headerlink" href="#id50" title="Link to this code">¶</a></div>
 <div class="highlight-udiff notranslate"><div class="highlight"><pre><span></span><span class="gd">--- /home/runner/work/exastro-it-automation-docs/exastro-it-automation-docs/workspace/src/en/2.10/installation/literal_includes/exastro.yaml</span>
 <span class="gi">+++ /home/runner/work/exastro-it-automation-docs/exastro-it-automation-docs/workspace/src/en/2.10/installation/literal_includes/exastro_usercreate_system_manager.yaml</span>
 <span class="gu">@@ -66,8 +66,8 @@</span>
@@ -3494,8 +3546,8 @@ $(window).on('load', function () {
 <dd class="field-even"><p></p></dd>
 </dl>
 </div></blockquote>
-<div class="literal-block-wrapper docutils container" id="id52">
-<div class="code-block-caption"><span class="caption-number">Listing 23 </span><span class="caption-text">exastro.yaml</span><a class="headerlink" href="#id52" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id51">
+<div class="code-block-caption"><span class="caption-number">Listing 23 </span><span class="caption-text">exastro.yaml</span><a class="headerlink" href="#id51" title="Link to this code">¶</a></div>
 <div class="highlight-diff notranslate"><div class="highlight"><pre><span></span><span class="w"> </span> itaGlobalDefinition:
 <span class="w"> </span>   persistence:
 <span class="w"> </span>     enabled: true
@@ -3511,8 +3563,8 @@ $(window).on('load', function () {
 <div class="line">※ The following has been configured in <a class="reference internal" href="#database-setup"><span class="std std-ref">Database link</span></a>.</div>
 </div>
 <blockquote>
-<div><div class="literal-block-wrapper docutils container" id="id53">
-<div class="code-block-caption"><span class="caption-number">Listing 24 </span><span class="caption-text">exastro.yaml</span><a class="headerlink" href="#id53" title="Link to this code">¶</a></div>
+<div><div class="literal-block-wrapper docutils container" id="id52">
+<div class="code-block-caption"><span class="caption-number">Listing 24 </span><span class="caption-text">exastro.yaml</span><a class="headerlink" href="#id52" title="Link to this code">¶</a></div>
 <div class="highlight-diff notranslate"><div class="highlight"><pre><span></span><span class="w"> </span> databaseDefinition:
 <span class="w"> </span>   persistence:
 <span class="w"> </span>     enabled: true
@@ -3528,8 +3580,8 @@ $(window).on('load', function () {
 <div class="line-block">
 <div class="line">※ Configure the following in order to output monitoring logs to a persistent volume.</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id54">
-<div class="code-block-caption"><span class="caption-number">Listing 25 </span><span class="caption-text">exastro.yaml</span><a class="headerlink" href="#id54" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id53">
+<div class="code-block-caption"><span class="caption-number">Listing 25 </span><span class="caption-text">exastro.yaml</span><a class="headerlink" href="#id53" title="Link to this code">¶</a></div>
 <div class="highlight-diff notranslate"><div class="highlight"><pre><span></span><span class="w"> </span> pfAuditLogDefinition:
 <span class="w"> </span>   name: pf-auditlog
 <span class="w"> </span>   persistence:
@@ -3572,8 +3624,8 @@ $(window).on('load', function () {
 <div class="line">The example below uses hostPath.</div>
 </div>
 <blockquote>
-<div><div class="literal-block-wrapper docutils container" id="id55">
-<div class="code-block-caption"><span class="caption-number">Listing 26 </span><span class="caption-text">pv-database.yaml (Database volume)</span><a class="headerlink" href="#id55" title="Link to this code">¶</a></div>
+<div><div class="literal-block-wrapper docutils container" id="id54">
+<div class="code-block-caption"><span class="caption-number">Listing 26 </span><span class="caption-text">pv-database.yaml (Database volume)</span><a class="headerlink" href="#id54" title="Link to this code">¶</a></div>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="c1"># pv-database.yaml</span>
 <span class="linenos"> 2</span><span class="n">apiVersion</span><span class="p">:</span> <span class="n">v1</span>
 <span class="linenos"> 3</span><span class="n">kind</span><span class="p">:</span> <span class="n">PersistentVolume</span>
@@ -3594,8 +3646,8 @@ $(window).on('load', function () {
 </pre></div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id56">
-<div class="code-block-caption"><span class="caption-number">Listing 27 </span><span class="caption-text">pv-ita-common.yaml (File volume)</span><a class="headerlink" href="#id56" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id55">
+<div class="code-block-caption"><span class="caption-number">Listing 27 </span><span class="caption-text">pv-ita-common.yaml (File volume)</span><a class="headerlink" href="#id55" title="Link to this code">¶</a></div>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="c1"># pv-ita-common.yaml</span>
 <span class="linenos"> 2</span><span class="n">apiVersion</span><span class="p">:</span> <span class="n">v1</span>
 <span class="linenos"> 3</span><span class="n">kind</span><span class="p">:</span> <span class="n">PersistentVolume</span>
@@ -3616,8 +3668,8 @@ $(window).on('load', function () {
 </pre></div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id57">
-<div class="code-block-caption"><span class="caption-number">Listing 28 </span><span class="caption-text">pv-mongo.yaml (OASE volume) ※Not required if not using OASE</span><a class="headerlink" href="#id57" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id56">
+<div class="code-block-caption"><span class="caption-number">Listing 28 </span><span class="caption-text">pv-mongo.yaml (OASE volume) ※Not required if not using OASE</span><a class="headerlink" href="#id56" title="Link to this code">¶</a></div>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="c1"># pv-mongo.yaml</span>
 <span class="linenos"> 2</span><span class="n">apiVersion</span><span class="p">:</span> <span class="n">v1</span>
 <span class="linenos"> 3</span><span class="n">kind</span><span class="p">:</span> <span class="n">PersistentVolume</span>
@@ -3638,8 +3690,8 @@ $(window).on('load', function () {
 </pre></div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id58">
-<div class="code-block-caption"><span class="caption-number">Listing 29 </span><span class="caption-text">pv-gitlab.yaml (GitLab volume) ※Not required if using external GitLab</span><a class="headerlink" href="#id58" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id57">
+<div class="code-block-caption"><span class="caption-number">Listing 29 </span><span class="caption-text">pv-gitlab.yaml (GitLab volume) ※Not required if using external GitLab</span><a class="headerlink" href="#id57" title="Link to this code">¶</a></div>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="c1"># pv-gitlab.yaml</span>
 <span class="linenos"> 2</span><span class="n">apiVersion</span><span class="p">:</span> <span class="n">v1</span>
 <span class="linenos"> 3</span><span class="n">kind</span><span class="p">:</span> <span class="n">PersistentVolume</span>
@@ -3663,8 +3715,8 @@ $(window).on('load', function () {
 <div class="line-block">
 <div class="line">※ Configure the following for outputting the monitoring log to persistent volumes.</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id59">
-<div class="code-block-caption"><span class="caption-number">Listing 30 </span><span class="caption-text">exastro.yaml</span><a class="headerlink" href="#id59" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id58">
+<div class="code-block-caption"><span class="caption-number">Listing 30 </span><span class="caption-text">exastro.yaml</span><a class="headerlink" href="#id58" title="Link to this code">¶</a></div>
 <div class="highlight-diff notranslate"><div class="highlight"><pre><span></span><span class="w"> </span> pfAuditLogDefinition:
 <span class="w"> </span>   name: pf-auditlog
 <span class="w"> </span>   persistence:
@@ -3678,8 +3730,8 @@ $(window).on('load', function () {
 </pre></div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id60">
-<div class="code-block-caption"><span class="caption-number">Listing 31 </span><span class="caption-text">pv-pf-auditlog.yaml (Volume for monitoring log file)</span><a class="headerlink" href="#id60" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id59">
+<div class="code-block-caption"><span class="caption-number">Listing 31 </span><span class="caption-text">pv-pf-auditlog.yaml (Volume for monitoring log file)</span><a class="headerlink" href="#id59" title="Link to this code">¶</a></div>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="c1"># pv-pf-auditlog.yaml</span>
 <span class="linenos"> 2</span><span class="n">apiVersion</span><span class="p">:</span> <span class="n">v1</span>
 <span class="linenos"> 3</span><span class="n">kind</span><span class="p">:</span> <span class="n">PersistentVolume</span>
@@ -3729,11 +3781,11 @@ kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> <
 <span class="c1"># pv-gitlab.yaml ※Not required if using external GitLab</span>
 kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>pv-gitlab.yaml
 
-<span class="c1"># pv-pf-auditlog.yaml ※Not required 監査ログを永続ボリュームに出力しない場合は設定不要</span>
+<span class="c1"># pv-pf-auditlog.yaml (Not required if you do not output audit logs to a persistent volume)</span>
 kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>pv-pf-auditlog.yaml
 </pre></div>
 </div>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># 確認</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Verify</span>
 kubectl<span class="w"> </span>get<span class="w"> </span>pv
 </pre></div>
 </div>
@@ -3750,8 +3802,8 @@ pv-mongo<span class="w">        </span>20Gi<span class="w">       </span>RWO<spa
 <div class="line-block">
 <div class="line">See the  <cite>exastro-helm site &lt;https://github.com/exastro-suite/exastro-helm&gt;</cite> for more information regarding the Helm and Application versions.</div>
 </div>
-<table class="docutils align-left" id="id61">
-<caption><span class="caption-number">Table 21 </span><span class="caption-text">Helm chart and application version</span><a class="headerlink" href="#id61" title="Link to this table">¶</a></caption>
+<table class="docutils align-left" id="id60">
+<caption><span class="caption-number">Table 20 </span><span class="caption-text">Helm chart and application version</span><a class="headerlink" href="#id60" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 11.1%" />
 <col style="width: 11.1%" />
@@ -3798,16 +3850,16 @@ pv-mongo<span class="w">        </span>20Gi<span class="w">       </span>RWO<spa
 </div>
 <ol class="arabic">
 <li><p>Use Helm command to install on Kubernetes environment.</p>
-<div class="literal-block-wrapper docutils container" id="id62">
-<div class="code-block-caption"><span class="caption-number">Listing 32 </span><span class="caption-text">Command</span><a class="headerlink" href="#id62" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id61">
+<div class="code-block-caption"><span class="caption-number">Listing 32 </span><span class="caption-text">Command</span><a class="headerlink" href="#id61" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>helm<span class="w"> </span>upgrade<span class="w"> </span>exastro<span class="w"> </span>exastro/exastro<span class="w"> </span>--install<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--namespace<span class="w"> </span>exastro<span class="w"> </span>--create-namespace<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--values<span class="w"> </span>exastro.yaml
 </pre></div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id63">
-<div class="code-block-caption"><span class="caption-number">Listing 33 </span><span class="caption-text">Output results</span><a class="headerlink" href="#id63" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id62">
+<div class="code-block-caption"><span class="caption-number">Listing 33 </span><span class="caption-text">Output results</span><a class="headerlink" href="#id62" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>NAME:<span class="w"> </span>exastro
 LAST<span class="w"> </span>DEPLOYED:<span class="w"> </span>Sat<span class="w"> </span>Jan<span class="w"> </span><span class="m">28</span><span class="w"> </span><span class="m">15</span>:00:02<span class="w"> </span><span class="m">2023</span>
 NAMESPACE:<span class="w"> </span>exastro
@@ -3859,8 +3911,8 @@ Exastro<span class="w"> </span>install<span class="w"> </span>completion!
 <div class="line-block">
 <div class="line">Use the command below to check whether the installation and service startup have finished.</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id64">
-<div class="code-block-caption"><span class="caption-number">Listing 34 </span><span class="caption-text">Command</span><a class="headerlink" href="#id64" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id63">
+<div class="code-block-caption"><span class="caption-number">Listing 34 </span><span class="caption-text">Command</span><a class="headerlink" href="#id63" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Retrieve the list of Pods</span>
 kubectl<span class="w"> </span>get<span class="w"> </span>po<span class="w"> </span>--namespace<span class="w"> </span>exastro
 </pre></div>
@@ -3870,10 +3922,12 @@ kubectl<span class="w"> </span>get<span class="w"> </span>po<span class="w"> </s
 <div class="line">If the system has started successfully, <kbd class="kbd docutils literal notranslate">ita</kbd>-<kbd class="kbd docutils literal notranslate">migration</kbd>-<kbd class="kbd docutils literal notranslate">xxx</kbd> and <kbd class="kbd docutils literal notranslate">platform</kbd>-<kbd class="kbd docutils literal notranslate">migration</kbd>-<kbd class="kbd docutils literal notranslate">xxx</kbd> will show as <kbd class="kbd docutils literal notranslate">Completed</kbd>, and all other pods will be in the <kbd class="kbd docutils literal notranslate">Running</kbd> state.</div>
 <div class="line">Note: It may take a few minutes for the system to start up completely.</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id65">
-<div class="code-block-caption"><span class="caption-number">Listing 35 </span><span class="caption-text">Output</span><a class="headerlink" href="#id65" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id64">
+<div class="code-block-caption"><span class="caption-number">Listing 35 </span><span class="caption-text">Output</span><a class="headerlink" href="#id64" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>NAME<span class="w">                                                      </span>READY<span class="w">   </span>STATUS<span class="w">      </span>RESTARTS<span class="w">   </span>AGE
 ita-api-admin-6b8567596d-rgjms<span class="w">                            </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>7h40m
+ita-api-ansible-execution-receiver-7776748868-kt7b2<span class="w">       </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>3m34s
+ita-api-mcp-server-5b76bf9f96-75t66<span class="w">                       </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>3m34s
 ita-api-oase-receiver-6b74bdff6-zmcrw<span class="w">                     </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>7h40m
 ita-api-organization-559d7d8f89-ptphh<span class="w">                     </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>7h40m
 ita-by-ansible-execute-5dc444c999-w6gmr<span class="w">                   </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>7h40m
@@ -3895,6 +3949,7 @@ ita-by-terraform-cli-vars-listup-7f589cdddc-g5xz6<span class="w">         </span
 ita-by-terraform-cloud-ep-execute-7f8b6d87cc-kfmfv<span class="w">        </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>7h40m
 ita-by-terraform-cloud-ep-vars-listup-6cccbd4899-6frcn<span class="w">    </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>7h40m
 ita-migration-1-3-6-lydz<span class="w">                                  </span><span class="m">0</span>/1<span class="w">     </span>Completed<span class="w">   </span><span class="m">0</span><span class="w">          </span>7h40m
+ita-qdrant-555c74d97-qkdsg<span class="w">                                </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>3m31s
 ita-web-server-b4cd4cdf8-wkx78<span class="w">                            </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>7h40m
 keycloak-0<span class="w">                                                </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>7h40m
 mariadb-778786f7d-ss4cq<span class="w">                                   </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>7h40m
@@ -3919,28 +3974,28 @@ platform-web-6644884657-dmwp6<span class="w">                             </span
 <div class="line">If you lose the encryption key, it will not be possible to decrypt the data during system recovery from backup.</div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id66">
-<div class="code-block-caption"><span class="caption-number">Listing 36 </span><span class="caption-text">Command</span><a class="headerlink" href="#id66" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id65">
+<div class="code-block-caption"><span class="caption-number">Listing 36 </span><span class="caption-text">Command</span><a class="headerlink" href="#id65" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Exastro IT Automation ENCRYPT_KEY</span>
 kubectl<span class="w"> </span>get<span class="w"> </span>secret<span class="w"> </span>ita-secret-ita-global<span class="w"> </span>--namespace<span class="w"> </span>exastro<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.data.ENCRYPT_KEY}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>-d
 </pre></div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id67">
-<div class="code-block-caption"><span class="caption-number">Listing 37 </span><span class="caption-text">Output Results</span><a class="headerlink" href="#id67" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id66">
+<div class="code-block-caption"><span class="caption-number">Listing 37 </span><span class="caption-text">Output Results</span><a class="headerlink" href="#id66" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">JnIoXzJtPic2MXFqRl1yI1chMj8hWzQrNypmVn41Pk8</span><span class="o">=</span>
 </pre></div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id68">
-<div class="code-block-caption"><span class="caption-number">Listing 38 </span><span class="caption-text">Command</span><a class="headerlink" href="#id68" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id67">
+<div class="code-block-caption"><span class="caption-number">Listing 38 </span><span class="caption-text">Command</span><a class="headerlink" href="#id67" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Exastro Platform ENCRYPT_KEY</span>
 kubectl<span class="w"> </span>get<span class="w"> </span>secret<span class="w"> </span>platform-secret-pf-global<span class="w"> </span>--namespace<span class="w"> </span>exastro<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.data.ENCRYPT_KEY}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>-d
 </pre></div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id69">
-<div class="code-block-caption"><span class="caption-number">Listing 39 </span><span class="caption-text">Output Results</span><a class="headerlink" href="#id69" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id68">
+<div class="code-block-caption"><span class="caption-number">Listing 39 </span><span class="caption-text">Output Results</span><a class="headerlink" href="#id68" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">bHFZe2VEVVM2PmFeQDMqNG4oZT4lTlglLjJJekxBTHE</span><span class="o">=</span>
 </pre></div>
 </div>
@@ -3951,8 +4006,8 @@ kubectl<span class="w"> </span>get<span class="w"> </span>secret<span class="w">
 <div class="line">Follow the output results and access the <span class="menuselection">Administrator Console</span> URL.</div>
 <div class="line">The following is an example. Please change the host name with the one set in <a class="reference internal" href="#service-setting"><span class="std std-ref">Service publish settings</span></a>.</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id70">
-<div class="code-block-caption"><span class="caption-number">Listing 40 </span><span class="caption-text">Output results(Example)</span><a class="headerlink" href="#id70" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id69">
+<div class="code-block-caption"><span class="caption-number">Listing 40 </span><span class="caption-text">Output results(Example)</span><a class="headerlink" href="#id69" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>*************************
 *<span class="w"> </span>Service<span class="w"> </span>Console<span class="w">       </span>*
 *************************
@@ -3965,8 +4020,8 @@ http://exastro-suite-mng.example.local/auth/
 </pre></div>
 </div>
 </div>
-<table class="docutils align-left" id="id71">
-<caption><span class="caption-number">Table 22 </span><span class="caption-text">Connection check URL</span><a class="headerlink" href="#id71" title="Link to this table">¶</a></caption>
+<table class="docutils align-left" id="id70">
+<caption><span class="caption-number">Table 21 </span><span class="caption-text">Connection check URL</span><a class="headerlink" href="#id70" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 33.3%" />
 <col style="width: 66.7%" />
@@ -3984,16 +4039,16 @@ http://exastro-suite-mng.example.local/auth/
 </div>
 <ol class="arabic">
 <li><p>Use Helm command to install on Kubernetes environment.</p>
-<div class="literal-block-wrapper docutils container" id="id72">
-<div class="code-block-caption"><span class="caption-number">Listing 41 </span><span class="caption-text">Command</span><a class="headerlink" href="#id72" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id71">
+<div class="code-block-caption"><span class="caption-number">Listing 41 </span><span class="caption-text">Command</span><a class="headerlink" href="#id71" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>helm<span class="w"> </span>upgrade<span class="w"> </span>exastro<span class="w"> </span>exastro/exastro<span class="w"> </span>--install<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--namespace<span class="w"> </span>exastro<span class="w"> </span>--create-namespace<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--values<span class="w"> </span>exastro.yaml
 </pre></div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id73">
-<div class="code-block-caption"><span class="caption-number">Listing 42 </span><span class="caption-text">Output results(Example)</span><a class="headerlink" href="#id73" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id72">
+<div class="code-block-caption"><span class="caption-number">Listing 42 </span><span class="caption-text">Output results(Example)</span><a class="headerlink" href="#id72" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>NAME:<span class="w"> </span>exastro
 LAST<span class="w"> </span>DEPLOYED:<span class="w"> </span>Sat<span class="w"> </span>Jan<span class="w"> </span><span class="m">28</span><span class="w"> </span><span class="m">15</span>:00:02<span class="w"> </span><span class="m">2023</span>
 NAMESPACE:<span class="w"> </span>exastro
@@ -4050,8 +4105,8 @@ Exastro<span class="w"> </span>install<span class="w"> </span>completion!
 <div class="line-block">
 <div class="line">Use the command below to check whether the installation and service startup have finished.</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id74">
-<div class="code-block-caption"><span class="caption-number">Listing 43 </span><span class="caption-text">Command</span><a class="headerlink" href="#id74" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id73">
+<div class="code-block-caption"><span class="caption-number">Listing 43 </span><span class="caption-text">Command</span><a class="headerlink" href="#id73" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Retrieve the list of Pods</span>
 kubectl<span class="w"> </span>get<span class="w"> </span>po<span class="w"> </span>--namespace<span class="w"> </span>exastro
 </pre></div>
@@ -4061,10 +4116,12 @@ kubectl<span class="w"> </span>get<span class="w"> </span>po<span class="w"> </s
 <div class="line">If the system has started successfully, <kbd class="kbd docutils literal notranslate">ita</kbd>-<kbd class="kbd docutils literal notranslate">migration</kbd>-<kbd class="kbd docutils literal notranslate">xxx</kbd> and <kbd class="kbd docutils literal notranslate">platform</kbd>-<kbd class="kbd docutils literal notranslate">migration</kbd>-<kbd class="kbd docutils literal notranslate">xxx</kbd> will show as <kbd class="kbd docutils literal notranslate">Completed</kbd>, and all other pods will be in the <kbd class="kbd docutils literal notranslate">Running</kbd> state.</div>
 <div class="line">Note: It may take a few minutes for the system to start up completely.</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id75">
-<div class="code-block-caption"><span class="caption-number">Listing 44 </span><span class="caption-text">Output</span><a class="headerlink" href="#id75" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id74">
+<div class="code-block-caption"><span class="caption-number">Listing 44 </span><span class="caption-text">Output</span><a class="headerlink" href="#id74" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>NAME<span class="w">                                                      </span>READY<span class="w">   </span>STATUS<span class="w">      </span>RESTARTS<span class="w">   </span>AGE
 ita-api-admin-6b8567596d-rgjms<span class="w">                            </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>7h40m
+ita-api-ansible-execution-receiver-7776748868-kt7b2<span class="w">       </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>3m34s
+ita-api-mcp-server-5b76bf9f96-75t66<span class="w">                       </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>3m34s
 ita-api-oase-receiver-6b74bdff6-zmcrw<span class="w">                     </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>7h40m
 ita-api-organization-559d7d8f89-ptphh<span class="w">                     </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>7h40m
 ita-by-ansible-execute-5dc444c999-w6gmr<span class="w">                   </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>7h40m
@@ -4086,6 +4143,7 @@ ita-by-terraform-cli-vars-listup-7f589cdddc-g5xz6<span class="w">         </span
 ita-by-terraform-cloud-ep-execute-7f8b6d87cc-kfmfv<span class="w">        </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>7h40m
 ita-by-terraform-cloud-ep-vars-listup-6cccbd4899-6frcn<span class="w">    </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>7h40m
 ita-migration-1-3-6-lydz<span class="w">                                  </span><span class="m">0</span>/1<span class="w">     </span>Completed<span class="w">   </span><span class="m">0</span><span class="w">          </span>7h40m
+ita-qdrant-555c74d97-qkdsg<span class="w">                                </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>3m31s
 ita-web-server-b4cd4cdf8-wkx78<span class="w">                            </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>7h40m
 keycloak-0<span class="w">                                                </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>7h40m
 mariadb-778786f7d-ss4cq<span class="w">                                   </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>7h40m
@@ -4110,28 +4168,28 @@ platform-web-6644884657-dmwp6<span class="w">                             </span
 <div class="line">If you lose the encryption key, it will not be possible to decrypt the data during system recovery from backup.</div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id76">
-<div class="code-block-caption"><span class="caption-number">Listing 45 </span><span class="caption-text">Command</span><a class="headerlink" href="#id76" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id75">
+<div class="code-block-caption"><span class="caption-number">Listing 45 </span><span class="caption-text">Command</span><a class="headerlink" href="#id75" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Exastro IT Automation ENCRYPT_KEY</span>
 kubectl<span class="w"> </span>get<span class="w"> </span>secret<span class="w"> </span>ita-secret-ita-global<span class="w"> </span>--namespace<span class="w"> </span>exastro<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.data.ENCRYPT_KEY}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>-d
 </pre></div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id77">
-<div class="code-block-caption"><span class="caption-number">Listing 46 </span><span class="caption-text">Output Results</span><a class="headerlink" href="#id77" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id76">
+<div class="code-block-caption"><span class="caption-number">Listing 46 </span><span class="caption-text">Output Results</span><a class="headerlink" href="#id76" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">JnIoXzJtPic2MXFqRl1yI1chMj8hWzQrNypmVn41Pk8</span><span class="o">=</span>
 </pre></div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id78">
-<div class="code-block-caption"><span class="caption-number">Listing 47 </span><span class="caption-text">Command</span><a class="headerlink" href="#id78" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id77">
+<div class="code-block-caption"><span class="caption-number">Listing 47 </span><span class="caption-text">Command</span><a class="headerlink" href="#id77" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Exastro Platform ENCRYPT_KEY</span>
 kubectl<span class="w"> </span>get<span class="w"> </span>secret<span class="w"> </span>platform-secret-pf-global<span class="w"> </span>--namespace<span class="w"> </span>exastro<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.data.ENCRYPT_KEY}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>-d
 </pre></div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id79">
-<div class="code-block-caption"><span class="caption-number">Listing 48 </span><span class="caption-text">Output Results</span><a class="headerlink" href="#id79" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id78">
+<div class="code-block-caption"><span class="caption-number">Listing 48 </span><span class="caption-text">Output Results</span><a class="headerlink" href="#id78" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">bHFZe2VEVVM2PmFeQDMqNG4oZT4lTlglLjJJekxBTHE</span><span class="o">=</span>
 </pre></div>
 </div>
@@ -4141,8 +4199,8 @@ kubectl<span class="w"> </span>get<span class="w"> </span>secret<span class="w">
 <div class="line-block">
 <div class="line">Copy and paste the commands output from step 1.:command:<cite>helm install</cite> to the console and run them.</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id80">
-<div class="code-block-caption"><span class="caption-number">Listing 49 </span><span class="caption-text">Command</span><a class="headerlink" href="#id80" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id79">
+<div class="code-block-caption"><span class="caption-number">Listing 49 </span><span class="caption-text">Command</span><a class="headerlink" href="#id79" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Running the commands from the helm install results</span>
 <span class="nb">export</span><span class="w"> </span><span class="nv">NODE_SVC_PORT</span><span class="o">=</span><span class="k">$(</span>kubectl<span class="w"> </span>get<span class="w"> </span>services<span class="w"> </span>platform-auth<span class="w"> </span>--namespace<span class="w"> </span>exastro<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s2">"{.spec.ports[0].nodePort}"</span><span class="k">)</span>
 <span class="nb">export</span><span class="w"> </span><span class="nv">NODE_MGT_PORT</span><span class="o">=</span><span class="k">$(</span>kubectl<span class="w"> </span>get<span class="w"> </span>services<span class="w"> </span>platform-auth<span class="w"> </span>--namespace<span class="w"> </span>exastro<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s2">"{.spec.ports[1].nodePort}"</span><span class="k">)</span>
@@ -4163,8 +4221,8 @@ kubectl<span class="w"> </span>get<span class="w"> </span>secret<span class="w">
 <div class="line">Follow the output results and access the URL to <span class="menuselection">Administrator Console</span>.</div>
 <div class="line">The following is an example. Please change the following with the data from the commands results.</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id81">
-<div class="code-block-caption"><span class="caption-number">Listing 50 </span><span class="caption-text">Output results(Example)</span><a class="headerlink" href="#id81" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id80">
+<div class="code-block-caption"><span class="caption-number">Listing 50 </span><span class="caption-text">Output results(Example)</span><a class="headerlink" href="#id80" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>*************************
 *<span class="w"> </span>Administrator<span class="w"> </span>Console<span class="w"> </span>*
 *************************
@@ -4177,8 +4235,8 @@ http://172.16.20.XXX:31798
 </pre></div>
 </div>
 </div>
-<table class="docutils align-left" id="id82">
-<caption><span class="caption-number">Table 23 </span><span class="caption-text">Connection check URL</span><a class="headerlink" href="#id82" title="Link to this table">¶</a></caption>
+<table class="docutils align-left" id="id81">
+<caption><span class="caption-number">Table 22 </span><span class="caption-text">Connection check URL</span><a class="headerlink" href="#id81" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 33.3%" />
 <col style="width: 66.7%" />
@@ -4196,16 +4254,16 @@ http://172.16.20.XXX:31798
 </div>
 <ol class="arabic">
 <li><p>Use Helm command to install on Kubernetes environment.</p>
-<div class="literal-block-wrapper docutils container" id="id83">
-<div class="code-block-caption"><span class="caption-number">Listing 51 </span><span class="caption-text">Command</span><a class="headerlink" href="#id83" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id82">
+<div class="code-block-caption"><span class="caption-number">Listing 51 </span><span class="caption-text">Command</span><a class="headerlink" href="#id82" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>helm<span class="w"> </span>upgrade<span class="w"> </span>exastro<span class="w"> </span>exastro/exastro<span class="w"> </span>--install<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--namespace<span class="w"> </span>exastro<span class="w"> </span>--create-namespace<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--values<span class="w"> </span>exastro.yaml
 </pre></div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id84">
-<div class="code-block-caption"><span class="caption-number">Listing 52 </span><span class="caption-text">Output results</span><a class="headerlink" href="#id84" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id83">
+<div class="code-block-caption"><span class="caption-number">Listing 52 </span><span class="caption-text">Output results</span><a class="headerlink" href="#id83" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>NAME:<span class="w"> </span>exastro
 LAST<span class="w"> </span>DEPLOYED:<span class="w"> </span>Sun<span class="w"> </span>Jan<span class="w"> </span><span class="m">29</span><span class="w"> </span><span class="m">12</span>:18:02<span class="w"> </span><span class="m">2023</span>
 NAMESPACE:<span class="w"> </span>exastro
@@ -4261,8 +4319,8 @@ Exastro<span class="w"> </span>install<span class="w"> </span>completion!
 <div class="line-block">
 <div class="line">Use the command below to check whether the installation and service startup have finished.</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id85">
-<div class="code-block-caption"><span class="caption-number">Listing 53 </span><span class="caption-text">Command</span><a class="headerlink" href="#id85" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id84">
+<div class="code-block-caption"><span class="caption-number">Listing 53 </span><span class="caption-text">Command</span><a class="headerlink" href="#id84" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Retrieve the list of Pods</span>
 kubectl<span class="w"> </span>get<span class="w"> </span>po<span class="w"> </span>--namespace<span class="w"> </span>exastro
 </pre></div>
@@ -4272,10 +4330,12 @@ kubectl<span class="w"> </span>get<span class="w"> </span>po<span class="w"> </s
 <div class="line">If the system has started successfully, <kbd class="kbd docutils literal notranslate">ita</kbd>-<kbd class="kbd docutils literal notranslate">migration</kbd>-<kbd class="kbd docutils literal notranslate">xxx</kbd> and <kbd class="kbd docutils literal notranslate">platform</kbd>-<kbd class="kbd docutils literal notranslate">migration</kbd>-<kbd class="kbd docutils literal notranslate">xxx</kbd> will show as <kbd class="kbd docutils literal notranslate">Completed</kbd>, and all other pods will be in the <kbd class="kbd docutils literal notranslate">Running</kbd> state.</div>
 <div class="line">Note: It may take a few minutes for the system to start up completely.</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id86">
-<div class="code-block-caption"><span class="caption-number">Listing 54 </span><span class="caption-text">Output</span><a class="headerlink" href="#id86" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id85">
+<div class="code-block-caption"><span class="caption-number">Listing 54 </span><span class="caption-text">Output</span><a class="headerlink" href="#id85" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>NAME<span class="w">                                                      </span>READY<span class="w">   </span>STATUS<span class="w">      </span>RESTARTS<span class="w">   </span>AGE
 ita-api-admin-6b8567596d-rgjms<span class="w">                            </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>7h40m
+ita-api-ansible-execution-receiver-7776748868-kt7b2<span class="w">       </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>3m34s
+ita-api-mcp-server-5b76bf9f96-75t66<span class="w">                       </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>3m34s
 ita-api-oase-receiver-6b74bdff6-zmcrw<span class="w">                     </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>7h40m
 ita-api-organization-559d7d8f89-ptphh<span class="w">                     </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>7h40m
 ita-by-ansible-execute-5dc444c999-w6gmr<span class="w">                   </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>7h40m
@@ -4297,6 +4357,7 @@ ita-by-terraform-cli-vars-listup-7f589cdddc-g5xz6<span class="w">         </span
 ita-by-terraform-cloud-ep-execute-7f8b6d87cc-kfmfv<span class="w">        </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>7h40m
 ita-by-terraform-cloud-ep-vars-listup-6cccbd4899-6frcn<span class="w">    </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>7h40m
 ita-migration-1-3-6-lydz<span class="w">                                  </span><span class="m">0</span>/1<span class="w">     </span>Completed<span class="w">   </span><span class="m">0</span><span class="w">          </span>7h40m
+ita-qdrant-555c74d97-qkdsg<span class="w">                                </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>3m31s
 ita-web-server-b4cd4cdf8-wkx78<span class="w">                            </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>7h40m
 keycloak-0<span class="w">                                                </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>7h40m
 mariadb-778786f7d-ss4cq<span class="w">                                   </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>7h40m
@@ -4321,28 +4382,28 @@ platform-web-6644884657-dmwp6<span class="w">                             </span
 <div class="line">If you lose the encryption key, it will not be possible to decrypt the data during system recovery from backup.</div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id87">
-<div class="code-block-caption"><span class="caption-number">Listing 55 </span><span class="caption-text">Command</span><a class="headerlink" href="#id87" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id86">
+<div class="code-block-caption"><span class="caption-number">Listing 55 </span><span class="caption-text">Command</span><a class="headerlink" href="#id86" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Exastro IT Automation ENCRYPT_KEY</span>
 kubectl<span class="w"> </span>get<span class="w"> </span>secret<span class="w"> </span>ita-secret-ita-global<span class="w"> </span>--namespace<span class="w"> </span>exastro<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.data.ENCRYPT_KEY}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>-d
 </pre></div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id88">
-<div class="code-block-caption"><span class="caption-number">Listing 56 </span><span class="caption-text">Output Results</span><a class="headerlink" href="#id88" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id87">
+<div class="code-block-caption"><span class="caption-number">Listing 56 </span><span class="caption-text">Output Results</span><a class="headerlink" href="#id87" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">JnIoXzJtPic2MXFqRl1yI1chMj8hWzQrNypmVn41Pk8</span><span class="o">=</span>
 </pre></div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id89">
-<div class="code-block-caption"><span class="caption-number">Listing 57 </span><span class="caption-text">Command</span><a class="headerlink" href="#id89" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id88">
+<div class="code-block-caption"><span class="caption-number">Listing 57 </span><span class="caption-text">Command</span><a class="headerlink" href="#id88" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Exastro Platform ENCRYPT_KEY</span>
 kubectl<span class="w"> </span>get<span class="w"> </span>secret<span class="w"> </span>platform-secret-pf-global<span class="w"> </span>--namespace<span class="w"> </span>exastro<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.data.ENCRYPT_KEY}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>-d
 </pre></div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id90">
-<div class="code-block-caption"><span class="caption-number">Listing 58 </span><span class="caption-text">Output Results</span><a class="headerlink" href="#id90" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id89">
+<div class="code-block-caption"><span class="caption-number">Listing 58 </span><span class="caption-text">Output Results</span><a class="headerlink" href="#id89" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">bHFZe2VEVVM2PmFeQDMqNG4oZT4lTlglLjJJekxBTHE</span><span class="o">=</span>
 </pre></div>
 </div>
@@ -4352,8 +4413,8 @@ kubectl<span class="w"> </span>get<span class="w"> </span>secret<span class="w">
 <div class="line-block">
 <div class="line">1. Copy and paste the commands output from step 1.:command:<cite>helm install</cite> to the console and run them.</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id91">
-<div class="code-block-caption"><span class="caption-number">Listing 59 </span><span class="caption-text">Command</span><a class="headerlink" href="#id91" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id90">
+<div class="code-block-caption"><span class="caption-number">Listing 59 </span><span class="caption-text">Command</span><a class="headerlink" href="#id90" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">NODE_SVC_PORT</span><span class="o">=</span><span class="k">$(</span>kubectl<span class="w"> </span>get<span class="w"> </span>services<span class="w"> </span>platform-auth<span class="w"> </span>--namespace<span class="w"> </span>exastro<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s2">"{.spec.ports[0].nodePort}"</span><span class="k">)</span>
 <span class="nb">export</span><span class="w"> </span><span class="nv">NODE_MGT_PORT</span><span class="o">=</span><span class="k">$(</span>kubectl<span class="w"> </span>get<span class="w"> </span>services<span class="w"> </span>platform-auth<span class="w"> </span>--namespace<span class="w"> </span>exastro<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s2">"{.spec.ports[1].nodePort}"</span><span class="k">)</span>
 <span class="nb">export</span><span class="w"> </span><span class="nv">NODE_IP</span><span class="o">=</span><span class="k">$(</span>kubectl<span class="w"> </span>get<span class="w"> </span>nodes<span class="w"> </span>--namespace<span class="w"> </span>exastro<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s2">"{.items[0].status.addresses[0].address}"</span><span class="k">)</span>
@@ -4373,8 +4434,8 @@ kubectl<span class="w"> </span>get<span class="w"> </span>secret<span class="w">
 <div class="line">Follow the output results and access the URL to <span class="menuselection">Administrator Console</span>.</div>
 <div class="line">The following is an example. Please change the following with the data from the commands results.</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id92">
-<div class="code-block-caption"><span class="caption-number">Listing 60 </span><span class="caption-text">Output results(Example)</span><a class="headerlink" href="#id92" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id91">
+<div class="code-block-caption"><span class="caption-number">Listing 60 </span><span class="caption-text">Output results(Example)</span><a class="headerlink" href="#id91" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>*************************
 *<span class="w"> </span>Administrator<span class="w"> </span>Console<span class="w"> </span>*
 *************************
@@ -4387,8 +4448,8 @@ http://172.16.20.xxx:30080
 </pre></div>
 </div>
 </div>
-<table class="docutils align-left" id="id93">
-<caption><span class="caption-number">Table 24 </span><span class="caption-text">Connection check URL</span><a class="headerlink" href="#id93" title="Link to this table">¶</a></caption>
+<table class="docutils align-left" id="id92">
+<caption><span class="caption-number">Table 23 </span><span class="caption-text">Connection check URL</span><a class="headerlink" href="#id92" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 33.3%" />
 <col style="width: 66.7%" />
@@ -4433,6 +4494,25 @@ http://172.16.20.xxx:30080
 <div class="line-block">
 <div class="line">This section describes how to update the Exastro system.</div>
 </div>
+<section id="pre-upgrade-checks">
+<h3>Pre-upgrade checks<a class="headerlink" href="#pre-upgrade-checks" title="Link to this heading">¶</a></h3>
+<div class="admonition danger">
+<p class="admonition-title">Danger</p>
+<div class="line-block">
+<div class="line">For system configurations that use Ansible Core as the execution engine, the system requirements of the target devices may change with the upgrade.</div>
+<div class="line">Before upgrading, check the system requirements of the target devices in <a class="reference internal" href="../../../configuration/ansible/ansible_core.html"><span class="doc">Ansible Core</span></a>.</div>
+</div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<div class="line-block">
+<div class="line">During the upgrade process, the system logs in to Keycloak as the user specified by <kbd class="kbd docutils literal notranslate">SYSTEM_ADMIN</kbd> and <kbd class="kbd docutils literal notranslate">SYSTEM_ADMIN_PASSWORD</kbd>.</div>
+<div class="line">If two-factor authentication is configured for this user, the upgrade will fail.</div>
+<div class="line">When upgrading, specify a user with administrator privileges who does not have two-factor authentication configured.</div>
+<div class="line">If you do not want to keep a user without two-factor authentication enabled at all times, disable that user normally and enable it only during upgrades.</div>
+</div>
+</div>
+</section>
 <section id="update-preparation">
 <h3>Update preparation<a class="headerlink" href="#update-preparation" title="Link to this heading">¶</a></h3>
 <div class="admonition warning">
@@ -4449,15 +4529,15 @@ http://172.16.20.xxx:30080
 <div class="line-block">
 <div class="line">Check the version before updating.</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id94">
-<div class="code-block-caption"><span class="caption-number">Listing 61 </span><span class="caption-text">Command</span><a class="headerlink" href="#id94" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id93">
+<div class="code-block-caption"><span class="caption-number">Listing 61 </span><span class="caption-text">Command</span><a class="headerlink" href="#id93" title="Link to this code">¶</a></div>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="c1"># Check Repository information</span>
 <span class="linenos">2</span>helm<span class="w"> </span>search<span class="w"> </span>repo<span class="w"> </span>exastro
 </pre></div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id95">
-<div class="code-block-caption"><span class="caption-number">Listing 62 </span><span class="caption-text">Run results</span><a class="headerlink" href="#id95" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id94">
+<div class="code-block-caption"><span class="caption-number">Listing 62 </span><span class="caption-text">Run results</span><a class="headerlink" href="#id94" title="Link to this code">¶</a></div>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span>helm<span class="w"> </span>search<span class="w"> </span>repo<span class="w"> </span>exastro
 <span class="linenos">2</span>NAME<span class="w">                            </span>CHART<span class="w"> </span>VERSION<span class="w">   </span>APP<span class="w"> </span>VERSION<span class="w">     </span>DESCRIPTION
 <span class="hll"><span class="linenos">3</span>exastro/exastro<span class="w">                 </span><span class="m">1</span>.0.0<span class="w">           </span><span class="m">2</span>.0.3<span class="w">           </span>A<span class="w"> </span>Helm<span class="w"> </span>chart<span class="w"> </span><span class="k">for</span><span class="w"> </span>Exastro.<span class="w"> </span>Exastro<span class="w"> </span>is<span class="w"> </span>an<span class="w"> </span>Open<span class="w"> </span>So...
@@ -4469,8 +4549,8 @@ http://172.16.20.xxx:30080
 <div class="line-block">
 <div class="line">Update the Helm repository.</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id96">
-<div class="code-block-caption"><span class="caption-number">Listing 63 </span><span class="caption-text">Command</span><a class="headerlink" href="#id96" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id95">
+<div class="code-block-caption"><span class="caption-number">Listing 63 </span><span class="caption-text">Command</span><a class="headerlink" href="#id95" title="Link to this code">¶</a></div>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="c1"># Update Repository information</span>
 <span class="linenos">2</span>helm<span class="w"> </span>repo<span class="w"> </span>update
 </pre></div>
@@ -4479,15 +4559,15 @@ http://172.16.20.xxx:30080
 <div class="line-block">
 <div class="line">Check that it has been updated to the latest version.</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id97">
-<div class="code-block-caption"><span class="caption-number">Listing 64 </span><span class="caption-text">Command</span><a class="headerlink" href="#id97" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id96">
+<div class="code-block-caption"><span class="caption-number">Listing 64 </span><span class="caption-text">Command</span><a class="headerlink" href="#id96" title="Link to this code">¶</a></div>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="c1"># Check Repository information</span>
 <span class="linenos">2</span>helm<span class="w"> </span>search<span class="w"> </span>repo<span class="w"> </span>exastro
 </pre></div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id98">
-<div class="code-block-caption"><span class="caption-number">Listing 65 </span><span class="caption-text">Run results</span><a class="headerlink" href="#id98" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id97">
+<div class="code-block-caption"><span class="caption-number">Listing 65 </span><span class="caption-text">Run results</span><a class="headerlink" href="#id97" title="Link to this code">¶</a></div>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span>helm<span class="w"> </span>search<span class="w"> </span>repo<span class="w"> </span>exastro
 <span class="linenos">2</span>NAME<span class="w">                            </span>CHART<span class="w"> </span>VERSION<span class="w">   </span>APP<span class="w"> </span>VERSION<span class="w">     </span>DESCRIPTION
 <span class="hll"><span class="linenos">3</span>exastro/exastro<span class="w">                 </span><span class="m">1</span>.0.1<span class="w">           </span><span class="m">2</span>.1.0<span class="w">           </span>A<span class="w"> </span>Helm<span class="w"> </span>chart<span class="w"> </span><span class="k">for</span><span class="w"> </span>Exastro.<span class="w"> </span>Exastro<span class="w"> </span>is<span class="w"> </span>an<span class="w"> </span>Open<span class="w"> </span>So...
@@ -4503,14 +4583,14 @@ http://172.16.20.xxx:30080
 <div class="line">Check the updated default values.</div>
 <div class="line">Compare the <code class="file docutils literal notranslate"><span class="pre">exastro.yaml</span></code> file pre and post update.</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id99">
-<div class="code-block-caption"><span class="caption-number">Listing 66 </span><span class="caption-text">Command</span><a class="headerlink" href="#id99" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id98">
+<div class="code-block-caption"><span class="caption-number">Listing 66 </span><span class="caption-text">Command</span><a class="headerlink" href="#id98" title="Link to this code">¶</a></div>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>diff<span class="w"> </span>-u<span class="w"> </span>exastro.yaml<span class="w"> </span>&lt;<span class="o">(</span>helm<span class="w"> </span>show<span class="w"> </span>values<span class="w"> </span>exastro/exastro<span class="o">)</span>
 </pre></div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id100">
-<div class="code-block-caption"><span class="caption-number">Listing 67 </span><span class="caption-text">Run results</span><a class="headerlink" href="#id100" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id99">
+<div class="code-block-caption"><span class="caption-number">Listing 67 </span><span class="caption-text">Run results</span><a class="headerlink" href="#id99" title="Link to this code">¶</a></div>
 <div class="highlight-diff notranslate"><div class="highlight"><pre><span></span>exastro-platform:
 <span class="w"> </span> platform-api:
 <span class="w"> </span>   image:
@@ -4544,8 +4624,8 @@ http://172.16.20.xxx:30080
 <div class="line">If no setting value update is needed, skip this step.</div>
 <div class="line">E.g. In the example below, <kbd class="kbd docutils literal notranslate">exastro</kbd>-<kbd class="kbd docutils literal notranslate">platform.platform</kbd>-<kbd class="kbd docutils literal notranslate">auth.extraEnv</kbd> is added, meaning that the corresponding setting items and values in <code class="file docutils literal notranslate"><span class="pre">exastro.yaml</span></code> must be added.</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id101">
-<div class="code-block-caption"><span class="caption-number">Listing 68 </span><span class="caption-text">Run results</span><a class="headerlink" href="#id101" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id100">
+<div class="code-block-caption"><span class="caption-number">Listing 68 </span><span class="caption-text">Run results</span><a class="headerlink" href="#id100" title="Link to this code">¶</a></div>
 <div class="highlight-diff notranslate"><div class="highlight"><pre><span></span>exastro-platform:
 <span class="w"> </span> platform-api:
 <span class="w"> </span>   image:
@@ -4571,8 +4651,8 @@ http://172.16.20.xxx:30080
 <div class="line-block">
 <div class="line">Specify the encryption key backed up.</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id102">
-<div class="code-block-caption"><span class="caption-number">Listing 69 </span><span class="caption-text">exastro.yaml</span><a class="headerlink" href="#id102" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id101">
+<div class="code-block-caption"><span class="caption-number">Listing 69 </span><span class="caption-text">exastro.yaml</span><a class="headerlink" href="#id101" title="Link to this code">¶</a></div>
 <div class="highlight-udiff notranslate"><div class="highlight"><pre><span></span><span class="gd">--- /home/runner/work/exastro-it-automation-docs/exastro-it-automation-docs/workspace/src/en/2.10/installation/literal_includes/exastro.yaml</span>
 <span class="gi">+++ /home/runner/work/exastro-it-automation-docs/exastro-it-automation-docs/workspace/src/en/2.10/installation/literal_includes/update_exastro.yaml</span>
 <span class="gu">@@ -8,7 +8,7 @@</span>
@@ -4618,6 +4698,13 @@ http://172.16.20.xxx:30080
 <div class="line">Deleting persistent data will delete all data before the update.</div>
 </div>
 </div>
+<section id="enter-maintenance-mode">
+<h4>Enter maintenance mode<a class="headerlink" href="#enter-maintenance-mode" title="Link to this heading">¶</a></h4>
+<div class="line-block">
+<div class="line">Enter maintenance mode to prevent errors caused by inconsistencies during the update.</div>
+<div class="line">For how to enter maintenance mode, refer to <a class="reference internal" href="../../../manuals/maintenance/maintenance_mode.html"><span class="doc">Maintenance Mode</span></a>.</div>
+</div>
+</section>
 <section id="stop-service">
 <h4>Stop service<a class="headerlink" href="#stop-service" title="Link to this heading">¶</a></h4>
 <ol class="arabic">
@@ -4625,15 +4712,17 @@ http://172.16.20.xxx:30080
 <div class="line-block">
 <div class="line">Check the number of running Pods before starting the operation and record their status.</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id103">
-<div class="code-block-caption"><span class="caption-number">Listing 70 </span><span class="caption-text">Command</span><a class="headerlink" href="#id103" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id102">
+<div class="code-block-caption"><span class="caption-number">Listing 70 </span><span class="caption-text">Command</span><a class="headerlink" href="#id102" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>get<span class="w"> </span>deploy,statefulset<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{range .items[*]}{@.metadata.name}:{@.spec.replicas}{"\n"}'</span><span class="w"> </span>-n<span class="w"> </span>exastro
 </pre></div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id104">
-<div class="code-block-caption"><span class="caption-number">Listing 71 </span><span class="caption-text">Execution result</span><a class="headerlink" href="#id104" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id103">
+<div class="code-block-caption"><span class="caption-number">Listing 71 </span><span class="caption-text">Execution result</span><a class="headerlink" href="#id103" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ita-api-admin:1
+ita-api-ansible-execution-receiver:1
+ita-api-mcp-server:1
 ita-api-oase-receiver:1
 ita-api-organization:1
 ita-by-ansible-execute:1
@@ -4654,6 +4743,7 @@ ita-by-terraform-cli-execute:1
 ita-by-terraform-cli-vars-listup:1
 ita-by-terraform-cloud-ep-execute:1
 ita-by-terraform-cloud-ep-vars-listup:1
+ita-qdrant:1
 ita-web-server:1
 mariadb:1
 platform-api:1
@@ -4680,15 +4770,17 @@ mongo:1
 <div class="line-block">
 <div class="line">Scale the Pods of the application (platform-auth) down to zero to restrict access.</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id105">
-<div class="code-block-caption"><span class="caption-number">Listing 72 </span><span class="caption-text">Command</span><a class="headerlink" href="#id105" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id104">
+<div class="code-block-caption"><span class="caption-number">Listing 72 </span><span class="caption-text">Command</span><a class="headerlink" href="#id104" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>scale<span class="w"> </span>deploy,statefulset<span class="w"> </span>-n<span class="w"> </span>exastro<span class="w"> </span>--replicas<span class="o">=</span><span class="m">0</span><span class="w"> </span>--all<span class="o">=</span><span class="nb">true</span>
 </pre></div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id106">
-<div class="code-block-caption"><span class="caption-number">Listing 73 </span><span class="caption-text">Execution result</span><a class="headerlink" href="#id106" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id105">
+<div class="code-block-caption"><span class="caption-number">Listing 73 </span><span class="caption-text">Execution result</span><a class="headerlink" href="#id105" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>deployment.apps/ita-api-admin<span class="w"> </span>scaled
+deployment.apps/ita-api-ansible-execution-receiver<span class="w"> </span>scaled
+deployment.apps/ita-api-mcp-server<span class="w"> </span>scaled
 deployment.apps/ita-api-oase-receiver<span class="w"> </span>scaled
 deployment.apps/ita-api-organization<span class="w"> </span>scaled
 deployment.apps/ita-by-ansible-execute<span class="w"> </span>scaled
@@ -4709,6 +4801,7 @@ deployment.apps/ita-by-terraform-cli-execute<span class="w"> </span>scaled
 deployment.apps/ita-by-terraform-cli-vars-listup<span class="w"> </span>scaled
 deployment.apps/ita-by-terraform-cloud-ep-execute<span class="w"> </span>scaled
 deployment.apps/ita-by-terraform-cloud-ep-vars-listup<span class="w"> </span>scaled
+deployment.apps/ita-qdrant<span class="w"> </span>scaled
 deployment.apps/ita-web-server<span class="w"> </span>scaled
 deployment.apps/mariadb<span class="w"> </span>scaled
 deployment.apps/platform-api<span class="w"> </span>scaled
@@ -4731,16 +4824,18 @@ statefulset.apps/mongo<span class="w"> </span>scaled
 <div class="line-block">
 <div class="line">Check that all targeted Pods have been scaled down to zero.</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id107">
-<div class="code-block-caption"><span class="caption-number">Listing 74 </span><span class="caption-text">Command</span><a class="headerlink" href="#id107" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id106">
+<div class="code-block-caption"><span class="caption-number">Listing 74 </span><span class="caption-text">Command</span><a class="headerlink" href="#id106" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>get<span class="w"> </span>deploy,statefulset<span class="w"> </span>-n<span class="w"> </span>exastro
 </pre></div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id108">
-<div class="code-block-caption"><span class="caption-number">Listing 75 </span><span class="caption-text">Execution result</span><a class="headerlink" href="#id108" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id107">
+<div class="code-block-caption"><span class="caption-number">Listing 75 </span><span class="caption-text">Execution result</span><a class="headerlink" href="#id107" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>NAME<span class="w">                                                     </span>READY<span class="w">   </span>UP-TO-DATE<span class="w">   </span>AVAILABLE<span class="w">   </span>AGE
 deployment.apps/ita-api-admin<span class="w">                            </span><span class="m">0</span>/0<span class="w">     </span><span class="m">0</span><span class="w">            </span><span class="m">0</span><span class="w">           </span>26h
+deployment.apps/ita-api-ansible-execution-receiver<span class="w">       </span><span class="m">0</span>/0<span class="w">     </span><span class="m">0</span><span class="w">            </span><span class="m">0</span><span class="w">           </span>26h
+deployment.apps/ita-api-mcp-server<span class="w">                       </span><span class="m">0</span>/0<span class="w">     </span><span class="m">0</span><span class="w">            </span><span class="m">0</span><span class="w">           </span>26h
 deployment.apps/ita-api-oase-receiver<span class="w">                    </span><span class="m">0</span>/0<span class="w">     </span><span class="m">0</span><span class="w">            </span><span class="m">0</span><span class="w">           </span>26h
 deployment.apps/ita-api-organization<span class="w">                     </span><span class="m">0</span>/0<span class="w">     </span><span class="m">0</span><span class="w">            </span><span class="m">0</span><span class="w">           </span>26h
 deployment.apps/ita-by-ansible-execute<span class="w">                   </span><span class="m">0</span>/0<span class="w">     </span><span class="m">0</span><span class="w">            </span><span class="m">0</span><span class="w">           </span>26h
@@ -4761,6 +4856,7 @@ deployment.apps/ita-by-terraform-cli-execute<span class="w">             </span>
 deployment.apps/ita-by-terraform-cli-vars-listup<span class="w">         </span><span class="m">0</span>/0<span class="w">     </span><span class="m">0</span><span class="w">            </span><span class="m">0</span><span class="w">           </span>26h
 deployment.apps/ita-by-terraform-cloud-ep-execute<span class="w">        </span><span class="m">0</span>/0<span class="w">     </span><span class="m">0</span><span class="w">            </span><span class="m">0</span><span class="w">           </span>26h
 deployment.apps/ita-by-terraform-cloud-ep-vars-listup<span class="w">    </span><span class="m">0</span>/0<span class="w">     </span><span class="m">0</span><span class="w">            </span><span class="m">0</span><span class="w">           </span>26h
+deployment.apps/ita-qdrant<span class="w">                               </span><span class="m">0</span>/0<span class="w">     </span><span class="m">0</span><span class="w">            </span><span class="m">0</span><span class="w">           </span>26h
 deployment.apps/ita-web-server<span class="w">                           </span><span class="m">0</span>/0<span class="w">     </span><span class="m">0</span><span class="w">            </span><span class="m">0</span><span class="w">           </span>26h
 deployment.apps/mariadb<span class="w">                                  </span><span class="m">0</span>/0<span class="w">     </span><span class="m">0</span><span class="w">            </span><span class="m">0</span><span class="w">           </span>26h
 deployment.apps/platform-api<span class="w">                             </span><span class="m">0</span>/0<span class="w">     </span><span class="m">0</span><span class="w">            </span><span class="m">0</span><span class="w">           </span>26h
@@ -4788,16 +4884,16 @@ statefulset.apps/mongo<span class="w">      </span><span class="m">0</span>/0<sp
 <div class="line-block">
 <div class="line">Start the update.</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id109">
-<div class="code-block-caption"><span class="caption-number">Listing 76 </span><span class="caption-text">Command</span><a class="headerlink" href="#id109" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id108">
+<div class="code-block-caption"><span class="caption-number">Listing 76 </span><span class="caption-text">Command</span><a class="headerlink" href="#id108" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>helm<span class="w"> </span>upgrade<span class="w"> </span>exastro<span class="w"> </span>exastro/exastro<span class="w"> </span>--install<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--namespace<span class="w"> </span>exastro<span class="w"> </span>--create-namespace<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--values<span class="w"> </span>exastro.yaml
 </pre></div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id110">
-<div class="code-block-caption"><span class="caption-number">Listing 77 </span><span class="caption-text">Output results</span><a class="headerlink" href="#id110" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id109">
+<div class="code-block-caption"><span class="caption-number">Listing 77 </span><span class="caption-text">Output results</span><a class="headerlink" href="#id109" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>NAME:<span class="w"> </span>exastro
 LAST<span class="w"> </span>DEPLOYED:<span class="w"> </span>Sat<span class="w"> </span>Jan<span class="w"> </span><span class="m">28</span><span class="w"> </span><span class="m">15</span>:00:02<span class="w"> </span><span class="m">2023</span>
 NAMESPACE:<span class="w"> </span>exastro
@@ -4849,8 +4945,8 @@ Exastro<span class="w"> </span>install<span class="w"> </span>completion!
 <div class="line-block">
 <div class="line">Restore the number of Pods for each Deployment to the values recorded at the time of service shutdown.</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id111">
-<div class="code-block-caption"><span class="caption-number">Listing 78 </span><span class="caption-text">Command</span><a class="headerlink" href="#id111" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id110">
+<div class="code-block-caption"><span class="caption-number">Listing 78 </span><span class="caption-text">Command</span><a class="headerlink" href="#id110" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>scale<span class="w"> </span>deploy,statefulset<span class="w"> </span>-n<span class="w"> </span>exastro<span class="w"> </span>--replicas<span class="o">=</span><span class="m">1</span><span class="w"> </span>--all<span class="o">=</span><span class="nb">true</span>
 </pre></div>
 </div>
@@ -4859,18 +4955,18 @@ Exastro<span class="w"> </span>install<span class="w"> </span>completion!
 <div class="line">To resume with individually specified replica counts, use the following command.</div>
 <div class="line">Enter the service name that was confirmed when the service was stopped.</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id112">
-<div class="code-block-caption"><span class="caption-number">Listing 79 </span><span class="caption-text">Command</span><a class="headerlink" href="#id112" title="Link to this code">¶</a></div>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>scale<span class="w"> </span>deployment<span class="w"> </span><span class="o">[</span>Service<span class="w"> </span>Name<span class="o">]</span><span class="w"> </span>-n<span class="w"> </span>exastro<span class="w"> </span>--replicas<span class="o">=[</span>replicas数<span class="o">]</span>
+<div class="literal-block-wrapper docutils container" id="id111">
+<div class="code-block-caption"><span class="caption-number">Listing 79 </span><span class="caption-text">Command</span><a class="headerlink" href="#id111" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>scale<span class="w"> </span>deployment<span class="w"> </span><span class="o">[</span>Service<span class="w"> </span>Name<span class="o">]</span><span class="w"> </span>-n<span class="w"> </span>exastro<span class="w"> </span>--replicas<span class="o">=[</span>number<span class="w"> </span>of<span class="w"> </span>replicas<span class="o">]</span>
 </pre></div>
 </div>
 </div>
 <div class="line-block">
 <div class="line">For version 2.4.0 and later, use the following commands to resume the services ‘keycloak’ and ‘mongodb’.</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id113">
-<div class="code-block-caption"><span class="caption-number">Listing 80 </span><span class="caption-text">Command</span><a class="headerlink" href="#id113" title="Link to this code">¶</a></div>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>scale<span class="w"> </span>statefulset<span class="w"> </span><span class="o">[</span>Service<span class="w"> </span>Name<span class="o">]</span><span class="w"> </span>-n<span class="w"> </span>exastro<span class="w"> </span>--replicas<span class="o">=[</span>replicas数<span class="o">]</span>
+<div class="literal-block-wrapper docutils container" id="id112">
+<div class="code-block-caption"><span class="caption-number">Listing 80 </span><span class="caption-text">Command</span><a class="headerlink" href="#id112" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>scale<span class="w"> </span>statefulset<span class="w"> </span><span class="o">[</span>Service<span class="w"> </span>Name<span class="o">]</span><span class="w"> </span>-n<span class="w"> </span>exastro<span class="w"> </span>--replicas<span class="o">=[</span>number<span class="w"> </span>of<span class="w"> </span>replicas<span class="o">]</span>
 </pre></div>
 </div>
 </div>
@@ -4885,16 +4981,18 @@ Exastro<span class="w"> </span>install<span class="w"> </span>completion!
 <div class="line-block">
 <div class="line">Verify that the number of target Pods started above has been restored and all are in the READY state.</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id114">
-<div class="code-block-caption"><span class="caption-number">Listing 81 </span><span class="caption-text">Command</span><a class="headerlink" href="#id114" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id113">
+<div class="code-block-caption"><span class="caption-number">Listing 81 </span><span class="caption-text">Command</span><a class="headerlink" href="#id113" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>get<span class="w"> </span>deploy,statefulset<span class="w"> </span>-n<span class="w"> </span>exastro
 </pre></div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id115">
-<div class="code-block-caption"><span class="caption-number">Listing 82 </span><span class="caption-text">Execution result</span><a class="headerlink" href="#id115" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id114">
+<div class="code-block-caption"><span class="caption-number">Listing 82 </span><span class="caption-text">Execution result</span><a class="headerlink" href="#id114" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>NAME<span class="w">                                                     </span>READY<span class="w">   </span>UP-TO-DATE<span class="w">   </span>AVAILABLE<span class="w">   </span>AGE
 deployment.apps/ita-api-admin<span class="w">                            </span><span class="m">1</span>/1<span class="w">     </span><span class="m">1</span><span class="w">            </span><span class="m">1</span><span class="w">           </span>26h
+deployment.apps/ita-api-ansible-execution-receiver<span class="w">       </span><span class="m">1</span>/1<span class="w">     </span><span class="m">1</span><span class="w">            </span><span class="m">1</span><span class="w">           </span>26h
+deployment.apps/ita-api-mcp-server<span class="w">                       </span><span class="m">1</span>/1<span class="w">     </span><span class="m">1</span><span class="w">            </span><span class="m">1</span><span class="w">           </span>26h
 deployment.apps/ita-api-oase-receiver<span class="w">                    </span><span class="m">1</span>/1<span class="w">     </span><span class="m">1</span><span class="w">            </span><span class="m">1</span><span class="w">           </span>26h
 deployment.apps/ita-api-organization<span class="w">                     </span><span class="m">1</span>/1<span class="w">     </span><span class="m">1</span><span class="w">            </span><span class="m">1</span><span class="w">           </span>26h
 deployment.apps/ita-by-ansible-execute<span class="w">                   </span><span class="m">1</span>/1<span class="w">     </span><span class="m">1</span><span class="w">            </span><span class="m">1</span><span class="w">           </span>26h
@@ -4915,6 +5013,7 @@ deployment.apps/ita-by-terraform-cli-execute<span class="w">             </span>
 deployment.apps/ita-by-terraform-cli-vars-listup<span class="w">         </span><span class="m">1</span>/1<span class="w">     </span><span class="m">1</span><span class="w">            </span><span class="m">1</span><span class="w">           </span>26h
 deployment.apps/ita-by-terraform-cloud-ep-execute<span class="w">        </span><span class="m">1</span>/1<span class="w">     </span><span class="m">1</span><span class="w">            </span><span class="m">1</span><span class="w">           </span>26h
 deployment.apps/ita-by-terraform-cloud-ep-vars-listup<span class="w">    </span><span class="m">1</span>/1<span class="w">     </span><span class="m">1</span><span class="w">            </span><span class="m">1</span><span class="w">           </span>26h
+deployment.apps/ita-qdrant<span class="w">                               </span><span class="m">1</span>/1<span class="w">     </span><span class="m">1</span><span class="w">            </span><span class="m">1</span><span class="w">           </span>26h
 deployment.apps/ita-web-server<span class="w">                           </span><span class="m">1</span>/1<span class="w">     </span><span class="m">1</span><span class="w">            </span><span class="m">1</span><span class="w">           </span>26h
 deployment.apps/mariadb<span class="w">                                  </span><span class="m">1</span>/1<span class="w">     </span><span class="m">1</span><span class="w">            </span><span class="m">1</span><span class="w">           </span>26h
 deployment.apps/platform-api<span class="w">                             </span><span class="m">1</span>/1<span class="w">     </span><span class="m">1</span><span class="w">            </span><span class="m">1</span><span class="w">           </span>26h
@@ -4942,8 +5041,8 @@ statefulset.apps/mongo<span class="w">      </span><span class="m">1</span>/1<sp
 <div class="line-block">
 <div class="line">Use the command below to check whether the installation and service startup have finished.</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id116">
-<div class="code-block-caption"><span class="caption-number">Listing 83 </span><span class="caption-text">Command</span><a class="headerlink" href="#id116" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id115">
+<div class="code-block-caption"><span class="caption-number">Listing 83 </span><span class="caption-text">Command</span><a class="headerlink" href="#id115" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Retrieve the list of Pods</span>
 kubectl<span class="w"> </span>get<span class="w"> </span>po<span class="w"> </span>--namespace<span class="w"> </span>exastro
 </pre></div>
@@ -4953,10 +5052,12 @@ kubectl<span class="w"> </span>get<span class="w"> </span>po<span class="w"> </s
 <div class="line">If the system has started successfully, <kbd class="kbd docutils literal notranslate">ita</kbd>-<kbd class="kbd docutils literal notranslate">migration</kbd>-<kbd class="kbd docutils literal notranslate">xxx</kbd> and <kbd class="kbd docutils literal notranslate">platform</kbd>-<kbd class="kbd docutils literal notranslate">migration</kbd>-<kbd class="kbd docutils literal notranslate">xxx</kbd> will show as <kbd class="kbd docutils literal notranslate">Completed</kbd>, and all other pods will be in the <kbd class="kbd docutils literal notranslate">Running</kbd> state.</div>
 <div class="line">Note: It may take a few minutes for the system to start up completely.</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id117">
-<div class="code-block-caption"><span class="caption-number">Listing 84 </span><span class="caption-text">Output</span><a class="headerlink" href="#id117" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id116">
+<div class="code-block-caption"><span class="caption-number">Listing 84 </span><span class="caption-text">Output</span><a class="headerlink" href="#id116" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>NAME<span class="w">                                                      </span>READY<span class="w">   </span>STATUS<span class="w">      </span>RESTARTS<span class="w">   </span>AGE
 ita-api-admin-6b8567596d-rgjms<span class="w">                            </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>7h40m
+ita-api-ansible-execution-receiver-7776748868-kt7b2<span class="w">       </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>3m34s
+ita-api-mcp-server-5b76bf9f96-75t66<span class="w">                       </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>3m34s
 ita-api-oase-receiver-6b74bdff6-zmcrw<span class="w">                     </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>7h40m
 ita-api-organization-559d7d8f89-ptphh<span class="w">                     </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>7h40m
 ita-by-ansible-execute-5dc444c999-w6gmr<span class="w">                   </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>7h40m
@@ -4978,6 +5079,7 @@ ita-by-terraform-cli-vars-listup-7f589cdddc-g5xz6<span class="w">         </span
 ita-by-terraform-cloud-ep-execute-7f8b6d87cc-kfmfv<span class="w">        </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>7h40m
 ita-by-terraform-cloud-ep-vars-listup-6cccbd4899-6frcn<span class="w">    </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>7h40m
 ita-migration-1-3-6-lydz<span class="w">                                  </span><span class="m">0</span>/1<span class="w">     </span>Completed<span class="w">   </span><span class="m">0</span><span class="w">          </span>7h40m
+ita-qdrant-555c74d97-qkdsg<span class="w">                                </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>3m31s
 ita-web-server-b4cd4cdf8-wkx78<span class="w">                            </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>7h40m
 keycloak-0<span class="w">                                                </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>7h40m
 mariadb-778786f7d-ss4cq<span class="w">                                   </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>7h40m
@@ -4989,6 +5091,13 @@ platform-migration-1-8-0-rjwr<span class="w">                             </span
 platform-web-6644884657-dmwp6<span class="w">                             </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>7h40m
 </pre></div>
 </div>
+</div>
+</section>
+<section id="exit-maintenance-mode">
+<h4>Exit maintenance mode<a class="headerlink" href="#exit-maintenance-mode" title="Link to this heading">¶</a></h4>
+<div class="line-block">
+<div class="line">Exit the maintenance mode that was entered before the update.</div>
+<div class="line">For how to exit maintenance mode, refer to <a class="reference internal" href="../../../manuals/maintenance/maintenance_mode.html"><span class="doc">Maintenance Mode</span></a>.</div>
 </div>
 </section>
 </section>
@@ -5014,14 +5123,14 @@ platform-web-6644884657-dmwp6<span class="w">                             </span
 <div class="line-block">
 <div class="line">Start the uninstall process.</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id118">
-<div class="code-block-caption"><span class="caption-number">Listing 85 </span><span class="caption-text">Command</span><a class="headerlink" href="#id118" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id117">
+<div class="code-block-caption"><span class="caption-number">Listing 85 </span><span class="caption-text">Command</span><a class="headerlink" href="#id117" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>helm<span class="w"> </span>uninstall<span class="w"> </span>exastro<span class="w"> </span>--namespace<span class="w"> </span>exastro
 </pre></div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id119">
-<div class="code-block-caption"><span class="caption-number">Listing 86 </span><span class="caption-text">Output results</span><a class="headerlink" href="#id119" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id118">
+<div class="code-block-caption"><span class="caption-number">Listing 86 </span><span class="caption-text">Output results</span><a class="headerlink" href="#id118" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>release<span class="w"> </span><span class="s2">"exastro"</span><span class="w"> </span>uninstalled
 </pre></div>
 </div>
@@ -5035,14 +5144,14 @@ platform-web-6644884657-dmwp6<span class="w">                             </span
 </div>
 <section id="for-databases">
 <h5>For Databases<a class="headerlink" href="#for-databases" title="Link to this heading">¶</a></h5>
-<div class="literal-block-wrapper docutils container" id="id120">
-<div class="code-block-caption"><span class="caption-number">Listing 87 </span><span class="caption-text">Command</span><a class="headerlink" href="#id120" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id119">
+<div class="code-block-caption"><span class="caption-number">Listing 87 </span><span class="caption-text">Command</span><a class="headerlink" href="#id119" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>delete<span class="w"> </span>pv<span class="w"> </span>pv-database
 </pre></div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id121">
-<div class="code-block-caption"><span class="caption-number">Listing 88 </span><span class="caption-text">Execution results</span><a class="headerlink" href="#id121" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id120">
+<div class="code-block-caption"><span class="caption-number">Listing 88 </span><span class="caption-text">Execution results</span><a class="headerlink" href="#id120" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>persistentvolume<span class="w"> </span><span class="s2">"pv-database"</span><span class="w"> </span>deleted
 </pre></div>
 </div>
@@ -5050,14 +5159,14 @@ platform-web-6644884657-dmwp6<span class="w">                             </span
 </section>
 <section id="for-files">
 <h5>For Files<a class="headerlink" href="#for-files" title="Link to this heading">¶</a></h5>
-<div class="literal-block-wrapper docutils container" id="id122">
-<div class="code-block-caption"><span class="caption-number">Listing 89 </span><span class="caption-text">Command</span><a class="headerlink" href="#id122" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id121">
+<div class="code-block-caption"><span class="caption-number">Listing 89 </span><span class="caption-text">Command</span><a class="headerlink" href="#id121" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>delete<span class="w"> </span>pv<span class="w"> </span>pv-ita-common
 </pre></div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id123">
-<div class="code-block-caption"><span class="caption-number">Listing 90 </span><span class="caption-text">Execution results</span><a class="headerlink" href="#id123" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id122">
+<div class="code-block-caption"><span class="caption-number">Listing 90 </span><span class="caption-text">Execution results</span><a class="headerlink" href="#id122" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>persistentvolume<span class="w"> </span><span class="s2">"pv-ita-common"</span><span class="w"> </span>deleted
 </pre></div>
 </div>
@@ -5065,26 +5174,26 @@ platform-web-6644884657-dmwp6<span class="w">                             </span
 </section>
 <section id="for-oase">
 <h5>For OASE<a class="headerlink" href="#for-oase" title="Link to this heading">¶</a></h5>
-<div class="literal-block-wrapper docutils container" id="id124">
-<div class="code-block-caption"><span class="caption-number">Listing 91 </span><span class="caption-text">Command</span><a class="headerlink" href="#id124" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id123">
+<div class="code-block-caption"><span class="caption-number">Listing 91 </span><span class="caption-text">Command</span><a class="headerlink" href="#id123" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>delete<span class="w"> </span>pv<span class="w"> </span>pv-mongo
 </pre></div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id125">
-<div class="code-block-caption"><span class="caption-number">Listing 92 </span><span class="caption-text">Execution results</span><a class="headerlink" href="#id125" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id124">
+<div class="code-block-caption"><span class="caption-number">Listing 92 </span><span class="caption-text">Execution results</span><a class="headerlink" href="#id124" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>persistentvolume<span class="w"> </span><span class="s2">"pv-mongo"</span><span class="w"> </span>deleted
 </pre></div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id126">
-<div class="code-block-caption"><span class="caption-number">Listing 93 </span><span class="caption-text">Command</span><a class="headerlink" href="#id126" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id125">
+<div class="code-block-caption"><span class="caption-number">Listing 93 </span><span class="caption-text">Command</span><a class="headerlink" href="#id125" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>delete<span class="w"> </span>pvc<span class="w"> </span>volume-mongo-storage-mongo-0<span class="w"> </span>--namespace<span class="w"> </span>exastro
 </pre></div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id127">
-<div class="code-block-caption"><span class="caption-number">Listing 94 </span><span class="caption-text">Execution results</span><a class="headerlink" href="#id127" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id126">
+<div class="code-block-caption"><span class="caption-number">Listing 94 </span><span class="caption-text">Execution results</span><a class="headerlink" href="#id126" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>persistentvolumeclaim<span class="w"> </span><span class="s2">"volume-mongo-storage-mongo-0"</span><span class="w"> </span>deleted
 </pre></div>
 </div>
@@ -5092,14 +5201,14 @@ platform-web-6644884657-dmwp6<span class="w">                             </span
 </section>
 <section id="for-gitlab">
 <h5>For GitLab<a class="headerlink" href="#for-gitlab" title="Link to this heading">¶</a></h5>
-<div class="literal-block-wrapper docutils container" id="id128">
-<div class="code-block-caption"><span class="caption-number">Listing 95 </span><span class="caption-text">Command</span><a class="headerlink" href="#id128" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id127">
+<div class="code-block-caption"><span class="caption-number">Listing 95 </span><span class="caption-text">Command</span><a class="headerlink" href="#id127" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>delete<span class="w"> </span>pv<span class="w"> </span>pv-gitlab
 </pre></div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id129">
-<div class="code-block-caption"><span class="caption-number">Listing 96 </span><span class="caption-text">Execution results</span><a class="headerlink" href="#id129" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id128">
+<div class="code-block-caption"><span class="caption-number">Listing 96 </span><span class="caption-text">Execution results</span><a class="headerlink" href="#id128" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>persistentvolume<span class="w"> </span><span class="s2">"pv-gitlab"</span><span class="w"> </span>deleted
 </pre></div>
 </div>
@@ -5107,14 +5216,14 @@ platform-web-6644884657-dmwp6<span class="w">                             </span
 </section>
 <section id="for-monitoring-log-files">
 <h5>For Monitoring log files<a class="headerlink" href="#for-monitoring-log-files" title="Link to this heading">¶</a></h5>
-<div class="literal-block-wrapper docutils container" id="id130">
-<div class="code-block-caption"><span class="caption-number">Listing 97 </span><span class="caption-text">Command</span><a class="headerlink" href="#id130" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id129">
+<div class="code-block-caption"><span class="caption-number">Listing 97 </span><span class="caption-text">Command</span><a class="headerlink" href="#id129" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>delete<span class="w"> </span>pv<span class="w"> </span>pv-auditlog
 </pre></div>
 </div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id131">
-<div class="code-block-caption"><span class="caption-number">Listing 98 </span><span class="caption-text">Execution results</span><a class="headerlink" href="#id131" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id130">
+<div class="code-block-caption"><span class="caption-number">Listing 98 </span><span class="caption-text">Execution results</span><a class="headerlink" href="#id130" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>persistentvolume<span class="w"> </span><span class="s2">"pv-auditlog"</span><span class="w"> </span>deleted
 </pre></div>
 </div>
@@ -5131,8 +5240,8 @@ platform-web-6644884657-dmwp6<span class="w">                             </span
 <div class="line-block">
 <div class="line">The following command is an example where the hostPath is specified to <code class="file docutils literal notranslate"><span class="pre">/var/data/exastro-suite/exastro-platform/database</span></code> when the Persistent Volume was created.</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id132">
-<div class="code-block-caption"><span class="caption-number">Listing 99 </span><span class="caption-text">Command</span><a class="headerlink" href="#id132" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id131">
+<div class="code-block-caption"><span class="caption-number">Listing 99 </span><span class="caption-text">Command</span><a class="headerlink" href="#id131" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Log in to control node that has persistent data</span>
 ssh<span class="w"> </span>user@contol.node.example
 
@@ -5142,14 +5251,13 @@ sudo<span class="w"> </span>rm<span class="w"> </span>-rf<span class="w"> </span
 </div>
 </div>
 </section>
-</section>
 <section id="id6">
-<h4>For Files<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h4>
+<h5>For Files<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h5>
 <div class="line-block">
 <div class="line">The following command is an example where the hostPath is specified to <code class="file docutils literal notranslate"><span class="pre">/var/data/exastro-suite/exastro-it-automation/ita-common</span></code> when the Persistent Volume was created.</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id133">
-<div class="code-block-caption"><span class="caption-number">Listing 100 </span><span class="caption-text">Command</span><a class="headerlink" href="#id133" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id132">
+<div class="code-block-caption"><span class="caption-number">Listing 100 </span><span class="caption-text">Command</span><a class="headerlink" href="#id132" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Log in to control node that has persistent data</span>
 ssh<span class="w"> </span>user@contol.node.example
 
@@ -5158,13 +5266,14 @@ sudo<span class="w"> </span>rm<span class="w"> </span>-rf<span class="w"> </span
 </pre></div>
 </div>
 </div>
+</section>
 <section id="id7">
 <h5>For OASE<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h5>
 <div class="line-block">
 <div class="line">The following command is an example where the hostPath is specified to  <code class="file docutils literal notranslate"><span class="pre">/var/data/exastro-suite/exastro-platform/mongo</span></code> when the Persistent Volume was created.</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id134">
-<div class="code-block-caption"><span class="caption-number">Listing 101 </span><span class="caption-text">Command</span><a class="headerlink" href="#id134" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id133">
+<div class="code-block-caption"><span class="caption-number">Listing 101 </span><span class="caption-text">Command</span><a class="headerlink" href="#id133" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Log in to control node that has persistent data</span>
 ssh<span class="w"> </span>user@contol.node.example
 
@@ -5179,8 +5288,8 @@ sudo<span class="w"> </span>rm<span class="w"> </span>-rf<span class="w"> </span
 <div class="line-block">
 <div class="line">The following command is an example where the hostPath is specified to  <code class="file docutils literal notranslate"><span class="pre">/var/data/exastro-suite/exastro-platform/gitlab</span></code> when the Persistent Volume was created.</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id135">
-<div class="code-block-caption"><span class="caption-number">Listing 102 </span><span class="caption-text">Command</span><a class="headerlink" href="#id135" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id134">
+<div class="code-block-caption"><span class="caption-number">Listing 102 </span><span class="caption-text">Command</span><a class="headerlink" href="#id134" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Log in to control node that has persistent data</span>
 ssh<span class="w"> </span>user@contol.node.example
 
@@ -5195,8 +5304,8 @@ sudo<span class="w"> </span>rm<span class="w"> </span>-rf<span class="w"> </span
 <div class="line-block">
 <div class="line">The following command is an example where the hostPath is specified to  <code class="file docutils literal notranslate"><span class="pre">/var/log/exastro</span></code> when the Persistent Volume was created.</div>
 </div>
-<div class="literal-block-wrapper docutils container" id="id136">
-<div class="code-block-caption"><span class="caption-number">Listing 103 </span><span class="caption-text">Command</span><a class="headerlink" href="#id136" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id135">
+<div class="code-block-caption"><span class="caption-number">Listing 103 </span><span class="caption-text">Command</span><a class="headerlink" href="#id135" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Log in to control node that has persistent data</span>
 ssh<span class="w"> </span>user@contol.node.example
 

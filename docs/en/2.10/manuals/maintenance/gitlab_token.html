@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-144561796-1"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'UA-144561796-1');
+    </script>
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    
+    <title>10. GitLab Authentication Token Update Procedure &#8212; Documentation  documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=fe63c2af" />
+    <link rel="stylesheet" type="text/css" href="../../_static/option.css?v=49ab891d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/exastro_documents.css?v=826bbf11" />
+    <link rel="stylesheet" type="text/css" href="../../_static/swagger/swagger-ui.css?v=ab82c586" />
+    
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=3e58b9f8"></script>
+    <script src="../../_static/jquery-3.6.3.min.js?v=25455f10"></script>
+    <script src="../../_static/exastro_documents.js?v=ff50fb31"></script>
+    <script src="../../_static/swagger/swagger-ui-bundle.js?v=ec73a32a"></script>
+    <script src="../../_static/swagger/swagger-ui-standalone-preset.js?v=88d26966"></script>
+    <link rel="icon" href="../../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="11. Physical Deletion of Data" href="physical_deletion.html" />
+    <link rel="prev" title="9. Operation Deletion Management" href="operation_autoclean.html" /> 
+  </head>
+<body id="page" class="en">
+
+
+<div id="container">
+
+<div id="header">
+  <header class="divInner">
+    <!-- Exastro logo -->
+    <div id="logo"><a href="https://ita.exastro.org/"><img src="../../_static/img/exastro.svg" alt="Exastro"></a></div>
+    <!-- Project name -->
+    <div id="projectName"><a href="../../index.html">Documentation</a></div>
+    <!-- Heaedr navigation -->
+    <div id="headerSearch">
+      <form class="search" action="../../search.html" method="get">
+        <input type="text" name="q" aria-labelledby="searchlabel">
+        <button type="submit" value="Go"><img src="../../_static/img/search.png" alt="Go"></button>
+      </form>
+    </div>
+  </header>
+</div><!-- End #header -->
+
+
+<div id="toolbar">
+  <div class="divInner">
+    
+    <div id="documentVersion">
+      <dl>
+        <dt>Document version</dt>
+        <dd>
+          <div>
+            <select name="version" style="height: 20px;" onchange="location.href=value;">
+              <option value="../../../../en/2.10/manuals/maintenance/gitlab_token.html" selected>current</option>
+              <option value="../../../../en/2.10/manuals/maintenance/gitlab_token.html" selected>2.10(current)</option>
+              <option value="../../../../en/2.9/manuals/maintenance/gitlab_token.html">2.9</option>
+              <option value="../../../../en/2.8/manuals/maintenance/gitlab_token.html">2.8</option>
+              <option value="../../../../en/2.7/manuals/maintenance/gitlab_token.html">2.7</option>
+              <option value="../../../../en/2.6/manuals/maintenance/gitlab_token.html">2.6</option>
+              <option value="../../../../en/2.5/manuals/maintenance/gitlab_token.html">2.5</option>
+              <option value="../../../../en/2.4/manuals/maintenance/gitlab_token.html">2.4</option>
+              <option value="../../../../en/2.3/manuals/maintenance/gitlab_token.html">2.3</option>
+              <option value="../../../../en/2.2/manuals/maintenance/gitlab_token.html">2.2</option>
+              <option value="../../../../en/2.1/manuals/maintenance/gitlab_token.html">2.1</option>
+              <option value="../../../../en/2.0/manuals/maintenance/gitlab_token.html">2.0</option>
+            </select>
+          </div>
+        </dd>
+      </dl>
+    </div>
+
+    <div id="documentLanguage">
+      <dl>
+        <dt>Language</dt>
+        <dd>
+          <div>
+            <select name="lang" style="height: 20px;" onchange="location.href=value;">
+              <option value="../../../../ja/2.10/manuals/maintenance/gitlab_token.html">日本語</option>
+              <option value="../../../../en/2.10/manuals/maintenance/gitlab_token.html" selected>English</option>
+            </select>
+          </div>
+        </dd>
+      </dl>
+    </div>
+    <div id="toolbarNavigation">
+      <ul>
+        <li class="prev"><a href="operation_autoclean.html" title="Previous topic"><span class="section-number">9. </span>Operation Deletion Management</a></li>
+        <li class="next"><a href="physical_deletion.html" title="Next topic"><span class="section-number">11. </span>Physical Deletion of Data</a></li>
+      </ul>
+    </div>
+  </div>
+</div><!-- End #toolbar -->
+
+<div id="sideMenu">
+
+  <div id="menuButton"></div>
+  
+  <aside class="divInner">
+   <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../overview/index.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../configuration/index.html">Configuration and Construction guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation/index.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../learn/index.html">Learn</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Manuals</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../platform_management/index.html">System Management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../organization_management/index.html">Organization Management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../it_automation_base/index.html">Basic Operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../create_param/index.html">Parameter Sheet Management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../host_group/index.html">Host Groups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ansible-driver/index.html">Ansible Driver</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../terraform_driver/index.html">Terraform Driver</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../export_import/index.html">Export / Import</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cicd_for_iac/index.html">CI/CD for IaC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ai_assistant/index.html">AI Assistant</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../oase/index.html">OASE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/index.html">API</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Maintenance</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="service_list.html">1. Service List</a></li>
+<li class="toctree-l3"><a class="reference internal" href="log_list.html">2. Log List</a></li>
+<li class="toctree-l3"><a class="reference internal" href="log_level.html">3. Log Level</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../share/ja/manuals/maintenance/log_aggregation.html">4. Log Aggregation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="monitoring.html">5. Monitoring</a></li>
+<li class="toctree-l3"><a class="reference internal" href="maintenance_mode.html">6. Maintenance Mode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="backup_and_restore.html">7. Data Backup and Restore</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_autoclean.html">8. File Deletion Feature</a></li>
+<li class="toctree-l3"><a class="reference internal" href="operation_autoclean.html">9. Operation Deletion Management</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">10. GitLab Authentication Token Update Procedure</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#purpose">10.1. Purpose</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#prerequisites">10.2. Prerequisites</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#conditions">10.2.1. Conditions</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#overview">10.3. Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#handling-root-token-expiration">10.4. Handling Root Token Expiration</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#issuing-a-new-root-token-on-the-gitlab-side">10.4.1. Issuing a New Root Token on the GitLab Side</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#applying-the-newly-issued-root-token-to-ita">10.4.2. Applying the Newly Issued Root Token to ITA</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#handling-personal-access-token-expiration-for-each-organization">10.5. Handling Personal Access Token Expiration for Each Organization</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#issuing-a-new-personal-access-token-on-the-gitlab-side">10.5.1. Issuing a New Personal Access Token on the GitLab Side</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#applying-the-newly-issued-personal-access-token-to-ita">10.5.2. Applying the Newly Issued Personal Access Token to ITA</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="physical_deletion.html">11. Physical Deletion of Data</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../templates/index.html">Templates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../kb/index.html">Knowledge Base</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../glossary/index.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../release_notes/index.html">Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../contribute/index.html">Contribute</a></li>
+</ul>
+
+   <!-- <ul>
+      <li class="toctree-l1"><a class="reference internal" href="../../../../genindex.html">索引</a></li>
+    </ul> -->
+    
+  </aside>
+</div><!-- End #sideMenu -->
+
+
+<div id="tableOfContents">
+  <div id="tocButton"></div>
+  <ul>
+<li><a class="reference internal" href="#">10. GitLab Authentication Token Update Procedure</a><ul>
+<li><a class="reference internal" href="#purpose">10.1. Purpose</a></li>
+<li><a class="reference internal" href="#prerequisites">10.2. Prerequisites</a><ul>
+<li><a class="reference internal" href="#conditions">10.2.1. Conditions</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#overview">10.3. Overview</a></li>
+<li><a class="reference internal" href="#handling-root-token-expiration">10.4. Handling Root Token Expiration</a><ul>
+<li><a class="reference internal" href="#issuing-a-new-root-token-on-the-gitlab-side">10.4.1. Issuing a New Root Token on the GitLab Side</a><ul>
+<li><a class="reference internal" href="#method-1-execute-in-a-browser">Method 1: Execute in a browser</a></li>
+<li><a class="reference internal" href="#method-2-execute-with-a-command">Method 2: Execute with a command</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#applying-the-newly-issued-root-token-to-ita">10.4.2. Applying the Newly Issued Root Token to ITA</a><ul>
+<li><a class="reference internal" href="#method-1-docker-compose-version">Method 1: docker-compose version</a><ul>
+<li><a class="reference internal" href="#modifying-env">Modifying .env</a></li>
+<li><a class="reference internal" href="#applying-the-modified-env">Applying the Modified .env</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#method-2-kubernetes-version">Method 2: Kubernetes version</a><ul>
+<li><a class="reference internal" href="#modifying-values-yaml">Modifying values.yaml</a></li>
+<li><a class="reference internal" href="#applying-the-modified-values-yaml">Applying the Modified values.yaml</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#handling-personal-access-token-expiration-for-each-organization">10.5. Handling Personal Access Token Expiration for Each Organization</a><ul>
+<li><a class="reference internal" href="#issuing-a-new-personal-access-token-on-the-gitlab-side">10.5.1. Issuing a New Personal Access Token on the GitLab Side</a><ul>
+<li><a class="reference internal" href="#common-to-methods-1-and-2-connect-to-the-db-and-execute">Common to Methods 1 and 2: Connect to the DB and execute</a><ul>
+<li><a class="reference internal" href="#checking-the-user-and-token-currently-in-use">Checking the User and Token Currently in Use</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id1">Method 1: Execute in a browser</a></li>
+<li><a class="reference internal" href="#id2">Method 2: Execute with a command</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#applying-the-newly-issued-personal-access-token-to-ita">10.5.2. Applying the Newly Issued Personal Access Token to ITA</a><ul>
+<li><a class="reference internal" href="#connect-to-the-db-and-execute">Connect to the DB and Execute</a><ul>
+<li><a class="reference internal" href="#checking-the-target-record">Checking the Target Record</a></li>
+<li><a class="reference internal" href="#updating-the-target-record">Updating the Target Record</a></li>
+<li><a class="reference internal" href="#confirming-the-update-of-the-target-record">Confirming the Update of the Target Record</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</div>
+
+
+<div id="contents">
+<main class="divInner">
+
+ <div id="breadcrumbs">
+  <ul>
+    <li><a href="../../index.html">HOME</a></li>
+    <li><a href="../index.html">Manuals</a></li>
+    <li><a href="index.html">Maintenance</a></li>
+    
+    <li><span class="section-number">10. </span>GitLab Authentication Token Update Procedure</li>
+  </ul>
+</div>
+
+<div id="article">
+<article class="divInner">
+<div class="body" role="main">
+
+  <section id="gitlab-authentication-token-update-procedure">
+<h1><span class="section-number">10. </span>GitLab Authentication Token Update Procedure<a class="headerlink" href="#gitlab-authentication-token-update-procedure" title="Link to this heading">¶</a></h1>
+<section id="purpose">
+<h2><span class="section-number">10.1. </span>Purpose<a class="headerlink" href="#purpose" title="Link to this heading">¶</a></h2>
+<div class="line-block">
+<div class="line">Starting with GitLab version 16, the expiration date of access tokens (including those that previously had no expiration date) is within one year.</div>
+<div class="line">(Reference: <a class="reference external" href="https://docs.gitlab.com/update/deprecations/#non-expiring-access-tokens">https://docs.gitlab.com/update/deprecations/#non-expiring-access-tokens</a> )</div>
+</div>
+<div class="line-block">
+<div class="line">Exastro uses the GitLab root token to generate a GitLab personal access token when an Organization is created.</div>
+<div class="line">When the root token expires, a GitLab personal access token can no longer be generated when a new Organization is created.</div>
+<div class="line">In addition, when the GitLab personal access token generated at Organization creation expires, Ansible work cannot be executed using Ansible Automation Platform.</div>
+<div class="line">As an operational workaround until a feature that resolves the above problem is provided, this page describes the procedure for updating tokens manually.</div>
+</div>
+</section>
+<section id="prerequisites">
+<h2><span class="section-number">10.2. </span>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading">¶</a></h2>
+<div class="line-block">
+<div class="line">The GitLab token update procedure described on this page requires the following prerequisites to be met.</div>
+</div>
+<section id="conditions">
+<h3><span class="section-number">10.2.1. </span>Conditions<a class="headerlink" href="#conditions" title="Link to this heading">¶</a></h3>
+<ul>
+<li><div class="line-block">
+<div class="line">You can perform record operations on the DB used by ITA</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line">One of the following conditions is met</div>
+</div>
+<ul class="simple">
+<li><p>GitLab can be displayed in a browser and you can log in as the root user</p></li>
+<li><p>You can run <strong class="command">gitlab-rails</strong> on the host (or in the container) running GitLab</p></li>
+</ul>
+</li>
+</ul>
+</section>
+</section>
+<section id="overview">
+<h2><span class="section-number">10.3. </span>Overview<a class="headerlink" href="#overview" title="Link to this heading">¶</a></h2>
+<div class="line-block">
+<div class="line">The general flow of the procedure is as follows.</div>
+</div>
+<ol class="arabic simple">
+<li><p>Handling root token expiration</p>
+<ol class="arabic simple">
+<li><p>Issue a new root token on the GitLab side</p></li>
+<li><p>Apply the newly issued root token to ITA</p></li>
+</ol>
+</li>
+<li><p>Handling personal access token expiration for each Organization</p>
+<ol class="arabic simple">
+<li><p>Issue a new personal access token on the GitLab side</p></li>
+<li><p>Apply the newly issued personal access token to ITA</p></li>
+</ol>
+</li>
+</ol>
+<div class="admonition danger">
+<p class="admonition-title">Danger</p>
+<div class="line-block">
+<div class="line">This procedure may cause a temporary service outage.</div>
+</div>
+</div>
+</section>
+<section id="handling-root-token-expiration">
+<h2><span class="section-number">10.4. </span>Handling Root Token Expiration<a class="headerlink" href="#handling-root-token-expiration" title="Link to this heading">¶</a></h2>
+<div class="line-block">
+<div class="line">The command examples and execution results described on this page are written under the following conditions.</div>
+</div>
+<ul>
+<li><div class="line-block">
+<div class="line">GitLab root user name: root</div>
+</div>
+</li>
+</ul>
+<section id="issuing-a-new-root-token-on-the-gitlab-side">
+<h3><span class="section-number">10.4.1. </span>Issuing a New Root Token on the GitLab Side<a class="headerlink" href="#issuing-a-new-root-token-on-the-gitlab-side" title="Link to this heading">¶</a></h3>
+<div class="line-block">
+<div class="line">Perform Method 1 or Method 2 depending on the prerequisites.</div>
+</div>
+<section id="method-1-execute-in-a-browser">
+<h4>Method 1: Execute in a browser<a class="headerlink" href="#method-1-execute-in-a-browser" title="Link to this heading">¶</a></h4>
+<ol class="arabic">
+<li><p>Sign in as the root user.</p>
+<figure class="align-default" id="id5">
+<a class="reference internal image-reference" href="../../_images/gitlab_token_01.png"><img alt="Root user sign-in screen" src="../../_images/gitlab_token_01.png" style="width: 800px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 10.1 </span><span class="caption-text">Root user sign-in screen</span><a class="headerlink" href="#id5" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</li>
+<li><p>Click the icon at the upper left, and then click “Edit profile” to display the profile edit screen.</p>
+<figure class="align-default" id="id6">
+<a class="reference internal image-reference" href="../../_images/gitlab_token_02.png"><img alt="Click the icon at the upper left" src="../../_images/gitlab_token_02.png" style="width: 800px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 10.2 </span><span class="caption-text">Click the icon at the upper left</span><a class="headerlink" href="#id6" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id7">
+<a class="reference internal image-reference" href="../../_images/gitlab_token_03.png"><img alt="Click &quot;Edit profile&quot;" src="../../_images/gitlab_token_03.png" style="width: 800px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 10.3 </span><span class="caption-text">Click “Edit profile”</span><a class="headerlink" href="#id7" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</li>
+<li><p>Click “Access tokens” to display the token management screen.</p>
+<figure class="align-default" id="id8">
+<a class="reference internal image-reference" href="../../_images/gitlab_token_04.png"><img alt="Click &quot;Access tokens&quot;" src="../../_images/gitlab_token_04.png" style="width: 800px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 10.4 </span><span class="caption-text">Click “Access tokens”</span><a class="headerlink" href="#id8" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</li>
+<li><p>Click “Add new token” to display the new token issuance screen.</p>
+<figure class="align-default" id="id9">
+<a class="reference internal image-reference" href="../../_images/gitlab_token_05.png"><img alt="Click &quot;Add new token&quot;" src="../../_images/gitlab_token_05.png" style="width: 800px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 10.5 </span><span class="caption-text">Click “Add new token”</span><a class="headerlink" href="#id9" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</li>
+<li><p>Enter the following information.</p>
+<ul>
+<li><div class="line-block">
+<div class="line">“Token name” can be any value, but it is recommended to use a different name so that it can be distinguished for management purposes.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line">For “Expiration date”, select a date one year from now.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line">For “Select scopes”, select “api”, “write_repository”, and “sudo”.</div>
+</div>
+</li>
+</ul>
+<figure class="align-default" id="id10">
+<a class="reference internal image-reference" href="../../_images/gitlab_token_06.png"><img alt="Token issuance screen" src="../../_images/gitlab_token_06.png" style="width: 800px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 10.6 </span><span class="caption-text">Token issuance screen</span><a class="headerlink" href="#id10" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</li>
+<li><p>Click “Create personal access token” to create a new root token.</p>
+<figure class="align-default" id="id11">
+<a class="reference internal image-reference" href="../../_images/gitlab_token_07.png"><img alt="Click &quot;Create personal access token&quot;" src="../../_images/gitlab_token_07.png" style="width: 800px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 10.7 </span><span class="caption-text">Click “Create personal access token”</span><a class="headerlink" href="#id11" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</li>
+<li><p>Click “Click to reveal” to display and copy the root token.</p>
+<figure class="align-default" id="id12">
+<a class="reference internal image-reference" href="../../_images/gitlab_token_08.png"><img alt="Click &quot;Click to reveal&quot;" src="../../_images/gitlab_token_08.png" style="width: 800px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 10.8 </span><span class="caption-text">Click “Click to reveal”</span><a class="headerlink" href="#id12" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</li>
+</ol>
+</section>
+<section id="method-2-execute-with-a-command">
+<h4>Method 2: Execute with a command<a class="headerlink" href="#method-2-execute-with-a-command" title="Link to this heading">¶</a></h4>
+<div class="line-block">
+<div class="line">Connect to the server (or container) running GitLab and run the following command.</div>
+<div class="line">Because it takes several minutes to start Ruby, there is no response for several minutes (depending on machine specifications) even when it is working normally.</div>
+</div>
+<ul>
+<li><div class="line-block">
+<div class="line">Substitute the name to give to the root token to be created into “ <code class="docutils literal notranslate"><span class="pre">name:</span> <span class="pre">'&lt;&lt;Enter</span> <span class="pre">the</span> <span class="pre">root</span> <span class="pre">token</span> <span class="pre">name</span> <span class="pre">here&gt;&gt;'</span></code> “.</div>
+</div>
+<ul>
+<li><div class="line-block">
+<div class="line">It can be any value, but it is recommended to use a name different from existing ones so that it can be distinguished for management purposes.</div>
+</div>
+</li>
+</ul>
+</li>
+</ul>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">root@gitlab:/#</span>
+<span class="go"> gitlab-rails runner "token = User.find_by_username('root').personal_access_tokens.create(scopes: ['api','sudo','write_repository'], name: '&lt;&lt;Enter the root token name here&gt;&gt;', expires_at: 365.days.from_now); token_str = SecureRandom.hex(10); p token_str; token.set_token(token_str); token.save!"</span>
+</pre></div>
+</div>
+<div class="line-block">
+<div class="line">If only a 20-character string is output, the command succeeded.</div>
+<div class="line">Note: If it succeeded, the displayed 20-character string is the root token.</div>
+</div>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">"81453fa40820de8a4ad6"</span>
+</pre></div>
+</div>
+<div class="line-block">
+<div class="line">The command was created with reference to the following documents.</div>
+</div>
+<ul>
+<li><div class="line-block">
+<div class="line"><a class="reference external" href="https://docs.gitlab.com/17.11/administration/operations/rails_console/#using-the-rails-runner">About GitLab Rails Runner</a></div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line"><a class="reference external" href="https://docs.gitlab.com/17.11/user/profile/personal_access_tokens/#create-a-personal-access-token-programmatically">Creating a token using GitLab Rails Runner</a></div>
+</div>
+</li>
+</ul>
+</section>
+</section>
+<section id="applying-the-newly-issued-root-token-to-ita">
+<h3><span class="section-number">10.4.2. </span>Applying the Newly Issued Root Token to ITA<a class="headerlink" href="#applying-the-newly-issued-root-token-to-ita" title="Link to this heading">¶</a></h3>
+<div class="line-block">
+<div class="line">Perform Method 1 or Method 2 depending on the environment in which ITA is installed.</div>
+</div>
+<section id="method-1-docker-compose-version">
+<h4>Method 1: docker-compose version<a class="headerlink" href="#method-1-docker-compose-version" title="Link to this heading">¶</a></h4>
+<section id="modifying-env">
+<h5>Modifying .env<a class="headerlink" href="#modifying-env" title="Link to this heading">¶</a></h5>
+<div class="line-block">
+<div class="line">Modify the value of “ <code class="docutils literal notranslate"><span class="pre">GITLAB_ROOT_TOKEN</span></code> “ in “ <code class="file docutils literal notranslate"><span class="pre">~/exastro-docker-compose/.env</span></code> “.</div>
+</div>
+<div class="highlight-diff notranslate"><div class="highlight"><pre><span></span>### Parameters when using GitLab container
+...
+<span class="gd">- GITLAB_ROOT_TOKEN=glpat-oldoldoldoldoldoldol</span>
+<span class="gi">+ GITLAB_ROOT_TOKEN=glpat-RRRRRRRRRRRRRRRRRRRR</span>
+...
+</pre></div>
+</div>
+</section>
+<section id="applying-the-modified-env">
+<h5>Applying the Modified .env<a class="headerlink" href="#applying-the-modified-env" title="Link to this heading">¶</a></h5>
+<div class="line-block">
+<div class="line">Run “<code class="file docutils literal notranslate"><span class="pre">~/exastro-docker-compose/setup.sh</span></code> “ to apply the modification.</div>
+</div>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">cd ~/exastro-docker-compose</span>
+<span class="go">sh setup.sh install</span>
+
+<span class="go">...</span>
+<span class="go">Regenerate .env file? (y/n) [default: n]: n</span>
+<span class="go">...</span>
+<span class="go">Deploy Exastro containers now? (y/n) [default: n]: y</span>
+<span class="go">...</span>
+</pre></div>
+</div>
+<div class="admonition danger">
+<p class="admonition-title">Danger</p>
+<div class="line-block">
+<div class="line">Because various containers are restarted during execution, the service is temporarily stopped.</div>
+</div>
+</div>
+</section>
+</section>
+<section id="method-2-kubernetes-version">
+<h4>Method 2: Kubernetes version<a class="headerlink" href="#method-2-kubernetes-version" title="Link to this heading">¶</a></h4>
+<section id="modifying-values-yaml">
+<h5>Modifying values.yaml<a class="headerlink" href="#modifying-values-yaml" title="Link to this heading">¶</a></h5>
+<div class="line-block">
+<div class="line">Modify the value of “ <code class="docutils literal notranslate"><span class="pre">global.gitlabDefinition.secret.GITLAB_ROOT_TOKEN</span></code> “.</div>
+</div>
+<div class="highlight-diff notranslate"><div class="highlight"><pre><span></span>global:
+...
+<span class="w"> </span> gitlabDefinition:
+<span class="w"> </span>   config:
+<span class="w"> </span>     ...
+<span class="w"> </span>   secret:
+<span class="w"> </span>     ...
+<span class="gd">-      GITLAB_ROOT_TOKEN: "glpat-oldoldoldoldoldoldol"</span>
+<span class="gi">+      GITLAB_ROOT_TOKEN: "glpat-RRRRRRRRRRRRRRRRRRRR"</span>
+...
+</pre></div>
+</div>
+</section>
+<section id="applying-the-modified-values-yaml">
+<h5>Applying the Modified values.yaml<a class="headerlink" href="#applying-the-modified-values-yaml" title="Link to this heading">¶</a></h5>
+<div class="line-block">
+<div class="line">After running “ <strong class="command">helm upgrade</strong> “, run “ <strong class="command">kubectl rollout</strong> “ to apply the modification.</div>
+</div>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">helm upgrade exastro exastro/exastro --install --namespace exastro --create-namespace --values values.yaml</span>
+
+<span class="go">kubectl rollout restart deploy/ita-api-admin -n exastro</span>
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+</section>
+<section id="handling-personal-access-token-expiration-for-each-organization">
+<h2><span class="section-number">10.5. </span>Handling Personal Access Token Expiration for Each Organization<a class="headerlink" href="#handling-personal-access-token-expiration-for-each-organization" title="Link to this heading">¶</a></h2>
+<div class="line-block">
+<div class="line">The command examples and execution results described on this page are written under the following conditions.</div>
+</div>
+<ul>
+<li><div class="line-block">
+<div class="line">GitLab root user name: root</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line">Target organization ID: test-org-01</div>
+</div>
+</li>
+</ul>
+<section id="issuing-a-new-personal-access-token-on-the-gitlab-side">
+<h3><span class="section-number">10.5.1. </span>Issuing a New Personal Access Token on the GitLab Side<a class="headerlink" href="#issuing-a-new-personal-access-token-on-the-gitlab-side" title="Link to this heading">¶</a></h3>
+<div class="line-block">
+<div class="line">Perform Method 1 or Method 2 depending on the prerequisites.</div>
+</div>
+<section id="common-to-methods-1-and-2-connect-to-the-db-and-execute">
+<h4>Common to Methods 1 and 2: Connect to the DB and execute<a class="headerlink" href="#common-to-methods-1-and-2-connect-to-the-db-and-execute" title="Link to this heading">¶</a></h4>
+<section id="checking-the-user-and-token-currently-in-use">
+<h5>Checking the User and Token Currently in Use<a class="headerlink" href="#checking-the-user-and-token-currently-in-use" title="Link to this heading">¶</a></h5>
+<div class="line-block">
+<div class="line">Check the values of GITLAB_USER and GITLAB_TOKEN of the record with the target ORGANIZATION_ID.</div>
+</div>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">[none]&gt; use ita_db;</span>
+<span class="go">[ita_db]&gt; select PRIMARY_KEY,ORGANIZATION_ID,GITLAB_USER,GITLAB_TOKEN,DISUSE_FLAG,LAST_UPDATE_TIMESTAMP from `t_comn_organization_db_info` where DISUSE_FLAG = "0";</span>
+
+<span class="go">+--------------------------------------+-----------------+----------------------------------------------+----------------------------+-------------+----------------------------+</span>
+<span class="go">| PRIMARY_KEY                          | ORGANIZATION_ID | GITLAB_USER                                  | GITLAB_TOKEN               | DISUSE_FLAG | LAST_UPDATE_TIMESTAMP      |</span>
+<span class="go">+--------------------------------------+-----------------+----------------------------------------------+----------------------------+-------------+----------------------------+</span>
+<span class="go">| 4897f2a4-6167-4efd-bcf9-8919c7174691 | test-org-01     | ITA_ORG_AA1B2F4F-DB58-4ACB-B957-2827DD4E2624 | glpat-XXXXXXXXXXXXXXXXXXXX | 0           | 2025-07-16 08:10:42.684294 |</span>
+<span class="go">| f15d6f77-440f-456e-a350-ac6adcc429df | test-org-02     | ITA_ORG_9DF4997D-6AA6-493B-9EAC-EFF9A33012AF | glpat-AAAAAAAAAAAAAAAAAAAA | 0           | 2025-07-16 16:48:57.401197 |</span>
+<span class="go">| 28e3f7a1-93bd-40f9-9818-d8e146113709 | test-org-03     | ITA_ORG_66F72495-2CE3-4234-A890-6A6710F2A9BF | glpat-BBBBBBBBBBBBBBBBBBBB | 0           | 2025-07-16 16:49:30.051664 |</span>
+<span class="go">| 75b24423-dc4e-4f6d-b334-100305dda867 | test-org-04     | ITA_ORG_C80E920F-8279-4DFA-97EC-A68E4017D6D2 | glpat-CCCCCCCCCCCCCCCCCCCC | 0           | 2025-07-16 16:52:38.068131 |</span>
+<span class="go">| 955927c2-49fb-4ea8-9853-eab8c957b390 | test-org-05     | ITA_ORG_A96A7A66-45BD-4AFE-B7EF-FF554956A1BA | glpat-DDDDDDDDDDDDDDDDDDDD | 0           | 2025-07-16 16:50:41.399886 |</span>
+<span class="go">+--------------------------------------+-----------------+----------------------------------------------+----------------------------+-------------+----------------------------+</span>
+<span class="go">6 rows in set (0.001 sec)</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="id1">
+<h4>Method 1: Execute in a browser<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h4>
+<ol class="arabic">
+<li><p>Sign in as the root user.</p>
+<figure class="align-default" id="id13">
+<a class="reference internal image-reference" href="../../_images/gitlab_token_01.png"><img alt="Root user sign-in screen" src="../../_images/gitlab_token_01.png" style="width: 800px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 10.9 </span><span class="caption-text">Root user sign-in screen</span><a class="headerlink" href="#id13" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</li>
+<li><p>Click “Admin” to display the Admin area.</p>
+<figure class="align-default" id="id14">
+<a class="reference internal image-reference" href="../../_images/gitlab_token_09.png"><img alt="Click &quot;Admin&quot;" src="../../_images/gitlab_token_09.png" style="width: 800px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 10.10 </span><span class="caption-text">Click “Admin”</span><a class="headerlink" href="#id14" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</li>
+<li><p>Click “Users” to display Admin area / Users.</p>
+<figure class="align-default" id="id15">
+<a class="reference internal image-reference" href="../../_images/gitlab_token_10.png"><img alt="Click &quot;Users&quot;" src="../../_images/gitlab_token_10.png" style="width: 800px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 10.11 </span><span class="caption-text">Click “Users”</span><a class="headerlink" href="#id15" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</li>
+<li><p>Click the user name displayed as “GITLAB_USER” above to display the user details screen.</p>
+<figure class="align-default" id="id16">
+<a class="reference internal image-reference" href="../../_images/gitlab_token_11.png"><img alt="Click the user name" src="../../_images/gitlab_token_11.png" style="width: 800px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 10.12 </span><span class="caption-text">Click the user name</span><a class="headerlink" href="#id16" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</li>
+<li><p>Click “Impersonate” to log in as that user.</p>
+<figure class="align-default" id="id17">
+<a class="reference internal image-reference" href="../../_images/gitlab_token_12.png"><img alt="Click &quot;Impersonate&quot;" src="../../_images/gitlab_token_12.png" style="width: 800px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 10.13 </span><span class="caption-text">Click “Impersonate”</span><a class="headerlink" href="#id17" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</li>
+<li><p>Click the icon at the upper left, and then click “Edit profile” to display the profile edit screen.</p>
+<figure class="align-default" id="id18">
+<a class="reference internal image-reference" href="../../_images/gitlab_token_13.png"><img alt="Click the icon at the upper left" src="../../_images/gitlab_token_13.png" style="width: 800px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 10.14 </span><span class="caption-text">Click the icon at the upper left</span><a class="headerlink" href="#id18" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id19">
+<a class="reference internal image-reference" href="../../_images/gitlab_token_14.png"><img alt="Click &quot;Edit profile&quot;" src="../../_images/gitlab_token_14.png" style="width: 800px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 10.15 </span><span class="caption-text">Click “Edit profile”</span><a class="headerlink" href="#id19" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</li>
+<li><p>Click “Access tokens” to display the personal access token management screen.</p>
+<figure class="align-default" id="id20">
+<a class="reference internal image-reference" href="../../_images/gitlab_token_15.png"><img alt="Click &quot;Access tokens&quot;" src="../../_images/gitlab_token_15.png" style="width: 800px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 10.16 </span><span class="caption-text">Click “Access tokens”</span><a class="headerlink" href="#id20" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</li>
+<li><p>Click “Add new token” to display the new personal access token issuance screen.</p>
+<figure class="align-default" id="id21">
+<a class="reference internal image-reference" href="../../_images/gitlab_token_16.png"><img alt="Click &quot;Add new token&quot;" src="../../_images/gitlab_token_16.png" style="width: 800px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 10.17 </span><span class="caption-text">Click “Add new token”</span><a class="headerlink" href="#id21" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</li>
+<li><p>Enter the following information.</p>
+<ul>
+<li><div class="line-block">
+<div class="line">“Token name” can be any value (by default, the same value as GITLAB_USER), but it is recommended to use a different name so that it can be distinguished for management purposes.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line">For “Expiration date”, select a date one year from now.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line">For “Select scopes”, select only “api”.</div>
+</div>
+</li>
+</ul>
+<figure class="align-default" id="id22">
+<a class="reference internal image-reference" href="../../_images/gitlab_token_17.png"><img alt="Token issuance screen" src="../../_images/gitlab_token_17.png" style="width: 800px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 10.18 </span><span class="caption-text">Token issuance screen</span><a class="headerlink" href="#id22" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</li>
+<li><p>Click “Create personal access token” to create a new personal access token.</p>
+<figure class="align-default" id="id23">
+<a class="reference internal image-reference" href="../../_images/gitlab_token_18.png"><img alt="Click &quot;Create personal access token&quot;" src="../../_images/gitlab_token_18.png" style="width: 800px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 10.19 </span><span class="caption-text">Click “Create personal access token”</span><a class="headerlink" href="#id23" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</li>
+<li><p>Click “Click to reveal” to display and copy the personal access token.</p>
+<figure class="align-default" id="id24">
+<a class="reference internal image-reference" href="../../_images/gitlab_token_19.png"><img alt="Click &quot;Click to reveal&quot;" src="../../_images/gitlab_token_19.png" style="width: 800px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 10.20 </span><span class="caption-text">Click “Click to reveal”</span><a class="headerlink" href="#id24" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</li>
+</ol>
+</section>
+<section id="id2">
+<h4>Method 2: Execute with a command<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h4>
+<div class="line-block">
+<div class="line">Connect to the server (or container) running GitLab and run the following command.</div>
+<div class="line">Because it takes several minutes to start Ruby, there is no response for several minutes (depending on machine specifications) even when it is working normally.</div>
+</div>
+<ul>
+<li><div class="line-block">
+<div class="line">Substitute the name to give to the personal access token to be created into “ <code class="docutils literal notranslate"><span class="pre">name:</span> <span class="pre">'&lt;&lt;Enter</span> <span class="pre">the</span> <span class="pre">personal</span> <span class="pre">access</span> <span class="pre">token</span> <span class="pre">name</span> <span class="pre">here&gt;&gt;'</span></code> “.</div>
+</div>
+<ul>
+<li><div class="line-block">
+<div class="line">It can be any value (by default, the same value as GITLAB_USER), but it is recommended to use a different name so that it can be distinguished for management purposes.</div>
+</div>
+</li>
+</ul>
+</li>
+<li><div class="line-block">
+<div class="line">Substitute the GITLAB_USER value checked in <span class="menuselection">■ Checking the User and Token Currently in Use</span> into “ <code class="docutils literal notranslate"><span class="pre">User.find_by_username('&lt;&lt;Enter</span> <span class="pre">GITLAB_USER</span> <span class="pre">here&gt;&gt;')</span></code> “.</div>
+</div>
+</li>
+</ul>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">root@gitlab:/#</span>
+<span class="go"> gitlab-rails runner "token = User.find_by_username('&lt;&lt;Enter GITLAB_USER here&gt;&gt;').personal_access_tokens.create(scopes: ['api'], name: '&lt;&lt;Enter the personal access token name here&gt;&gt;', expires_at: 365.days.from_now); token_str = SecureRandom.hex(10); p token_str; token.set_token(token_str); token.save!"</span>
+</pre></div>
+</div>
+<div class="line-block">
+<div class="line">If only a 20-character string is output, the command succeeded.</div>
+<div class="line">Note: If it succeeded, the displayed 20-character string is the personal access token.</div>
+</div>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">"81453fa40820de8a4ad6"</span>
+</pre></div>
+</div>
+<div class="line-block">
+<div class="line">The command was created with reference to the following documents.</div>
+</div>
+<ul>
+<li><div class="line-block">
+<div class="line"><a class="reference external" href="https://docs.gitlab.com/17.11/administration/operations/rails_console/#using-the-rails-runner">About GitLab Rails Runner</a></div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line"><a class="reference external" href="https://docs.gitlab.com/17.11/user/profile/personal_access_tokens/#create-a-personal-access-token-programmatically">Creating a token using GitLab Rails Runner</a></div>
+</div>
+</li>
+</ul>
+</section>
+</section>
+<section id="applying-the-newly-issued-personal-access-token-to-ita">
+<h3><span class="section-number">10.5.2. </span>Applying the Newly Issued Personal Access Token to ITA<a class="headerlink" href="#applying-the-newly-issued-personal-access-token-to-ita" title="Link to this heading">¶</a></h3>
+<section id="connect-to-the-db-and-execute">
+<h4>Connect to the DB and Execute<a class="headerlink" href="#connect-to-the-db-and-execute" title="Link to this heading">¶</a></h4>
+<section id="checking-the-target-record">
+<h5>Checking the Target Record<a class="headerlink" href="#checking-the-target-record" title="Link to this heading">¶</a></h5>
+<div class="line-block">
+<div class="line">Check the GITLAB_USER value of the record with the target ORGANIZATION_ID.</div>
+</div>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">[none]&gt; use ita_db;</span>
+<span class="go">[ita_db]&gt; select PRIMARY_KEY,ORGANIZATION_ID,GITLAB_USER,GITLAB_TOKEN,DISUSE_FLAG,LAST_UPDATE_TIMESTAMP from `t_comn_organization_db_info` where DISUSE_FLAG = "0";</span>
+
+<span class="go">+--------------------------------------+-----------------+----------------------------------------------+----------------------------+-------------+----------------------------+</span>
+<span class="go">| PRIMARY_KEY                          | ORGANIZATION_ID | GITLAB_USER                                  | GITLAB_TOKEN               | DISUSE_FLAG | LAST_UPDATE_TIMESTAMP      |</span>
+<span class="go">+--------------------------------------+-----------------+----------------------------------------------+----------------------------+-------------+----------------------------+</span>
+<span class="go">| 4897f2a4-6167-4efd-bcf9-8919c7174691 | test-org-01     | ITA_ORG_AA1B2F4F-DB58-4ACB-B957-2827DD4E2624 | glpat-XXXXXXXXXXXXXXXXXXXX | 0           | 2025-07-16 08:10:42.684294 |</span>
+<span class="go">| f15d6f77-440f-456e-a350-ac6adcc429df | test-org-02     | ITA_ORG_9DF4997D-6AA6-493B-9EAC-EFF9A33012AF | glpat-AAAAAAAAAAAAAAAAAAAA | 0           | 2025-07-16 16:48:57.401197 |</span>
+<span class="go">| 28e3f7a1-93bd-40f9-9818-d8e146113709 | test-org-03     | ITA_ORG_66F72495-2CE3-4234-A890-6A6710F2A9BF | glpat-BBBBBBBBBBBBBBBBBBBB | 0           | 2025-07-16 16:49:30.051664 |</span>
+<span class="go">| 75b24423-dc4e-4f6d-b334-100305dda867 | test-org-04     | ITA_ORG_C80E920F-8279-4DFA-97EC-A68E4017D6D2 | glpat-CCCCCCCCCCCCCCCCCCCC | 0           | 2025-07-16 16:52:38.068131 |</span>
+<span class="go">| 955927c2-49fb-4ea8-9853-eab8c957b390 | test-org-05     | ITA_ORG_A96A7A66-45BD-4AFE-B7EF-FF554956A1BA | glpat-DDDDDDDDDDDDDDDDDDDD | 0           | 2025-07-16 16:50:41.399886 |</span>
+<span class="go">+--------------------------------------+-----------------+----------------------------------------------+----------------------------+-------------+----------------------------+</span>
+<span class="go">6 rows in set (0.001 sec)</span>
+</pre></div>
+</div>
+</section>
+<section id="updating-the-target-record">
+<h5>Updating the Target Record<a class="headerlink" href="#updating-the-target-record" title="Link to this heading">¶</a></h5>
+<ul>
+<li><div class="line-block">
+<div class="line">Substitute the personal access token issued in <span class="menuselection">10.5.1. Issuing a New Personal Access Token on the GitLab Side</span> into “ <code class="docutils literal notranslate"><span class="pre">GITLAB_TOKEN</span> <span class="pre">=</span> <span class="pre">&quot;&lt;&lt;Enter</span> <span class="pre">the</span> <span class="pre">personal</span> <span class="pre">access</span> <span class="pre">token</span> <span class="pre">here&gt;&gt;&quot;</span></code> “.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line">Substitute the ORGANIZATION_ID value checked in <span class="menuselection">■ Checking the Target Record</span> into “ <code class="docutils literal notranslate"><span class="pre">ORGANIZATION_ID</span> <span class="pre">=</span> <span class="pre">&quot;&lt;&lt;Enter</span> <span class="pre">ORGANIZATION_ID</span> <span class="pre">here&gt;&gt;&quot;</span></code> “.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line">Substitute the GITLAB_USER value checked in <span class="menuselection">■ Checking the Target Record</span> into “ <code class="docutils literal notranslate"><span class="pre">GITLAB_USER</span> <span class="pre">=</span> <span class="pre">&quot;&lt;&lt;Enter</span> <span class="pre">GITLAB_USER</span> <span class="pre">here&gt;&gt;&quot;</span></code> “.</div>
+</div>
+</li>
+</ul>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">[ita_db]&gt; update `t_comn_organization_db_info` set GITLAB_TOKEN = "&lt;&lt;Enter the personal access token here&gt;&gt;" where ORGANIZATION_ID = "&lt;&lt;Enter ORGANIZATION_ID here&gt;&gt;" and GITLAB_USER = "&lt;&lt;Enter GITLAB_USER here&gt;&gt;" and DISUSE_FLAG = "0";</span>
+
+<span class="go">Query OK, 1 row affected (0.006 sec)</span>
+<span class="go">Rows matched: 1  Changed: 1  Warnings: 0</span>
+</pre></div>
+</div>
+<div class="line-block">
+<div class="line">Confirm that “ <code class="docutils literal notranslate"><span class="pre">Query</span> <span class="pre">OK,</span> <span class="pre">1</span> <span class="pre">row</span> <span class="pre">affected</span></code> “ is displayed.</div>
+</div>
+</section>
+<section id="confirming-the-update-of-the-target-record">
+<h5>Confirming the Update of the Target Record<a class="headerlink" href="#confirming-the-update-of-the-target-record" title="Link to this heading">¶</a></h5>
+<div class="line-block">
+<div class="line">Confirm that only the GITLAB_TOKEN value of the record with the target ORGANIZATION_ID has been changed.</div>
+</div>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">[ita_db]&gt; select PRIMARY_KEY,ORGANIZATION_ID,GITLAB_USER,GITLAB_TOKEN,DISUSE_FLAG,LAST_UPDATE_TIMESTAMP from `t_comn_organization_db_info` where DISUSE_FLAG = "0";</span>
+
+<span class="go">+--------------------------------------+-----------------+----------------------------------------------+----------------------------+-------------+----------------------------+</span>
+<span class="go">| PRIMARY_KEY                          | ORGANIZATION_ID | GITLAB_USER                                  | GITLAB_TOKEN               | DISUSE_FLAG | LAST_UPDATE_TIMESTAMP      |</span>
+<span class="go">+--------------------------------------+-----------------+----------------------------------------------+----------------------------+-------------+----------------------------+</span>
+<span class="go">| 4897f2a4-6167-4efd-bcf9-8919c7174691 | test-org-01     | ITA_ORG_AA1B2F4F-DB58-4ACB-B957-2827DD4E2624 | glpat-YYYYYYYYYYYYYYYYYYYY | 0           | 2025-07-16 08:10:42.684294 |</span>
+<span class="go">| f15d6f77-440f-456e-a350-ac6adcc429df | test-org-02     | ITA_ORG_9DF4997D-6AA6-493B-9EAC-EFF9A33012AF | glpat-AAAAAAAAAAAAAAAAAAAA | 0           | 2025-07-16 16:48:57.401197 |</span>
+<span class="go">| 28e3f7a1-93bd-40f9-9818-d8e146113709 | test-org-03     | ITA_ORG_66F72495-2CE3-4234-A890-6A6710F2A9BF | glpat-BBBBBBBBBBBBBBBBBBBB | 0           | 2025-07-16 16:49:30.051664 |</span>
+<span class="go">| 75b24423-dc4e-4f6d-b334-100305dda867 | test-org-04     | ITA_ORG_C80E920F-8279-4DFA-97EC-A68E4017D6D2 | glpat-CCCCCCCCCCCCCCCCCCCC | 0           | 2025-07-16 16:52:38.068131 |</span>
+<span class="go">| 955927c2-49fb-4ea8-9853-eab8c957b390 | test-org-05     | ITA_ORG_A96A7A66-45BD-4AFE-B7EF-FF554956A1BA | glpat-DDDDDDDDDDDDDDDDDDDD | 0           | 2025-07-16 16:50:41.399886 |</span>
+<span class="go">+--------------------------------------+-----------------+----------------------------------------------+----------------------------+-------------+----------------------------+</span>
+<span class="go">6 rows in set (0.001 sec)</span>
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+</section>
+</section>
+
+
+</div>
+
+
+<div id="articleNavigation">
+  <ul>
+    <li class="prev"><a href="operation_autoclean.html" title="Previous topic"><span>Previous topic</span><span class="section-number">9. </span>Operation Deletion Management</a></li>
+    <li class="next"><a href="physical_deletion.html" title="Next topic"><span>Next topic</span><span class="section-number">11. </span>Physical Deletion of Data</a></li>
+  </ul>
+</div>
+
+
+<div id="pageTopLink">
+  <a href="#container"><i>↑</i> Page Top</a>
+</div>
+
+</article>
+</div>
+</main>
+</div><!-- End #contents -->
+<div id="footer">
+  <footer class="divInner">
+    <small>Copyright © 2019-2026 NEC Corporation</small>
+    <small><a href="/en/2.10/terms/en.html">サイト規約</a></small>
+  </footer>
+</div><!-- End #footer -->
+
+<div id="overlay"></div>
+<div id="grayBack"></div>
+
+</div><!-- End #container -->
+  </body>
+</html>

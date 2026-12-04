@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-144561796-1"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'UA-144561796-1');
+    </script>
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    
+    <title>1. Hostname Management &#8212; Documentation  documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=fe63c2af" />
+    <link rel="stylesheet" type="text/css" href="../../_static/option.css?v=49ab891d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/exastro_documents.css?v=826bbf11" />
+    <link rel="stylesheet" type="text/css" href="../../_static/swagger/swagger-ui.css?v=ab82c586" />
+    
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=3e58b9f8"></script>
+    <script src="../../_static/jquery-3.6.3.min.js?v=25455f10"></script>
+    <script src="../../_static/exastro_documents.js?v=ff50fb31"></script>
+    <script src="../../_static/swagger/swagger-ui-bundle.js?v=ec73a32a"></script>
+    <script src="../../_static/swagger/swagger-ui-standalone-preset.js?v=88d26966"></script>
+    <link rel="icon" href="../../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="2. Package Management" href="scenario2.html" />
+    <link rel="prev" title="Server Build and Operation - Ansible-LegacyRole" href="index.html" /> 
+  </head>
+<body id="page" class="en">
+
+
+<div id="container">
+
+<div id="header">
+  <header class="divInner">
+    <!-- Exastro logo -->
+    <div id="logo"><a href="https://ita.exastro.org/"><img src="../../_static/img/exastro.svg" alt="Exastro"></a></div>
+    <!-- Project name -->
+    <div id="projectName"><a href="../../index.html">Documentation</a></div>
+    <!-- Heaedr navigation -->
+    <div id="headerSearch">
+      <form class="search" action="../../search.html" method="get">
+        <input type="text" name="q" aria-labelledby="searchlabel">
+        <button type="submit" value="Go"><img src="../../_static/img/search.png" alt="Go"></button>
+      </form>
+    </div>
+  </header>
+</div><!-- End #header -->
+
+
+<div id="toolbar">
+  <div class="divInner">
+    
+    <div id="documentVersion">
+      <dl>
+        <dt>Document version</dt>
+        <dd>
+          <div>
+            <select name="version" style="height: 20px;" onchange="location.href=value;">
+              <option value="../../../../en/2.10/learn/ansible_legacy_role/scenario1.html" selected>current</option>
+              <option value="../../../../en/2.10/learn/ansible_legacy_role/scenario1.html" selected>2.10(current)</option>
+              <option value="../../../../en/2.9/learn/ansible_legacy_role/scenario1.html">2.9</option>
+              <option value="../../../../en/2.8/learn/ansible_legacy_role/scenario1.html">2.8</option>
+              <option value="../../../../en/2.7/learn/ansible_legacy_role/scenario1.html">2.7</option>
+              <option value="../../../../en/2.6/learn/ansible_legacy_role/scenario1.html">2.6</option>
+              <option value="../../../../en/2.5/learn/ansible_legacy_role/scenario1.html">2.5</option>
+              <option value="../../../../en/2.4/learn/ansible_legacy_role/scenario1.html">2.4</option>
+              <option value="../../../../en/2.3/learn/ansible_legacy_role/scenario1.html">2.3</option>
+              <option value="../../../../en/2.2/learn/ansible_legacy_role/scenario1.html">2.2</option>
+              <option value="../../../../en/2.1/learn/ansible_legacy_role/scenario1.html">2.1</option>
+              <option value="../../../../en/2.0/learn/ansible_legacy_role/scenario1.html">2.0</option>
+            </select>
+          </div>
+        </dd>
+      </dl>
+    </div>
+
+    <div id="documentLanguage">
+      <dl>
+        <dt>Language</dt>
+        <dd>
+          <div>
+            <select name="lang" style="height: 20px;" onchange="location.href=value;">
+              <option value="../../../../ja/2.10/learn/ansible_legacy_role/scenario1.html">日本語</option>
+              <option value="../../../../en/2.10/learn/ansible_legacy_role/scenario1.html" selected>English</option>
+            </select>
+          </div>
+        </dd>
+      </dl>
+    </div>
+    <div id="toolbarNavigation">
+      <ul>
+        <li class="prev"><a href="index.html" title="Previous topic">Server Build and Operation - Ansible-LegacyRole</a></li>
+        <li class="next"><a href="scenario2.html" title="Next topic"><span class="section-number">2. </span>Package Management</a></li>
+      </ul>
+    </div>
+  </div>
+</div><!-- End #toolbar -->
+
+<div id="sideMenu">
+
+  <div id="menuButton"></div>
+  
+  <aside class="divInner">
+   <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../overview/index.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../configuration/index.html">Configuration and Construction guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation/index.html">Installation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Learn</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../quickstart/index.html">Quick Start</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ansible_legacy/index.html">Server Building and Operation - Ansible-Legacy</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Server Build and Operation - Ansible-LegacyRole</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="index.html#prerequisites">Prerequisites</a></li>
+<li class="toctree-l3"><a class="reference internal" href="index.html#flow-of-each-scenario">Flow of Each Scenario</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="index.html#scenarios">Scenarios</a><ul class="current">
+<li class="toctree-l4 current"><a class="current reference internal" href="#">1. Hostname Management</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#parameter-design">1.1. Parameter Design</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#registering-work-procedures">1.2. Registering Work Procedures</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#registering-work-targets">1.3. Registering Work Targets</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#performing-the-hostname-change-work-1st-time">1.4. Performing the Hostname Change Work (1st Time)</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#performing-the-hostname-change-work-2nd-time">1.5. Performing the Hostname Change Work (2nd Time)</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#summary">1.6. Summary</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="scenario2.html">2. Package Management</a></li>
+<li class="toctree-l4"><a class="reference internal" href="scenario3.html">3. Job Flow</a></li>
+<li class="toctree-l4"><a class="reference internal" href="practice1.html">4. User Management (Exercise)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="answer1.html">5. User Management (Answer)</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../oase/index.html">Event Integration - OASE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../collection/index.html">Collect and Compare Function</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../parameter/index.html">Parameter Sheets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../export_import/index.html">Export/Import</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../hostgroup/index.html">Host Group</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../manuals/index.html">Manuals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../templates/index.html">Templates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../kb/index.html">Knowledge Base</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../glossary/index.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../release_notes/index.html">Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../contribute/index.html">Contribute</a></li>
+</ul>
+
+   <!-- <ul>
+      <li class="toctree-l1"><a class="reference internal" href="../../../../genindex.html">索引</a></li>
+    </ul> -->
+    
+  </aside>
+</div><!-- End #sideMenu -->
+
+
+<div id="tableOfContents">
+  <div id="tocButton"></div>
+  <ul>
+<li><a class="reference internal" href="#">1. Hostname Management</a><ul>
+<li><a class="reference internal" href="#parameter-design">1.1. Parameter Design</a><ul>
+<li><a class="reference internal" href="#creating-a-parameter-sheet">1.1.1. Creating a Parameter Sheet</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#registering-work-procedures">1.2. Registering Work Procedures</a><ul>
+<li><a class="reference internal" href="#configuring-work-items">1.2.1. Configuring Work Items</a></li>
+<li><a class="reference internal" href="#registering-an-ansible-role">1.2.2. Registering an Ansible Role</a></li>
+<li><a class="reference internal" href="#linking-a-movement-and-an-ansible-role">1.2.3. Linking a Movement and an Ansible Role</a></li>
+<li><a class="reference internal" href="#linking-parameter-sheet-items-and-ansible-role-variables">1.2.4. Linking Parameter Sheet Items and Ansible Role Variables</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#registering-work-targets">1.3. Registering Work Targets</a><ul>
+<li><a class="reference internal" href="#registering-a-device">1.3.1. Registering a Device</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#performing-the-hostname-change-work-1st-time">1.4. Performing the Hostname Change Work (1st Time)</a><ul>
+<li><a class="reference internal" href="#creating-a-work-overview-1st-time">1.4.1. Creating a Work Overview (1st Time)</a></li>
+<li><a class="reference internal" href="#registering-the-work-overview-1st-time">1.4.2. Registering the Work Overview (1st Time)</a></li>
+<li><a class="reference internal" href="#setting-parameters-1st-time">1.4.3. Setting Parameters (1st Time)</a></li>
+<li><a class="reference internal" href="#executing-the-work-1st-time">1.4.4. Executing the Work (1st Time)</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#performing-the-hostname-change-work-2nd-time">1.5. Performing the Hostname Change Work (2nd Time)</a><ul>
+<li><a class="reference internal" href="#creating-a-work-overview-2nd-time">1.5.1. Creating a Work Overview (2nd Time)</a></li>
+<li><a class="reference internal" href="#registering-the-work-overview-2nd-time">1.5.2. Registering the Work Overview (2nd Time)</a></li>
+<li><a class="reference internal" href="#setting-parameters-2nd-time">1.5.3. Setting Parameters (2nd Time)</a></li>
+<li><a class="reference internal" href="#updating-device-information">1.5.4. Updating Device Information</a></li>
+<li><a class="reference internal" href="#executing-the-work-2nd-time">1.5.5. Executing the Work (2nd Time)</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#summary">1.6. Summary</a></li>
+</ul>
+</li>
+</ul>
+
+</div>
+
+
+<div id="contents">
+<main class="divInner">
+
+ <div id="breadcrumbs">
+  <ul>
+    <li><a href="../../index.html">HOME</a></li>
+    <li><a href="../index.html">Learn</a></li>
+    <li><a href="index.html">Server Build and Operation - Ansible-LegacyRole</a></li>
+    
+    <li><span class="section-number">1. </span>Hostname Management</li>
+  </ul>
+</div>
+
+<div id="article">
+<article class="divInner">
+<div class="body" role="main">
+
+  <section id="hostname-management">
+<h1><span class="section-number">1. </span>Hostname Management<a class="headerlink" href="#hostname-management" title="Link to this heading">¶</a></h1>
+<div class="line-block">
+<div class="line">In this scenario, you will learn the basic operations of Exastro IT Automation using a simple example: configuring a hostname.</div>
+</div>
+<section id="parameter-design">
+<h2><span class="section-number">1.1. </span>Parameter Design<a class="headerlink" href="#parameter-design" title="Link to this heading">¶</a></h2>
+<div class="line-block">
+<div class="line">Design the format of the system configuration information.</div>
+</div>
+<div class="line-block">
+<div class="line">You do not need to manage all the information in the system as parameters. Add or review items as appropriate when the need to manage them arises.</div>
+</div>
+<section id="creating-a-parameter-sheet">
+<span id="quickstart-server-information-parmeter-ansible-legacy-role"></span><h3><span class="section-number">1.1.1. </span>Creating a Parameter Sheet<a class="headerlink" href="#creating-a-parameter-sheet" title="Link to this heading">¶</a></h3>
+<div class="line-block">
+<div class="line">In <span class="menuselection">Parameter sheet create</span>, you manage the parameter sheets used to register the setting values (parameters) used during work.</div>
+</div>
+<div class="line-block">
+<div class="line">Create a parameter sheet for managing hostnames.</div>
+<div class="line">From <span class="menuselection">Parameter sheet create ▶ Parameter sheet definition and creation</span>, create a parameter sheet named “Server Basic Information” to manage hostnames.</div>
+</div>
+<figure class="align-default">
+<a class="reference internal image-reference" href="../../_images/パラメータシート作成.png"><img alt="Creating a parameter sheet" src="../../_images/%E3%83%91%E3%83%A9%E3%83%A1%E3%83%BC%E3%82%BF%E3%82%B7%E3%83%BC%E3%83%88%E4%BD%9C%E6%88%90.png" style="width: 1200px;" />
+</a>
+</figure>
+<table class="docutils align-default" id="id1">
+<caption><span class="caption-number">Table 1.17 </span><span class="caption-text">Setting values for the items of the parameter sheet creation (Server Basic Information)</span><a class="headerlink" href="#id1" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 50.0%" />
+<col style="width: 50.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Setting item</p></th>
+<th class="head"><p>Item 1 setting value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Item name</p></td>
+<td><p><kbd class="kbd docutils literal notranslate">Hostname</kbd></p></td>
+</tr>
+<tr class="row-odd"><td><p>Item name (for REST API)</p></td>
+<td><p><kbd class="kbd docutils literal notranslate">hostname</kbd></p></td>
+</tr>
+<tr class="row-even"><td><p>Input method</p></td>
+<td><p><kbd class="kbd docutils literal notranslate">String</kbd> <kbd class="kbd docutils literal notranslate">(single</kbd> <kbd class="kbd docutils literal notranslate">line)</kbd></p></td>
+</tr>
+<tr class="row-odd"><td><p>Maximum bytes</p></td>
+<td><p><kbd class="kbd docutils literal notranslate">64</kbd></p></td>
+</tr>
+<tr class="row-even"><td><p>Regular expression</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>Default value</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>Required</p></td>
+<td><p>✓</p></td>
+</tr>
+<tr class="row-odd"><td><p>Uniqued</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>Description</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>Remarks</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table class="docutils align-default" id="id2">
+<caption><span class="caption-number">Table 1.18 </span><span class="caption-text">Setting values for the parameter sheet creation information of the parameter sheet creation (Server Basic Information)</span><a class="headerlink" href="#id2" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 33.3%" />
+<col style="width: 66.7%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Setting item</p></th>
+<th class="head"><p>Setting value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Item No.</p></td>
+<td><p>(Automatically entered)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Menu name</p></td>
+<td><p><kbd class="kbd docutils literal notranslate">Server</kbd> <kbd class="kbd docutils literal notranslate">Basic</kbd> <kbd class="kbd docutils literal notranslate">Information</kbd></p></td>
+</tr>
+<tr class="row-even"><td><p>Menu name (REST)</p></td>
+<td><p><kbd class="kbd docutils literal notranslate">server_information</kbd></p></td>
+</tr>
+<tr class="row-odd"><td><p>Target to create</p></td>
+<td><p><kbd class="kbd docutils literal notranslate">Parameter</kbd> <kbd class="kbd docutils literal notranslate">Sheet(Host/Operation)</kbd></p></td>
+</tr>
+<tr class="row-even"><td><p>Display order</p></td>
+<td><p><kbd class="kbd docutils literal notranslate">1</kbd></p></td>
+</tr>
+<tr class="row-odd"><td><p>Use bundle</p></td>
+<td><p>Do not check “Use” (disabled)</p></td>
+</tr>
+<tr class="row-even"><td><p>Last update date/time</p></td>
+<td><p>(Automatically entered)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Last updated by</p></td>
+<td><p>(Automatically entered)</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="registering-work-procedures">
+<h2><span class="section-number">1.2. </span>Registering Work Procedures<a class="headerlink" href="#registering-work-procedures" title="Link to this heading">¶</a></h2>
+<div class="line-block">
+<div class="line">To register work procedures, define a Movement (job), which is the unit of work handled by Exastro IT Automation.</div>
+<div class="line">Link an Ansible Role package to the defined Movement, and then link the variables in the Ansible Role package to the items of the parameter sheet registered in <a class="reference internal" href="#quickstart-server-information-parmeter-ansible-legacy-role"><span class="std std-ref">Creating a Parameter Sheet</span></a>.</div>
+</div>
+<section id="configuring-work-items">
+<h3><span class="section-number">1.2.1. </span>Configuring Work Items<a class="headerlink" href="#configuring-work-items" title="Link to this heading">¶</a></h3>
+<div class="line-block">
+<div class="line">In Exastro IT Automation, work is managed in units called Movements, which correspond to work items in a work procedure document.</div>
+<div class="line">A Movement is used to link IaC (Infrastructure as Code) such as an Ansible Playbook, and to link variables in the IaC to the setting values of parameter sheets.</div>
+</div>
+<div class="line-block">
+<div class="line">From <span class="menuselection">Ansible-LegacyRole ▶ Movement List</span>, register a Movement for configuring the hostname.</div>
+</div>
+<figure class="align-default">
+<a class="reference internal image-reference" href="../../_images/Movement登録設定.png"><img alt="Movement registration" src="../../_images/Movement%E7%99%BB%E9%8C%B2%E8%A8%AD%E5%AE%9A.png" style="width: 1200px;" />
+</a>
+</figure>
+<table class="docutils align-default" id="id3">
+<caption><span class="caption-number">Table 1.19 </span><span class="caption-text">Setting values for Movement information</span><a class="headerlink" href="#id3" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 33.3%" />
+<col style="width: 33.3%" />
+<col style="width: 33.3%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Movement name</p></th>
+<th class="head"><p>Ansible Dedicated information</p></th>
+<th class="head"></th>
+</tr>
+<tr class="row-even"><th class="head"></th>
+<th class="head"><p>Host specific format</p></th>
+<th class="head"><p>Header section</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-odd"><td><p><kbd class="kbd docutils literal notranslate">Hostname</kbd> <kbd class="kbd docutils literal notranslate">Settings</kbd></p></td>
+<td><p><kbd class="kbd docutils literal notranslate">IP</kbd></p></td>
+<td><p><kbd class="kbd docutils literal notranslate">*</kbd> <kbd class="kbd docutils literal notranslate">See</kbd> <kbd class="kbd docutils literal notranslate">the</kbd> <kbd class="kbd docutils literal notranslate">header</kbd> <kbd class="kbd docutils literal notranslate">section</kbd></p></td>
+</tr>
+</tbody>
+</table>
+<div class="literal-block-wrapper docutils container" id="id4">
+<div class="code-block-caption"><span class="caption-number">Listing 1.1 </span><span class="caption-text">Header section</span><a class="headerlink" href="#id4" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>-<span class="w"> </span>hosts:<span class="w"> </span>all
+<span class="w">  </span>remote_user:<span class="w"> </span><span class="s2">"{{ __loginuser__ }}"</span>
+<span class="w">  </span>gather_facts:<span class="w"> </span>no
+<span class="w">  </span>become:<span class="w"> </span>yes
+</pre></div>
+</div>
+</div>
+</section>
+<section id="registering-an-ansible-role">
+<h3><span class="section-number">1.2.2. </span>Registering an Ansible Role<a class="headerlink" href="#registering-an-ansible-role" title="Link to this heading">¶</a></h3>
+<div class="line-block">
+<div class="line">Register an Ansible Role. An Ansible Role corresponds to the commands described in an operations procedure document.</div>
+<div class="line">You can create an Ansible Role manually, but Ansible-LegacyRole mode assumes that you use an Ansible Role that has already been created.</div>
+<div class="line">In this scenario, the <a class="reference external" href="https://github.com/exastro-suite/playbook-collection-docs/blob/master/ansible_role_packages/README.md">Exastro Playbook Collection</a> is used.</div>
+</div>
+<div class="line-block">
+<div class="line"><a class="reference external" href="https://github.com/exastro-playbook-collection/OS-RHEL8/releases/download/v23.03/OS-RHEL8.zip">Click here to download the OS-RHEL8 Ansible Role package.</a></div>
+</div>
+<div class="line-block">
+<div class="line">From <span class="menuselection">Ansible-LegacyRole ▶ Role package list</span>, register the downloaded <a class="reference external" href="https://github.com/exastro-playbook-collection/OS-RHEL8/releases/download/v23.03/OS-RHEL8.zip">OS-RHEL8.zip</a>.</div>
+</div>
+<figure class="align-default">
+<a class="reference internal image-reference" href="../../_images/ロールパッケージ管理.gif"><img alt="Role package management" src="../../_images/%E3%83%AD%E3%83%BC%E3%83%AB%E3%83%91%E3%83%83%E3%82%B1%E3%83%BC%E3%82%B8%E7%AE%A1%E7%90%86.gif" style="width: 1200px;" />
+</a>
+</figure>
+<table class="docutils align-default" id="id5">
+<caption><span class="caption-number">Table 1.20 </span><span class="caption-text">Registering Ansible Role package information</span><a class="headerlink" href="#id5" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 33.3%" />
+<col style="width: 66.7%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Role package name</p></th>
+<th class="head"><p>Role package file (ZIP format)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><kbd class="kbd docutils literal notranslate">OS</kbd>-<kbd class="kbd docutils literal notranslate">RHEL8</kbd></p></td>
+<td><p><code class="file docutils literal notranslate"><span class="pre">OS-RHEL8.zip</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="linking-a-movement-and-an-ansible-role">
+<h3><span class="section-number">1.2.3. </span>Linking a Movement and an Ansible Role<a class="headerlink" href="#linking-a-movement-and-an-ansible-role" title="Link to this heading">¶</a></h3>
+<div class="line-block">
+<div class="line">From <span class="menuselection">Ansible-LegacyRole ▶ Movement role link</span>, link the Movement and the Ansible Role package.</div>
+<div class="line">In this scenario, the <a class="reference external" href="https://github.com/exastro-playbook-collection/OS-RHEL8/tree/master/RH_hostname/OS_build">Ansible Role package for hostname management</a> is used.</div>
+</div>
+<figure class="align-default">
+<a class="reference internal image-reference" href="../../_images/Movement-ロール紐付け.png"><img alt="Movement-Role link" src="../../_images/Movement-%E3%83%AD%E3%83%BC%E3%83%AB%E7%B4%90%E4%BB%98%E3%81%91.png" style="width: 1200px;" />
+</a>
+</figure>
+<table class="docutils align-default" id="id6">
+<caption><span class="caption-number">Table 1.21 </span><span class="caption-text">Registering Movement-Role link information</span><a class="headerlink" href="#id6" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 60.0%" />
+<col style="width: 20.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Movement name</p></th>
+<th class="head"><p>Role package name:Role name</p></th>
+<th class="head"><p>Include order</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><kbd class="kbd docutils literal notranslate">Hostname</kbd> <kbd class="kbd docutils literal notranslate">Settings</kbd></p></td>
+<td><p><kbd class="kbd docutils literal notranslate">OS</kbd>-<kbd class="kbd docutils literal notranslate">RHEL8:OS</kbd>-<kbd class="kbd docutils literal notranslate">RHEL8/RH_hostname/OS_build</kbd></p></td>
+<td><p><kbd class="kbd docutils literal notranslate">1</kbd></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="linking-parameter-sheet-items-and-ansible-role-variables">
+<h3><span class="section-number">1.2.4. </span>Linking Parameter Sheet Items and Ansible Role Variables<a class="headerlink" href="#linking-parameter-sheet-items-and-ansible-role-variables" title="Link to this heading">¶</a></h3>
+<div class="line-block">
+<div class="line">In the OS-RHEL8 Ansible Role package, you can set the hostname of the target server by assigning the hostname to the variable <kbd class="kbd docutils literal notranslate">VAR_RH_hostname</kbd>.</div>
+</div>
+<div class="line-block">
+<div class="line">From <span class="menuselection">Ansible-LegacyRole ▶ Substitution Value Auto-Registration Settings</span>, configure the setting that assigns the parameter entered in the hostname item of the Server Basic Information parameter sheet to <kbd class="kbd docutils literal notranslate">VAR_RH_hostname</kbd> of the Ansible Role package.</div>
+</div>
+<figure class="align-default">
+<a class="reference internal image-reference" href="../../_images/代入値自動登録設定.gif"><img alt="Substitution value auto-registration settings" src="../../_images/%E4%BB%A3%E5%85%A5%E5%80%A4%E8%87%AA%E5%8B%95%E7%99%BB%E9%8C%B2%E8%A8%AD%E5%AE%9A.gif" style="width: 1200px;" />
+</a>
+</figure>
+<table class="docutils align-default" id="id7">
+<caption><span class="caption-number">Table 1.22 </span><span class="caption-text">Setting values for the substitution value auto-registration settings</span><a class="headerlink" href="#id7" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 33.3%" />
+<col style="width: 8.3%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 25.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter sheet(From)</p></th>
+<th class="head"><p>Registration method</p></th>
+<th class="head"><p>Movement name</p></th>
+<th class="head"><p>IaC variable(To)</p></th>
+<th class="head"></th>
+</tr>
+<tr class="row-even"><th class="head"><p>Menu group:Menu:Item</p></th>
+<th class="head"></th>
+<th class="head"></th>
+<th class="head"><p>Movement name:Variable name</p></th>
+<th class="head"><p>Movement Name:Member variable name</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-odd"><td><p><kbd class="kbd docutils literal notranslate">For</kbd> <kbd class="kbd docutils literal notranslate">Substitution</kbd> <kbd class="kbd docutils literal notranslate">Value</kbd> <kbd class="kbd docutils literal notranslate">Auto</kbd>-<kbd class="kbd docutils literal notranslate">Registration:Server</kbd> <kbd class="kbd docutils literal notranslate">Basic</kbd> <kbd class="kbd docutils literal notranslate">Information:Hostname</kbd></p></td>
+<td><p><kbd class="kbd docutils literal notranslate">Value</kbd> <kbd class="kbd docutils literal notranslate">type</kbd></p></td>
+<td><p><kbd class="kbd docutils literal notranslate">Hostname</kbd> <kbd class="kbd docutils literal notranslate">Settings</kbd></p></td>
+<td><p><kbd class="kbd docutils literal notranslate">Hostname</kbd> <kbd class="kbd docutils literal notranslate">Settings:VAR_RH_hostname</kbd></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="registering-work-targets">
+<h2><span class="section-number">1.3. </span>Registering Work Targets<a class="headerlink" href="#registering-work-targets" title="Link to this heading">¶</a></h2>
+<div class="line-block">
+<div class="line">Register the target devices on which the work is performed.</div>
+</div>
+<section id="registering-a-device">
+<h3><span class="section-number">1.3.1. </span>Registering a Device<a class="headerlink" href="#registering-a-device" title="Link to this heading">¶</a></h3>
+<div class="line-block">
+<div class="line">Register the server that is the work target in the device list.</div>
+</div>
+<div class="line-block">
+<div class="line">From <span class="menuselection">Ansible Common ▶ Device List</span>, register the connection information of the server that is the work target.</div>
+</div>
+<figure class="align-default">
+<a class="reference internal image-reference" href="../../_images/機器一覧登録設定1.gif"><img alt="Device list registration" src="../../_images/%E6%A9%9F%E5%99%A8%E4%B8%80%E8%A6%A7%E7%99%BB%E9%8C%B2%E8%A8%AD%E5%AE%9A1.gif" style="width: 1200px;" />
+</a>
+</figure>
+<table class="docutils align-default" id="id8">
+<caption><span class="caption-number">Table 1.23 </span><span class="caption-text">Setting values for the device list</span><a class="headerlink" href="#id8" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 15.4%" />
+<col style="width: 15.4%" />
+<col style="width: 23.1%" />
+<col style="width: 15.4%" />
+<col style="width: 15.4%" />
+<col style="width: 15.4%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>HW device type</p></th>
+<th class="head"><p>Hostname</p></th>
+<th class="head"><p>IP address</p></th>
+<th class="head"><p>Login password</p></th>
+<th class="head"><p>ssh key credentials</p></th>
+<th class="head"><p>Ansible Dedicated information</p></th>
+</tr>
+<tr class="row-even"><th class="head"></th>
+<th class="head"></th>
+<th class="head"></th>
+<th class="head"><p>User</p></th>
+<th class="head"><p>SSH private key file</p></th>
+<th class="head"><p>Legacy/Role Dedicated information</p></th>
+</tr>
+<tr class="row-odd"><th class="head"></th>
+<th class="head"></th>
+<th class="head"></th>
+<th class="head"></th>
+<th class="head"></th>
+<th class="head"><p>Authentication method</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><kbd class="kbd docutils literal notranslate">SV</kbd></p></td>
+<td><p><kbd class="kbd docutils literal notranslate">server01</kbd></p></td>
+<td><p><kbd class="kbd docutils literal notranslate">192.168.0.1</kbd> <kbd class="kbd docutils literal notranslate">*</kbd> <kbd class="kbd docutils literal notranslate">Set</kbd> <kbd class="kbd docutils literal notranslate">an</kbd> <kbd class="kbd docutils literal notranslate">appropriate</kbd> <kbd class="kbd docutils literal notranslate">IP</kbd> <kbd class="kbd docutils literal notranslate">address</kbd></p></td>
+<td><p><kbd class="kbd docutils literal notranslate">Connection</kbd> <kbd class="kbd docutils literal notranslate">user</kbd> <kbd class="kbd docutils literal notranslate">name</kbd></p></td>
+<td><p><kbd class="kbd docutils literal notranslate">(Private</kbd> <kbd class="kbd docutils literal notranslate">key</kbd> <kbd class="kbd docutils literal notranslate">file)</kbd></p></td>
+<td><p><kbd class="kbd docutils literal notranslate">Key</kbd> <kbd class="kbd docutils literal notranslate">authentication</kbd> <kbd class="kbd docutils literal notranslate">(no</kbd> <kbd class="kbd docutils literal notranslate">passphrase)</kbd></p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<div class="line-block">
+<div class="line">This scenario runs with key authentication, but you can also run it with password authentication.</div>
+<div class="line">Change the authentication method as appropriate according to how you log in to the target server.</div>
+</div>
+</div>
+</section>
+</section>
+<section id="performing-the-hostname-change-work-1st-time">
+<h2><span class="section-number">1.4. </span>Performing the Hostname Change Work (1st Time)<a class="headerlink" href="#performing-the-hostname-change-work-1st-time" title="Link to this heading">¶</a></h2>
+<section id="creating-a-work-overview-1st-time">
+<h3><span class="section-number">1.4.1. </span>Creating a Work Overview (1st Time)<a class="headerlink" href="#creating-a-work-overview-1st-time" title="Link to this heading">¶</a></h3>
+<div class="line-block">
+<div class="line">Before thinking about specific parameter settings or work procedures, start by drawing up a work plan.</div>
+<div class="line">First, briefly organize information such as when, on which device, what, and how.</div>
+</div>
+<table class="docutils align-default" id="id9">
+<caption><span class="caption-number">Table 1.24 </span><span class="caption-text">Work policy</span><a class="headerlink" href="#id9" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 60.0%" />
+<col style="width: 40.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p>Work execution date and time</p></td>
+<td><p>2023/04/01 12:00:00</p></td>
+</tr>
+<tr class="row-even"><td><p>Work target</p></td>
+<td><p>server01 (RHEL8)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Work content</p></td>
+<td><p>Change the hostname</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="registering-the-work-overview-1st-time">
+<h3><span class="section-number">1.4.2. </span>Registering the Work Overview (1st Time)<a class="headerlink" href="#registering-the-work-overview-1st-time" title="Link to this heading">¶</a></h3>
+<div class="line-block">
+<div class="line">In operation registration, you define the overview of the work to be performed. Create one operation for each piece of work. Do not reuse operations.</div>
+<div class="line">Fill in the operation information based on the work policy decided earlier.</div>
+</div>
+<div class="line-block">
+<div class="line">From <span class="menuselection">Basic Console ▶ Operation List</span>, register the work execution date and time and the work name.</div>
+</div>
+<figure class="align-default">
+<a class="reference internal image-reference" href="../../_images/オペレーション登録.gif"><img alt="Operation registration" src="../../_images/%E3%82%AA%E3%83%9A%E3%83%AC%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E7%99%BB%E9%8C%B2.gif" style="width: 1200px;" />
+</a>
+</figure>
+<table class="docutils align-default" id="id10">
+<caption><span class="caption-number">Table 1.25 </span><span class="caption-text">Operation registration details</span><a class="headerlink" href="#id10" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 60.0%" />
+<col style="width: 40.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Operation name</p></th>
+<th class="head"><p>Scheduled date for execution</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><kbd class="kbd docutils literal notranslate">RHEL8</kbd> <kbd class="kbd docutils literal notranslate">Hostname</kbd> <kbd class="kbd docutils literal notranslate">Change</kbd> <kbd class="kbd docutils literal notranslate">Work</kbd></p></td>
+<td><p><kbd class="kbd docutils literal notranslate">2023/04/01</kbd> <kbd class="kbd docutils literal notranslate">12:00:00</kbd></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="setting-parameters-1st-time">
+<h3><span class="section-number">1.4.3. </span>Setting Parameters (1st Time)<a class="headerlink" href="#setting-parameters-1st-time" title="Link to this heading">¶</a></h3>
+<div class="line-block">
+<div class="line">In a parameter sheet, you register the values you want to set for each device.</div>
+<div class="line">In this scenario, the hostname <kbd class="kbd docutils literal notranslate">server01</kbd> is set on the RHEL8 server.</div>
+</div>
+<div class="line-block">
+<div class="line">From <span class="menuselection">Input ▶ Server Basic Information</span>, register the parameters for the host.</div>
+</div>
+<figure class="align-default">
+<a class="reference internal image-reference" href="../../_images/パラメータ登録.gif"><img alt="Parameter registration" src="../../_images/%E3%83%91%E3%83%A9%E3%83%A1%E3%83%BC%E3%82%BF%E7%99%BB%E9%8C%B2.gif" style="width: 1200px;" />
+</a>
+</figure>
+<table class="docutils align-default" id="id11">
+<caption><span class="caption-number">Table 1.26 </span><span class="caption-text">Setting values for the Server Basic Information parameter</span><a class="headerlink" href="#id11" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 16.7%" />
+<col style="width: 66.7%" />
+<col style="width: 16.7%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Hostname</p></th>
+<th class="head"><p>Operation</p></th>
+<th class="head"><p>Parameter</p></th>
+</tr>
+<tr class="row-even"><th class="head"></th>
+<th class="head"><p>Operation name</p></th>
+<th class="head"><p>Hostname</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-odd"><td><p>server01</p></td>
+<td><p><kbd class="kbd docutils literal notranslate">2023/04/01</kbd> <kbd class="kbd docutils literal notranslate">12:00:00_RHEL8</kbd> <kbd class="kbd docutils literal notranslate">Hostname</kbd> <kbd class="kbd docutils literal notranslate">Change</kbd> <kbd class="kbd docutils literal notranslate">Work</kbd></p></td>
+<td><p><kbd class="kbd docutils literal notranslate">server01</kbd></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="executing-the-work-1st-time">
+<h3><span class="section-number">1.4.4. </span>Executing the Work (1st Time)<a class="headerlink" href="#executing-the-work-1st-time" title="Link to this heading">¶</a></h3>
+<ol class="arabic">
+<li><p>Preliminary check</p>
+<div class="line-block">
+<div class="line">First, check the current state of the server.</div>
+<div class="line">Log in to the server via SSH and check the current hostname.</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id12">
+<div class="code-block-caption"><span class="caption-number">Listing 1.2 </span><span class="caption-text">Command</span><a class="headerlink" href="#id12" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Get the hostname</span>
+hostnamectl<span class="w"> </span>status<span class="w"> </span>--static
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id13">
+<div class="code-block-caption"><span class="caption-number">Listing 1.3 </span><span class="caption-text">Execution result</span><a class="headerlink" href="#id13" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># The result differs depending on the environment</span>
+localhost
+</pre></div>
+</div>
+</div>
+</li>
+<li><p>Execute the work</p>
+<div class="line-block">
+<div class="line">From <span class="menuselection">Ansible-LegacyRole ▶ Execution</span>, select the <kbd class="kbd docutils literal notranslate">Hostname</kbd> <kbd class="kbd docutils literal notranslate">Settings</kbd> Movement and click <span class="guilabel">Execute</span>.</div>
+<div class="line">Next, in <span class="menuselection">Execution Settings</span>, select <kbd class="kbd docutils literal notranslate">RHEL8</kbd> <kbd class="kbd docutils literal notranslate">Hostname</kbd> <kbd class="kbd docutils literal notranslate">Change</kbd> <kbd class="kbd docutils literal notranslate">Work</kbd> for the operation and click <span class="guilabel">Confirm Selection</span>.</div>
+<div class="line">Finally, check the execution details and click <span class="guilabel">Execute</span>.</div>
+</div>
+<div class="line-block">
+<div class="line">The <span class="menuselection">Check Operation Status</span> screen opens. After the execution completes, confirm that the status is “Completed”.</div>
+</div>
+</li>
+</ol>
+<figure class="align-default">
+<a class="reference internal image-reference" href="../../_images/作業実行2.gif"><img alt="Executing the work" src="../../_images/%E4%BD%9C%E6%A5%AD%E5%AE%9F%E8%A1%8C2.gif" style="width: 1200px;" />
+</a>
+</figure>
+<ol class="arabic">
+<li><p>Post-execution check</p>
+<div class="line-block">
+<div class="line">Log in to the server via SSH again and confirm that the hostname has been changed.</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id14">
+<div class="code-block-caption"><span class="caption-number">Listing 1.4 </span><span class="caption-text">Command</span><a class="headerlink" href="#id14" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Get the hostname</span>
+hostnamectl<span class="w"> </span>status<span class="w"> </span>--static
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id15">
+<div class="code-block-caption"><span class="caption-number">Listing 1.5 </span><span class="caption-text">Execution result</span><a class="headerlink" href="#id15" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>server01
+</pre></div>
+</div>
+</div>
+</li>
+</ol>
+</section>
+</section>
+<section id="performing-the-hostname-change-work-2nd-time">
+<h2><span class="section-number">1.5. </span>Performing the Hostname Change Work (2nd Time)<a class="headerlink" href="#performing-the-hostname-change-work-2nd-time" title="Link to this heading">¶</a></h2>
+<section id="creating-a-work-overview-2nd-time">
+<h3><span class="section-number">1.5.1. </span>Creating a Work Overview (2nd Time)<a class="headerlink" href="#creating-a-work-overview-2nd-time" title="Link to this heading">¶</a></h3>
+<div class="line-block">
+<div class="line">Before thinking about specific parameter settings or work procedures, start by drawing up a work plan.</div>
+<div class="line">First, briefly organize information such as when, on which device, what, and how.</div>
+</div>
+<table class="docutils align-default" id="id16">
+<caption><span class="caption-number">Table 1.27 </span><span class="caption-text">Work policy</span><a class="headerlink" href="#id16" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 60.0%" />
+<col style="width: 40.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p>Work execution date and time</p></td>
+<td><p>2024/05/01 12:00:00</p></td>
+</tr>
+<tr class="row-even"><td><p>Work target</p></td>
+<td><p>server01 (RHEL8)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Work content</p></td>
+<td><p>Update the hostname</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="registering-the-work-overview-2nd-time">
+<h3><span class="section-number">1.5.2. </span>Registering the Work Overview (2nd Time)<a class="headerlink" href="#registering-the-work-overview-2nd-time" title="Link to this heading">¶</a></h3>
+<div class="line-block">
+<div class="line">In operation registration, you define the overview of the work to be performed. Create one operation for each piece of work. Do not reuse operations.</div>
+<div class="line">Fill in the operation information based on the work policy decided earlier.</div>
+</div>
+<div class="line-block">
+<div class="line">From <span class="menuselection">Basic Console ▶ Operation List</span>, register the work execution date and time and the work name.</div>
+</div>
+<figure class="align-default">
+<a class="reference internal image-reference" href="../../_images/更新用オペレーション登録1.png"><img alt="Operation registration" src="../../_images/%E6%9B%B4%E6%96%B0%E7%94%A8%E3%82%AA%E3%83%9A%E3%83%AC%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E7%99%BB%E9%8C%B21.png" style="width: 1200px;" />
+</a>
+</figure>
+<table class="docutils align-default" id="id17">
+<caption><span class="caption-number">Table 1.28 </span><span class="caption-text">Operation registration details</span><a class="headerlink" href="#id17" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 60.0%" />
+<col style="width: 40.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Operation name</p></th>
+<th class="head"><p>Scheduled date for execution</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><kbd class="kbd docutils literal notranslate">RHEL8</kbd> <kbd class="kbd docutils literal notranslate">Hostname</kbd> <kbd class="kbd docutils literal notranslate">Update</kbd> <kbd class="kbd docutils literal notranslate">Work</kbd></p></td>
+<td><p><kbd class="kbd docutils literal notranslate">2024/05/01</kbd> <kbd class="kbd docutils literal notranslate">12:00:00</kbd></p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<div class="line-block">
+<div class="line">In this scenario, any date and time is fine for the work execution date and time. However, if the work date has been decided, we recommend that you set the exact scheduled date and time of the work.</div>
+<div class="line">For work that is repeated, such as periodic work, where the work date is not fixed, you can register the current date and time.</div>
+</div>
+</div>
+</section>
+<section id="setting-parameters-2nd-time">
+<h3><span class="section-number">1.5.3. </span>Setting Parameters (2nd Time)<a class="headerlink" href="#setting-parameters-2nd-time" title="Link to this heading">¶</a></h3>
+<div class="line-block">
+<div class="line">In this scenario, the hostname <kbd class="kbd docutils literal notranslate">server01</kbd> was set as a parameter value.</div>
+<div class="line">However, the hostname is also managed in the <span class="menuselection">Device List</span>, so the hostname is managed in two places.</div>
+</div>
+<div class="line-block">
+<div class="line">In Exastro IT Automation, device information can be obtained with <a class="reference internal" href="../../manuals/ansible-driver/ansible_common.html#ansible-common-ita-original-variable"><span class="std std-ref">ITA original variables</span></a>, and the hostname of the login destination can be obtained by using the variable <kbd class="kbd docutils literal notranslate">__inventory_hostname__</kbd>, which makes it possible to manage parameters centrally.</div>
+</div>
+<div class="line-block">
+<div class="line">From <span class="menuselection">Input ▶ Server Basic Information</span>, let’s register the hostname registered in the device list by using an ITA original variable.</div>
+</div>
+<figure class="align-default">
+<a class="reference internal image-reference" href="../../_images/更新用パラメータ設定2.png"><img alt="Parameter settings" src="../../_images/%E6%9B%B4%E6%96%B0%E7%94%A8%E3%83%91%E3%83%A9%E3%83%A1%E3%83%BC%E3%82%BF%E8%A8%AD%E5%AE%9A2.png" style="width: 1200px;" />
+</a>
+</figure>
+<table class="docutils align-default" id="id18">
+<caption><span class="caption-number">Table 1.29 </span><span class="caption-text">Setting values for the Server Basic Information parameter</span><a class="headerlink" href="#id18" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 50.0%" />
+<col style="width: 25.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Hostname</p></th>
+<th class="head"><p>Operation</p></th>
+<th class="head"><p>Parameter</p></th>
+</tr>
+<tr class="row-even"><th class="head"></th>
+<th class="head"><p>Operation name</p></th>
+<th class="head"><p>Hostname</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-odd"><td><p><kbd class="kbd docutils literal notranslate">server01</kbd></p></td>
+<td><p><kbd class="kbd docutils literal notranslate">2024/05/01</kbd> <kbd class="kbd docutils literal notranslate">12:00:00_RHEL8</kbd> <kbd class="kbd docutils literal notranslate">Hostname</kbd> <kbd class="kbd docutils literal notranslate">Update</kbd> <kbd class="kbd docutils literal notranslate">Work</kbd></p></td>
+<td><p><kbd class="kbd docutils literal notranslate">&quot;{{</kbd> <kbd class="kbd docutils literal notranslate">__inventory_hostname__</kbd> <kbd class="kbd docutils literal notranslate">}}&quot;</kbd></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="updating-device-information">
+<h3><span class="section-number">1.5.4. </span>Updating Device Information<a class="headerlink" href="#updating-device-information" title="Link to this heading">¶</a></h3>
+<div class="line-block">
+<div class="line">Change the hostname of the work target server server01 to db01.</div>
+</div>
+<div class="line-block">
+<div class="line">From <span class="menuselection">Ansible Common ▶ Device List</span>, update the hostname of the work target server01 to db01.</div>
+</div>
+<figure class="align-default">
+<a class="reference internal image-reference" href="../../_images/機器一覧変更.png"><img alt="Parameter registration" src="../../_images/%E6%A9%9F%E5%99%A8%E4%B8%80%E8%A6%A7%E5%A4%89%E6%9B%B4.png" style="width: 1200px;" />
+</a>
+</figure>
+<table class="docutils align-default" id="id19">
+<caption><span class="caption-number">Table 1.30 </span><span class="caption-text">Setting values for the device list</span><a class="headerlink" href="#id19" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 12.5%" />
+<col style="width: 12.5%" />
+<col style="width: 25.0%" />
+<col style="width: 12.5%" />
+<col style="width: 12.5%" />
+<col style="width: 25.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>HW device type</p></th>
+<th class="head"><p>Hostname</p></th>
+<th class="head"><p>IP address</p></th>
+<th class="head"><p>Login password</p></th>
+<th class="head"></th>
+<th class="head"><p>Ansible Dedicated information</p></th>
+</tr>
+<tr class="row-even"><th class="head"></th>
+<th class="head"></th>
+<th class="head"></th>
+<th class="head"><p>User</p></th>
+<th class="head"><p>Password</p></th>
+<th class="head"><p>Legacy/Role Dedicated information</p></th>
+</tr>
+<tr class="row-odd"><th class="head"></th>
+<th class="head"></th>
+<th class="head"></th>
+<th class="head"></th>
+<th class="head"></th>
+<th class="head"><p>Authentication method</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><kbd class="kbd docutils literal notranslate">SV</kbd></p></td>
+<td><p><kbd class="kbd docutils literal notranslate">db01</kbd></p></td>
+<td><p><kbd class="kbd docutils literal notranslate">192.168.0.1</kbd> * Set an appropriate IP address</p></td>
+<td><p><kbd class="kbd docutils literal notranslate">root</kbd></p></td>
+<td><p>(Password)</p></td>
+<td><p><kbd class="kbd docutils literal notranslate">Password</kbd> <kbd class="kbd docutils literal notranslate">authentication</kbd></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="executing-the-work-2nd-time">
+<h3><span class="section-number">1.5.5. </span>Executing the Work (2nd Time)<a class="headerlink" href="#executing-the-work-2nd-time" title="Link to this heading">¶</a></h3>
+<ol class="arabic">
+<li><p>Execute the work</p>
+<div class="line-block">
+<div class="line">From <span class="menuselection">Ansible-LegacyRole ▶ Execution</span>, select the <kbd class="kbd docutils literal notranslate">Hostname</kbd> <kbd class="kbd docutils literal notranslate">Settings</kbd> Movement and click <span class="guilabel">Execute</span>.</div>
+<div class="line">Next, in <span class="menuselection">Execution Settings</span>, select <kbd class="kbd docutils literal notranslate">RHEL8</kbd> <kbd class="kbd docutils literal notranslate">Hostname</kbd> <kbd class="kbd docutils literal notranslate">Update</kbd> <kbd class="kbd docutils literal notranslate">Work</kbd> for the operation and click <span class="guilabel">Confirm Selection</span>.</div>
+<div class="line">Finally, check the execution details and click <span class="guilabel">Execute</span>.</div>
+</div>
+<div class="line-block">
+<div class="line">The <span class="menuselection">Check Operation Status</span> screen opens. After the execution completes, confirm that the status is “Completed”.</div>
+</div>
+</li>
+</ol>
+<figure class="align-default">
+<a class="reference internal image-reference" href="../../_images/作業実行2.gif"><img alt="Executing the work" src="../../_images/%E4%BD%9C%E6%A5%AD%E5%AE%9F%E8%A1%8C2.gif" style="width: 1200px;" />
+</a>
+</figure>
+<ol class="arabic">
+<li><p>Post-execution check</p>
+<div class="line-block">
+<div class="line">Log in to the server via SSH again and confirm that the hostname has been changed.</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id20">
+<div class="code-block-caption"><span class="caption-number">Listing 1.6 </span><span class="caption-text">Command</span><a class="headerlink" href="#id20" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Get the hostname</span>
+hostnamectl<span class="w"> </span>status<span class="w"> </span>--static
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id21">
+<div class="code-block-caption"><span class="caption-number">Listing 1.7 </span><span class="caption-text">Execution result</span><a class="headerlink" href="#id21" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>db01
+</pre></div>
+</div>
+</div>
+</li>
+</ol>
+<div class="line-block">
+<div class="line">From now on, you can update the hostname simply by changing the hostname in <span class="menuselection">Ansible Common ▶ Device List</span> and executing the work.</div>
+</div>
+</section>
+</section>
+<section id="summary">
+<h2><span class="section-number">1.6. </span>Summary<a class="headerlink" href="#summary" title="Link to this heading">¶</a></h2>
+<div class="line-block">
+<div class="line">In this scenario, we introduced the basic operations and concepts of Exastro IT Automation through a scenario of configuring a hostname on an RHEL8 server.</div>
+<div class="line">The <a class="reference internal" href="scenario2.html"><span class="doc">next scenario</span></a> introduces a more practical way to manage parameter sheets.</div>
+</div>
+</section>
+</section>
+
+
+</div>
+
+
+<div id="articleNavigation">
+  <ul>
+    <li class="prev"><a href="index.html" title="Previous topic"><span>Previous topic</span>Server Build and Operation - Ansible-LegacyRole</a></li>
+    <li class="next"><a href="scenario2.html" title="Next topic"><span>Next topic</span><span class="section-number">2. </span>Package Management</a></li>
+  </ul>
+</div>
+
+
+<div id="pageTopLink">
+  <a href="#container"><i>↑</i> Page Top</a>
+</div>
+
+</article>
+</div>
+</main>
+</div><!-- End #contents -->
+<div id="footer">
+  <footer class="divInner">
+    <small>Copyright © 2019-2026 NEC Corporation</small>
+    <small><a href="/en/2.10/terms/en.html">サイト規約</a></small>
+  </footer>
+</div><!-- End #footer -->
+
+<div id="overlay"></div>
+<div id="grayBack"></div>
+
+</div><!-- End #container -->
+  </body>
+</html>

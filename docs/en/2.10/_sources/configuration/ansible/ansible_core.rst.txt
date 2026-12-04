@@ -82,7 +82,33 @@ System configuration diagram
 System requirements
 ===================
 
-| The system requirements for Ansible driver are based on the ITA System requirements. See :doc:`../../installation/online/exastro/kubernetes` for more information.
+| The Ansible driver conforms to the system requirements of the Exastro IT Automation system. Please see :doc:`System requirements for the Kubernetes cluster<../kubernetes/kubernetes>`.
+
+| This section describes the system requirements for Ansible Core.
+
+Target devices
+--------------
+
+| Target devices connected through Ansible Core require one of the following software.
+
+.. list-table:: Software requirements
+   :widths: 50 50
+   :header-rows: 1
+   :align: left
+
+   * - | Software
+     - | Version
+   * - | Python
+     - | 3.8 - 3.13
+   * - | PowerShell
+     - | 5.1
+
+.. note::
+   | The version of Ansible Core used by Exastro IT Automation 2.10 is 2.19.
+
+.. danger::
+   | The software requirements for target devices may change depending on the version of Exastro IT Automation (the version of Ansible Core).
+   | When changing the version of Exastro IT Automation, be sure to check the software requirements for target devices.
 
 
 Playbook link

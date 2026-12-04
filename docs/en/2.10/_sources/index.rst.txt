@@ -10,14 +10,17 @@ Exastro IT Automation Documentation 2.10
 .. toctree::
    :maxdepth: 2
 
+   overview/index
    configuration/index
    installation/index
    learn/index
+   manuals/index
+   templates/index
+   reference/index
+   kb/index
    glossary/index
-..   manuals/index
-..   templates/index
-..   reference/index
-..   contribute/index
+   release_notes/index
+   contribute/index
 
 .. raw:: html
 

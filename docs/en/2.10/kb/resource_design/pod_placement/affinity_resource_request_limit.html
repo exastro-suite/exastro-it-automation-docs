@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-144561796-1"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'UA-144561796-1');
+    </script>
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    
+    <title>Affinity / Resource Request and Limit Configuration &#8212; Documentation  documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=fe63c2af" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/option.css?v=49ab891d" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/exastro_documents.css?v=826bbf11" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/swagger/swagger-ui.css?v=ab82c586" />
+    
+    <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=3e58b9f8"></script>
+    <script src="../../../_static/jquery-3.6.3.min.js?v=25455f10"></script>
+    <script src="../../../_static/exastro_documents.js?v=ff50fb31"></script>
+    <script src="../../../_static/swagger/swagger-ui-bundle.js?v=ec73a32a"></script>
+    <script src="../../../_static/swagger/swagger-ui-standalone-preset.js?v=88d26966"></script>
+    <link rel="icon" href="../../../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Glossary" href="../../../glossary/index.html" />
+    <link rel="prev" title="Pod Placement" href="index.html" /> 
+  </head>
+<body id="page" class="en">
+
+
+<div id="container">
+
+<div id="header">
+  <header class="divInner">
+    <!-- Exastro logo -->
+    <div id="logo"><a href="https://ita.exastro.org/"><img src="../../../_static/img/exastro.svg" alt="Exastro"></a></div>
+    <!-- Project name -->
+    <div id="projectName"><a href="../../../index.html">Documentation</a></div>
+    <!-- Heaedr navigation -->
+    <div id="headerSearch">
+      <form class="search" action="../../../search.html" method="get">
+        <input type="text" name="q" aria-labelledby="searchlabel">
+        <button type="submit" value="Go"><img src="../../../_static/img/search.png" alt="Go"></button>
+      </form>
+    </div>
+  </header>
+</div><!-- End #header -->
+
+
+<div id="toolbar">
+  <div class="divInner">
+    
+    <div id="documentVersion">
+      <dl>
+        <dt>Document version</dt>
+        <dd>
+          <div>
+            <select name="version" style="height: 20px;" onchange="location.href=value;">
+              <option value="../../../../../en/2.10/kb/resource_design/pod_placement/affinity_resource_request_limit.html" selected>current</option>
+              <option value="../../../../../en/2.10/kb/resource_design/pod_placement/affinity_resource_request_limit.html" selected>2.10(current)</option>
+              <option value="../../../../../en/2.9/kb/resource_design/pod_placement/affinity_resource_request_limit.html">2.9</option>
+              <option value="../../../../../en/2.8/kb/resource_design/pod_placement/affinity_resource_request_limit.html">2.8</option>
+              <option value="../../../../../en/2.7/kb/resource_design/pod_placement/affinity_resource_request_limit.html">2.7</option>
+              <option value="../../../../../en/2.6/kb/resource_design/pod_placement/affinity_resource_request_limit.html">2.6</option>
+              <option value="../../../../../en/2.5/kb/resource_design/pod_placement/affinity_resource_request_limit.html">2.5</option>
+              <option value="../../../../../en/2.4/kb/resource_design/pod_placement/affinity_resource_request_limit.html">2.4</option>
+              <option value="../../../../../en/2.3/kb/resource_design/pod_placement/affinity_resource_request_limit.html">2.3</option>
+              <option value="../../../../../en/2.2/kb/resource_design/pod_placement/affinity_resource_request_limit.html">2.2</option>
+              <option value="../../../../../en/2.1/kb/resource_design/pod_placement/affinity_resource_request_limit.html">2.1</option>
+              <option value="../../../../../en/2.0/kb/resource_design/pod_placement/affinity_resource_request_limit.html">2.0</option>
+            </select>
+          </div>
+        </dd>
+      </dl>
+    </div>
+
+    <div id="documentLanguage">
+      <dl>
+        <dt>Language</dt>
+        <dd>
+          <div>
+            <select name="lang" style="height: 20px;" onchange="location.href=value;">
+              <option value="../../../../../ja/2.10/kb/resource_design/pod_placement/affinity_resource_request_limit.html">日本語</option>
+              <option value="../../../../../en/2.10/kb/resource_design/pod_placement/affinity_resource_request_limit.html" selected>English</option>
+            </select>
+          </div>
+        </dd>
+      </dl>
+    </div>
+    <div id="toolbarNavigation">
+      <ul>
+        <li class="prev"><a href="index.html" title="Previous topic">Pod Placement</a></li>
+        <li class="next"><a href="../../../glossary/index.html" title="Next topic">Glossary</a></li>
+      </ul>
+    </div>
+  </div>
+</div><!-- End #toolbar -->
+
+<div id="sideMenu">
+
+  <div id="menuButton"></div>
+  
+  <aside class="divInner">
+   <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../overview/index.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../configuration/index.html">Configuration and Construction guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../installation/index.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../learn/index.html">Learn</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../manuals/index.html">Manuals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../templates/index.html">Templates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../reference/index.html">Reference</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">Knowledge Base</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../performance/index.html">Performance Improvement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../availability/index.html">Availability and Stable Operation</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">Resource Design</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="index.html">Pod Placement</a><ul class="current">
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Affinity / Resource Request and Limit Configuration</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#overview">Overview</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#prerequisites">Prerequisites</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#scenario">Scenario</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#resource-request-limit-configuration-policy">Resource Request/Limit Configuration Policy</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#affinity-configuration-policy">Affinity Configuration Policy</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#summary">Summary</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../glossary/index.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../release_notes/index.html">Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../contribute/index.html">Contribute</a></li>
+</ul>
+
+   <!-- <ul>
+      <li class="toctree-l1"><a class="reference internal" href="../../../../genindex.html">索引</a></li>
+    </ul> -->
+    
+  </aside>
+</div><!-- End #sideMenu -->
+
+
+<div id="tableOfContents">
+  <div id="tocButton"></div>
+  <ul>
+<li><a class="reference internal" href="#">Affinity / Resource Request and Limit Configuration</a><ul>
+<li><a class="reference internal" href="#overview">Overview</a></li>
+<li><a class="reference internal" href="#prerequisites">Prerequisites</a></li>
+<li><a class="reference internal" href="#scenario">Scenario</a><ul>
+<li><a class="reference internal" href="#obtaining-cpu-and-memory-usage">Obtaining CPU and Memory Usage</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#resource-request-limit-configuration-policy">Resource Request/Limit Configuration Policy</a><ul>
+<li><a class="reference internal" href="#resource-configuration-example-excerpt">Resource Configuration Example (Excerpt)</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#affinity-configuration-policy">Affinity Configuration Policy</a><ul>
+<li><a class="reference internal" href="#affinity-configuration-example">Affinity Configuration Example</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#summary">Summary</a></li>
+</ul>
+</li>
+</ul>
+
+</div>
+
+
+<div id="contents">
+<main class="divInner">
+
+ <div id="breadcrumbs">
+  <ul>
+    <li><a href="../../../index.html">HOME</a></li>
+    <li><a href="../../index.html">Knowledge Base</a></li>
+    <li><a href="../index.html">Resource Design</a></li>
+    <li><a href="index.html">Pod Placement</a></li>
+    
+    <li>Affinity / Resource Request and Limit Configuration</li>
+  </ul>
+</div>
+
+<div id="article">
+<article class="divInner">
+<div class="body" role="main">
+
+  <section id="affinity-resource-request-and-limit-configuration">
+<h1>Affinity / Resource Request and Limit Configuration<a class="headerlink" href="#affinity-resource-request-and-limit-configuration" title="Link to this heading">¶</a></h1>
+<section id="overview">
+<h2>Overview<a class="headerlink" href="#overview" title="Link to this heading">¶</a></h2>
+<div class="line-block">
+<div class="line">In a Kubernetes environment, if the available memory of a Node runs short, OOMKill or Eviction may occur, which may cause service outages or processing delays.</div>
+<div class="line"><br /></div>
+<div class="line">This document introduces a case in which, for the purpose of stable operation of Exastro ITA and improved availability in the event of a Node failure,</div>
+<div class="line">CPU and memory usage was measured from actual usage and Affinity and Resource Request/Limit were configured.</div>
+<div class="line"><br /></div>
+<div class="line">Note that this case is an operating environment centered on OASE, and the resource design focuses on Pods whose processing load increases with OASE processing.</div>
+</div>
+</section>
+<section id="prerequisites">
+<h2>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>ITA version: 2.8.0</p></li>
+<li><p>Platform version: 1.12.0</p></li>
+<li><p>Installation environment: Kubernetes</p></li>
+<li><p>Target environment: Kubernetes Cluster (Node1 to Node3)</p></li>
+</ul>
+</section>
+<section id="scenario">
+<h2>Scenario<a class="headerlink" href="#scenario" title="Link to this heading">¶</a></h2>
+<div class="line-block">
+<div class="line">The following was carried out.</div>
+</div>
+<ul class="simple">
+<li><p>Measure the actual CPU and memory usage of each Pod</p></li>
+<li><p>Set Resource Request/Limit values based on the actual values</p></li>
+<li><p>Set Affinity rules for the specified Pods</p></li>
+</ul>
+<section id="obtaining-cpu-and-memory-usage">
+<h3>Obtaining CPU and Memory Usage<a class="headerlink" href="#obtaining-cpu-and-memory-usage" title="Link to this heading">¶</a></h3>
+<div class="line-block">
+<div class="line">To set the Resource Request/Limit values for each Pod, the CPU and memory usage in the Kubernetes environment was obtained first.</div>
+<div class="line">In a Kubernetes environment, the resource usage of Pods cannot be obtained by default, so Metrics Server was installed, and the following command was run over multiple days to collect the CPU and memory usage of each Pod.</div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">kubectl</span> <span class="n">top</span> <span class="n">pod</span> <span class="o">-</span><span class="n">n</span> <span class="o">&lt;</span><span class="n">namespace</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<div class="line-block">
+<div class="line">Obtain the data while the expected processing load is applied, such as during normal operation.</div>
+</div>
+</div>
+</section>
+</section>
+<section id="resource-request-limit-configuration-policy">
+<h2>Resource Request/Limit Configuration Policy<a class="headerlink" href="#resource-request-limit-configuration-policy" title="Link to this heading">¶</a></h2>
+<div class="line-block">
+<div class="line">Actual values for multiple days were obtained, and for the Pods with a high processing load due to OASE processing,</div>
+<div class="line">the maximum usage of each of CPU and memory was used as the reference value, and a value with a margin over the actual value was set as the Request. In this case, it was set to 1.3 times the actual value.</div>
+<div class="line"><br /></div>
+<div class="line">Note that if the memory Requests value of MariaDB is set close to the actual value, the following problems may occur.</div>
+</div>
+<ul>
+<li><div class="line-block">
+<div class="line">At scheduling time, the Pod may be placed on a Node with little spare resources</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line">After placement, other Pods are scheduled and consume the Node’s spare resources, so the Pod can no longer handle the increase in memory usage while the DB is running</div>
+</div>
+</li>
+</ul>
+<div class="line-block">
+<div class="line">Therefore, the memory Requests value of MariaDB was set to about twice the actual value as a guideline, to prevent the Node’s spare resources from being exhausted by the scheduling of other Pods.</div>
+<div class="line">For the Limits value, to leave a sufficient margin over the actual value, the default value was used for CPU, and memory was set to about four times the actual value as a guideline.</div>
+</div>
+<figure class="align-default" id="id1">
+<a class="reference internal image-reference" href="../../../_images/pod_resource_limits.drawio.png"><img alt="Pod actual usage and Resource Request/Limit settings" height="583" src="../../../_images/pod_resource_limits.drawio.png" width="1080" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 1 </span><span class="caption-text">Pod actual usage and Resource Request/Limit settings</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<div class="line-block">
+<div class="line">In addition, the Requests and Limits settings not only secure the amount of resources but also affect the Kubernetes QoS Class.</div>
+<div class="line">When Node memory runs short, the QoS Class determines the priority of Pods to be evicted (Eviction),</div>
+<div class="line">so Request/Limit was set according to the following policy to keep important Pods running stably.</div>
+</div>
+<ul>
+<li><div class="line-block">
+<div class="line">① <strong>Set Requests and Limits to the same value</strong></div>
+<div class="line">Treated as Guaranteed QoS. Choose this when stable operation is the top priority.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line">② <strong>Set different values for Requests and Limits, or set only Requests</strong></div>
+<div class="line">Treated as Burstable QoS. It guarantees the minimum required resources, and can use additional resources if the Node has spare capacity.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line">③ <strong>Not set</strong></div>
+<div class="line">Treated as BestEffort QoS, and is evicted first when the Node runs short of resources.</div>
+</div>
+</li>
+</ul>
+<div class="line-block">
+<div class="line">When Node memory runs short, Pods generally become more likely to be evicted in the order BestEffort, Burstable, Guaranteed.</div>
+<div class="line">In this case, setting <strong>②</strong> was applied to the Pods with a high processing load due to OASE processing (the Pods indicated as ② in the figure above), and the other Pods were left as <strong>③</strong> with no Resource settings.</div>
+</div>
+<section id="resource-configuration-example-excerpt">
+<h3>Resource Configuration Example (Excerpt)<a class="headerlink" href="#resource-configuration-example-excerpt" title="Link to this heading">¶</a></h3>
+<p>Based on the above policy, <code class="docutils literal notranslate"><span class="pre">resources.requests</span></code> and <code class="docutils literal notranslate"><span class="pre">resources.limits</span></code> were set in the Helm values.yaml.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="c1"># MariaDB — Both Requests and Limits are set</span>
+<span class="nt">mariadb</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">resources</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">requests</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">memory</span><span class="p">:</span><span class="w"> </span><span class="s">"8Gi"</span>
+<span class="w">      </span><span class="nt">cpu</span><span class="p">:</span><span class="w"> </span><span class="s">"1500m"</span>
+<span class="w">    </span><span class="nt">limits</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">memory</span><span class="p">:</span><span class="w"> </span><span class="s">"16Gi"</span>
+<span class="w">      </span><span class="nt">cpu</span><span class="p">:</span><span class="w"> </span><span class="s">"4000m"</span>
+
+<span class="c1"># Examples of OASE-related Pods (only Requests are set)</span>
+<span class="nt">ita-api-oase-receiver</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">resources</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">requests</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">memory</span><span class="p">:</span><span class="w"> </span><span class="s">"1792Mi"</span>
+<span class="w">      </span><span class="nt">cpu</span><span class="p">:</span><span class="w"> </span><span class="s">"500m"</span>
+
+<span class="nt">ita-by-oase-conclusion</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">resources</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">requests</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">memory</span><span class="p">:</span><span class="w"> </span><span class="s">"1408Mi"</span>
+<span class="w">      </span><span class="nt">cpu</span><span class="p">:</span><span class="w"> </span><span class="s">"300m"</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="affinity-configuration-policy">
+<h2>Affinity Configuration Policy<a class="headerlink" href="#affinity-configuration-policy" title="Link to this heading">¶</a></h2>
+<div class="line-block">
+<div class="line">The CPU and memory usage measurements showed that both MariaDB and MongoDB consume a large amount of memory.</div>
+<div class="line">Placing them on the same Node would increase the risk of memory exhaustion, so Affinity rules were set to distribute them.</div>
+<div class="line">In addition, because operation in this case centers on the use of OASE, the customer also wanted Pods with a high processing load to be distributed rather than concentrated on a single Node.</div>
+<div class="line">Based on the above, MariaDB, MongoDB, platform-auth, ita-api-oase-receiver, and ita-by-oase-conclusion were made targets of Affinity rules,</div>
+<div class="line">and were configured to be distributed across the Nodes as shown in the figure below. The other Pods are placed automatically by the standard Kubernetes scheduling.</div>
+</div>
+<figure class="align-default" id="id2">
+<a class="reference internal image-reference" href="../../../_images/pod_placement_normal.drawio.png"><img alt="Pod distribution across Node1 to Node3 (during normal operation)" height="486" src="../../../_images/pod_placement_normal.drawio.png" width="1179" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 2 </span><span class="caption-text">Pod distribution across Node1 to Node3 (during normal operation)</span><a class="headerlink" href="#id2" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<div class="line-block">
+<div class="line">To achieve this placement, the following two types of Affinity rules were used selectively according to the requirements of each Pod.</div>
+</div>
+<ul>
+<li><div class="line-block">
+<div class="line">requiredDuringSchedulingIgnoredDuringExecution</div>
+<div class="line">A mandatory condition. If no Node satisfies the rule, the scheduler cannot schedule the Pod.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line">preferredDuringSchedulingIgnoredDuringExecution</div>
+<div class="line">A preferred condition. The scheduler gives priority to placing the Pod on a Node that satisfies the rule, but still schedules the Pod even if no Node satisfies the condition.</div>
+</div>
+</li>
+</ul>
+<div class="line-block">
+<div class="line">In this case, requiredDuringSchedulingIgnoredDuringExecution is used for MongoDB to avoid co-locating it with MariaDB,</div>
+<div class="line">while for the other Pods, preferredDuringSchedulingIgnoredDuringExecution is used so that distributed placement is prioritized to improve availability,</div>
+<div class="line">but the Pods can still start in the event of a Node failure or when the number of Nodes is insufficient.</div>
+</div>
+<div class="line-block">
+<div class="line">By using preferredDuringSchedulingIgnoredDuringExecution, even if a failure occurs on Node3,</div>
+<div class="line">the Pods on Node3 (ita-api-oase-receiver and ita-by-oase-conclusion) are rescheduled to the remaining Nodes and the service can continue, as shown in the figure below.</div>
+</div>
+<figure class="align-default" id="id3">
+<a class="reference internal image-reference" href="../../../_images/affinity_node_failure.drawio.png"><img alt="Pod rescheduling when Node3 fails" height="486" src="../../../_images/affinity_node_failure.drawio.png" width="1179" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 3 </span><span class="caption-text">Pod rescheduling when Node3 fails</span><a class="headerlink" href="#id3" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<section id="affinity-configuration-example">
+<h3>Affinity Configuration Example<a class="headerlink" href="#affinity-configuration-example" title="Link to this heading">¶</a></h3>
+<div class="line-block">
+<div class="line">Based on the above policy, <code class="docutils literal notranslate"><span class="pre">podAntiAffinity</span></code> was set in the Helm values.yaml.</div>
+<div class="line">In <code class="docutils literal notranslate"><span class="pre">preferredDuringSchedulingIgnoredDuringExecution</span></code>, a value from 1 to 100 can be specified for <code class="docutils literal notranslate"><span class="pre">weight</span></code>, and the larger the value, the higher the priority.</div>
+</div>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="c1"># MongoDB — Prohibit co-location with MariaDB (required)</span>
+<span class="nt">mongo</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">affinity</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">podAntiAffinity</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">requiredDuringSchedulingIgnoredDuringExecution</span><span class="p">:</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">labelSelector</span><span class="p">:</span>
+<span class="w">            </span><span class="nt">matchExpressions</span><span class="p">:</span>
+<span class="w">              </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">app.kubernetes.io/name</span>
+<span class="w">                </span><span class="nt">operator</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">In</span>
+<span class="w">                </span><span class="nt">values</span><span class="p">:</span>
+<span class="w">                  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mariadb</span>
+<span class="w">          </span><span class="nt">topologyKey</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">kubernetes.io/hostname</span>
+
+<span class="c1"># MariaDB — Distribution from OASE-related Pods and MongoDB (preferred)</span>
+<span class="nt">mariadb</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">affinity</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">podAntiAffinity</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">preferredDuringSchedulingIgnoredDuringExecution</span><span class="p">:</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">weight</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">60</span>
+<span class="w">          </span><span class="nt">podAffinityTerm</span><span class="p">:</span>
+<span class="w">            </span><span class="nt">labelSelector</span><span class="p">:</span>
+<span class="w">              </span><span class="nt">matchExpressions</span><span class="p">:</span>
+<span class="w">                </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">app.kubernetes.io/name</span>
+<span class="w">                  </span><span class="nt">operator</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">In</span>
+<span class="w">                  </span><span class="nt">values</span><span class="p">:</span>
+<span class="w">                    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mongo</span>
+<span class="w">                    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">platform-auth</span>
+<span class="w">                    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ita-api-oase-receiver</span>
+<span class="w">                    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ita-by-oase-conclusion</span>
+<span class="w">            </span><span class="nt">topologyKey</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">kubernetes.io/hostname</span>
+
+<span class="c1"># platform-auth — Distribution from MariaDB and ita-api-oase-receiver (preferred)</span>
+<span class="nt">platform-auth</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">affinity</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">podAntiAffinity</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">preferredDuringSchedulingIgnoredDuringExecution</span><span class="p">:</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">weight</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">95</span>
+<span class="w">          </span><span class="nt">podAffinityTerm</span><span class="p">:</span>
+<span class="w">            </span><span class="nt">labelSelector</span><span class="p">:</span>
+<span class="w">              </span><span class="nt">matchExpressions</span><span class="p">:</span>
+<span class="w">                </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">app.kubernetes.io/name</span>
+<span class="w">                  </span><span class="nt">operator</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">In</span>
+<span class="w">                  </span><span class="nt">values</span><span class="p">:</span>
+<span class="w">                    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mariadb</span>
+<span class="w">            </span><span class="nt">topologyKey</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">kubernetes.io/hostname</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">weight</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">90</span>
+<span class="w">          </span><span class="nt">podAffinityTerm</span><span class="p">:</span>
+<span class="w">            </span><span class="nt">labelSelector</span><span class="p">:</span>
+<span class="w">              </span><span class="nt">matchExpressions</span><span class="p">:</span>
+<span class="w">                </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">app.kubernetes.io/name</span>
+<span class="w">                  </span><span class="nt">operator</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">In</span>
+<span class="w">                  </span><span class="nt">values</span><span class="p">:</span>
+<span class="w">                    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ita-api-oase-receiver</span>
+<span class="w">            </span><span class="nt">topologyKey</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">kubernetes.io/hostname</span>
+
+<span class="c1"># ita-api-oase-receiver — Distribution from MariaDB and MongoDB (preferred)</span>
+<span class="nt">ita-api-oase-receiver</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">affinity</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">podAntiAffinity</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">preferredDuringSchedulingIgnoredDuringExecution</span><span class="p">:</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">weight</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">95</span>
+<span class="w">          </span><span class="nt">podAffinityTerm</span><span class="p">:</span>
+<span class="w">            </span><span class="nt">labelSelector</span><span class="p">:</span>
+<span class="w">              </span><span class="nt">matchExpressions</span><span class="p">:</span>
+<span class="w">                </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">app.kubernetes.io/name</span>
+<span class="w">                  </span><span class="nt">operator</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">In</span>
+<span class="w">                  </span><span class="nt">values</span><span class="p">:</span>
+<span class="w">                    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mariadb</span>
+<span class="w">            </span><span class="nt">topologyKey</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">kubernetes.io/hostname</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">weight</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">90</span>
+<span class="w">          </span><span class="nt">podAffinityTerm</span><span class="p">:</span>
+<span class="w">            </span><span class="nt">labelSelector</span><span class="p">:</span>
+<span class="w">              </span><span class="nt">matchExpressions</span><span class="p">:</span>
+<span class="w">                </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">app.kubernetes.io/name</span>
+<span class="w">                  </span><span class="nt">operator</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">In</span>
+<span class="w">                  </span><span class="nt">values</span><span class="p">:</span>
+<span class="w">                    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mongo</span>
+<span class="w">            </span><span class="nt">topologyKey</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">kubernetes.io/hostname</span>
+
+<span class="c1"># ita-by-oase-conclusion — Distribution from MariaDB and MongoDB (preferred)</span>
+<span class="nt">ita-by-oase-conclusion</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">affinity</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">podAntiAffinity</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">preferredDuringSchedulingIgnoredDuringExecution</span><span class="p">:</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">weight</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">95</span>
+<span class="w">          </span><span class="nt">podAffinityTerm</span><span class="p">:</span>
+<span class="w">            </span><span class="nt">labelSelector</span><span class="p">:</span>
+<span class="w">              </span><span class="nt">matchExpressions</span><span class="p">:</span>
+<span class="w">                </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">app.kubernetes.io/name</span>
+<span class="w">                  </span><span class="nt">operator</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">In</span>
+<span class="w">                  </span><span class="nt">values</span><span class="p">:</span>
+<span class="w">                    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mariadb</span>
+<span class="w">            </span><span class="nt">topologyKey</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">kubernetes.io/hostname</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">weight</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">70</span>
+<span class="w">          </span><span class="nt">podAffinityTerm</span><span class="p">:</span>
+<span class="w">            </span><span class="nt">labelSelector</span><span class="p">:</span>
+<span class="w">              </span><span class="nt">matchExpressions</span><span class="p">:</span>
+<span class="w">                </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">app.kubernetes.io/name</span>
+<span class="w">                  </span><span class="nt">operator</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">In</span>
+<span class="w">                  </span><span class="nt">values</span><span class="p">:</span>
+<span class="w">                    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mongo</span>
+<span class="w">            </span><span class="nt">topologyKey</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">kubernetes.io/hostname</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="summary">
+<h2>Summary<a class="headerlink" href="#summary" title="Link to this heading">¶</a></h2>
+<div class="line-block">
+<div class="line">In this case, podAntiAffinity, resources.requests, and resources.limits were set in the Helm values.yaml.</div>
+<div class="line">This is expected to maintain stable operation and improve availability when a Node failure occurs.</div>
+<div class="line">The optimal setting values change with usage and fluctuations in data volume, so it is important to monitor CPU and memory usage regularly and review the settings continuously.</div>
+</div>
+</section>
+</section>
+
+
+</div>
+
+
+<div id="articleNavigation">
+  <ul>
+    <li class="prev"><a href="index.html" title="Previous topic"><span>Previous topic</span>Pod Placement</a></li>
+    <li class="next"><a href="../../../glossary/index.html" title="Next topic"><span>Next topic</span>Glossary</a></li>
+  </ul>
+</div>
+
+
+<div id="pageTopLink">
+  <a href="#container"><i>↑</i> Page Top</a>
+</div>
+
+</article>
+</div>
+</main>
+</div><!-- End #contents -->
+<div id="footer">
+  <footer class="divInner">
+    <small>Copyright © 2019-2026 NEC Corporation</small>
+    <small><a href="/en/2.10/terms/en.html">サイト規約</a></small>
+  </footer>
+</div><!-- End #footer -->
+
+<div id="overlay"></div>
+<div id="grayBack"></div>
+
+</div><!-- End #container -->
+  </body>
+</html>

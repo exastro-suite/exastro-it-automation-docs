@@ -1,0 +1,1486 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-144561796-1"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'UA-144561796-1');
+    </script>
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    
+    <title>7. Data Backup and Restore &#8212; Documentation  documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=fe63c2af" />
+    <link rel="stylesheet" type="text/css" href="../../_static/option.css?v=49ab891d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/tabs.css?v=a5c4661c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/exastro_documents.css?v=826bbf11" />
+    <link rel="stylesheet" type="text/css" href="../../_static/swagger/swagger-ui.css?v=ab82c586" />
+    
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=3e58b9f8"></script>
+    <script src="../../_static/tabs.js?v=3030b3cb"></script>
+    <script src="../../_static/jquery-3.6.3.min.js?v=25455f10"></script>
+    <script src="../../_static/exastro_documents.js?v=ff50fb31"></script>
+    <script src="../../_static/swagger/swagger-ui-bundle.js?v=ec73a32a"></script>
+    <script src="../../_static/swagger/swagger-ui-standalone-preset.js?v=88d26966"></script>
+    <link rel="icon" href="../../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="8. File Deletion Feature" href="file_autoclean.html" />
+    <link rel="prev" title="6. Maintenance Mode" href="maintenance_mode.html" /> 
+  </head>
+<body id="page" class="en">
+
+
+<div id="container">
+
+<div id="header">
+  <header class="divInner">
+    <!-- Exastro logo -->
+    <div id="logo"><a href="https://ita.exastro.org/"><img src="../../_static/img/exastro.svg" alt="Exastro"></a></div>
+    <!-- Project name -->
+    <div id="projectName"><a href="../../index.html">Documentation</a></div>
+    <!-- Heaedr navigation -->
+    <div id="headerSearch">
+      <form class="search" action="../../search.html" method="get">
+        <input type="text" name="q" aria-labelledby="searchlabel">
+        <button type="submit" value="Go"><img src="../../_static/img/search.png" alt="Go"></button>
+      </form>
+    </div>
+  </header>
+</div><!-- End #header -->
+
+
+<div id="toolbar">
+  <div class="divInner">
+    
+    <div id="documentVersion">
+      <dl>
+        <dt>Document version</dt>
+        <dd>
+          <div>
+            <select name="version" style="height: 20px;" onchange="location.href=value;">
+              <option value="../../../../en/2.10/manuals/maintenance/backup_and_restore.html" selected>current</option>
+              <option value="../../../../en/2.10/manuals/maintenance/backup_and_restore.html" selected>2.10(current)</option>
+              <option value="../../../../en/2.9/manuals/maintenance/backup_and_restore.html">2.9</option>
+              <option value="../../../../en/2.8/manuals/maintenance/backup_and_restore.html">2.8</option>
+              <option value="../../../../en/2.7/manuals/maintenance/backup_and_restore.html">2.7</option>
+              <option value="../../../../en/2.6/manuals/maintenance/backup_and_restore.html">2.6</option>
+              <option value="../../../../en/2.5/manuals/maintenance/backup_and_restore.html">2.5</option>
+              <option value="../../../../en/2.4/manuals/maintenance/backup_and_restore.html">2.4</option>
+              <option value="../../../../en/2.3/manuals/maintenance/backup_and_restore.html">2.3</option>
+              <option value="../../../../en/2.2/manuals/maintenance/backup_and_restore.html">2.2</option>
+              <option value="../../../../en/2.1/manuals/maintenance/backup_and_restore.html">2.1</option>
+              <option value="../../../../en/2.0/manuals/maintenance/backup_and_restore.html">2.0</option>
+            </select>
+          </div>
+        </dd>
+      </dl>
+    </div>
+
+    <div id="documentLanguage">
+      <dl>
+        <dt>Language</dt>
+        <dd>
+          <div>
+            <select name="lang" style="height: 20px;" onchange="location.href=value;">
+              <option value="../../../../ja/2.10/manuals/maintenance/backup_and_restore.html">日本語</option>
+              <option value="../../../../en/2.10/manuals/maintenance/backup_and_restore.html" selected>English</option>
+            </select>
+          </div>
+        </dd>
+      </dl>
+    </div>
+    <div id="toolbarNavigation">
+      <ul>
+        <li class="prev"><a href="maintenance_mode.html" title="Previous topic"><span class="section-number">6. </span>Maintenance Mode</a></li>
+        <li class="next"><a href="file_autoclean.html" title="Next topic"><span class="section-number">8. </span>File Deletion Feature</a></li>
+      </ul>
+    </div>
+  </div>
+</div><!-- End #toolbar -->
+
+<div id="sideMenu">
+
+  <div id="menuButton"></div>
+  
+  <aside class="divInner">
+   <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../overview/index.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../configuration/index.html">Configuration and Construction guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation/index.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../learn/index.html">Learn</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Manuals</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../platform_management/index.html">System Management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../organization_management/index.html">Organization Management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../it_automation_base/index.html">Basic Operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../create_param/index.html">Parameter Sheet Management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../host_group/index.html">Host Groups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ansible-driver/index.html">Ansible Driver</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../terraform_driver/index.html">Terraform Driver</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../export_import/index.html">Export / Import</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cicd_for_iac/index.html">CI/CD for IaC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ai_assistant/index.html">AI Assistant</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../oase/index.html">OASE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/index.html">API</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Maintenance</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="service_list.html">1. Service List</a></li>
+<li class="toctree-l3"><a class="reference internal" href="log_list.html">2. Log List</a></li>
+<li class="toctree-l3"><a class="reference internal" href="log_level.html">3. Log Level</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../share/ja/manuals/maintenance/log_aggregation.html">4. Log Aggregation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="monitoring.html">5. Monitoring</a></li>
+<li class="toctree-l3"><a class="reference internal" href="maintenance_mode.html">6. Maintenance Mode</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">7. Data Backup and Restore</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#purpose">7.1. Purpose</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#prerequisites">7.2. Prerequisites</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#conditions">7.2.1. Conditions</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#backing-up-the-encryption-key">7.2.2. Backing Up the Encryption Key</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#overview">7.3. Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#backup">7.4. Backup</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#stopping-the-service">7.4.1. Stopping the Service</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id1">7.4.2. Backup</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#restarting-the-service">7.4.3. Restarting the Service</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#restore">7.5. Restore</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#check-replica-count-restore">7.5.1. Stopping the Service</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id3">7.5.2. Restore</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id4">7.5.3. Restarting the Service</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="file_autoclean.html">8. File Deletion Feature</a></li>
+<li class="toctree-l3"><a class="reference internal" href="operation_autoclean.html">9. Operation Deletion Management</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gitlab_token.html">10. GitLab Authentication Token Update Procedure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="physical_deletion.html">11. Physical Deletion of Data</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../templates/index.html">Templates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../kb/index.html">Knowledge Base</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../glossary/index.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../release_notes/index.html">Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../contribute/index.html">Contribute</a></li>
+</ul>
+
+   <!-- <ul>
+      <li class="toctree-l1"><a class="reference internal" href="../../../../genindex.html">索引</a></li>
+    </ul> -->
+    
+  </aside>
+</div><!-- End #sideMenu -->
+
+
+<div id="tableOfContents">
+  <div id="tocButton"></div>
+  <ul>
+<li><a class="reference internal" href="#">7. Data Backup and Restore</a><ul>
+<li><a class="reference internal" href="#purpose">7.1. Purpose</a></li>
+<li><a class="reference internal" href="#prerequisites">7.2. Prerequisites</a><ul>
+<li><a class="reference internal" href="#conditions">7.2.1. Conditions</a></li>
+<li><a class="reference internal" href="#backing-up-the-encryption-key">7.2.2. Backing Up the Encryption Key</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#overview">7.3. Overview</a></li>
+<li><a class="reference internal" href="#backup">7.4. Backup</a><ul>
+<li><a class="reference internal" href="#stopping-the-service">7.4.1. Stopping the Service</a></li>
+<li><a class="reference internal" href="#id1">7.4.2. Backup</a></li>
+<li><a class="reference internal" href="#restarting-the-service">7.4.3. Restarting the Service</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#restore">7.5. Restore</a><ul>
+<li><a class="reference internal" href="#check-replica-count-restore">7.5.1. Stopping the Service</a></li>
+<li><a class="reference internal" href="#id3">7.5.2. Restore</a></li>
+<li><a class="reference internal" href="#id4">7.5.3. Restarting the Service</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</div>
+
+
+<div id="contents">
+<main class="divInner">
+
+ <div id="breadcrumbs">
+  <ul>
+    <li><a href="../../index.html">HOME</a></li>
+    <li><a href="../index.html">Manuals</a></li>
+    <li><a href="index.html">Maintenance</a></li>
+    
+    <li><span class="section-number">7. </span>Data Backup and Restore</li>
+  </ul>
+</div>
+
+<div id="article">
+<article class="divInner">
+<div class="body" role="main">
+
+  <section id="data-backup-and-restore">
+<h1><span class="section-number">7. </span>Data Backup and Restore<a class="headerlink" href="#data-backup-and-restore" title="Link to this heading">¶</a></h1>
+<section id="purpose">
+<h2><span class="section-number">7.1. </span>Purpose<a class="headerlink" href="#purpose" title="Link to this heading">¶</a></h2>
+<div class="line-block">
+<div class="line">This document describes the procedures for backing up and restoring the persistent data used by the Exastro system.</div>
+<div class="line">If a data backup mechanism is available through a public cloud service, you may use it instead.</div>
+</div>
+</section>
+<section id="prerequisites">
+<h2><span class="section-number">7.2. </span>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading">¶</a></h2>
+<div class="line-block">
+<div class="line">The backup and restore procedures described on this page require the following prerequisites to be met.</div>
+</div>
+<section id="conditions">
+<h3><span class="section-number">7.2.1. </span>Conditions<a class="headerlink" href="#conditions" title="Link to this heading">¶</a></h3>
+<ul>
+<li><div class="line-block">
+<div class="line">The following commands are available</div>
+</div>
+<ul class="simple">
+<li><p><strong class="command">tar</strong></p></li>
+<li><p><strong class="command">kubectl</strong></p></li>
+</ul>
+</li>
+<li><div class="line-block">
+<div class="line">The server in the working environment has sufficient free disk space</div>
+</div>
+</li>
+</ul>
+</section>
+<section id="backing-up-the-encryption-key">
+<span id="backup-encrypt-key"></span><h3><span class="section-number">7.2.2. </span>Backing Up the Encryption Key<a class="headerlink" href="#backing-up-the-encryption-key" title="Link to this heading">¶</a></h3>
+<div class="line-block">
+<div class="line">All sensitive information, such as passwords and authentication credentials in the Exastro system, is encrypted.</div>
+<div class="line">Be sure to back up the encryption key obtained below and store it securely.</div>
+</div>
+<div class="admonition danger">
+<p class="admonition-title">Danger</p>
+<div class="line-block">
+<div class="line">If you lose the encryption key, it will not be possible to decrypt the data during system recovery from backup.</div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id5">
+<div class="code-block-caption"><span class="caption-number">Listing 7.3 </span><span class="caption-text">Command</span><a class="headerlink" href="#id5" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Exastro IT Automation ENCRYPT_KEY</span>
+kubectl<span class="w"> </span>get<span class="w"> </span>secret<span class="w"> </span>ita-secret-ita-global<span class="w"> </span>--namespace<span class="w"> </span>exastro<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.data.ENCRYPT_KEY}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>-d
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id6">
+<div class="code-block-caption"><span class="caption-number">Listing 7.4 </span><span class="caption-text">Output Results</span><a class="headerlink" href="#id6" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">JnIoXzJtPic2MXFqRl1yI1chMj8hWzQrNypmVn41Pk8</span><span class="o">=</span>
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id7">
+<div class="code-block-caption"><span class="caption-number">Listing 7.5 </span><span class="caption-text">Command</span><a class="headerlink" href="#id7" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Exastro Platform ENCRYPT_KEY</span>
+kubectl<span class="w"> </span>get<span class="w"> </span>secret<span class="w"> </span>platform-secret-pf-global<span class="w"> </span>--namespace<span class="w"> </span>exastro<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.data.ENCRYPT_KEY}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>-d
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id8">
+<div class="code-block-caption"><span class="caption-number">Listing 7.6 </span><span class="caption-text">Output Results</span><a class="headerlink" href="#id8" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">bHFZe2VEVVM2PmFeQDMqNG4oZT4lTlglLjJJekxBTHE</span><span class="o">=</span>
+</pre></div>
+</div>
+</div>
+</section>
+</section>
+<section id="overview">
+<h2><span class="section-number">7.3. </span>Overview<a class="headerlink" href="#overview" title="Link to this heading">¶</a></h2>
+<div class="line-block">
+<div class="line">The data to be backed up and restored is the following three items.</div>
+</div>
+<ul>
+<li><div class="line-block">
+<div class="line">Backup/restore targets</div>
+</div>
+<ul class="simple">
+<li><p>Exastro Platform database</p></li>
+<li><p>Exastro IT Automation database</p></li>
+<li><p>Exastro IT Automation shared files</p></li>
+<li><p>Exastro IT Automation OASE MongoDB</p></li>
+</ul>
+</li>
+</ul>
+<div class="line-block">
+<div class="line">These data are backed up and restored using the <strong class="command">kubectl</strong> command.</div>
+</div>
+<div class="line-block">
+<div class="line">The work flow is as follows. First, stop the reverse proxy to restrict data writes from users.</div>
+<div class="line">Next, stop the backyard processing and back up the data.</div>
+<div class="line">Finally, return the number of Pods to the number before the work.</div>
+</div>
+<div class="line-block">
+<div class="line">The restore work follows the same flow.</div>
+</div>
+<div class="admonition danger">
+<p class="admonition-title">Danger</p>
+<div class="line-block">
+<div class="line">This procedure causes a service outage.</div>
+</div>
+</div>
+</section>
+<section id="backup">
+<h2><span class="section-number">7.4. </span>Backup<a class="headerlink" href="#backup" title="Link to this heading">¶</a></h2>
+<section id="stopping-the-service">
+<h3><span class="section-number">7.4.1. </span>Stopping the Service<a class="headerlink" href="#stopping-the-service" title="Link to this heading">¶</a></h3>
+<ol class="arabic">
+<li><p>Check the number of running Pods</p>
+<div class="line-block">
+<div class="line">Check the number of running Pods before starting work and record the state.</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id9">
+<div class="code-block-caption"><span class="caption-number">Listing 7.7 </span><span class="caption-text">Command</span><a class="headerlink" href="#id9" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="w"> </span>kubectl<span class="w"> </span>get<span class="w"> </span>deploy,statefulset<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{range .items[*]}{@.metadata.name}:{@.spec.replicas}{"\n"}'</span><span class="w"> </span>-n<span class="w"> </span>exastro
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id10">
+<div class="code-block-caption"><span class="caption-number">Listing 7.8 </span><span class="caption-text">Execution result</span><a class="headerlink" href="#id10" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ita-api-admin:1
+ita-api-oase-receiver:1
+ita-api-organization:1
+ita-by-ansible-execute:1
+ita-by-ansible-legacy-role-vars-listup:1
+ita-by-ansible-legacy-vars-listup:1
+ita-by-ansible-pioneer-vars-listup:1
+ita-by-ansible-towermaster-sync:1
+ita-by-cicd-for-iac:1
+ita-by-collector:1
+ita-by-conductor-regularly:1
+ita-by-conductor-synchronize:1
+ita-by-excel-export-import:1
+ita-by-hostgroup-split:1
+ita-by-menu-create:1
+ita-by-menu-export-import:1
+ita-by-oase-conclusion:1
+ita-by-terraform-cli-execute:1
+ita-by-terraform-cli-vars-listup:1
+ita-by-terraform-cloud-ep-execute:1
+ita-by-terraform-cloud-ep-vars-listup:1
+ita-web-server:1
+mariadb:1
+platform-api:1
+platform-auth:1
+platform-job:1
+platform-web:1
+keycloak:1
+mongo:1
+:
+</pre></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line">The service name and the number of replicas of each Deployment and StatefulSet are displayed.</div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<div class="line-block">
+<div class="line">The services displayed differ depending on the version.</div>
+</div>
+</div>
+</li>
+<li><p>Stop the applications</p>
+<div class="line-block">
+<div class="line">Change the number of running Pods of the applications (platform-auth) to 0 to restrict access.</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id11">
+<div class="code-block-caption"><span class="caption-number">Listing 7.9 </span><span class="caption-text">Command</span><a class="headerlink" href="#id11" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>scale<span class="w"> </span>deploy,statefulset<span class="w"> </span>-n<span class="w"> </span>exastro<span class="w"> </span>--replicas<span class="o">=</span><span class="m">0</span><span class="w"> </span>--all<span class="o">=</span><span class="nb">true</span>
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id12">
+<div class="code-block-caption"><span class="caption-number">Listing 7.10 </span><span class="caption-text">Execution result</span><a class="headerlink" href="#id12" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>deployment.apps/ita-api-admin<span class="w"> </span>scaled
+deployment.apps/ita-api-oase-receiver<span class="w"> </span>scaled
+deployment.apps/ita-api-organization<span class="w"> </span>scaled
+deployment.apps/ita-by-ansible-execute<span class="w"> </span>scaled
+deployment.apps/ita-by-ansible-legacy-role-vars-listup<span class="w"> </span>scaled
+deployment.apps/ita-by-ansible-legacy-vars-listup<span class="w"> </span>scaled
+deployment.apps/ita-by-ansible-pioneer-vars-listup<span class="w"> </span>scaled
+deployment.apps/ita-by-ansible-towermaster-sync<span class="w"> </span>scaled
+deployment.apps/ita-by-cicd-for-iac<span class="w"> </span>scaled
+deployment.apps/ita-by-collector<span class="w"> </span>scaled
+deployment.apps/ita-by-conductor-regularly<span class="w"> </span>scaled
+deployment.apps/ita-by-conductor-synchronize<span class="w"> </span>scaled
+deployment.apps/ita-by-excel-export-import<span class="w"> </span>scaled
+deployment.apps/ita-by-hostgroup-split<span class="w"> </span>scaled
+deployment.apps/ita-by-menu-create<span class="w"> </span>scaled
+deployment.apps/ita-by-menu-export-import<span class="w"> </span>scaled
+deployment.apps/ita-by-oase-conclusion<span class="w"> </span>scaled
+deployment.apps/ita-by-terraform-cli-execute<span class="w"> </span>scaled
+deployment.apps/ita-by-terraform-cli-vars-listup<span class="w"> </span>scaled
+deployment.apps/ita-by-terraform-cloud-ep-execute<span class="w"> </span>scaled
+deployment.apps/ita-by-terraform-cloud-ep-vars-listup<span class="w"> </span>scaled
+deployment.apps/ita-web-server<span class="w"> </span>scaled
+deployment.apps/mariadb<span class="w"> </span>scaled
+deployment.apps/platform-api<span class="w"> </span>scaled
+deployment.apps/platform-auth<span class="w"> </span>scaled
+deployment.apps/platform-job<span class="w"> </span>scaled
+deployment.apps/platform-web<span class="w"> </span>scaled
+statefulset.apps/keycloak<span class="w"> </span>scaled
+statefulset.apps/mongo<span class="w"> </span>scaled
+</pre></div>
+</div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<div class="line-block">
+<div class="line">The services displayed differ depending on the version.</div>
+</div>
+</div>
+</li>
+<li><p>Start only the database services</p>
+<div class="line-block">
+<div class="line">For the work, restart only the database services.</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id13">
+<div class="code-block-caption"><span class="caption-number">Listing 7.11 </span><span class="caption-text">Command</span><a class="headerlink" href="#id13" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>scale<span class="w"> </span>deployment<span class="w"> </span>mariadb<span class="w"> </span>-n<span class="w"> </span>exastro<span class="w"> </span>--replicas<span class="o">=</span><span class="m">1</span>
+</pre></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line">If the OASE driver is installed, start the MongoDB service.</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id14">
+<div class="code-block-caption"><span class="caption-number">Listing 7.12 </span><span class="caption-text">Command</span><a class="headerlink" href="#id14" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>scale<span class="w"> </span>statefulset<span class="w"> </span>mongo<span class="w"> </span>-n<span class="w"> </span>exastro<span class="w"> </span>--replicas<span class="o">=</span><span class="m">1</span>
+</pre></div>
+</div>
+</div>
+</li>
+<li><p>Check the number of running Pods</p>
+<div class="line-block">
+<div class="line">Confirm that the number of Pods other than the database is 0.</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id15">
+<div class="code-block-caption"><span class="caption-number">Listing 7.13 </span><span class="caption-text">Command</span><a class="headerlink" href="#id15" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>get<span class="w"> </span>deploy,statefulset<span class="w"> </span>-n<span class="w"> </span>exastro
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id16">
+<div class="code-block-caption"><span class="caption-number">Listing 7.14 </span><span class="caption-text">Execution result</span><a class="headerlink" href="#id16" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>NAME<span class="w">                                                     </span>READY<span class="w">   </span>UP-TO-DATE<span class="w">   </span>AVAILABLE<span class="w">   </span>AGE
+deployment.apps/ita-api-admin<span class="w">                            </span><span class="m">0</span>/0<span class="w">     </span><span class="m">0</span><span class="w">            </span><span class="m">0</span><span class="w">           </span>26h
+deployment.apps/ita-api-oase-receiver<span class="w">                    </span><span class="m">0</span>/0<span class="w">     </span><span class="m">0</span><span class="w">            </span><span class="m">0</span><span class="w">           </span>26h
+deployment.apps/ita-api-organization<span class="w">                     </span><span class="m">0</span>/0<span class="w">     </span><span class="m">0</span><span class="w">            </span><span class="m">0</span><span class="w">           </span>26h
+deployment.apps/ita-by-ansible-execute<span class="w">                   </span><span class="m">0</span>/0<span class="w">     </span><span class="m">0</span><span class="w">            </span><span class="m">0</span><span class="w">           </span>26h
+deployment.apps/ita-by-ansible-legacy-role-vars-listup<span class="w">   </span><span class="m">0</span>/0<span class="w">     </span><span class="m">0</span><span class="w">            </span><span class="m">0</span><span class="w">           </span>26h
+deployment.apps/ita-by-ansible-legacy-vars-listup<span class="w">        </span><span class="m">0</span>/0<span class="w">     </span><span class="m">0</span><span class="w">            </span><span class="m">0</span><span class="w">           </span>26h
+deployment.apps/ita-by-ansible-pioneer-vars-listup<span class="w">       </span><span class="m">0</span>/0<span class="w">     </span><span class="m">0</span><span class="w">            </span><span class="m">0</span><span class="w">           </span>26h
+deployment.apps/ita-by-ansible-towermaster-sync<span class="w">          </span><span class="m">0</span>/0<span class="w">     </span><span class="m">0</span><span class="w">            </span><span class="m">0</span><span class="w">           </span>26h
+deployment.apps/ita-by-cicd-for-iac<span class="w">                      </span><span class="m">0</span>/0<span class="w">     </span><span class="m">0</span><span class="w">            </span><span class="m">0</span><span class="w">           </span>26h
+deployment.apps/ita-by-collector<span class="w">                         </span><span class="m">0</span>/0<span class="w">     </span><span class="m">0</span><span class="w">            </span><span class="m">0</span><span class="w">           </span>26h
+deployment.apps/ita-by-conductor-regularly<span class="w">               </span><span class="m">0</span>/0<span class="w">     </span><span class="m">0</span><span class="w">            </span><span class="m">0</span><span class="w">           </span>26h
+deployment.apps/ita-by-conductor-synchronize<span class="w">             </span><span class="m">0</span>/0<span class="w">     </span><span class="m">0</span><span class="w">            </span><span class="m">0</span><span class="w">           </span>26h
+deployment.apps/ita-by-excel-export-import<span class="w">               </span><span class="m">0</span>/0<span class="w">     </span><span class="m">0</span><span class="w">            </span><span class="m">0</span><span class="w">           </span>26h
+deployment.apps/ita-by-hostgroup-split<span class="w">                   </span><span class="m">0</span>/0<span class="w">     </span><span class="m">0</span><span class="w">            </span><span class="m">0</span><span class="w">           </span>26h
+deployment.apps/ita-by-menu-create<span class="w">                       </span><span class="m">0</span>/0<span class="w">     </span><span class="m">0</span><span class="w">            </span><span class="m">0</span><span class="w">           </span>26h
+deployment.apps/ita-by-menu-export-import<span class="w">                </span><span class="m">0</span>/0<span class="w">     </span><span class="m">0</span><span class="w">            </span><span class="m">0</span><span class="w">           </span>26h
+deployment.apps/ita-by-oase-conclusion<span class="w">                   </span><span class="m">0</span>/0<span class="w">     </span><span class="m">0</span><span class="w">            </span><span class="m">0</span><span class="w">           </span>26h
+deployment.apps/ita-by-terraform-cli-execute<span class="w">             </span><span class="m">0</span>/0<span class="w">     </span><span class="m">0</span><span class="w">            </span><span class="m">0</span><span class="w">           </span>26h
+deployment.apps/ita-by-terraform-cli-vars-listup<span class="w">         </span><span class="m">0</span>/0<span class="w">     </span><span class="m">0</span><span class="w">            </span><span class="m">0</span><span class="w">           </span>26h
+deployment.apps/ita-by-terraform-cloud-ep-execute<span class="w">        </span><span class="m">0</span>/0<span class="w">     </span><span class="m">0</span><span class="w">            </span><span class="m">0</span><span class="w">           </span>26h
+deployment.apps/ita-by-terraform-cloud-ep-vars-listup<span class="w">    </span><span class="m">0</span>/0<span class="w">     </span><span class="m">0</span><span class="w">            </span><span class="m">0</span><span class="w">           </span>26h
+deployment.apps/ita-web-server<span class="w">                           </span><span class="m">0</span>/0<span class="w">     </span><span class="m">0</span><span class="w">            </span><span class="m">0</span><span class="w">           </span>26h
+deployment.apps/mariadb<span class="w">                                  </span><span class="m">1</span>/1<span class="w">     </span><span class="m">1</span><span class="w">            </span><span class="m">1</span><span class="w">           </span>26h
+deployment.apps/platform-api<span class="w">                             </span><span class="m">0</span>/0<span class="w">     </span><span class="m">0</span><span class="w">            </span><span class="m">0</span><span class="w">           </span>26h
+deployment.apps/platform-auth<span class="w">                            </span><span class="m">0</span>/0<span class="w">     </span><span class="m">0</span><span class="w">            </span><span class="m">0</span><span class="w">           </span>26h
+deployment.apps/platform-job<span class="w">                             </span><span class="m">0</span>/0<span class="w">     </span><span class="m">0</span><span class="w">            </span><span class="m">0</span><span class="w">           </span>26h
+deployment.apps/platform-web<span class="w">                             </span><span class="m">0</span>/0<span class="w">     </span><span class="m">0</span><span class="w">            </span><span class="m">0</span><span class="w">           </span>26h
+
+NAME<span class="w">                        </span>READY<span class="w">   </span>AGE
+statefulset.apps/keycloak<span class="w">   </span><span class="m">0</span>/0<span class="w">     </span>25h
+statefulset.apps/mongo<span class="w">      </span><span class="m">1</span>/1<span class="w">     </span>26h
+</pre></div>
+</div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<div class="line-block">
+<div class="line">The services displayed differ depending on the version.</div>
+</div>
+</div>
+</li>
+</ol>
+</section>
+<section id="id1">
+<h3><span class="section-number">7.4.2. </span>Backup<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h3>
+<div class="line-block">
+<div class="line">The procedure differs depending on whether Exastro Platform and Exastro IT Automation share a database or use separate databases in the Exastro system.</div>
+</div>
+<ol class="arabic">
+<li><p>Create a maintenance container</p>
+<div class="line-block">
+<div class="line">Create a container for backing up the database and files.</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id17">
+<div class="code-block-caption"><span class="caption-number">Listing 7.15 </span><span class="caption-text">Command</span><a class="headerlink" href="#id17" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span>cat<span class="w"> </span><span class="s">&lt;&lt;_EOF_ | kubectl apply -f - --namespace exastro</span>
+<span class="linenos"> 2</span><span class="s">apiVersion: v1</span>
+<span class="linenos"> 3</span><span class="s">kind: Pod</span>
+<span class="linenos"> 4</span><span class="s">metadata:</span>
+<span class="linenos"> 5</span><span class="s">  name: exastro-maintenance</span>
+<span class="linenos"> 6</span><span class="s">  namespace: exastro</span>
+<span class="linenos"> 7</span><span class="s">spec:</span>
+<span class="linenos"> 8</span><span class="s">  containers:</span>
+<span class="linenos"> 9</span><span class="s">  - command:</span>
+<span class="linenos">10</span><span class="s">    - sh</span>
+<span class="linenos">11</span><span class="s">    - -c</span>
+<span class="linenos">12</span><span class="s">    args:</span>
+<span class="linenos">13</span><span class="s">    - |</span>
+<span class="linenos">14</span><span class="s">      #!/bin/bash</span>
+<span class="linenos">15</span><span class="s">      sleep 3600</span>
+<span class="linenos">16</span><span class="s">    env:</span>
+<span class="linenos">17</span><span class="s">    - name: PF_DB_DATABASE</span>
+<span class="linenos">18</span><span class="s">      valueFrom:</span>
+<span class="linenos">19</span><span class="s">        configMapKeyRef:</span>
+<span class="linenos">20</span><span class="s">          key: DB_DATABASE</span>
+<span class="linenos">21</span><span class="s">          name: platform-params-pf-database</span>
+<span class="linenos">22</span><span class="s">    - name: PF_DB_HOST</span>
+<span class="linenos">23</span><span class="s">      valueFrom:</span>
+<span class="linenos">24</span><span class="s">        configMapKeyRef:</span>
+<span class="linenos">25</span><span class="s">          key: DB_HOST</span>
+<span class="linenos">26</span><span class="s">          name: platform-params-pf-database</span>
+<span class="linenos">27</span><span class="s">    - name: PF_DB_PORT</span>
+<span class="linenos">28</span><span class="s">      valueFrom:</span>
+<span class="linenos">29</span><span class="s">        configMapKeyRef:</span>
+<span class="linenos">30</span><span class="s">          key: DB_PORT</span>
+<span class="linenos">31</span><span class="s">          name: platform-params-pf-database</span>
+<span class="linenos">32</span><span class="s">    - name: PF_DB_ADMIN_PASSWORD</span>
+<span class="linenos">33</span><span class="s">      valueFrom:</span>
+<span class="linenos">34</span><span class="s">        secretKeyRef:</span>
+<span class="linenos">35</span><span class="s">          key: DB_ADMIN_PASSWORD</span>
+<span class="linenos">36</span><span class="s">          name: platform-secret-pf-database</span>
+<span class="linenos">37</span><span class="s">    - name: PF_DB_ADMIN_USER</span>
+<span class="linenos">38</span><span class="s">      valueFrom:</span>
+<span class="linenos">39</span><span class="s">        secretKeyRef:</span>
+<span class="linenos">40</span><span class="s">          key: DB_ADMIN_USER</span>
+<span class="linenos">41</span><span class="s">          name: platform-secret-pf-database</span>
+<span class="linenos">42</span><span class="s">    - name: ITA_DB_DATABASE</span>
+<span class="linenos">43</span><span class="s">      valueFrom:</span>
+<span class="linenos">44</span><span class="s">        configMapKeyRef:</span>
+<span class="linenos">45</span><span class="s">          key: DB_DATABASE</span>
+<span class="linenos">46</span><span class="s">          name: ita-params-ita-database</span>
+<span class="linenos">47</span><span class="s">    - name: ITA_DB_HOST</span>
+<span class="linenos">48</span><span class="s">      valueFrom:</span>
+<span class="linenos">49</span><span class="s">        configMapKeyRef:</span>
+<span class="linenos">50</span><span class="s">          key: DB_HOST</span>
+<span class="linenos">51</span><span class="s">          name: ita-params-ita-database</span>
+<span class="linenos">52</span><span class="s">    - name: ITA_DB_PORT</span>
+<span class="linenos">53</span><span class="s">      valueFrom:</span>
+<span class="linenos">54</span><span class="s">        configMapKeyRef:</span>
+<span class="linenos">55</span><span class="s">          key: DB_PORT</span>
+<span class="linenos">56</span><span class="s">          name: ita-params-ita-database</span>
+<span class="linenos">57</span><span class="s">    - name: ITA_STORAGEPATH</span>
+<span class="linenos">58</span><span class="s">      valueFrom:</span>
+<span class="linenos">59</span><span class="s">        configMapKeyRef:</span>
+<span class="linenos">60</span><span class="s">          key: STORAGEPATH</span>
+<span class="linenos">61</span><span class="s">          name: ita-params-ita-global</span>
+<span class="linenos">62</span><span class="s">    - name: ITA_DB_ADMIN_PASSWORD</span>
+<span class="linenos">63</span><span class="s">      valueFrom:</span>
+<span class="linenos">64</span><span class="s">        secretKeyRef:</span>
+<span class="linenos">65</span><span class="s">          key: DB_ADMIN_PASSWORD</span>
+<span class="linenos">66</span><span class="s">          name: ita-secret-ita-database</span>
+<span class="linenos">67</span><span class="s">    - name: ITA_DB_ADMIN_USER</span>
+<span class="linenos">68</span><span class="s">      valueFrom:</span>
+<span class="linenos">69</span><span class="s">        secretKeyRef:</span>
+<span class="linenos">70</span><span class="s">          key: DB_ADMIN_USER</span>
+<span class="linenos">71</span><span class="s">          name: ita-secret-ita-database</span>
+<span class="linenos">72</span><span class="s">    image: mariadb:10.9</span>
+<span class="linenos">73</span><span class="s">    imagePullPolicy: IfNotPresent</span>
+<span class="linenos">74</span><span class="s">    name: exastro-maintenance</span>
+<span class="linenos">75</span><span class="s">    resources: {}</span>
+<span class="linenos">76</span><span class="s">    securityContext:</span>
+<span class="linenos">77</span><span class="s">      allowPrivilegeEscalation: false</span>
+<span class="linenos">78</span><span class="s">      readOnlyRootFilesystem: false</span>
+<span class="linenos">79</span><span class="s">      runAsGroup: 1000</span>
+<span class="linenos">80</span><span class="s">      runAsNonRoot: true</span>
+<span class="linenos">81</span><span class="s">      runAsUser: 1000</span>
+<span class="linenos">82</span><span class="s">    volumeMounts:</span>
+<span class="linenos">83</span><span class="s">    - mountPath: /storage</span>
+<span class="linenos">84</span><span class="s">      name: volume-ita-backup-storage</span>
+<span class="linenos">85</span><span class="s">  volumes:</span>
+<span class="linenos">86</span><span class="s">  - name: volume-ita-backup-storage</span>
+<span class="linenos">87</span><span class="s">    persistentVolumeClaim:</span>
+<span class="linenos">88</span><span class="s">      claimName: pvc-ita-global</span>
+<span class="linenos">89</span><span class="s">  restartPolicy: Always</span>
+<span class="linenos">90</span><span class="s">  securityContext: {}</span>
+<span class="linenos">91</span><span class="s">  serviceAccount: default</span>
+<span class="linenos">92</span><span class="s">  serviceAccountName: default</span>
+<span class="linenos">93</span><span class="s">_EOF_</span>
+</pre></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line">If you use the MongoDB configured at installation, create a container for backing up MongoDB.</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id18">
+<div class="code-block-caption"><span class="caption-number">Listing 7.16 </span><span class="caption-text">Command</span><a class="headerlink" href="#id18" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span>cat<span class="w"> </span><span class="s">&lt;&lt;_EOF_ | kubectl apply -f - --namespace exastro</span>
+<span class="linenos"> 2</span><span class="s">apiVersion: v1</span>
+<span class="linenos"> 3</span><span class="s">kind: Pod</span>
+<span class="linenos"> 4</span><span class="s">metadata:</span>
+<span class="linenos"> 5</span><span class="s">  name: exastro-oase-maintenance</span>
+<span class="linenos"> 6</span><span class="s">  namespace: exastro</span>
+<span class="linenos"> 7</span><span class="s">spec:</span>
+<span class="linenos"> 8</span><span class="s">  containers:</span>
+<span class="linenos"> 9</span><span class="s">  - command:</span>
+<span class="linenos">10</span><span class="s">    - sh</span>
+<span class="linenos">11</span><span class="s">    - -c</span>
+<span class="linenos">12</span><span class="s">    args:</span>
+<span class="linenos">13</span><span class="s">    - |</span>
+<span class="linenos">14</span><span class="s">      #!/bin/bash</span>
+<span class="linenos">15</span><span class="s">      sleep 3600</span>
+<span class="linenos">16</span><span class="s">    env:</span>
+<span class="linenos">17</span><span class="s">    - name: ITA_MONGO_HOST</span>
+<span class="linenos">18</span><span class="s">      valueFrom:</span>
+<span class="linenos">19</span><span class="s">        configMapKeyRef:</span>
+<span class="linenos">20</span><span class="s">          key: MONGO_HOST</span>
+<span class="linenos">21</span><span class="s">          name: ita-params-mongo</span>
+<span class="linenos">22</span><span class="s">    - name: ITA_MONGO_PORT</span>
+<span class="linenos">23</span><span class="s">      valueFrom:</span>
+<span class="linenos">24</span><span class="s">        configMapKeyRef:</span>
+<span class="linenos">25</span><span class="s">          key: MONGO_PORT</span>
+<span class="linenos">26</span><span class="s">          name: ita-params-mongo</span>
+<span class="linenos">27</span><span class="s">    - name: ITA_MONGO_ADMIN_USER</span>
+<span class="linenos">28</span><span class="s">      valueFrom:</span>
+<span class="linenos">29</span><span class="s">        secretKeyRef:</span>
+<span class="linenos">30</span><span class="s">          key: MONGO_ADMIN_USER</span>
+<span class="linenos">31</span><span class="s">          name: ita-secret-mongo</span>
+<span class="linenos">32</span><span class="s">    - name: ITA_MONGO_ADMIN_PASSWORD</span>
+<span class="linenos">33</span><span class="s">      valueFrom:</span>
+<span class="linenos">34</span><span class="s">        secretKeyRef:</span>
+<span class="linenos">35</span><span class="s">          key: MONGO_ADMIN_PASSWORD</span>
+<span class="linenos">36</span><span class="s">          name: ita-secret-mongo</span>
+<span class="linenos">37</span><span class="s">    image: mongo:6.0</span>
+<span class="linenos">38</span><span class="s">    imagePullPolicy: IfNotPresent</span>
+<span class="linenos">39</span><span class="s">    name: exastro-oase-maintenance</span>
+<span class="linenos">40</span><span class="s">    resources: {}</span>
+<span class="linenos">41</span><span class="s">    securityContext:</span>
+<span class="linenos">42</span><span class="s">      allowPrivilegeEscalation: false</span>
+<span class="linenos">43</span><span class="s">      readOnlyRootFilesystem: false</span>
+<span class="linenos">44</span><span class="s">    volumeMounts:</span>
+<span class="linenos">45</span><span class="s">    - mountPath: /storage</span>
+<span class="linenos">46</span><span class="s">      name: volume-ita-backup-storage</span>
+<span class="linenos">47</span><span class="s">  volumes:</span>
+<span class="linenos">48</span><span class="s">  - name: volume-ita-backup-storage</span>
+<span class="linenos">49</span><span class="s">    persistentVolumeClaim:</span>
+<span class="linenos">50</span><span class="s">      claimName: pvc-ita-global</span>
+<span class="linenos">51</span><span class="s">  restartPolicy: Always</span>
+<span class="linenos">52</span><span class="s">  securityContext: {}</span>
+<span class="linenos">53</span><span class="s">  serviceAccount: default</span>
+<span class="linenos">54</span><span class="s">  serviceAccountName: default</span>
+<span class="linenos">55</span><span class="s">_EOF_</span>
+</pre></div>
+</div>
+</div>
+</li>
+<li><p>Back up the database</p>
+<div class="line-block">
+<div class="line">Take a <strong class="command">mysqldump</strong> backup of the database.</div>
+<div class="line">The procedure differs depending on whether Exastro Platform and Exastro IT Automation share a database server or use separate database servers.</div>
+</div>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-0-U2hhcmVkIGRhdGFiYXNlIHNlcnZlcg==" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-0-U2hhcmVkIGRhdGFiYXNlIHNlcnZlcg==" name="U2hhcmVkIGRhdGFiYXNlIHNlcnZlcg==" role="tab" tabindex="0">Shared database server</button><button aria-controls="panel-0-U2VwYXJhdGUgZGF0YWJhc2Ugc2VydmVycw==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-U2VwYXJhdGUgZGF0YWJhc2Ugc2VydmVycw==" name="U2VwYXJhdGUgZGF0YWJhc2Ugc2VydmVycw==" role="tab" tabindex="-1">Separate database servers</button></div><div aria-labelledby="tab-0-U2hhcmVkIGRhdGFiYXNlIHNlcnZlcg==" class="sphinx-tabs-panel group-tab" id="panel-0-U2hhcmVkIGRhdGFiYXNlIHNlcnZlcg==" name="U2hhcmVkIGRhdGFiYXNlIHNlcnZlcg==" role="tabpanel" tabindex="0"><div class="literal-block-wrapper docutils container" id="id19">
+<div class="code-block-caption"><span class="caption-number">Listing 7.17 </span><span class="caption-text">Application database backup command</span><a class="headerlink" href="#id19" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>exastro-maintenance<span class="w"> </span>--namespace<span class="w"> </span>exastro<span class="w"> </span>--<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s1">'mysqldump -h ${PF_DB_HOST} -P ${PF_DB_PORT} -u ${PF_DB_ADMIN_USER} -p${PF_DB_ADMIN_PASSWORD} --all-databases --ignore-table=mysql.global_priv --add-drop-table'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>gzip<span class="w"> </span>&gt;<span class="w"> </span>exastro_mysqldump_platform_db_<span class="sb">`</span>date<span class="w"> </span>+<span class="s2">"%Y%m%d-%H%M%S"</span><span class="sb">`</span>.sql.gz
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id20">
+<div class="code-block-caption"><span class="caption-number">Listing 7.18 </span><span class="caption-text">User database backup command</span><a class="headerlink" href="#id20" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>exastro-maintenance<span class="w"> </span>--namespace<span class="w"> </span>exastro<span class="w"> </span>--<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s1">'mysqldump -h ${PF_DB_HOST} -P ${PF_DB_PORT} -u ${PF_DB_ADMIN_USER} -p${PF_DB_ADMIN_PASSWORD} --allow-keywords --no-create-info mysql global_priv --where="user NOT IN (\"mariadb.sys\", \"root\", \"keycloak\", \"admin\", \"healthcheck\", \"pf-user\", \"ITA_USER\")"'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>gzip<span class="w"> </span>&gt;<span class="w"> </span>exastro_mysqldump_platform_user_<span class="sb">`</span>date<span class="w"> </span>+<span class="s2">"%Y%m%d-%H%M%S"</span><span class="sb">`</span>.sql.gz
+</pre></div>
+</div>
+</div>
+</div><div aria-labelledby="tab-0-U2VwYXJhdGUgZGF0YWJhc2Ugc2VydmVycw==" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-0-U2VwYXJhdGUgZGF0YWJhc2Ugc2VydmVycw==" name="U2VwYXJhdGUgZGF0YWJhc2Ugc2VydmVycw==" role="tabpanel" tabindex="0"><div class="literal-block-wrapper docutils container" id="id21">
+<div class="code-block-caption"><span class="caption-number">Listing 7.19 </span><span class="caption-text">Exastro Platform application database backup command</span><a class="headerlink" href="#id21" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>exastro-maintenance<span class="w"> </span>--namespace<span class="w"> </span>exastro<span class="w"> </span>--<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s1">'mysqldump -h ${PF_DB_HOST} -P ${PF_DB_PORT} -u ${PF_DB_ADMIN_USER} -p${PF_DB_ADMIN_PASSWORD} --all-databases --ignore-table=mysql.global_priv --add-drop-table'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>gzip<span class="w"> </span>&gt;<span class="w"> </span>exastro_mysqldump_platform_db_<span class="sb">`</span>date<span class="w"> </span>+<span class="s2">"%Y%m%d-%H%M%S"</span><span class="sb">`</span>.sql.gz
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id22">
+<div class="code-block-caption"><span class="caption-number">Listing 7.20 </span><span class="caption-text">Exastro Platform user database backup command</span><a class="headerlink" href="#id22" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>exastro-maintenance<span class="w"> </span>--namespace<span class="w"> </span>exastro<span class="w"> </span>--<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s1">'mysqldump -h ${PF_DB_HOST} -P ${PF_DB_PORT} -u ${PF_DB_ADMIN_USER} -p${PF_DB_ADMIN_PASSWORD} --allow-keywords --no-create-info mysql global_priv --where="user NOT IN (\"mariadb.sys\", \"root\", \"keycloak\", \"admin\", \"healthcheck\", \"pf-user\", \"ITA_USER\")"'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>gzip<span class="w"> </span>&gt;<span class="w"> </span>exastro_mysqldump_platform_user_<span class="sb">`</span>date<span class="w"> </span>+<span class="s2">"%Y%m%d-%H%M%S"</span><span class="sb">`</span>.sql.gz
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id23">
+<div class="code-block-caption"><span class="caption-number">Listing 7.21 </span><span class="caption-text">Exastro IT Automation application database backup command</span><a class="headerlink" href="#id23" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>exastro-maintenance<span class="w"> </span>--namespace<span class="w"> </span>exastro<span class="w"> </span>--<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s1">'mysqldump -h ${ITA_DB_HOST} -P ${ITA_DB_PORT} -u ${ITA_DB_ADMIN_USER} -p${ITA_DB_ADMIN_PASSWORD} --all-databases --add-drop-table'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>gzip<span class="w"> </span>&gt;<span class="w"> </span>exastro_mysqldump_ita_db_<span class="sb">`</span>date<span class="w"> </span>+<span class="s2">"%Y%m%d-%H%M%S"</span><span class="sb">`</span>.sql.gz
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id24">
+<div class="code-block-caption"><span class="caption-number">Listing 7.22 </span><span class="caption-text">Exastro IT Automation user database backup command</span><a class="headerlink" href="#id24" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>exastro-maintenance<span class="w"> </span>--namespace<span class="w"> </span>exastro<span class="w"> </span>--<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s1">'mysqldump -h ${ITA_DB_HOST} -P ${ITA_DB_PORT} -u ${ITA_DB_ADMIN_USER} -p${ITA_DB_ADMIN_PASSWORD} --allow-keywords --no-create-info mysql global_priv --where="user NOT IN (\"mariadb.sys\", \"root\", \"keycloak\", \"admin\", \"healthcheck\", \"pf-user\", \"ITA_USER\")"'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>gzip<span class="w"> </span>&gt;<span class="w"> </span>exastro_mysqldump_ita_user_<span class="sb">`</span>date<span class="w"> </span>+<span class="s2">"%Y%m%d-%H%M%S"</span><span class="sb">`</span>.sql.gz
+</pre></div>
+</div>
+</div>
+</div></div>
+</li>
+<li><p>Back up the files</p>
+<div class="line-block">
+<div class="line">Take a backup of the Exastro IT Automation files.</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id25">
+<div class="code-block-caption"><span class="caption-number">Listing 7.23 </span><span class="caption-text">Command</span><a class="headerlink" href="#id25" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-i<span class="w"> </span>exastro-maintenance<span class="w"> </span>--namespace<span class="w"> </span>exastro<span class="w"> </span>--<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s1">'tar zcvf - ${ITA_STORAGEPATH}'</span><span class="w"> </span>&gt;<span class="w"> </span>exastro_storage_backup_ita_<span class="sb">`</span>date<span class="w"> </span>+<span class="s2">"%Y%m%d-%H%M%S"</span><span class="sb">`</span>.tar.gz
+</pre></div>
+</div>
+</div>
+</li>
+<li><p>Back up MongoDB</p>
+<div class="line-block">
+<div class="line">If you use the MongoDB configured at installation for OASE, take a <strong class="command">mongodump</strong> backup of MongoDB.</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id26">
+<div class="code-block-caption"><span class="caption-number">Listing 7.24 </span><span class="caption-text">Command</span><a class="headerlink" href="#id26" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>exastro-oase-maintenance<span class="w"> </span>--namespace<span class="w"> </span>exastro<span class="w"> </span>--<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s1">'mongodump --host=${ITA_MONGO_HOST} --port=${ITA_MONGO_PORT} --username=${ITA_MONGO_ADMIN_USER} --password=${ITA_MONGO_ADMIN_PASSWORD} --out=/storage/exastro_mongodump'</span>
+</pre></div>
+</div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>tar<span class="w"> </span>cvfz<span class="w"> </span>~/exastro_mongodump_<span class="sb">`</span>date<span class="w"> </span>+<span class="s2">"%Y%m%d-%H%M%S"</span><span class="sb">`</span>.tar.gz<span class="w"> </span>--directory<span class="o">=</span>/var/data/exastro-suite/exastro-it-automation/ita-common<span class="w"> </span>exastro_mongodump<span class="w"> </span>--remove-files
+</pre></div>
+</div>
+</li>
+<li><p>Delete the maintenance container</p>
+<div class="line-block">
+<div class="line">Delete the backup work container.</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id27">
+<div class="code-block-caption"><span class="caption-number">Listing 7.25 </span><span class="caption-text">Command</span><a class="headerlink" href="#id27" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>delete<span class="w"> </span>pod<span class="w"> </span>exastro-maintenance<span class="w"> </span>--namespace<span class="w"> </span>exastro
+</pre></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line">Note: If you use MongoDB</div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>delete<span class="w"> </span>pod<span class="w"> </span>exastro-oase-maintenance<span class="w"> </span>--namespace<span class="w"> </span>exastro
+</pre></div>
+</div>
+</li>
+</ol>
+</section>
+<section id="restarting-the-service">
+<h3><span class="section-number">7.4.3. </span>Restarting the Service<a class="headerlink" href="#restarting-the-service" title="Link to this heading">¶</a></h3>
+<ol class="arabic">
+<li><p>Resume the service</p>
+<div class="line-block">
+<div class="line">Restore the number of running Pods for each Deployment to the values recorded when the service was stopped.</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id28">
+<div class="code-block-caption"><span class="caption-number">Listing 7.26 </span><span class="caption-text">Command</span><a class="headerlink" href="#id28" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>scale<span class="w"> </span>deploy,statefulset<span class="w"> </span>-n<span class="w"> </span>exastro<span class="w"> </span>--replicas<span class="o">=</span><span class="m">1</span><span class="w"> </span>--all<span class="o">=</span><span class="nb">true</span>
+</pre></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line">To set the number of replicas individually, resume with the following command.</div>
+<div class="line">Enter the service name that you confirmed when stopping the service.</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id29">
+<div class="code-block-caption"><span class="caption-number">Listing 7.27 </span><span class="caption-text">Command</span><a class="headerlink" href="#id29" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>scale<span class="w"> </span>deployment<span class="w"> </span><span class="o">[</span>Service<span class="w"> </span>Name<span class="o">]</span><span class="w"> </span>-n<span class="w"> </span>exastro<span class="w"> </span>--replicas<span class="o">=[</span>number<span class="w"> </span>of<span class="w"> </span>replicas<span class="o">]</span>
+</pre></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line">For Ver.2.4.0 and later, resume the services keycloak and mongodb with the following command.</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id30">
+<div class="code-block-caption"><span class="caption-number">Listing 7.28 </span><span class="caption-text">Command</span><a class="headerlink" href="#id30" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>scale<span class="w"> </span>statefulset<span class="w"> </span><span class="o">[</span>Service<span class="w"> </span>Name<span class="o">]</span><span class="w"> </span>-n<span class="w"> </span>exastro<span class="w"> </span>--replicas<span class="o">=[</span>number<span class="w"> </span>of<span class="w"> </span>replicas<span class="o">]</span>
+</pre></div>
+</div>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<div class="line-block">
+<div class="line">To specify multiple service names, separate them with commas.</div>
+</div>
+</div>
+</li>
+<li><p>Check the number of running Pods</p>
+<div class="line-block">
+<div class="line">Confirm that the number of target Pods started above has been restored and that all of them are <kbd class="kbd docutils literal notranslate">READY</kbd>.</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id31">
+<div class="code-block-caption"><span class="caption-number">Listing 7.29 </span><span class="caption-text">Command</span><a class="headerlink" href="#id31" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>get<span class="w"> </span>deploy,statefulset<span class="w"> </span>-n<span class="w"> </span>exastro
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id32">
+<div class="code-block-caption"><span class="caption-number">Listing 7.30 </span><span class="caption-text">Execution result</span><a class="headerlink" href="#id32" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>NAME<span class="w">                                                     </span>READY<span class="w">   </span>UP-TO-DATE<span class="w">   </span>AVAILABLE<span class="w">   </span>AGE
+deployment.apps/ita-api-admin<span class="w">                            </span><span class="m">1</span>/1<span class="w">     </span><span class="m">1</span><span class="w">            </span><span class="m">1</span><span class="w">           </span>26h
+deployment.apps/ita-api-oase-receiver<span class="w">                    </span><span class="m">1</span>/1<span class="w">     </span><span class="m">1</span><span class="w">            </span><span class="m">1</span><span class="w">           </span>26h
+deployment.apps/ita-api-organization<span class="w">                     </span><span class="m">1</span>/1<span class="w">     </span><span class="m">1</span><span class="w">            </span><span class="m">1</span><span class="w">           </span>26h
+deployment.apps/ita-by-ansible-execute<span class="w">                   </span><span class="m">1</span>/1<span class="w">     </span><span class="m">1</span><span class="w">            </span><span class="m">1</span><span class="w">           </span>26h
+deployment.apps/ita-by-ansible-legacy-role-vars-listup<span class="w">   </span><span class="m">1</span>/1<span class="w">     </span><span class="m">1</span><span class="w">            </span><span class="m">1</span><span class="w">           </span>26h
+deployment.apps/ita-by-ansible-legacy-vars-listup<span class="w">        </span><span class="m">1</span>/1<span class="w">     </span><span class="m">1</span><span class="w">            </span><span class="m">1</span><span class="w">           </span>26h
+deployment.apps/ita-by-ansible-pioneer-vars-listup<span class="w">       </span><span class="m">1</span>/1<span class="w">     </span><span class="m">1</span><span class="w">            </span><span class="m">1</span><span class="w">           </span>26h
+deployment.apps/ita-by-ansible-towermaster-sync<span class="w">          </span><span class="m">1</span>/1<span class="w">     </span><span class="m">1</span><span class="w">            </span><span class="m">1</span><span class="w">           </span>26h
+deployment.apps/ita-by-cicd-for-iac<span class="w">                      </span><span class="m">1</span>/1<span class="w">     </span><span class="m">1</span><span class="w">            </span><span class="m">1</span><span class="w">           </span>26h
+deployment.apps/ita-by-collector<span class="w">                         </span><span class="m">1</span>/1<span class="w">     </span><span class="m">1</span><span class="w">            </span><span class="m">1</span><span class="w">           </span>26h
+deployment.apps/ita-by-conductor-regularly<span class="w">               </span><span class="m">1</span>/1<span class="w">     </span><span class="m">1</span><span class="w">            </span><span class="m">1</span><span class="w">           </span>26h
+deployment.apps/ita-by-conductor-synchronize<span class="w">             </span><span class="m">1</span>/1<span class="w">     </span><span class="m">1</span><span class="w">            </span><span class="m">1</span><span class="w">           </span>26h
+deployment.apps/ita-by-excel-export-import<span class="w">               </span><span class="m">1</span>/1<span class="w">     </span><span class="m">1</span><span class="w">            </span><span class="m">1</span><span class="w">           </span>26h
+deployment.apps/ita-by-hostgroup-split<span class="w">                   </span><span class="m">1</span>/1<span class="w">     </span><span class="m">1</span><span class="w">            </span><span class="m">1</span><span class="w">           </span>26h
+deployment.apps/ita-by-menu-create<span class="w">                       </span><span class="m">1</span>/1<span class="w">     </span><span class="m">1</span><span class="w">            </span><span class="m">1</span><span class="w">           </span>26h
+deployment.apps/ita-by-menu-export-import<span class="w">                </span><span class="m">1</span>/1<span class="w">     </span><span class="m">1</span><span class="w">            </span><span class="m">1</span><span class="w">           </span>26h
+deployment.apps/ita-by-oase-conclusion<span class="w">                   </span><span class="m">1</span>/1<span class="w">     </span><span class="m">1</span><span class="w">            </span><span class="m">1</span><span class="w">           </span>26h
+deployment.apps/ita-by-terraform-cli-execute<span class="w">             </span><span class="m">1</span>/1<span class="w">     </span><span class="m">1</span><span class="w">            </span><span class="m">1</span><span class="w">           </span>26h
+deployment.apps/ita-by-terraform-cli-vars-listup<span class="w">         </span><span class="m">1</span>/1<span class="w">     </span><span class="m">1</span><span class="w">            </span><span class="m">1</span><span class="w">           </span>26h
+deployment.apps/ita-by-terraform-cloud-ep-execute<span class="w">        </span><span class="m">1</span>/1<span class="w">     </span><span class="m">1</span><span class="w">            </span><span class="m">1</span><span class="w">           </span>26h
+deployment.apps/ita-by-terraform-cloud-ep-vars-listup<span class="w">    </span><span class="m">1</span>/1<span class="w">     </span><span class="m">1</span><span class="w">            </span><span class="m">1</span><span class="w">           </span>26h
+deployment.apps/ita-web-server<span class="w">                           </span><span class="m">1</span>/1<span class="w">     </span><span class="m">1</span><span class="w">            </span><span class="m">1</span><span class="w">           </span>26h
+deployment.apps/mariadb<span class="w">                                  </span><span class="m">1</span>/1<span class="w">     </span><span class="m">1</span><span class="w">            </span><span class="m">1</span><span class="w">           </span>26h
+deployment.apps/platform-api<span class="w">                             </span><span class="m">1</span>/1<span class="w">     </span><span class="m">1</span><span class="w">            </span><span class="m">1</span><span class="w">           </span>26h
+deployment.apps/platform-auth<span class="w">                            </span><span class="m">1</span>/1<span class="w">     </span><span class="m">1</span><span class="w">            </span><span class="m">1</span><span class="w">           </span>26h
+deployment.apps/platform-job<span class="w">                             </span><span class="m">1</span>/1<span class="w">     </span><span class="m">1</span><span class="w">            </span><span class="m">1</span><span class="w">           </span>26h
+deployment.apps/platform-web<span class="w">                             </span><span class="m">1</span>/1<span class="w">     </span><span class="m">1</span><span class="w">            </span><span class="m">1</span><span class="w">           </span>26h
+
+NAME<span class="w">                        </span>READY<span class="w">   </span>AGE
+statefulset.apps/keycloak<span class="w">   </span><span class="m">1</span>/1<span class="w">     </span>26h
+statefulset.apps/mongo<span class="w">      </span><span class="m">1</span>/1<span class="w">     </span>26h
+</pre></div>
+</div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<div class="line-block">
+<div class="line">The services displayed differ depending on the version.</div>
+</div>
+</div>
+</li>
+</ol>
+</section>
+</section>
+<section id="restore">
+<h2><span class="section-number">7.5. </span>Restore<a class="headerlink" href="#restore" title="Link to this heading">¶</a></h2>
+<section id="check-replica-count-restore">
+<span id="id2"></span><h3><span class="section-number">7.5.1. </span>Stopping the Service<a class="headerlink" href="#check-replica-count-restore" title="Link to this heading">¶</a></h3>
+<ol class="arabic">
+<li><p>Check the number of running Pods</p>
+<div class="line-block">
+<div class="line">Check the number of running Pods before starting work and record the state.</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id33">
+<div class="code-block-caption"><span class="caption-number">Listing 7.31 </span><span class="caption-text">Command</span><a class="headerlink" href="#id33" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="w"> </span>kubectl<span class="w"> </span>get<span class="w"> </span>deploy,statefulset<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{range .items[*]}{@.metadata.name}:{@.spec.replicas}{"\n"}'</span><span class="w"> </span>-n<span class="w"> </span>exastro
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id34">
+<div class="code-block-caption"><span class="caption-number">Listing 7.32 </span><span class="caption-text">Execution result</span><a class="headerlink" href="#id34" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ita-api-admin:1
+ita-api-oase-receiver:1
+ita-api-organization:1
+ita-by-ansible-execute:1
+ita-by-ansible-legacy-role-vars-listup:1
+ita-by-ansible-legacy-vars-listup:1
+ita-by-ansible-pioneer-vars-listup:1
+ita-by-ansible-towermaster-sync:1
+ita-by-cicd-for-iac:1
+ita-by-collector:1
+ita-by-conductor-regularly:1
+ita-by-conductor-synchronize:1
+ita-by-excel-export-import:1
+ita-by-hostgroup-split:1
+ita-by-menu-create:1
+ita-by-menu-export-import:1
+ita-by-oase-conclusion:1
+ita-by-terraform-cli-execute:1
+ita-by-terraform-cli-vars-listup:1
+ita-by-terraform-cloud-ep-execute:1
+ita-by-terraform-cloud-ep-vars-listup:1
+ita-web-server:1
+mariadb:1
+platform-api:1
+platform-auth:1
+platform-job:1
+platform-web:1
+keycloak:1
+mongo:1
+:
+</pre></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line">The service name and the number of replicas of each Deployment and StatefulSet are displayed.</div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<div class="line-block">
+<div class="line">The services displayed differ depending on the version.</div>
+</div>
+</div>
+</li>
+<li><p>Stop the applications</p>
+<div class="line-block">
+<div class="line">Change the number of running Pods of the applications (platform-auth) to 0 to restrict access.</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id35">
+<div class="code-block-caption"><span class="caption-number">Listing 7.33 </span><span class="caption-text">Command</span><a class="headerlink" href="#id35" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>scale<span class="w"> </span>deploy,statefulset<span class="w"> </span>-n<span class="w"> </span>exastro<span class="w"> </span>--replicas<span class="o">=</span><span class="m">0</span><span class="w"> </span>--all<span class="o">=</span><span class="nb">true</span>
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id36">
+<div class="code-block-caption"><span class="caption-number">Listing 7.34 </span><span class="caption-text">Execution result</span><a class="headerlink" href="#id36" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>deployment.apps/ita-api-admin<span class="w"> </span>scaled
+deployment.apps/ita-api-oase-receiver<span class="w"> </span>scaled
+deployment.apps/ita-api-organization<span class="w"> </span>scaled
+deployment.apps/ita-by-ansible-execute<span class="w"> </span>scaled
+deployment.apps/ita-by-ansible-legacy-role-vars-listup<span class="w"> </span>scaled
+deployment.apps/ita-by-ansible-legacy-vars-listup<span class="w"> </span>scaled
+deployment.apps/ita-by-ansible-pioneer-vars-listup<span class="w"> </span>scaled
+deployment.apps/ita-by-ansible-towermaster-sync<span class="w"> </span>scaled
+deployment.apps/ita-by-cicd-for-iac<span class="w"> </span>scaled
+deployment.apps/ita-by-collector<span class="w"> </span>scaled
+deployment.apps/ita-by-conductor-regularly<span class="w"> </span>scaled
+deployment.apps/ita-by-conductor-synchronize<span class="w"> </span>scaled
+deployment.apps/ita-by-excel-export-import<span class="w"> </span>scaled
+deployment.apps/ita-by-hostgroup-split<span class="w"> </span>scaled
+deployment.apps/ita-by-menu-create<span class="w"> </span>scaled
+deployment.apps/ita-by-menu-export-import<span class="w"> </span>scaled
+deployment.apps/ita-by-oase-conclusion<span class="w"> </span>scaled
+deployment.apps/ita-by-terraform-cli-execute<span class="w"> </span>scaled
+deployment.apps/ita-by-terraform-cli-vars-listup<span class="w"> </span>scaled
+deployment.apps/ita-by-terraform-cloud-ep-execute<span class="w"> </span>scaled
+deployment.apps/ita-by-terraform-cloud-ep-vars-listup<span class="w"> </span>scaled
+deployment.apps/ita-web-server<span class="w"> </span>scaled
+deployment.apps/mariadb<span class="w"> </span>scaled
+deployment.apps/platform-api<span class="w"> </span>scaled
+deployment.apps/platform-auth<span class="w"> </span>scaled
+deployment.apps/platform-job<span class="w"> </span>scaled
+deployment.apps/platform-web<span class="w"> </span>scaled
+statefulset.apps/keycloak<span class="w"> </span>scaled
+statefulset.apps/mongo<span class="w"> </span>scaled
+</pre></div>
+</div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<div class="line-block">
+<div class="line">The services displayed differ depending on the version.</div>
+</div>
+</div>
+</li>
+<li><p>Start only the database services</p>
+<div class="line-block">
+<div class="line">For the work, restart only the database services.</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id37">
+<div class="code-block-caption"><span class="caption-number">Listing 7.35 </span><span class="caption-text">Command</span><a class="headerlink" href="#id37" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>scale<span class="w"> </span>deployment<span class="w"> </span>mariadb<span class="w"> </span>-n<span class="w"> </span>exastro<span class="w"> </span>--replicas<span class="o">=</span><span class="m">1</span>
+</pre></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line">If the OASE driver is installed, start the MongoDB service.</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id38">
+<div class="code-block-caption"><span class="caption-number">Listing 7.36 </span><span class="caption-text">Command</span><a class="headerlink" href="#id38" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>scale<span class="w"> </span>statefulset<span class="w"> </span>mongo<span class="w"> </span>-n<span class="w"> </span>exastro<span class="w"> </span>--replicas<span class="o">=</span><span class="m">1</span>
+</pre></div>
+</div>
+</div>
+</li>
+<li><p>Check the number of running Pods</p>
+<div class="line-block">
+<div class="line">Confirm that the number of Pods other than the database is 0.</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id39">
+<div class="code-block-caption"><span class="caption-number">Listing 7.37 </span><span class="caption-text">Command</span><a class="headerlink" href="#id39" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>get<span class="w"> </span>deploy,statefulset<span class="w"> </span>-n<span class="w"> </span>exastro
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id40">
+<div class="code-block-caption"><span class="caption-number">Listing 7.38 </span><span class="caption-text">Execution result</span><a class="headerlink" href="#id40" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>NAME<span class="w">                                                     </span>READY<span class="w">   </span>UP-TO-DATE<span class="w">   </span>AVAILABLE<span class="w">   </span>AGE
+deployment.apps/ita-api-admin<span class="w">                            </span><span class="m">0</span>/0<span class="w">     </span><span class="m">0</span><span class="w">            </span><span class="m">0</span><span class="w">           </span>26h
+deployment.apps/ita-api-oase-receiver<span class="w">                    </span><span class="m">0</span>/0<span class="w">     </span><span class="m">0</span><span class="w">            </span><span class="m">0</span><span class="w">           </span>26h
+deployment.apps/ita-api-organization<span class="w">                     </span><span class="m">0</span>/0<span class="w">     </span><span class="m">0</span><span class="w">            </span><span class="m">0</span><span class="w">           </span>26h
+deployment.apps/ita-by-ansible-execute<span class="w">                   </span><span class="m">0</span>/0<span class="w">     </span><span class="m">0</span><span class="w">            </span><span class="m">0</span><span class="w">           </span>26h
+deployment.apps/ita-by-ansible-legacy-role-vars-listup<span class="w">   </span><span class="m">0</span>/0<span class="w">     </span><span class="m">0</span><span class="w">            </span><span class="m">0</span><span class="w">           </span>26h
+deployment.apps/ita-by-ansible-legacy-vars-listup<span class="w">        </span><span class="m">0</span>/0<span class="w">     </span><span class="m">0</span><span class="w">            </span><span class="m">0</span><span class="w">           </span>26h
+deployment.apps/ita-by-ansible-pioneer-vars-listup<span class="w">       </span><span class="m">0</span>/0<span class="w">     </span><span class="m">0</span><span class="w">            </span><span class="m">0</span><span class="w">           </span>26h
+deployment.apps/ita-by-ansible-towermaster-sync<span class="w">          </span><span class="m">0</span>/0<span class="w">     </span><span class="m">0</span><span class="w">            </span><span class="m">0</span><span class="w">           </span>26h
+deployment.apps/ita-by-cicd-for-iac<span class="w">                      </span><span class="m">0</span>/0<span class="w">     </span><span class="m">0</span><span class="w">            </span><span class="m">0</span><span class="w">           </span>26h
+deployment.apps/ita-by-collector<span class="w">                         </span><span class="m">0</span>/0<span class="w">     </span><span class="m">0</span><span class="w">            </span><span class="m">0</span><span class="w">           </span>26h
+deployment.apps/ita-by-conductor-regularly<span class="w">               </span><span class="m">0</span>/0<span class="w">     </span><span class="m">0</span><span class="w">            </span><span class="m">0</span><span class="w">           </span>26h
+deployment.apps/ita-by-conductor-synchronize<span class="w">             </span><span class="m">0</span>/0<span class="w">     </span><span class="m">0</span><span class="w">            </span><span class="m">0</span><span class="w">           </span>26h
+deployment.apps/ita-by-excel-export-import<span class="w">               </span><span class="m">0</span>/0<span class="w">     </span><span class="m">0</span><span class="w">            </span><span class="m">0</span><span class="w">           </span>26h
+deployment.apps/ita-by-hostgroup-split<span class="w">                   </span><span class="m">0</span>/0<span class="w">     </span><span class="m">0</span><span class="w">            </span><span class="m">0</span><span class="w">           </span>26h
+deployment.apps/ita-by-menu-create<span class="w">                       </span><span class="m">0</span>/0<span class="w">     </span><span class="m">0</span><span class="w">            </span><span class="m">0</span><span class="w">           </span>26h
+deployment.apps/ita-by-menu-export-import<span class="w">                </span><span class="m">0</span>/0<span class="w">     </span><span class="m">0</span><span class="w">            </span><span class="m">0</span><span class="w">           </span>26h
+deployment.apps/ita-by-oase-conclusion<span class="w">                   </span><span class="m">0</span>/0<span class="w">     </span><span class="m">0</span><span class="w">            </span><span class="m">0</span><span class="w">           </span>26h
+deployment.apps/ita-by-terraform-cli-execute<span class="w">             </span><span class="m">0</span>/0<span class="w">     </span><span class="m">0</span><span class="w">            </span><span class="m">0</span><span class="w">           </span>26h
+deployment.apps/ita-by-terraform-cli-vars-listup<span class="w">         </span><span class="m">0</span>/0<span class="w">     </span><span class="m">0</span><span class="w">            </span><span class="m">0</span><span class="w">           </span>26h
+deployment.apps/ita-by-terraform-cloud-ep-execute<span class="w">        </span><span class="m">0</span>/0<span class="w">     </span><span class="m">0</span><span class="w">            </span><span class="m">0</span><span class="w">           </span>26h
+deployment.apps/ita-by-terraform-cloud-ep-vars-listup<span class="w">    </span><span class="m">0</span>/0<span class="w">     </span><span class="m">0</span><span class="w">            </span><span class="m">0</span><span class="w">           </span>26h
+deployment.apps/ita-web-server<span class="w">                           </span><span class="m">0</span>/0<span class="w">     </span><span class="m">0</span><span class="w">            </span><span class="m">0</span><span class="w">           </span>26h
+deployment.apps/mariadb<span class="w">                                  </span><span class="m">1</span>/1<span class="w">     </span><span class="m">1</span><span class="w">            </span><span class="m">1</span><span class="w">           </span>26h
+deployment.apps/platform-api<span class="w">                             </span><span class="m">0</span>/0<span class="w">     </span><span class="m">0</span><span class="w">            </span><span class="m">0</span><span class="w">           </span>26h
+deployment.apps/platform-auth<span class="w">                            </span><span class="m">0</span>/0<span class="w">     </span><span class="m">0</span><span class="w">            </span><span class="m">0</span><span class="w">           </span>26h
+deployment.apps/platform-job<span class="w">                             </span><span class="m">0</span>/0<span class="w">     </span><span class="m">0</span><span class="w">            </span><span class="m">0</span><span class="w">           </span>26h
+deployment.apps/platform-web<span class="w">                             </span><span class="m">0</span>/0<span class="w">     </span><span class="m">0</span><span class="w">            </span><span class="m">0</span><span class="w">           </span>26h
+
+NAME<span class="w">                        </span>READY<span class="w">   </span>AGE
+statefulset.apps/keycloak<span class="w">   </span><span class="m">0</span>/0<span class="w">     </span>25h
+statefulset.apps/mongo<span class="w">      </span><span class="m">1</span>/1<span class="w">     </span>26h
+</pre></div>
+</div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<div class="line-block">
+<div class="line">The services displayed differ depending on the version.</div>
+</div>
+</div>
+</li>
+</ol>
+</section>
+<section id="id3">
+<h3><span class="section-number">7.5.2. </span>Restore<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
+<div class="line-block">
+<div class="line">The procedure differs depending on whether Exastro Platform and Exastro IT Automation share a database or use separate databases in the Exastro system.</div>
+</div>
+<ol class="arabic">
+<li><p>Create a maintenance container</p>
+<div class="line-block">
+<div class="line">Create a container for restoring the database and files.</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id41">
+<div class="code-block-caption"><span class="caption-number">Listing 7.39 </span><span class="caption-text">Command</span><a class="headerlink" href="#id41" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span>cat<span class="w"> </span><span class="s">&lt;&lt;_EOF_ | kubectl apply -f - --namespace exastro</span>
+<span class="linenos"> 2</span><span class="s">apiVersion: v1</span>
+<span class="linenos"> 3</span><span class="s">kind: Pod</span>
+<span class="linenos"> 4</span><span class="s">metadata:</span>
+<span class="linenos"> 5</span><span class="s">  name: exastro-maintenance</span>
+<span class="linenos"> 6</span><span class="s">  namespace: exastro</span>
+<span class="linenos"> 7</span><span class="s">spec:</span>
+<span class="linenos"> 8</span><span class="s">  containers:</span>
+<span class="linenos"> 9</span><span class="s">  - command:</span>
+<span class="linenos">10</span><span class="s">    - sh</span>
+<span class="linenos">11</span><span class="s">    - -c</span>
+<span class="linenos">12</span><span class="s">    args:</span>
+<span class="linenos">13</span><span class="s">    - |</span>
+<span class="linenos">14</span><span class="s">      #!/bin/bash</span>
+<span class="linenos">15</span><span class="s">      sleep 3600</span>
+<span class="linenos">16</span><span class="s">    env:</span>
+<span class="linenos">17</span><span class="s">    - name: PF_DB_DATABASE</span>
+<span class="linenos">18</span><span class="s">      valueFrom:</span>
+<span class="linenos">19</span><span class="s">        configMapKeyRef:</span>
+<span class="linenos">20</span><span class="s">          key: DB_DATABASE</span>
+<span class="linenos">21</span><span class="s">          name: platform-params-pf-database</span>
+<span class="linenos">22</span><span class="s">    - name: PF_DB_HOST</span>
+<span class="linenos">23</span><span class="s">      valueFrom:</span>
+<span class="linenos">24</span><span class="s">        configMapKeyRef:</span>
+<span class="linenos">25</span><span class="s">          key: DB_HOST</span>
+<span class="linenos">26</span><span class="s">          name: platform-params-pf-database</span>
+<span class="linenos">27</span><span class="s">    - name: PF_DB_PORT</span>
+<span class="linenos">28</span><span class="s">      valueFrom:</span>
+<span class="linenos">29</span><span class="s">        configMapKeyRef:</span>
+<span class="linenos">30</span><span class="s">          key: DB_PORT</span>
+<span class="linenos">31</span><span class="s">          name: platform-params-pf-database</span>
+<span class="linenos">32</span><span class="s">    - name: PF_DB_ADMIN_PASSWORD</span>
+<span class="linenos">33</span><span class="s">      valueFrom:</span>
+<span class="linenos">34</span><span class="s">        secretKeyRef:</span>
+<span class="linenos">35</span><span class="s">          key: DB_ADMIN_PASSWORD</span>
+<span class="linenos">36</span><span class="s">          name: platform-secret-pf-database</span>
+<span class="linenos">37</span><span class="s">    - name: PF_DB_ADMIN_USER</span>
+<span class="linenos">38</span><span class="s">      valueFrom:</span>
+<span class="linenos">39</span><span class="s">        secretKeyRef:</span>
+<span class="linenos">40</span><span class="s">          key: DB_ADMIN_USER</span>
+<span class="linenos">41</span><span class="s">          name: platform-secret-pf-database</span>
+<span class="linenos">42</span><span class="s">    - name: ITA_DB_DATABASE</span>
+<span class="linenos">43</span><span class="s">      valueFrom:</span>
+<span class="linenos">44</span><span class="s">        configMapKeyRef:</span>
+<span class="linenos">45</span><span class="s">          key: DB_DATABASE</span>
+<span class="linenos">46</span><span class="s">          name: ita-params-ita-database</span>
+<span class="linenos">47</span><span class="s">    - name: ITA_DB_HOST</span>
+<span class="linenos">48</span><span class="s">      valueFrom:</span>
+<span class="linenos">49</span><span class="s">        configMapKeyRef:</span>
+<span class="linenos">50</span><span class="s">          key: DB_HOST</span>
+<span class="linenos">51</span><span class="s">          name: ita-params-ita-database</span>
+<span class="linenos">52</span><span class="s">    - name: ITA_DB_PORT</span>
+<span class="linenos">53</span><span class="s">      valueFrom:</span>
+<span class="linenos">54</span><span class="s">        configMapKeyRef:</span>
+<span class="linenos">55</span><span class="s">          key: DB_PORT</span>
+<span class="linenos">56</span><span class="s">          name: ita-params-ita-database</span>
+<span class="linenos">57</span><span class="s">    - name: ITA_STORAGEPATH</span>
+<span class="linenos">58</span><span class="s">      valueFrom:</span>
+<span class="linenos">59</span><span class="s">        configMapKeyRef:</span>
+<span class="linenos">60</span><span class="s">          key: STORAGEPATH</span>
+<span class="linenos">61</span><span class="s">          name: ita-params-ita-global</span>
+<span class="linenos">62</span><span class="s">    - name: ITA_DB_ADMIN_PASSWORD</span>
+<span class="linenos">63</span><span class="s">      valueFrom:</span>
+<span class="linenos">64</span><span class="s">        secretKeyRef:</span>
+<span class="linenos">65</span><span class="s">          key: DB_ADMIN_PASSWORD</span>
+<span class="linenos">66</span><span class="s">          name: ita-secret-ita-database</span>
+<span class="linenos">67</span><span class="s">    - name: ITA_DB_ADMIN_USER</span>
+<span class="linenos">68</span><span class="s">      valueFrom:</span>
+<span class="linenos">69</span><span class="s">        secretKeyRef:</span>
+<span class="linenos">70</span><span class="s">          key: DB_ADMIN_USER</span>
+<span class="linenos">71</span><span class="s">          name: ita-secret-ita-database</span>
+<span class="linenos">72</span><span class="s">    image: mariadb:10.9</span>
+<span class="linenos">73</span><span class="s">    imagePullPolicy: IfNotPresent</span>
+<span class="linenos">74</span><span class="s">    name: exastro-maintenance</span>
+<span class="linenos">75</span><span class="s">    resources: {}</span>
+<span class="linenos">76</span><span class="s">    securityContext:</span>
+<span class="linenos">77</span><span class="s">      allowPrivilegeEscalation: false</span>
+<span class="linenos">78</span><span class="s">      readOnlyRootFilesystem: false</span>
+<span class="linenos">79</span><span class="s">      runAsGroup: 1000</span>
+<span class="linenos">80</span><span class="s">      runAsNonRoot: true</span>
+<span class="linenos">81</span><span class="s">      runAsUser: 1000</span>
+<span class="linenos">82</span><span class="s">    volumeMounts:</span>
+<span class="linenos">83</span><span class="s">    - mountPath: /storage</span>
+<span class="linenos">84</span><span class="s">      name: volume-ita-backup-storage</span>
+<span class="linenos">85</span><span class="s">  volumes:</span>
+<span class="linenos">86</span><span class="s">  - name: volume-ita-backup-storage</span>
+<span class="linenos">87</span><span class="s">    persistentVolumeClaim:</span>
+<span class="linenos">88</span><span class="s">      claimName: pvc-ita-global</span>
+<span class="linenos">89</span><span class="s">  restartPolicy: Always</span>
+<span class="linenos">90</span><span class="s">  securityContext: {}</span>
+<span class="linenos">91</span><span class="s">  serviceAccount: default</span>
+<span class="linenos">92</span><span class="s">  serviceAccountName: default</span>
+<span class="linenos">93</span><span class="s">_EOF_</span>
+</pre></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line">If you use the MongoDB configured at installation, create a container for restoring MongoDB.</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id42">
+<div class="code-block-caption"><span class="caption-number">Listing 7.40 </span><span class="caption-text">Command</span><a class="headerlink" href="#id42" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span>cat<span class="w"> </span><span class="s">&lt;&lt;_EOF_ | kubectl apply -f - --namespace exastro</span>
+<span class="linenos"> 2</span><span class="s">apiVersion: v1</span>
+<span class="linenos"> 3</span><span class="s">kind: Pod</span>
+<span class="linenos"> 4</span><span class="s">metadata:</span>
+<span class="linenos"> 5</span><span class="s">  name: exastro-oase-maintenance</span>
+<span class="linenos"> 6</span><span class="s">  namespace: exastro</span>
+<span class="linenos"> 7</span><span class="s">spec:</span>
+<span class="linenos"> 8</span><span class="s">  containers:</span>
+<span class="linenos"> 9</span><span class="s">  - command:</span>
+<span class="linenos">10</span><span class="s">    - sh</span>
+<span class="linenos">11</span><span class="s">    - -c</span>
+<span class="linenos">12</span><span class="s">    args:</span>
+<span class="linenos">13</span><span class="s">    - |</span>
+<span class="linenos">14</span><span class="s">      #!/bin/bash</span>
+<span class="linenos">15</span><span class="s">      sleep 3600</span>
+<span class="linenos">16</span><span class="s">    env:</span>
+<span class="linenos">17</span><span class="s">    - name: ITA_MONGO_HOST</span>
+<span class="linenos">18</span><span class="s">      valueFrom:</span>
+<span class="linenos">19</span><span class="s">        configMapKeyRef:</span>
+<span class="linenos">20</span><span class="s">          key: MONGO_HOST</span>
+<span class="linenos">21</span><span class="s">          name: ita-params-mongo</span>
+<span class="linenos">22</span><span class="s">    - name: ITA_MONGO_PORT</span>
+<span class="linenos">23</span><span class="s">      valueFrom:</span>
+<span class="linenos">24</span><span class="s">        configMapKeyRef:</span>
+<span class="linenos">25</span><span class="s">          key: MONGO_PORT</span>
+<span class="linenos">26</span><span class="s">          name: ita-params-mongo</span>
+<span class="linenos">27</span><span class="s">    - name: ITA_MONGO_ADMIN_USER</span>
+<span class="linenos">28</span><span class="s">      valueFrom:</span>
+<span class="linenos">29</span><span class="s">        secretKeyRef:</span>
+<span class="linenos">30</span><span class="s">          key: MONGO_ADMIN_USER</span>
+<span class="linenos">31</span><span class="s">          name: ita-secret-mongo</span>
+<span class="linenos">32</span><span class="s">    - name: ITA_MONGO_ADMIN_PASSWORD</span>
+<span class="linenos">33</span><span class="s">      valueFrom:</span>
+<span class="linenos">34</span><span class="s">        secretKeyRef:</span>
+<span class="linenos">35</span><span class="s">          key: MONGO_ADMIN_PASSWORD</span>
+<span class="linenos">36</span><span class="s">          name: ita-secret-mongo</span>
+<span class="linenos">37</span><span class="s">    image: mongo:6.0</span>
+<span class="linenos">38</span><span class="s">    imagePullPolicy: IfNotPresent</span>
+<span class="linenos">39</span><span class="s">    name: exastro-oase-maintenance</span>
+<span class="linenos">40</span><span class="s">    resources: {}</span>
+<span class="linenos">41</span><span class="s">    securityContext:</span>
+<span class="linenos">42</span><span class="s">      allowPrivilegeEscalation: false</span>
+<span class="linenos">43</span><span class="s">      readOnlyRootFilesystem: false</span>
+<span class="linenos">44</span><span class="s">    volumeMounts:</span>
+<span class="linenos">45</span><span class="s">    - mountPath: /storage</span>
+<span class="linenos">46</span><span class="s">      name: volume-ita-backup-storage</span>
+<span class="linenos">47</span><span class="s">  volumes:</span>
+<span class="linenos">48</span><span class="s">  - name: volume-ita-backup-storage</span>
+<span class="linenos">49</span><span class="s">    persistentVolumeClaim:</span>
+<span class="linenos">50</span><span class="s">      claimName: pvc-ita-global</span>
+<span class="linenos">51</span><span class="s">  restartPolicy: Always</span>
+<span class="linenos">52</span><span class="s">  securityContext: {}</span>
+<span class="linenos">53</span><span class="s">  serviceAccount: default</span>
+<span class="linenos">54</span><span class="s">  serviceAccountName: default</span>
+<span class="linenos">55</span><span class="s">_EOF_</span>
+</pre></div>
+</div>
+</div>
+</li>
+<li><p>Restore the database</p>
+<div class="line-block">
+<div class="line">Perform a <strong class="command">mysqldump</strong> restore of the database.</div>
+<div class="line">The procedure differs depending on whether Exastro Platform and Exastro IT Automation share a database server or use separate database servers.</div>
+</div>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-1-U2hhcmVkIGRhdGFiYXNlIHNlcnZlcg==" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-1-U2hhcmVkIGRhdGFiYXNlIHNlcnZlcg==" name="U2hhcmVkIGRhdGFiYXNlIHNlcnZlcg==" role="tab" tabindex="0">Shared database server</button><button aria-controls="panel-1-U2VwYXJhdGUgZGF0YWJhc2Ugc2VydmVycw==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-1-U2VwYXJhdGUgZGF0YWJhc2Ugc2VydmVycw==" name="U2VwYXJhdGUgZGF0YWJhc2Ugc2VydmVycw==" role="tab" tabindex="-1">Separate database servers</button></div><div aria-labelledby="tab-1-U2hhcmVkIGRhdGFiYXNlIHNlcnZlcg==" class="sphinx-tabs-panel group-tab" id="panel-1-U2hhcmVkIGRhdGFiYXNlIHNlcnZlcg==" name="U2hhcmVkIGRhdGFiYXNlIHNlcnZlcg==" role="tabpanel" tabindex="0"><div class="literal-block-wrapper docutils container" id="id43">
+<div class="code-block-caption"><span class="caption-number">Listing 7.41 </span><span class="caption-text">User database restore command</span><a class="headerlink" href="#id43" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>gzip<span class="w"> </span>-dc<span class="w"> </span>exastro_mysqldump_platform_user_YYYYMMDD-HHmmss.sql.gz<span class="w"> </span><span class="p">|</span><span class="w"> </span>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-i<span class="w"> </span>exastro-maintenance<span class="w"> </span>--namespace<span class="w"> </span>exastro<span class="w"> </span>--<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s1">'mysql -h ${PF_DB_HOST} -P ${PF_DB_PORT} -u ${PF_DB_ADMIN_USER} -p${PF_DB_ADMIN_PASSWORD} mysql'</span>
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id44">
+<div class="code-block-caption"><span class="caption-number">Listing 7.42 </span><span class="caption-text">Application database restore command</span><a class="headerlink" href="#id44" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>gzip<span class="w"> </span>-dc<span class="w"> </span>exastro_mysqldump_platform_db_YYYYMMDD-HHmmss.sql.gz<span class="w"> </span><span class="p">|</span><span class="w"> </span>sed<span class="w"> </span>-e<span class="w"> </span><span class="s1">'s/DEFINER[ ]*=[ ]*[^*]*\*/\*/'</span><span class="p">|</span><span class="w"> </span>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-i<span class="w"> </span>exastro-maintenance<span class="w"> </span>--namespace<span class="w"> </span>exastro<span class="w"> </span>--<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s1">'mysql -h ${PF_DB_HOST} -P ${PF_DB_PORT} -u ${PF_DB_ADMIN_USER} -p${PF_DB_ADMIN_PASSWORD}'</span>
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id45">
+<div class="code-block-caption"><span class="caption-number">Listing 7.43 </span><span class="caption-text">Database privilege update command</span><a class="headerlink" href="#id45" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>&lt;MariaDB<span class="w"> </span>Pod<span class="w"> </span>name&gt;<span class="w"> </span>--bash<span class="w"> </span>-c<span class="w"> </span><span class="s2">"mysql -u root -ppassword -e 'FLUSH PRIVILEGES;'"</span>
+</pre></div>
+</div>
+</div>
+</div><div aria-labelledby="tab-1-U2VwYXJhdGUgZGF0YWJhc2Ugc2VydmVycw==" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-1-U2VwYXJhdGUgZGF0YWJhc2Ugc2VydmVycw==" name="U2VwYXJhdGUgZGF0YWJhc2Ugc2VydmVycw==" role="tabpanel" tabindex="0"><div class="literal-block-wrapper docutils container" id="id46">
+<div class="code-block-caption"><span class="caption-number">Listing 7.44 </span><span class="caption-text">Exastro Platform user database restore command</span><a class="headerlink" href="#id46" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>gzip<span class="w"> </span>-dc<span class="w"> </span>exastro_mysqldump_platform_user_YYYYMMDD-HHmmss.sql.gz<span class="w"> </span><span class="p">|</span><span class="w"> </span>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-i<span class="w"> </span>exastro-maintenance<span class="w"> </span>--namespace<span class="w"> </span>exastro<span class="w"> </span>--<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s1">'mysql -h ${PF_DB_HOST} -P ${PF_DB_PORT} -u ${PF_DB_ADMIN_USER} -p${PF_DB_ADMIN_PASSWORD} mysql'</span>
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id47">
+<div class="code-block-caption"><span class="caption-number">Listing 7.45 </span><span class="caption-text">Exastro Platform application database restore command</span><a class="headerlink" href="#id47" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>gzip<span class="w"> </span>-dc<span class="w"> </span>exastro_mysqldump_platform_db_YYYYMMDD-HHmmss.sql.gz<span class="w"> </span><span class="p">|</span><span class="w"> </span>sed<span class="w"> </span>-e<span class="w"> </span><span class="s1">'s/DEFINER[ ]*=[ ]*[^*]*\*/\*/'</span><span class="p">|</span><span class="w"> </span>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-i<span class="w"> </span>exastro-maintenance<span class="w"> </span>--namespace<span class="w"> </span>exastro<span class="w"> </span>--<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s1">'mysql -h ${PF_DB_HOST} -P ${PF_DB_PORT} -u ${PF_DB_ADMIN_USER} -p${PF_DB_ADMIN_PASSWORD}'</span>
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id48">
+<div class="code-block-caption"><span class="caption-number">Listing 7.46 </span><span class="caption-text">Exastro Platform database privilege update command</span><a class="headerlink" href="#id48" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>&lt;MariaDB<span class="w"> </span>Pod<span class="w"> </span>name&gt;<span class="w"> </span>--bash<span class="w"> </span>-c<span class="w"> </span><span class="s2">"mysql -u root -ppassword -e 'FLUSH PRIVILEGES;'"</span>
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id49">
+<div class="code-block-caption"><span class="caption-number">Listing 7.47 </span><span class="caption-text">Exastro IT Automation user database restore command</span><a class="headerlink" href="#id49" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>gzip<span class="w"> </span>-dc<span class="w"> </span>exastro_mysqldump_ita_user_YYYYMMDD-HHmmss.sql.gz<span class="w"> </span><span class="p">|</span><span class="w"> </span>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-i<span class="w"> </span>exastro-maintenance<span class="w"> </span>--namespace<span class="w"> </span>exastro<span class="w"> </span>--<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s1">'mysql -h ${ITA_DB_HOST} -P ${ITA_DB_PORT} -u ${ITA_DB_ADMIN_USER} -p${ITA_DB_ADMIN_PASSWORD} mysql'</span>
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id50">
+<div class="code-block-caption"><span class="caption-number">Listing 7.48 </span><span class="caption-text">Exastro IT Automation application database restore command</span><a class="headerlink" href="#id50" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>gzip<span class="w"> </span>-dc<span class="w"> </span>exastro_mysqldump_ita_db_YYYYMMDD-HHmmss.sql.gz<span class="w"> </span><span class="p">|</span><span class="w"> </span>sed<span class="w"> </span>-e<span class="w"> </span><span class="s1">'s/DEFINER[ ]*=[ ]*[^*]*\*/\*/'</span><span class="p">|</span><span class="w"> </span>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-i<span class="w"> </span>exastro-maintenance<span class="w"> </span>--namespace<span class="w"> </span>exastro<span class="w"> </span>--<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s1">'mysql -h ${ITA_DB_HOST} -P ${ITA_DB_PORT} -u ${ITA_DB_ADMIN_USER} -p${ITA_DB_ADMIN_PASSWORD}'</span>
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id51">
+<div class="code-block-caption"><span class="caption-number">Listing 7.49 </span><span class="caption-text">Exastro IT Automation database privilege update command</span><a class="headerlink" href="#id51" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>&lt;MariaDB<span class="w"> </span>Pod<span class="w"> </span>name&gt;<span class="w"> </span>--bash<span class="w"> </span>-c<span class="w"> </span><span class="s2">"mysql -u root -ppassword -e 'FLUSH PRIVILEGES;'"</span>
+</pre></div>
+</div>
+</div>
+</div></div>
+</li>
+<li><p>Restore the files</p>
+<div class="line-block">
+<div class="line">Restore the Exastro IT Automation files.</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id52">
+<div class="code-block-caption"><span class="caption-number">Listing 7.50 </span><span class="caption-text">Command</span><a class="headerlink" href="#id52" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-i<span class="w"> </span>exastro-maintenance<span class="w"> </span>--namespace<span class="w"> </span>exastro<span class="w"> </span>--<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s1">'tar zxvf - -C /'</span><span class="w"> </span>&lt;<span class="w"> </span>exastro_storage_backup_ita_YYYYMMDD-HHmmss.tar.gz
+</pre></div>
+</div>
+</div>
+</li>
+<li><p>Restore MongoDB</p>
+<div class="line-block">
+<div class="line">If you use the MongoDB configured at installation for OASE, restore MongoDB.</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id53">
+<div class="code-block-caption"><span class="caption-number">Listing 7.51 </span><span class="caption-text">Command</span><a class="headerlink" href="#id53" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>tar<span class="w"> </span>-zxvf<span class="w"> </span>exastro_mongodump_YYYYMMDD-HHmmss.tar.gz<span class="w"> </span>-C<span class="w"> </span>/var/data/exastro-suite/exastro-it-automation/ita-common
+</pre></div>
+</div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>exastro-oase-maintenance<span class="w"> </span>--namespace<span class="w"> </span>exastro<span class="w"> </span>--<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s1">'mongorestore --host=${ITA_MONGO_HOST} --port=${ITA_MONGO_PORT} --username=${ITA_MONGO_ADMIN_USER} --password=${ITA_MONGO_ADMIN_PASSWORD} /storage/exastro_mongodump'</span>
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>rm<span class="w"> </span>-rf<span class="w"> </span>/var/data/exastro-suite/exastro-it-automation/ita-common/exastro_mongodump/
+</pre></div>
+</div>
+</li>
+<li><p>Delete the maintenance container</p>
+<div class="line-block">
+<div class="line">Delete the backup work container.</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id54">
+<div class="code-block-caption"><span class="caption-number">Listing 7.52 </span><span class="caption-text">Command</span><a class="headerlink" href="#id54" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>delete<span class="w"> </span>pod<span class="w"> </span>exastro-maintenance<span class="w"> </span>--namespace<span class="w"> </span>exastro
+</pre></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line">Note: If you use MongoDB</div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>delete<span class="w"> </span>pod<span class="w"> </span>exastro-oase-maintenance<span class="w"> </span>--namespace<span class="w"> </span>exastro
+</pre></div>
+</div>
+</li>
+</ol>
+</section>
+<section id="id4">
+<h3><span class="section-number">7.5.3. </span>Restarting the Service<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
+<ol class="arabic">
+<li><p>Resume the service</p>
+<div class="line-block">
+<div class="line">Restore the number of running Pods for each Deployment to the values recorded when the service was stopped.</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id55">
+<div class="code-block-caption"><span class="caption-number">Listing 7.53 </span><span class="caption-text">Command</span><a class="headerlink" href="#id55" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>scale<span class="w"> </span>deploy,statefulset<span class="w"> </span>-n<span class="w"> </span>exastro<span class="w"> </span>--replicas<span class="o">=</span><span class="m">1</span><span class="w"> </span>--all<span class="o">=</span><span class="nb">true</span>
+</pre></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line">To set the number of replicas individually, resume with the following command.</div>
+<div class="line">Enter the service name that you confirmed when stopping the service.</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id56">
+<div class="code-block-caption"><span class="caption-number">Listing 7.54 </span><span class="caption-text">Command</span><a class="headerlink" href="#id56" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>scale<span class="w"> </span>deployment<span class="w"> </span><span class="o">[</span>Service<span class="w"> </span>Name<span class="o">]</span><span class="w"> </span>-n<span class="w"> </span>exastro<span class="w"> </span>--replicas<span class="o">=[</span>number<span class="w"> </span>of<span class="w"> </span>replicas<span class="o">]</span>
+</pre></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line">For Ver.2.4.0 and later, resume the services keycloak and mongodb with the following command.</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id57">
+<div class="code-block-caption"><span class="caption-number">Listing 7.55 </span><span class="caption-text">Command</span><a class="headerlink" href="#id57" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>scale<span class="w"> </span>statefulset<span class="w"> </span><span class="o">[</span>Service<span class="w"> </span>Name<span class="o">]</span><span class="w"> </span>-n<span class="w"> </span>exastro<span class="w"> </span>--replicas<span class="o">=[</span>number<span class="w"> </span>of<span class="w"> </span>replicas<span class="o">]</span>
+</pre></div>
+</div>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<div class="line-block">
+<div class="line">To specify multiple service names, separate them with commas.</div>
+</div>
+</div>
+</li>
+<li><p>Check the number of running Pods</p>
+<div class="line-block">
+<div class="line">Confirm that the number of target Pods started above has been restored and that all of them are <kbd class="kbd docutils literal notranslate">READY</kbd>.</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id58">
+<div class="code-block-caption"><span class="caption-number">Listing 7.56 </span><span class="caption-text">Command</span><a class="headerlink" href="#id58" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>get<span class="w"> </span>deploy,statefulset<span class="w"> </span>-n<span class="w"> </span>exastro
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id59">
+<div class="code-block-caption"><span class="caption-number">Listing 7.57 </span><span class="caption-text">Execution result</span><a class="headerlink" href="#id59" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>NAME<span class="w">                                                     </span>READY<span class="w">   </span>UP-TO-DATE<span class="w">   </span>AVAILABLE<span class="w">   </span>AGE
+deployment.apps/ita-api-admin<span class="w">                            </span><span class="m">1</span>/1<span class="w">     </span><span class="m">1</span><span class="w">            </span><span class="m">1</span><span class="w">           </span>26h
+deployment.apps/ita-api-oase-receiver<span class="w">                    </span><span class="m">1</span>/1<span class="w">     </span><span class="m">1</span><span class="w">            </span><span class="m">1</span><span class="w">           </span>26h
+deployment.apps/ita-api-organization<span class="w">                     </span><span class="m">1</span>/1<span class="w">     </span><span class="m">1</span><span class="w">            </span><span class="m">1</span><span class="w">           </span>26h
+deployment.apps/ita-by-ansible-execute<span class="w">                   </span><span class="m">1</span>/1<span class="w">     </span><span class="m">1</span><span class="w">            </span><span class="m">1</span><span class="w">           </span>26h
+deployment.apps/ita-by-ansible-legacy-role-vars-listup<span class="w">   </span><span class="m">1</span>/1<span class="w">     </span><span class="m">1</span><span class="w">            </span><span class="m">1</span><span class="w">           </span>26h
+deployment.apps/ita-by-ansible-legacy-vars-listup<span class="w">        </span><span class="m">1</span>/1<span class="w">     </span><span class="m">1</span><span class="w">            </span><span class="m">1</span><span class="w">           </span>26h
+deployment.apps/ita-by-ansible-pioneer-vars-listup<span class="w">       </span><span class="m">1</span>/1<span class="w">     </span><span class="m">1</span><span class="w">            </span><span class="m">1</span><span class="w">           </span>26h
+deployment.apps/ita-by-ansible-towermaster-sync<span class="w">          </span><span class="m">1</span>/1<span class="w">     </span><span class="m">1</span><span class="w">            </span><span class="m">1</span><span class="w">           </span>26h
+deployment.apps/ita-by-cicd-for-iac<span class="w">                      </span><span class="m">1</span>/1<span class="w">     </span><span class="m">1</span><span class="w">            </span><span class="m">1</span><span class="w">           </span>26h
+deployment.apps/ita-by-collector<span class="w">                         </span><span class="m">1</span>/1<span class="w">     </span><span class="m">1</span><span class="w">            </span><span class="m">1</span><span class="w">           </span>26h
+deployment.apps/ita-by-conductor-regularly<span class="w">               </span><span class="m">1</span>/1<span class="w">     </span><span class="m">1</span><span class="w">            </span><span class="m">1</span><span class="w">           </span>26h
+deployment.apps/ita-by-conductor-synchronize<span class="w">             </span><span class="m">1</span>/1<span class="w">     </span><span class="m">1</span><span class="w">            </span><span class="m">1</span><span class="w">           </span>26h
+deployment.apps/ita-by-excel-export-import<span class="w">               </span><span class="m">1</span>/1<span class="w">     </span><span class="m">1</span><span class="w">            </span><span class="m">1</span><span class="w">           </span>26h
+deployment.apps/ita-by-hostgroup-split<span class="w">                   </span><span class="m">1</span>/1<span class="w">     </span><span class="m">1</span><span class="w">            </span><span class="m">1</span><span class="w">           </span>26h
+deployment.apps/ita-by-menu-create<span class="w">                       </span><span class="m">1</span>/1<span class="w">     </span><span class="m">1</span><span class="w">            </span><span class="m">1</span><span class="w">           </span>26h
+deployment.apps/ita-by-menu-export-import<span class="w">                </span><span class="m">1</span>/1<span class="w">     </span><span class="m">1</span><span class="w">            </span><span class="m">1</span><span class="w">           </span>26h
+deployment.apps/ita-by-oase-conclusion<span class="w">                   </span><span class="m">1</span>/1<span class="w">     </span><span class="m">1</span><span class="w">            </span><span class="m">1</span><span class="w">           </span>26h
+deployment.apps/ita-by-terraform-cli-execute<span class="w">             </span><span class="m">1</span>/1<span class="w">     </span><span class="m">1</span><span class="w">            </span><span class="m">1</span><span class="w">           </span>26h
+deployment.apps/ita-by-terraform-cli-vars-listup<span class="w">         </span><span class="m">1</span>/1<span class="w">     </span><span class="m">1</span><span class="w">            </span><span class="m">1</span><span class="w">           </span>26h
+deployment.apps/ita-by-terraform-cloud-ep-execute<span class="w">        </span><span class="m">1</span>/1<span class="w">     </span><span class="m">1</span><span class="w">            </span><span class="m">1</span><span class="w">           </span>26h
+deployment.apps/ita-by-terraform-cloud-ep-vars-listup<span class="w">    </span><span class="m">1</span>/1<span class="w">     </span><span class="m">1</span><span class="w">            </span><span class="m">1</span><span class="w">           </span>26h
+deployment.apps/ita-web-server<span class="w">                           </span><span class="m">1</span>/1<span class="w">     </span><span class="m">1</span><span class="w">            </span><span class="m">1</span><span class="w">           </span>26h
+deployment.apps/mariadb<span class="w">                                  </span><span class="m">1</span>/1<span class="w">     </span><span class="m">1</span><span class="w">            </span><span class="m">1</span><span class="w">           </span>26h
+deployment.apps/platform-api<span class="w">                             </span><span class="m">1</span>/1<span class="w">     </span><span class="m">1</span><span class="w">            </span><span class="m">1</span><span class="w">           </span>26h
+deployment.apps/platform-auth<span class="w">                            </span><span class="m">1</span>/1<span class="w">     </span><span class="m">1</span><span class="w">            </span><span class="m">1</span><span class="w">           </span>26h
+deployment.apps/platform-job<span class="w">                             </span><span class="m">1</span>/1<span class="w">     </span><span class="m">1</span><span class="w">            </span><span class="m">1</span><span class="w">           </span>26h
+deployment.apps/platform-web<span class="w">                             </span><span class="m">1</span>/1<span class="w">     </span><span class="m">1</span><span class="w">            </span><span class="m">1</span><span class="w">           </span>26h
+
+NAME<span class="w">                        </span>READY<span class="w">   </span>AGE
+statefulset.apps/keycloak<span class="w">   </span><span class="m">1</span>/1<span class="w">     </span>26h
+statefulset.apps/mongo<span class="w">      </span><span class="m">1</span>/1<span class="w">     </span>26h
+</pre></div>
+</div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<div class="line-block">
+<div class="line">The services displayed differ depending on the version.</div>
+</div>
+</div>
+</li>
+</ol>
+</section>
+</section>
+</section>
+
+
+</div>
+
+
+<div id="articleNavigation">
+  <ul>
+    <li class="prev"><a href="maintenance_mode.html" title="Previous topic"><span>Previous topic</span><span class="section-number">6. </span>Maintenance Mode</a></li>
+    <li class="next"><a href="file_autoclean.html" title="Next topic"><span>Next topic</span><span class="section-number">8. </span>File Deletion Feature</a></li>
+  </ul>
+</div>
+
+
+<div id="pageTopLink">
+  <a href="#container"><i>↑</i> Page Top</a>
+</div>
+
+</article>
+</div>
+</main>
+</div><!-- End #contents -->
+<div id="footer">
+  <footer class="divInner">
+    <small>Copyright © 2019-2026 NEC Corporation</small>
+    <small><a href="/en/2.10/terms/en.html">サイト規約</a></small>
+  </footer>
+</div><!-- End #footer -->
+
+<div id="overlay"></div>
+<div id="grayBack"></div>
+
+</div><!-- End #container -->
+  </body>
+</html>

@@ -113,10 +113,17 @@
   
   <aside class="divInner">
    <ul>
+<li class="toctree-l1"><a class="reference internal" href="../overview/index.html">Overview</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../configuration/index.html">Configuration and Construction guides</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../installation/index.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../learn/index.html">Learn</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../manuals/index.html">Manuals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../templates/index.html">Templates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../kb/index.html">Knowledge Base</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../glossary/index.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../release_notes/index.html">Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contribute/index.html">Contribute</a></li>
 </ul>
 
    <!-- <ul>
@@ -164,6 +171,8 @@
 <div class="literal-block-wrapper docutils container" id="id2">
 <div class="code-block-caption"><span class="caption-text">Execution result</span><a class="headerlink" href="#id2" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ita-api-admin:1
+ita-api-ansible-execution-receiver:1
+ita-api-mcp-server:1
 ita-api-oase-receiver:1
 ita-api-organization:1
 ita-by-ansible-execute:1
@@ -184,6 +193,7 @@ ita-by-terraform-cli-execute:1
 ita-by-terraform-cli-vars-listup:1
 ita-by-terraform-cloud-ep-execute:1
 ita-by-terraform-cloud-ep-vars-listup:1
+ita-qdrant:1
 ita-web-server:1
 mariadb:1
 platform-api:1
@@ -219,6 +229,8 @@ mongo:1
 <div class="literal-block-wrapper docutils container" id="id4">
 <div class="code-block-caption"><span class="caption-text">Execution result</span><a class="headerlink" href="#id4" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>deployment.apps/ita-api-admin<span class="w"> </span>scaled
+deployment.apps/ita-api-ansible-execution-receiver<span class="w"> </span>scaled
+deployment.apps/ita-api-mcp-server<span class="w"> </span>scaled
 deployment.apps/ita-api-oase-receiver<span class="w"> </span>scaled
 deployment.apps/ita-api-organization<span class="w"> </span>scaled
 deployment.apps/ita-by-ansible-execute<span class="w"> </span>scaled
@@ -239,6 +251,7 @@ deployment.apps/ita-by-terraform-cli-execute<span class="w"> </span>scaled
 deployment.apps/ita-by-terraform-cli-vars-listup<span class="w"> </span>scaled
 deployment.apps/ita-by-terraform-cloud-ep-execute<span class="w"> </span>scaled
 deployment.apps/ita-by-terraform-cloud-ep-vars-listup<span class="w"> </span>scaled
+deployment.apps/ita-qdrant<span class="w"> </span>scaled
 deployment.apps/ita-web-server<span class="w"> </span>scaled
 deployment.apps/mariadb<span class="w"> </span>scaled
 deployment.apps/platform-api<span class="w"> </span>scaled
@@ -271,6 +284,8 @@ statefulset.apps/mongo<span class="w"> </span>scaled
 <div class="code-block-caption"><span class="caption-text">Execution result</span><a class="headerlink" href="#id6" title="Link to this code">¶</a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>NAME<span class="w">                                                     </span>READY<span class="w">   </span>UP-TO-DATE<span class="w">   </span>AVAILABLE<span class="w">   </span>AGE
 deployment.apps/ita-api-admin<span class="w">                            </span><span class="m">0</span>/0<span class="w">     </span><span class="m">0</span><span class="w">            </span><span class="m">0</span><span class="w">           </span>26h
+deployment.apps/ita-api-ansible-execution-receiver<span class="w">       </span><span class="m">0</span>/0<span class="w">     </span><span class="m">0</span><span class="w">            </span><span class="m">0</span><span class="w">           </span>26h
+deployment.apps/ita-api-mcp-server<span class="w">                       </span><span class="m">0</span>/0<span class="w">     </span><span class="m">0</span><span class="w">            </span><span class="m">0</span><span class="w">           </span>26h
 deployment.apps/ita-api-oase-receiver<span class="w">                    </span><span class="m">0</span>/0<span class="w">     </span><span class="m">0</span><span class="w">            </span><span class="m">0</span><span class="w">           </span>26h
 deployment.apps/ita-api-organization<span class="w">                     </span><span class="m">0</span>/0<span class="w">     </span><span class="m">0</span><span class="w">            </span><span class="m">0</span><span class="w">           </span>26h
 deployment.apps/ita-by-ansible-execute<span class="w">                   </span><span class="m">0</span>/0<span class="w">     </span><span class="m">0</span><span class="w">            </span><span class="m">0</span><span class="w">           </span>26h
@@ -291,6 +306,7 @@ deployment.apps/ita-by-terraform-cli-execute<span class="w">             </span>
 deployment.apps/ita-by-terraform-cli-vars-listup<span class="w">         </span><span class="m">0</span>/0<span class="w">     </span><span class="m">0</span><span class="w">            </span><span class="m">0</span><span class="w">           </span>26h
 deployment.apps/ita-by-terraform-cloud-ep-execute<span class="w">        </span><span class="m">0</span>/0<span class="w">     </span><span class="m">0</span><span class="w">            </span><span class="m">0</span><span class="w">           </span>26h
 deployment.apps/ita-by-terraform-cloud-ep-vars-listup<span class="w">    </span><span class="m">0</span>/0<span class="w">     </span><span class="m">0</span><span class="w">            </span><span class="m">0</span><span class="w">           </span>26h
+deployment.apps/ita-qdrant<span class="w">                               </span><span class="m">0</span>/0<span class="w">     </span><span class="m">0</span><span class="w">            </span><span class="m">0</span><span class="w">           </span>26h
 deployment.apps/ita-web-server<span class="w">                           </span><span class="m">0</span>/0<span class="w">     </span><span class="m">0</span><span class="w">            </span><span class="m">0</span><span class="w">           </span>26h
 deployment.apps/mariadb<span class="w">                                  </span><span class="m">0</span>/0<span class="w">     </span><span class="m">0</span><span class="w">            </span><span class="m">0</span><span class="w">           </span>26h
 deployment.apps/platform-api<span class="w">                             </span><span class="m">0</span>/0<span class="w">     </span><span class="m">0</span><span class="w">            </span><span class="m">0</span><span class="w">           </span>26h
