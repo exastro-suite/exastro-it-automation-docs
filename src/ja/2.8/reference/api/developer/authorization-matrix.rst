@@ -59,6 +59,8 @@ Exastro Platform API
 - トークン取得APIは、認証なしで利用できます。
 - ``GET /api/{organization_id}/platform/settings/common/{config_key}`` は、取得する設定によって利用できるロールが異なります。表には、ユーザーの一括登録・エクスポート関連の設定の場合を示しています。監査ログ関連の設定は、オーガナイゼーション管理者のみ利用できます。
 
+| ``/internal-api/...`` で始まるAPIは、Exastroの内部で使用するため、どのロールからも利用できません。
+
 .. list-table::
    :header-rows: 1
    :widths: 8, 30, 22, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9
@@ -1064,9 +1066,284 @@ Exastro Platform API
      - ✕
      - ✕
      - ✕
+   * - ``GET``
+     - ``/internal-api/platform/settings/common``
+     - Returns the current system config value
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+   * - ``POST``
+     - ``/internal-api/platform/settings/common``
+     - Create creates an system config value
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+   * - ``GET``
+     - ``/internal-api/platform/settings/common/{config_key}``
+     - Returns the system config key value
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+   * - ``PUT``
+     - ``/internal-api/platform/settings/common/{config_key}``
+     - Update an system config value settings
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+   * - ``DELETE``
+     - ``/internal-api/platform/settings/common/{config_key}``
+     - delete an system config value settings
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+   * - ``GET``
+     - ``/internal-api/{organization_id}/platform/limits``
+     - Returns the current limits value
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+   * - ``GET``
+     - ``/internal-api/platform/limits``
+     - Returns the current limits value
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+   * - ``POST``
+     - ``/internal-api/platform/plan_items``
+     - Create a plan items
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+   * - ``GET``
+     - ``/internal-api/platform/plan_items/{limit_id}``
+     - Returns of plan item
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+   * - ``PUT``
+     - ``/internal-api/platform/plan_items/{limit_id}``
+     - Update a plan item
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+   * - ``DELETE``
+     - ``/internal-api/platform/plan_items/{limit_id}``
+     - Delete a plan item
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+   * - ``GET``
+     - ``/internal-api/{organization_id}/platform/workspaces/{workspace_id}/roles``
+     - Get all roles for the workspace
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+   * - ``GET``
+     - ``/internal-api/{organization_id}/platform/workspaces/{workspace_id}/users``
+     - Get all users for the workspace
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+   * - ``GET``
+     - ``/internal-api/{organization_id}/platform/users/{user_id}/workspaces``
+     - workspaces list of user posible
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+   * - ``GET``
+     - ``/internal-api/platform/maintenance-mode-setting``
+     - メンテナンスモードの設定を取得する
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+   * - ``GET``
+     - ``/internal-api/{organization_id}/platform/workspaces/{workspace_id}/settings/notifications``
+     - List returns list of settings notifications
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+   * - ``GET``
+     - ``/internal-api/{organization_id}/platform/workspaces/{workspace_id}/settings/notifications/{destination_id}``
+     - Returns of settings destination
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+   * - ``GET``
+     - ``/internal-api/{organization_id}/platform/workspaces/{workspace_id}/notifications``
+     - Returns a list of message notifications
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+   * - ``POST``
+     - ``/internal-api/{organization_id}/platform/workspaces/{workspace_id}/notifications``
+     - Register for message notifications
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+   * - ``GET``
+     - ``/internal-api/health-check/liveness``
+     - Internal health check liveness
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+   * - ``GET``
+     - ``/internal-api/health-check/readiness``
+     - Internal health check readiness
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
 
 Exastro IT Automation Admin API
 -------------------------------
+
+| ``/internal-api/...`` で始まるAPIは、Exastroの内部で使用するため、どのロールからも利用できません。
 
 .. list-table::
    :header-rows: 1
@@ -1267,11 +1544,39 @@ Exastro IT Automation Admin API
      - ✕
      - ✕
      - ✕
+   * - ``GET``
+     - ``/internal-api/health-check/liveness``
+     - Internal health check liveness
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+   * - ``GET``
+     - ``/internal-api/health-check/readiness``
+     - Internal health check readiness
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
 
 Exastro IT Automation Organization API
 --------------------------------------
 
 | ロール・メニュー紐付管理（:ref:`role_menu_link`）の設定によって、メニューごとに実行できる操作が変わります。紐付がない場合は実行できません。権限は、閲覧のみ、メンテナンス可、メンテナンス可＋削除可の3種類があります。
+
+| ``/internal-api/...`` で始まるAPIは、Exastroの内部で使用するため、どのロールからも利用できません。
 
 .. list-table::
    :header-rows: 1
@@ -2616,9 +2921,37 @@ Exastro IT Automation Organization API
      - ✕
      - ✕
      - ✕
+   * - ``GET``
+     - ``/internal-api/health-check/liveness``
+     - Internal health check liveness
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+   * - ``GET``
+     - ``/internal-api/health-check/readiness``
+     - Internal health check readiness
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
 
 Exastro ITA OASE Receiver API
 -----------------------------
+
+| ``/internal-api/...`` で始まるAPIは、Exastroの内部で使用するため、どのロールからも利用できません。
 
 .. list-table::
    :header-rows: 1
@@ -2663,9 +2996,37 @@ Exastro ITA OASE Receiver API
      - ✕
      - ○
      - ✕
+   * - ``GET``
+     - ``/internal-api/health-check/liveness``
+     - Internal health check liveness
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+   * - ``GET``
+     - ``/internal-api/health-check/readiness``
+     - Internal health check readiness
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
 
 Exastro ITA Ansible Execution Receiver API
 ------------------------------------------
+
+| ``/internal-api/...`` で始まるAPIは、Exastroの内部で使用するため、どのロールからも利用できません。
 
 .. list-table::
    :header-rows: 1
@@ -2762,3 +3123,29 @@ Exastro ITA Ansible Execution Receiver API
      - ✕
      - ✕
      - ○
+   * - ``GET``
+     - ``/internal-api/health-check/liveness``
+     - Internal health check liveness
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+   * - ``GET``
+     - ``/internal-api/health-check/readiness``
+     - Internal health check readiness
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
