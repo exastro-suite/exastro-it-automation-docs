@@ -683,15 +683,15 @@ Movement と Ansible Playbook の紐付け
   * - :kbd:`[HG]All_SV`
     - :kbd:`2024/04/01 12:00:00_基本設定_全台用`
     - :kbd:`Asia/Tokyo`
-    - :kbd:`10.15.1.30`
+    - :kbd:`192.168.0.1`
   * - :kbd:`[HG]db_SV`
     - :kbd:`2024/04/01 12:00:00_基本設定_全台用`
     - :kbd:`Asia/Tokyo`
-    - :kbd:`10.15.1.30`
+    - :kbd:`192.168.0.1`
   * - :kbd:`[HG]web_SV`
     - :kbd:`2024/04/01 12:00:00_基本設定_全台用`
     - :kbd:`Asia/Tokyo`
-    - :kbd:`10.15.1.62`
+    - :kbd:`192.168.0.2`
 
 | 次に、:menuselection:`入力用 --> ホスト名変更用` からパラメータを登録します。
 
@@ -747,17 +747,17 @@ Movement と Ansible Playbook の紐付け
   * - :kbd:`dbA`
     - :kbd:`2024/04/01 12:00:00_基本設定_全台用`
     - :kbd:`Asia/Tokyo`
-    - :kbd:`10.15.1.30`
+    - :kbd:`192.168.0.1`
     - :kbd:`ホストグループ分解機能`
   * - :kbd:`dbB`
     - :kbd:`2024/04/01 12:00:00_基本設定_全台用`
     - :kbd:`Asia/Tokyo`
-    - :kbd:`10.15.1.30`
+    - :kbd:`192.168.0.1`
     - :kbd:`ホストグループ分解機能`
   * - :kbd:`webA`
     - :kbd:`2024/04/01 12:00:00_基本設定_全台用`
     - :kbd:`Asia/Tokyo`
-    - :kbd:`10.15.1.62`
+    - :kbd:`192.168.0.2`
     - :kbd:`ホストグループ分解機能`
 
 1. 事前確認
@@ -834,9 +834,9 @@ Movement と Ansible Playbook の紐付け
       :caption: 実行結果
 
       # 作業対象サーバによって異なります。
-      nameserver 10.15.1.30
-      nameserver 10.15.1.30
-      nameserver 10.15.1.62
+      nameserver 192.168.0.1
+      nameserver 192.168.0.1
+      nameserver 192.168.0.2
 
 追加オペレーション登録
 =======================
@@ -947,7 +947,7 @@ Movement と Ansible Playbook の紐付け
   * - :kbd:`[HG]web_SV`
     - :kbd:`2024/04/02 12:00:00_基本設定_追加用`
     - :kbd:`Asia/Tokyo`
-    - :kbd:`10.15.1.62`
+    - :kbd:`192.168.0.2`
 
 | 次に :menuselection:`入力用 --> ホスト名変更用` からパラメータを登録します。
 
@@ -997,7 +997,7 @@ Movement と Ansible Playbook の紐付け
   * - :kbd:`webB`
     - :kbd:`2024/04/02 12:00:00_基本設定_追加用`
     - :kbd:`Asia/Tokyo`
-    - :kbd:`10.15.1.62`
+    - :kbd:`192.168.0.2`
     - :kbd:`ホストグループ分解機能`
 
 1. 事前確認
@@ -1072,7 +1072,7 @@ Movement と Ansible Playbook の紐付け
       :caption: 実行結果
 
       # データが登録されていることを確認します。
-      nameserver 10.15.1.62
+      nameserver 192.168.0.2
 
 まとめ
 ======

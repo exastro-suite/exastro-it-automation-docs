@@ -78,7 +78,7 @@ MCPツール一覧
      - ``get-conductor-input-data``
      - Conductor管理
      - Conductor実行インスタンスの入力データを取得
-   * - Conductor実行インスタンス入力データ取得
+   * - Conductor実行インスタンス結果データ取得
      - ``get-conductor-result-data``
      - Conductor管理
      - Conductor実行インスタンスの結果データを取得
@@ -144,4 +144,4 @@ MCPツール一覧
      - Base64 をテキストにデコード
 
 .. note::
-   | Conductor管理、パラメーター集の分類に属するツールは、ITAのバージョン 2.10.1 以降で使用可能です。
+   | Conductor管理、パラメータ集の分類に属するツールは、ITAのバージョン 2.10.1 以降で使用可能です。

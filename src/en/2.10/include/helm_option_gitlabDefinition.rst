@@ -38,3 +38,6 @@
      - Access Token for GitLab Root Privileged Account
      - Required
      - Access Token (Plain Text)
+
+.. tip::
+ | GitLab does not allow weak passwords. (Reference: `GitLab Docs - Password requirements <https://docs.gitlab.com/user/profile/user_passwords/>`_)

@@ -93,7 +93,7 @@ System requirements
 ===================
 
 | The system requirements for Terraform Cloud/EP driver are based on the ITA System requirements. See :doc:`../../installation/online/exastro/kubernetes` for more information.
-| This section covers the system requirements for Terraform Enterprise and Terraform cloud.
+| This section covers the system requirements for Terraform Enterprise and Terraform Cloud.
 
 .. list-table:: Confirmed compatible Terraform versions
    :widths: 1 1 2
@@ -103,13 +103,8 @@ System requirements
    * - | System
      - | Terraform version
      - | Caution
-   * - | Terraform Enterprise
-     - | ・1.4.6
-       | ・1.1.0
-     - |
    * - | Terraform Cloud
-     - | ・1.4.6
-       | ・1.4.0
+     - | 1.17.0
      - |
 
 

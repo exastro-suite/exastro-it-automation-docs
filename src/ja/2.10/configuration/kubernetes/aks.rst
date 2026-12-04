@@ -21,11 +21,11 @@ Azure Kubernetes Service (AKS) クラスター
  * - リソース種別
    - 要求リソース
  * - 仮想マシンサイズ
-   - Standard B4ms (4 vCPU / Memory 16 GiB)
+   - Standard B4as_v2 (4 vCPU / Memory 16 GiB)
  * - Storage (Container image size)
    - 10GB
  * - Kubernetes
-   - 1.23 以上
+   - 1.34.0 以上
  * - サーバー台数
    - 1台
 
@@ -36,11 +36,11 @@ Azure Kubernetes Service (AKS) クラスター
  * - リソース種別
    - 要求リソース
  * - 仮想マシンサイズ
-   - Standard D4as v5 (4 vCPU / Memory 16 GiB)
+   - Standard D4as v6 (4 vCPU / Memory 16 GiB)
  * - Storage
    - 120GB
  * - Kubernetes
-   - 1.23 以上
+   - 1.34.0 以上
  * - サーバー台数
    - 2台 以上
 
@@ -145,9 +145,9 @@ AKS クラスターの作成例
         --resource-group ${RESOURCE_GROUP} \
         --name ${CLUSTER_NAME} \
         --generate-ssh-keys \
-        --kubernetes-version 1.23.8 \
+        --kubernetes-version 1.36.4 \
         --node-count 1 \
-        --node-vm-size Standard_D4a_v4 \
+        --node-vm-size Standard_B4as_v2 \
         --os-sku Ubuntu \
         --enable-node-public-ip \
         --node-public-ip-prefix-id ${PUBLIC_IP_PREFIX_ID} \

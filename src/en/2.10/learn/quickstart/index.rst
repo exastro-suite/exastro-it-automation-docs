@@ -1,8 +1,12 @@
+:show_toc: true
+
+===========
 Quick Start
 ===========
 
 | This scenario teaches you the basic operations of Exastro IT Automation by using a simple example: changing a hostname.
 | The goal of this scenario is to help you understand the greatest benefit of automation with Exastro IT Automation.
+| For that reason, the AI Assistant feature is not used here, and operations are performed manually.
 
 | For this scenario, you'll need to perform the following preparatory steps:
 
@@ -36,9 +40,9 @@ Prerequisites
 
 | The following conditions are necessary to run this scenario:
 
- 1. An available server (RHEL8).
- 2. The user must be able to log in via SSH and have full sudoer privileges.
- 3. A workspace for the task.
+#. An available server (RHEL8).
+#. The user must be able to log in via SSH and have full sudoer privileges.
+#. A workspace for the task.
 
 .. _quickstart_prepared:
 
@@ -559,8 +563,38 @@ Execute Task (2nd time)
 | The following steps, :menuselection:`Ansible Common --> Device list`, by simply changing the hostname and executing the task, you can update the hostname.
 
 
+Using the AI Assistant
+======================
+
+| This section describes the flow for performing the same tasks as the Quick Start scenario with the AI Assistant feature.
+| The following must already be completed.
+
+- The AI service settings are complete. For details, see ":ref:`ai_service_settings`".
+- The connection information for the server whose hostname will be set is registered in :menuselection:`Ansible Common --> Device list`.
+
+| If you run this in a workspace where you have already completed the Quick Start scenario, the work is performed using the Parameter Sheets and Playbooks that were already created.
+| If you run this in a new workspace, the required Parameter Sheets, Playbooks, and Movements are created and configured before the work is performed.
+
+Procedure
+---------
+
+#. | Start the AI Assistant from :menuselection:`AI Assistant --> AI Assistant`.
+
+#. | Ask the AI Assistant to "Change the hostname of server01 to server01-rename."
+   | * Specify the hostname registered in the Device list for server01, and the new hostname for server01-rename.
+
+#. | Proceed by answering the questions from the AI Assistant.
+
+#. | When the configuration work is finished, click :guilabel:`End chat`.
+   | A summary of the work performed is output.
+
+| For details on how to use the AI Assistant, see ":ref:`ai_assistant_screen`".
+
+
 Overview
 ========
 
 | Through the scenario of setting the hostname on a RHEL8 server, you have learned the basic operation of Exastro IT Automation.
 | Additionally, you have learned about the greatest benefit of automation with Exastro IT Automation: improving efficiency by automating repetitive tasks.
+| Furthermore, you have learned that Exastro IT Automation can be operated easily by using the AI Assistant.
+| In the :doc:`next scenario <../ansible_legacy/Legacy_scenario2>`, we will introduce a more practical way to manage Parameter Sheets.

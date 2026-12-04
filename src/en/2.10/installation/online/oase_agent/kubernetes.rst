@@ -22,65 +22,46 @@ OASE Agent on Kubernetes - Online
 
 Introduction
 ============
-| This document aims to explain how to install the Exastro OASE Agent, which is used to link with external services when using OASE, on Kubernetes.
 
-Features
-========
-
-| This document contains information on how to install Exastro OASE Agent with high availability and service level.
-| For a more simple installation for testing and temporary usage, we recommend the :doc:`Docker Compose version of the OASE Agent <docker_compose>`.
+| This document explains how to install the Exastro OASE Agent, which is required for linking with external services when using OASE in Exastro IT Automation.
+| For the configuration and operation of the Exastro OASE Agent, refer to :ref:`Agent overview<agent_about>`.
 
 Prerequisites
 =============
 
 - Exastro IT Automation
 
-  | Both the Exastro OASE Agent and the Exastro IT Automation must be on the same version in order to operate the Exastro OASE Agent.
+  | In order to operate the Exastro OASE Agent, both the Exastro OASE Agent and the Exastro IT Automation must be on the same version.
 
 - Client requirements
 
   | The following describes confirmed compatible client application as well as their versions.
 
-  .. list-table:: Client requirements
+  .. list-table:: Confirmed compatible versions
    :widths: 20, 20
    :header-rows: 1
 
    * - Application
      - Version
    * - Helm
-     - v3.9.x
+     - v3.19.2
    * - kubectl
-     - 1.23
+     - 1.34.2
 
 - Deploy environment
 
-  | The following describes confirmed compatible operation systems as well as their versions.
+  | For the system requirements of the deploy environment, refer to the :doc:`Configuration and Construction Guide<../../../configuration/OASE_agent/kubernetes>`.
 
-  .. list-table:: Hardware requirements (minimum requirements)
-   :widths: 1, 1
-   :header-rows: 1
+- Communication requirements
 
-   * - Resource type
-     - Required resource
-   * - CPU
-     - 2 Cores (3.0 GHz, x86_64)
-   * - Memory
-     - 4GB
-   * - Storage (Container image size)
-     - 10GB
-   * - Kubernetes (Container image size)
-     - 1.23 or later
-
-- Communication Protocols
-
-  - The user must be able to access the target fetch server from the OASE Agent.
   - The user must be able to connect to Docker Hub in order to acquire the container image from the container environment.
 
-  .. warning::
-    | If deploying to an environment constructed in :doc:`Helm chart (Kubernetes) version <../exastro/kubernetes>`, make sure that the environment has enough specs to meet additional minimum specs of the OASE Agent.
 
-Preparation
-==================
+.. include:: ../../../include/oase_agent_recommendations.rst
+
+
+Preparation for installation
+============================
 
 Register Helm repository
 ------------------------
@@ -253,7 +234,7 @@ Fetch default setting values
 OASE Agent settings
 -------------------
 
-| OASE Agentを立ち上げる際の代表的な設定方法について紹介します。
+| This section describes typical ways to configure the OASE Agent when starting it.
 | In the following example, the persistent volume is configured to hostPath.
 
 - Simple architecture
@@ -267,6 +248,7 @@ Parameter
 
 .. include:: ../../../include/helm_option_ita-ag-oase.rst
 
+| ※For how to obtain the refresh token, refer to :ref:`exastro_refresh_token`.
 
 OASE Agent parameter setting example
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -561,7 +543,7 @@ Persistent volume settings
 --------------------------
 
 | In order to persist data in a database(if the container is within a cluster), or files, the user will need to configure a persistent volume.
-| For more information regarding persistent volumes, see `Persistent volumes - Kubernetes <https://kubernetes.io/ja/docs/concepts/storage/persistent-volumes/#%E6%B0%B8%E7%B6%9A%E3%83%9C%E3%83%AA%E3%83%A5%E3%83%BC%E3%83%A0>`_ を参照してください。
+| For more information regarding persistent volumes, see `Persistent Volumes - Kubernetes <https://kubernetes.io/docs/concepts/storage/persistent-volumes/>`_.
 
 .. tabs::
 
@@ -697,7 +679,7 @@ Create Persistent volumes
 Install
 ------------
 
-| See the  `exastro-helm site <https://github.com/exastro-suite/exastro-helm>` for more information regarding the Helm and Application versions.
+| See the  `exastro-helm site <https://github.com/exastro-suite/exastro-helm>`_ for more information regarding the Helm and Application versions.
 
 .. tabs::
 
@@ -782,7 +764,7 @@ Install
          .. code-block:: bash
              :caption: Command
 
-             # Pod の一覧を取得
+             # Get the list of Pods
              kubectl get po --namespace exastro
 
              | If running normally, the status will say "Running".
@@ -806,7 +788,8 @@ Update preparation
 --------------------
 
 .. warning::
-  | We recommend that back up the data before updating.
+  | Before updating, we recommend taking a backup by following the procedure in :doc:`../../../manuals/maintenance/backup_and_restore`.
+  | The backup target is included in the file (`name: ITA_STORAGEPATH`).
 
 | Check the version before updating.
 
@@ -925,7 +908,7 @@ Uninstall preparation
 ----------------------
 
 .. warning::
-  | We recommend that back up the data before uninstalling.
+  | Before uninstalling, we recommend taking a backup by following the procedure in :doc:`../../../manuals/maintenance/backup_and_restore`.
 
 Uninstall
 ----------------
