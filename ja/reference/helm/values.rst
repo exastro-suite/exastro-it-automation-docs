@@ -219,6 +219,8 @@ ita-web-server
 
 .. include:: ../../include/helm_option_ita-web-server.rst
 
+.. _helm_option_ita-migration:
+
 ita-migration
 --------------
 

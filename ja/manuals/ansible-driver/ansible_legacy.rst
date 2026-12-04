@@ -466,19 +466,19 @@ Movement-Playbook紐付
       * - Movement
         - | :menuselection:`Ansible-Legacy --> Movement一覧` で 登録した :menuselection:`Movement名` が表示されます。
           | Movementを選択します。
-        - 〇
+        - ○
         - リスト選択
         - 説明欄記載のとおり。
       * - Playbook素材
         - | :menuselection:`Ansible-Legacy --> Playbook素材集` で登録した :menuselection:`Playbook素材名` が表示されます。
           | MovementでインクルードするPlaybook素材を選択します。
-        - 〇
+        - ○
         - リスト選択
         - 説明欄記載のとおり。
       * - インクルード順序
         - | プレイブック素材の実行順序（1～）を入力します。
           | 入力されたインクルード順序（昇順）でプレイブック素材が実行されます。
-        - 〇
+        - ○
         - 手動入力
         - 1～2,147,483,647
       * - 備考
@@ -1274,47 +1274,47 @@ Legacy結果データに保存されるファイル一覧
      - Ansible Execution Agentの場合
    * - result.txt
      - Ansibleの実行結果を記録
-     - 〇
+     - ○
      -
      -
    * - error.log
      - | 作業実行時のエラーメッセージ出力先ファイル
        | ansible-playbookコマンドの標準エラー出力の出力先ファイル
        | 作業実行確認のエラーログに表示される内容
-     - 〇
-     - 〇
-     - 〇
+     - ○
+     - ○
+     - ○
    * - exec.log.org
      - ansible-playbookコマンドの標準出力の出力先ファイル
-     - 〇
-     - 〇
-     - 〇
+     - ○
+     - ○
+     - ○
    * - exec.log
      - | exec.log.orgを加工したファイル
        | 作業実行確認の実行ログに表示される内容
-     - 〇
-     - 〇
-     - 〇
+     - ○
+     - ○
+     - ○
    * - exec_<作業番号>_<グループ番号>
      - | 分割された実行ログファイル
        | ファイル名の命名規則は「 :ref:`ansible_legacyrole_check_operation_status` 」の実行ログ表示を参照してください。
      -
-     - 〇
+     - ○
      -
    * - forced.txt
      - 緊急停止をした場合の記録ファイル
-     - 〇
+     - ○
      -
-     - 〇
+     - ○
    * - user_files
      - 実行したplaybookでITA独自変数「\__\workflowdir\__\」にファイル出力をした場合の出力先ディレクトリ。
-     - 〇
-     - 〇
-     - 〇
+     - ○
+     - ○
+     - ○
    * - | child_exec.log
        | child_error.log
      - ansible-builderの実行ログ
      -
      -
-     - 〇
+     - ○
 

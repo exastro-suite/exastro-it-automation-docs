@@ -21,37 +21,8 @@
 | Exastro システムではコンテナを自動復旧させる手段として、Kubernetesのヘルスチェック機能であるProbeを利用します。
 | Probeを設定することにより、コンテナの状態がチェックされハングアップが発生した際に自動的に再起動が行われるようになります。
 
-| Probeは以下のフロントエンド系コンテナおよびサーバーサイドジョブ系コンテナに対して設定されています。
-
-- フロントエンド系コンテナ
-
-  - | platform-auth
-  - | platform-api
-  - | platform-web
-  - | ita-api-admin
-  - | ita-api-organization
-  - | ita-api-ansible-execution-receiver
-  - | ita-api-oase-receiver
-  - | ita-web-server
-
-- サーバーサイドジョブ系コンテナ
-
-  - | platform-job
-  - | ita-by-ansible-execute
-  - | ita-by-ansible-legacy-role-vars-listup
-  - | ita-by-ansible-legacy-vars-listup
-  - | ita-by-ansible-pioneer-vars-listup
-  - | ita-by-ansible-towermaster-sync
-  - | ita-by-cicd-for-iac
-  - | ita-by-collector-6944585b9f
-  - | ita-by-conductor-regularly
-  - | ita-by-conductor-synchronize
-  - | ita-by-hostgroup-split
-  - | ita-by-oase-conclusion
-  - | ita-by-terraform-cli-execute
-  - | ita-by-terraform-cli-vars-listup
-  - | ita-by-terraform-cloud-ep-execute
-  - | ita-by-terraform-cloud-ep-vars-listup
+| Probeは、Exastro システムのコンテナに対して設定されています。
+| コンテナの一覧は :doc:`サービス一覧<../../manuals/maintenance/service_list>` を参照してください。
 
 .. warning::
   | ProbeはKubernetesの機能であるため、:doc:`Kubernetesを用いたインストール<../../installation/online/exastro/kubernetes>` をした場合のみ利用可能です。

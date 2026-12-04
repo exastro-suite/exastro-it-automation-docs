@@ -47,19 +47,19 @@ Ansible Automation Platform
      - | Ansible Automation Platform (ハイブリッドパターン)
      - | Ansible Control ノード自体が、実行対象となる Managed ノードに対して作業を実行する構成です。
        | シンプルな構成の反面、各 Managed ノードに対して疎通ができる必要があります。
-     - 〇
+     - ○
    * - 2
      - Ansible Automation Platform (実行ノード分離パターン)
      - | Ansible Control ノードが Ansible Execution ノードと連携し、Ansible Execution ノードが、実行対象となる各 Managed ノードに対して作業を実行する構成です。
        | 構成は複雑になりますが、Ansible Control ノードから Ansible Execution ノードに対しての疎通のみできればいいので、各 Managed ノードに対して通信設定をする必要がありません。
-     - 〇
+     - ○
    * - 3
      - Ansible Automation Platform (資材Pull型パターン)
      - | AAP 2.5以上、またはRed Hat Ansible Automation Platform (Managed Service)版も対象とした、IaCを利用したリソース連携を行う構成です。
        | ITAからAAPへのSSH接続が不要となり、Ansible Execution EnvironmentからPlatform Gatewayへのアウトバウンド通信のみを許可する構成が可能です。
        | AAPの実行ノードからITA APIを呼び出して、ITA固有のリソースを連携するPull型の通信方式となります。
        | ITA及び、Ansible Automation PlatformからGitLabへ通信が可能である必要があります。
-     - 〇
+     - ○
 
 .. tabs::
 
@@ -441,23 +441,23 @@ Playbook連携
      - Ansible Automation Controller
      - Ansible Automation Platform (Cloud)
    * - ITA作業用ディレクトリの準備
-     - 〇
+     - ○
      - ×
    * - ITA作業用ディレクトリの公開
-     - 〇
+     - ○
      - ×
    * - Ansible Automation Platformへのファイル転送ユーザーの準備
-     - 〇
+     - ○
      - ×
    * - Ansible Automation Platformと連携するGitへのユーザーの準備
-     - 〇
-     - 〇
+     - ○
+     - ○
    * - Proxy設定
      - △
      - ×
 
 
-| 〇:必須　×:不要　△:必要に応じて
+| ○:必須　×:不要　△:必要に応じて
 
 
 
