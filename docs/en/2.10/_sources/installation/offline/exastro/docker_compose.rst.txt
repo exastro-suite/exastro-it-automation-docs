@@ -148,7 +148,20 @@ Preparation
 
 | The user must prepare an URL for releasing the service.
 
-.. list-table:: Example 1) Releasing service with IP Address
+.. list-table:: Example 1) Releasing service through LoadBalancer
+ :widths: 15, 20
+ :header-rows: 1
+
+ * - Service
+   - URL
+ * - Exastro service
+   - https://ita.example.com
+ * - Exastro management service
+   - https://ita-mng.example.com
+ * - GitLab service
+   - https://gitlab.example.com
+
+.. list-table:: Example 2) Releasing service with IP Address
  :widths: 15, 20
  :header-rows: 1
 
@@ -161,7 +174,7 @@ Preparation
  * - GitLab service
    - http://172.16.0.1:40080
 
-.. list-table:: Example 2) Releasing service with Domain
+.. list-table:: Example 3) Releasing service with Domain
  :widths: 15, 20
  :header-rows: 1
 
@@ -173,19 +186,6 @@ Preparation
    - http://ita.example.com:30081
  * - GitLab service
    - http://ita.example.com:40080
-
-.. list-table:: Example 3) Releasing service through LoadBalancer
- :widths: 15, 20
- :header-rows: 1
-
- * - Service
-   - URL
- * - Exastro service
-   - https://ita.example.com
- * - Exastro management service
-   - https://ita-mng.example.com
- * - GitLab service
-   - https://gitlab.example.com
 
 .. tip::
    | If the user is using HTTPS, they must use either LoadBalancer or Reverse proxy.
@@ -819,15 +819,21 @@ Offline environment(Environment unable to connect to the internet)
             .. code-block:: shell
                :caption: Exastro service URL
 
-               #Input 30800 for the port number if the OS is Red Hat Enterprise Linux. For everything else, input 80.
-               Input the Exastro service URL: https://ita.example.com:30080
+               Input the Exastro service URL (e.g. https://ita.example.com:30080): 
+
+            .. tip::
+               | Specify the URL up to and including the port number, in the form https://～:port-number.
+               | If the OS is Red Hat Enterprise Linux, specify 30080 as the port number. For any other OS, specify 443.
+               | However, if you use HTTPS on port 443, you don't need to specify the port number.
 
             .. code-block:: shell
-               :caption:  Exastro management service URL
+               :caption: Exastro management service URL
 
-               #Input 30801 for the port number if the OS is Red Hat Enterprise Linux. For everything else, input 81.
-               Input the Exastro management URL: https://ita.example.com:30081
+               Input the Exastro management URL (e.g. https://ita.example.com:30081): 
 
+            .. tip::
+               | Specify the URL up to and including the port number, in the form https://～:port-number.
+               | If the OS is Red Hat Enterprise Linux, specify 30081 as the port number. For any other OS, specify 8443.
             .. code-block:: shell
                :caption:  Self-signed SSL/TSL certificate generation (If Exastro service URL/Exastro management service URL is set to https)
 
@@ -846,14 +852,20 @@ Offline environment(Environment unable to connect to the internet)
             .. code-block:: shell
                :caption: Exastro service URL
 
-               #Input 30800 for the port number if the OS is Red Hat Enterprise Linux. For everything else, input 80.
-               Input the Exastro service URL: http://ita.example.com:30080
+               Input the Exastro service URL (e.g. https://ita.example.com:30080): 
+
+            .. tip::
+               | Specify the URL up to and including the port number, in the form http://～:port-number.
+               | If the OS is Red Hat Enterprise Linux, specify 30080 as the port number. For any other OS, specify 443.
 
             .. code-block:: shell
-               :caption:  Exastro management service URL
+               :caption: Exastro management service URL
 
-               #Input 30801 for the port number if the OS is Red Hat Enterprise Linux. For everything else, input 81.
-               Input the Exastro management URL: http://ita.example.com:30081
+               Input the Exastro management URL (e.g. https://ita.example.com:30081): 
+
+            .. tip::
+               | Specify the URL up to and including the port number, in the form http://～:port-number.
+               | If the OS is Red Hat Enterprise Linux, specify 30081 as the port number. For any other OS, specify 8443.
 
 
       .. code-block:: shell
@@ -871,8 +883,8 @@ Offline environment(Environment unable to connect to the internet)
          Database password:                ********
          OASE deployment                   true
          MongoDB password                  ********
-         Service URL:                      http://ita.example.com:30080
-         Manegement URL:                   http://ita.example.com:30081
+         Service URL:                      https://ita.example.com:30080
+         Manegement URL:                   https://ita.example.com:30081
          Docker GID:                       985
          Docker Socket path:               /var/run/docker.sock
          GitLab deployment:                false
@@ -1001,14 +1013,21 @@ Offline environment(Environment unable to connect to the internet)
             .. code-block:: shell
                :caption: Exastro service URL
 
-               #Input 30800 for the port number if the OS is Red Hat Enterprise Linux. For everything else, input 80.
-               Input the Exastro service URL: https://ita.example.com:30080
+               Input the Exastro service URL (e.g. https://ita.example.com:30080): 
+
+            .. tip::
+               | Specify the URL up to and including the port number, in the form https://～:port-number.
+               | If the OS is Red Hat Enterprise Linux, specify 30080 as the port number. For any other OS, specify 443.
+               | However, if you use HTTPS on port 443, you don't need to specify the port number.
 
             .. code-block:: shell
-               :caption:  Exastro management service URL
+               :caption: Exastro management service URL
 
-               #Input 30801 for the port number if the OS is Red Hat Enterprise Linux. For everything else, input 81.
-               Input the Exastro management URL: https://ita.example.com:30081
+               Input the Exastro management URL (e.g. https://ita.example.com:30081): 
+
+            .. tip::
+               | Specify the URL up to and including the port number, in the form https://～:port-number.
+               | If the OS is Red Hat Enterprise Linux, specify 30081 as the port number. For any other OS, specify 8443.
 
             .. code-block:: shell
                :caption:  Self-signed SSL/TSL certificate generation (If Exastro service URL/Exastro management service URL is set to https)
@@ -1028,14 +1047,20 @@ Offline environment(Environment unable to connect to the internet)
             .. code-block:: shell
                :caption: Exastro service URL
 
-               #Input 30800 for the port number if the OS is Red Hat Enterprise Linux. For everything else, input 80.
-               Input the Exastro service URL: http://ita.example.com:30080
+               Input the Exastro service URL (e.g. https://ita.example.com:30080): 
+
+            .. tip::
+               | Specify the URL up to and including the port number, in the form http://～:port-number.
+               | If the OS is Red Hat Enterprise Linux, specify 30080 as the port number. For any other OS, specify 443.
 
             .. code-block:: shell
-               :caption:  Exastro management service URL
+               :caption: Exastro management service URL
 
-               #Input 30801 for the port number if the OS is Red Hat Enterprise Linux. For everything else, input 81.
-               Input the Exastro management URL: http://ita.example.com:30081
+               Input the Exastro management URL (e.g. https://ita.example.com:30081): 
+
+            .. tip::
+               | Specify the URL up to and including the port number, in the form http://～:port-number.
+               | If the OS is Red Hat Enterprise Linux, specify 30081 as the port number. For any other OS, specify 8443.
 
       .. code-block:: shell
          :caption: GitLab deployment confirmation(Required if deploying Gitlab container).
@@ -1043,20 +1068,20 @@ Offline environment(Environment unable to connect to the internet)
          #Specify 40080 for the port number.
          Input the external URL of Gitlab container  [default: (nothing)]:
 
-.. code-block:: shell
-   :caption: Confirm generated settings file
+      .. code-block:: shell
+         :caption: Confirm generated settings file
 
-   System parametes are bellow.
+         System parametes are bellow.
 
-   System administrator password:    ********
-   Database password:                 ********
-   OASE deployment                   true
-   MongoDB password                  ********
-   Service URL:                      http://ita.example.com:30080
-   Manegement URL:                   http://ita.example.com:30081
-   Docker GID:                       1000
-   Docker Socket path:               /run/user/1000/podman/podman.sock
-   GitLab deployment:                false
+         System administrator password:    ********
+         Database password:                 ********
+         OASE deployment                   true
+         MongoDB password                  ********
+         Service URL:                      https://ita.example.com:30080
+         Manegement URL:                   https://ita.example.com:30081
+         Docker GID:                       1000
+         Docker Socket path:               /run/user/1000/podman/podman.sock
+         GitLab deployment:                false
 
          Generate .env file with these settings? (y/n) [default: n]
 
@@ -1088,9 +1113,8 @@ Offline environment(Environment unable to connect to the internet)
          Deploy Exastro containers now? (y/n) [default: n]:
 
 
-      | Check that the Container STATUS says UP.
 
-.. code-block:: shell
+      | Check that the Container STATUS says UP.
 
       .. code-block:: shell
          :caption: Command

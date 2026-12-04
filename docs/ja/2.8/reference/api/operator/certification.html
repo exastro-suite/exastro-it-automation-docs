@@ -135,6 +135,7 @@
 <li class="toctree-l4"><a class="reference internal" href="ita-api-organization.html">3. Exastro IT Automation Organization API</a></li>
 <li class="toctree-l4"><a class="reference internal" href="ita-api-oase-reciever.html">4. Exastro ITA OASE Receiver API</a></li>
 <li class="toctree-l4"><a class="reference internal" href="ita-api-ansible-execution-receiver.html">5. Exastro ITA Ansible Execution Receiver API</a></li>
+<li class="toctree-l4"><a class="reference internal" href="authorization-matrix.html">6. 認可マトリクス</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../system_manager/index.html">システム管理者向け</a></li>
@@ -173,6 +174,7 @@
 <li><a class="reference internal" href="#id4">実行手順（サンプル・Bearer認証）</a></li>
 </ul>
 </li>
+<li><a class="reference internal" href="#operator-permission-error">1.1.4. 権限が足りない場合</a></li>
 </ul>
 </li>
 </ul>
@@ -250,8 +252,8 @@ curl<span class="w"> </span>-u<span class="w"> </span><span class="s2">"</span><
 <div class="line">アクセストークンを指定してAPIを呼び出す認証方式です。</div>
 <div class="line">本実行手順の中には２つのトークンがあります、それぞれの役割・特徴は次の通りです。</div>
 </div>
-<table class="docutils align-left" id="id5">
-<caption><span class="caption-number">表 1.171 </span><span class="caption-text">トークンの種類</span><a class="headerlink" href="#id5" title="Link to this table">¶</a></caption>
+<table class="docutils align-left" id="id6">
+<caption><span class="caption-number">表 1.171 </span><span class="caption-text">トークンの種類</span><a class="headerlink" href="#id6" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 33.3%" />
 <col style="width: 66.7%" />
@@ -378,6 +380,55 @@ curl<span class="w"> </span>-X<span class="w"> </span>GET<span class="w"> </span
 </pre></div>
 </div>
 </section>
+</section>
+<section id="operator-permission-error">
+<span id="id5"></span><h3><span class="section-number">1.1.4. </span>権限が足りない場合<a class="headerlink" href="#operator-permission-error" title="Link to this heading">¶</a></h3>
+<div class="line-block">
+<div class="line">ロールにAPIを実行する権限がない場合は、エラーが返ります。</div>
+<div class="line">ロールごとに実行できるAPIは、「<a class="reference internal" href="authorization-matrix.html#api-operator-authorization-matrix"><span class="std std-ref">認可マトリクス</span></a>」を参照してください。</div>
+</div>
+<table class="docutils align-default" id="id7">
+<caption><span class="caption-number">表 1.172 </span><span class="caption-text">権限が足りない場合の応答</span><a class="headerlink" href="#id7" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 40.0%" />
+<col style="width: 15.0%" />
+<col style="width: 45.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>原因</p></th>
+<th class="head"><p>HTTPステータス</p></th>
+<th class="head"><p>result</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>ロールに、APIを実行する権限がない</p></td>
+<td><p>403</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">403-00001</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>ITAのメニューに、ロールが紐付いていない</p></td>
+<td><p>401</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">401-00001</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>ITAのメニューに対して、操作の権限がない（例：閲覧のみのメニューへの登録）</p></td>
+<td><p>401</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">401-00002</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="o">{</span>
+<span class="w">    </span><span class="s2">"data"</span>:<span class="w"> </span>null,
+<span class="w">    </span><span class="s2">"message"</span>:<span class="w"> </span><span class="s2">"対象のメニューに対するアクセス権限がありません。(menu: operation_list)"</span>,
+<span class="w">    </span><span class="s2">"result"</span>:<span class="w"> </span><span class="s2">"401-00001"</span>,
+<span class="w">    </span><span class="s2">"ts"</span>:<span class="w"> </span><span class="s2">"2023-10-13T08:19:22.913Z"</span>
+<span class="o">}</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">401-00002</span></code> は、認証に失敗した場合にも返ります。<code class="docutils literal notranslate"><span class="pre">message</span></code> で判別してください。</div>
+</div>
+</div>
 </section>
 </section>
 </section>

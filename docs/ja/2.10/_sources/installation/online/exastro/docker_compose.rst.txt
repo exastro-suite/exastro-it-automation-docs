@@ -50,7 +50,20 @@ Exastro on Docker Compose - Online
 
 | サービス公開用の URL を準備しておく必要があります。
 
-.. list-table:: 例1) IPアドレスによるサービス公開
+.. list-table:: 例1) LoadBalancer を経由したサービス公開
+ :widths: 15, 20
+ :header-rows: 1
+
+ * - サービス
+   - URL
+ * - Exastro サービス
+   - https://ita.example.com
+ * - Exastro 管理用サービス
+   - https://ita-mng.example.com
+ * - GitLab サービス
+   - https://gitlab.example.com
+
+.. list-table:: 例2) IPアドレスによるサービス公開
  :widths: 15, 20
  :header-rows: 1
 
@@ -63,7 +76,7 @@ Exastro on Docker Compose - Online
  * - GitLab サービス
    - http://172.16.0.1:40080
 
-.. list-table:: 例2) ドメインによるサービス公開
+.. list-table:: 例3) ドメインによるサービス公開
  :widths: 15, 20
  :header-rows: 1
 
@@ -75,19 +88,6 @@ Exastro on Docker Compose - Online
    - http://ita.example.com:30081
  * - GitLab サービス
    - http://ita.example.com:40080
-
-.. list-table:: 例3) LoadBalancer を経由したサービス公開
- :widths: 15, 20
- :header-rows: 1
-
- * - サービス
-   - URL
- * - Exastro サービス
-   - https://ita.example.com
- * - Exastro 管理用サービス
-   - https://ita-mng.example.com
- * - GitLab サービス
-   - https://gitlab.example.com
 
 .. tip::
    | HTTPSを利用する場合には、 LoadBalancer または、リバースプロキシを利用する必要があります。
@@ -143,20 +143,21 @@ Exastro on Docker Compose - Online
       .. code-block:: shell
          :caption: Exastro サービスのURL
 
-         Input the Exastro service URL:
+         Input the Exastro service URL (e.g. https://ita.example.com:30080): 
 
       .. tip::
          | URLは https://～:ポート番号 まで指定してください。
-         | ポート番号は、OSがRed Hat Enterprise Linuxの場合は30080、それ以外は80を指定してください。
+         | ポート番号は、OSがRed Hat Enterprise Linuxの場合は30080、それ以外は443を指定してください。
+         | ただし、httpsでポート443番の場合は、ポート番号の指定は不要です。
 
       .. code-block:: shell
          :caption:  Exastro 管理用サービスのURL
 
-         Input the Exastro management URL:
+         Input the Exastro management URL (e.g. https://ita.example.com:30081): 
 
       .. tip::
          | URLは https://～:ポート番号 まで指定してください。
-         | ポート番号は、OSがRed Hat Enterprise Linuxの場合は30081、それ以外は81を指定してください。
+         | ポート番号は、OSがRed Hat Enterprise Linuxの場合は30081、それ以外は8443を指定してください。
 
       .. code-block:: shell
          :caption:  自己署名のSSL/TLS証明書生成の有無
@@ -179,20 +180,20 @@ Exastro on Docker Compose - Online
       .. code-block:: shell
          :caption: Exastro サービスのURL
 
-         Input the Exastro service URL:
+         Input the Exastro service URL (e.g. https://ita.example.com:30080): 
 
       .. tip::
          | URLは http://～:ポート番号 まで指定してください。
-         | ポート番号は、OSがRed Hat Enterprise Linuxの場合は30080、それ以外は80を指定してください。
+         | ポート番号は、OSがRed Hat Enterprise Linuxの場合は30080、それ以外は443を指定してください。
 
       .. code-block:: shell
          :caption:  Exastro 管理用サービスのURL
 
-         Input the Exastro management URL:
+         Input the Exastro management URL (e.g. https://ita.example.com:30081): 
 
       .. tip::
          | URLは http://～:ポート番号 まで指定してください。
-         | ポート番号は、OSがRed Hat Enterprise Linuxの場合は30081、それ以外は81を指定してください。
+         | ポート番号は、OSがRed Hat Enterprise Linuxの場合は30081、それ以外は8443を指定してください。
 
 
 .. code-block:: shell
@@ -213,8 +214,8 @@ Exastro on Docker Compose - Online
    Database password:                ********
    OASE deployment                   true
    MongoDB password                  ********
-   Service URL:                      http://ita.example.com:30080
-   Manegement URL:                   http://ita.example.com:30081
+   Service URL:                      https://ita.example.com:30080
+   Manegement URL:                   https://ita.example.com:30081
    Docker GID:                       1000
    Docker Socket path:               /run/user/1000/podman/podman.sock
    GitLab deployment:                false
@@ -256,12 +257,12 @@ Exastro on Docker Compose - Online
    :caption: サービス接続情報の出力
 
    System manager page:
-     URL:                http://ita.example.com:30081/
+     URL:                https://ita.example.com:30081/
      Login user:         admin
      Initial password:   ******************
 
    Organization page:
-     URL:                http://ita.example.com:30080/{{ Organization ID }}/platform
+     URL:                https://ita.example.com:30080/{{ Organization ID }}/platform
 
 
    GitLab service is has completely started!
@@ -316,6 +317,13 @@ Let's Try!!
 .. danger::
    | Ansible Core を実行エンジンとしたシステム構成の場合、アップグレードに伴い作業対象機器のシステム要件が変更される場合があります。
    | アップグレード実施前に :doc:`../../../configuration/ansible/ansible_core` の作業対象機器のシステム要件を確認してください。
+
+
+.. warning::
+   | アップグレード時の処理では、:kbd:`SYSTEM_ADMIN` および :kbd:`SYSTEM_ADMIN_PASSWORD` で指定したユーザーで Keycloak にログインします。
+   | このユーザーに二要素認証(Two-factor 認証)を設定していると、アップグレードがエラーになります。
+   | アップグレード時は、二要素認証を設定していない管理権限を持つユーザーを指定してください。
+   | 二要素認証を設定していないユーザーを常時残したくない場合は、普段は当該ユーザーを無効にしておき、アップグレード時のみ有効にする運用としてください。
 
 
 アップグレードの準備

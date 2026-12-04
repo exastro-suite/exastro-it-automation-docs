@@ -134,6 +134,7 @@
 </li>
 <li class="toctree-l4"><a class="reference internal" href="platform-api.html">2. Exastro Platform API</a></li>
 <li class="toctree-l4"><a class="reference internal" href="ita-api-admin.html">3. Exastro IT Automation Admin API</a></li>
+<li class="toctree-l4"><a class="reference internal" href="authorization-matrix.html">4. 認可マトリクス</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../developer/index.html">開発者向け</a></li>
@@ -171,12 +172,13 @@
 <li><a class="reference internal" href="#id4">実行手順（サンプル・Bearer認証）</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id5">1.1.4. 付録</a><ul>
-<li><a class="reference internal" href="#id6">発行済みのrefresh_tokenの有効期限の確認</a></li>
-<li><a class="reference internal" href="#id7">発行済みのrefresh_tokenの無効化</a></li>
+<li><a class="reference internal" href="#system-manager-permission-error">1.1.4. 権限が足りない場合</a></li>
+<li><a class="reference internal" href="#id6">1.1.5. 付録</a><ul>
+<li><a class="reference internal" href="#id7">発行済みのrefresh_tokenの有効期限の確認</a></li>
+<li><a class="reference internal" href="#id8">発行済みのrefresh_tokenの無効化</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id8">1.1.5. トークンの有効期限の設定変更</a></li>
+<li><a class="reference internal" href="#id9">1.1.6. トークンの有効期限の設定変更</a></li>
 </ul>
 </li>
 </ul>
@@ -253,8 +255,8 @@ curl<span class="w"> </span>-u<span class="w"> </span><span class="s2">"</span><
 <div class="line">アクセストークンを指定してAPIを呼び出す認証方式です。</div>
 <div class="line">本実行手順の中には２つのトークンがあります、それぞれの役割・特徴は次の通りです。</div>
 </div>
-<table class="docutils align-left" id="id9">
-<caption><span class="caption-number">表 1.175 </span><span class="caption-text">トークンの種類</span><a class="headerlink" href="#id9" title="Link to this table">¶</a></caption>
+<table class="docutils align-left" id="id10">
+<caption><span class="caption-number">表 1.176 </span><span class="caption-text">トークンの種類</span><a class="headerlink" href="#id10" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 33.3%" />
 <col style="width: 66.7%" />
@@ -377,10 +379,17 @@ curl<span class="w"> </span>-H<span class="w"> </span><span class="s2">"Authoriz
 </div>
 </section>
 </section>
-<section id="id5">
-<h3><span class="section-number">1.1.4. </span>付録<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
+<section id="system-manager-permission-error">
+<span id="id5"></span><h3><span class="section-number">1.1.4. </span>権限が足りない場合<a class="headerlink" href="#system-manager-permission-error" title="Link to this heading">¶</a></h3>
+<div class="line-block">
+<div class="line">ロールにAPIを実行する権限がない場合は、HTTPステータス 403（result： <code class="docutils literal notranslate"><span class="pre">403-00001</span></code>）のエラーが返ります。</div>
+<div class="line">ロールごとに実行できるAPIは、「<a class="reference internal" href="authorization-matrix.html#api-system-manager-authorization-matrix"><span class="std std-ref">認可マトリクス</span></a>」を参照してください。</div>
+</div>
+</section>
 <section id="id6">
-<h4>発行済みのrefresh_tokenの有効期限の確認<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h4>
+<h3><span class="section-number">1.1.5. </span>付録<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
+<section id="id7">
+<h4>発行済みのrefresh_tokenの有効期限の確認<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h4>
 <ul>
 <li><div class="line-block">
 <div class="line">Basic認証</div>
@@ -435,8 +444,8 @@ curl<span class="w"> </span>-H<span class="w"> </span><span class="s2">"Authoriz
 <span class="p">}</span>
 </pre></div>
 </div>
-<table class="docutils align-left" id="id10">
-<caption><span class="caption-number">表 1.176 </span><span class="caption-text">発行済みのrefresh_tokenの有効期限の確認</span><a class="headerlink" href="#id10" title="Link to this table">¶</a></caption>
+<table class="docutils align-left" id="id11">
+<caption><span class="caption-number">表 1.177 </span><span class="caption-text">発行済みのrefresh_tokenの有効期限の確認</span><a class="headerlink" href="#id11" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 33.3%" />
 <col style="width: 66.7%" />
@@ -462,8 +471,8 @@ curl<span class="w"> </span>-H<span class="w"> </span><span class="s2">"Authoriz
 </tbody>
 </table>
 </section>
-<section id="id7">
-<h4>発行済みのrefresh_tokenの無効化<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h4>
+<section id="id8">
+<h4>発行済みのrefresh_tokenの無効化<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h4>
 <div class="line-block">
 <div class="line">発行者本人分の全てのrefresh_tokenを無効化し、使用できないようにするには以下のAPIを実行します。</div>
 </div>
@@ -516,8 +525,8 @@ curl<span class="w"> </span>-X<span class="w"> </span>DELETE<span class="w"> </s
 </div>
 </section>
 </section>
-<section id="id8">
-<h3><span class="section-number">1.1.5. </span>トークンの有効期限の設定変更<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h3>
+<section id="id9">
+<h3><span class="section-number">1.1.6. </span>トークンの有効期限の設定変更<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h3>
 <div class="line-block">
 <div class="line">トークンの有効期限の日数は、以下で設定出来ます。</div>
 <div class="line">※設定はシステム管理者のtokenにのみに反映されます</div>
