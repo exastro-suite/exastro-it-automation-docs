@@ -5,37 +5,33 @@ Ansible Automation Platform
 Introduction
 ============
 
-| This guide aims to explain the system configuration and environment needed to operate Exastro IT Automation (hereinafter referred to as ITA)'s Ansible connectivity function (referred to as Ansible Driver)
-| This guide will also explain system configurations and environments for using Ansible Automation Platform as an execution engine.
-|
-| For Ansible Core configurations, please see :doc:`./ansible_core`.
-
-| Exastro IT Automation must be installed in order to use the ITA Ansible driver.
-| For instructions on how to install Exastro IT Automation, please see :doc:`../../installation/online/exastro/kubernetes`.
+| This guide aims to explain the system configuration and system requirements needed to operate Exastro IT Automation (hereinafter referred to as ITA)'s Ansible connectivity function (hereinafter referred to as Ansible driver).
+| This guide explains the system configuration and system requirements when using Ansible Automation Platform as the execution engine.
 
 
-
-Systen configuration
+System configuration
 ====================
 
-| The Ansible driver is a standard function available when deploying Exastro IT Automation.
+| The Ansible driver is a standard function available when Exastro IT Automation is installed.
+| For instructions on how to install Exastro IT Automation, please see :doc:`../../installation/index`.
 |
-| We recommend using Ansible Automation Platform configurations for scale-out architectures for the Ansible execution server.
+| If scale-out of the Ansible execution server is required, we recommend a configuration using Ansible Automation Platform.
 |
-| The diagram below illustrates an Ansible Automation Platform configuration pattern.
+| The following describes the configuration patterns and configuration images of Ansible Automation Platform.
 
-Systen configuration pattern
+.. _aap_system_design:
+
+System configuration pattern
 ----------------------------
 
-| Ansible Automation Controller allows for operation of systems with better availability and the use of expanded functions when running Ansible.
+| Ansible Automation Controller allows operation with extended functions for Ansible execution and a configuration with improved availability.
 
 .. warning::
-   | The ITA system and Ansible core must be own their own servers.
-   | Ansible Core (Ansibler driver (Agent)) is required, as it the Playbooks are encrypted using Ansible Vault.
+   | Dedicated servers separate from the ITA system and Ansible Core must be prepared.
+   | In addition, Ansible Core (Ansible driver (Agent)) is required because the Playbooks to be executed are encrypted using Ansible Vault.
 
-| The following image illustrates a configuration pattern with the main Ansible driver functions.
-| ※ The diagram does not include the Exastro ITA system.
-
+| The following describes the main configuration patterns and configuration images for using the Ansible driver functions.
+| ※ The configuration diagrams omit the ITA system.
 
 .. list-table:: System configuration pattern
    :widths: 5 50 80 25
@@ -45,140 +41,341 @@ Systen configuration pattern
    * - No
      - Configuration
      - Description
-     - Ansible scaleout
+     - Ansible scale-out
    * - 1
      - | Ansible Automation Platform (Hybrid pattern)
-     - | A configuration pattern that allows the Ansible Control node execute operations for Managed nodes.
-       | While simple, this configuration requires a communication for each Managed node
+     - | A configuration in which the Ansible Control node itself executes operations on the Managed nodes that are the execution targets.
+       | While simple, this configuration requires communication to each Managed node.
      - Yes
    * - 2
-     - Ansible Automation Platform (Seperate Execution node pattern)
-     - | A configuration where the Ansible Control node links with the Ansible Execution node in order to execute operations for Managed nodes.
-       | In contrast to the Ansible Automation Platform (Hybrid pattern), this configuration is more complicated. In return, it allows the user to execute operations to the managed nodes as long as the Ansible Control node can communicate with the Ansible Execution node. The user does not need to configure communication settings for each Managed node.
+     - Ansible Automation Platform (Separate Execution node pattern)
+     - | A configuration in which the Ansible Control node works with the Ansible Execution node, and the Ansible Execution node executes operations on each Managed node that is an execution target.
+       | The configuration is more complicated, but communication only needs to be possible from the Ansible Control node to the Ansible Execution node, so communication settings for each Managed node are not required.
+     - Yes
+   * - 3
+     - Ansible Automation Platform (Material pull pattern)
+     - | A configuration that performs resource linkage using IaC, targeting AAP 2.5 or later and Red Hat Ansible Automation Platform (Managed Service).
+       | SSH connection from ITA to AAP is not required, and a configuration that allows only outbound communication from the Ansible Execution Environment to the Platform Gateway is possible.
+       | This is a pull-type communication method in which the ITA API is called from the AAP execution node to link ITA-specific resources.
+       | Communication from both ITA and Ansible Automation Platform to GitLab must be possible.
      - Yes
 
 .. tabs::
 
-   .. tab:: Ansible Automation Platform (Hybrid pattern)
+   .. tab:: AAP 2.5 (Hybrid)
 
-      The following diagram illustrates the configuration for Ansible Automation Platform (Hybrid pattern).
+      Ansible Automation Platform 2.5 (Hybrid pattern) is described below.
 
-      .. figure:: /images/ja/diagram/aap_hybrid.png
-         :alt: Ansible Automation Platform (Hybrid pattern)
+      .. figure:: /images/ja/diagram/aap25_hybrid.drawio.png
+         :alt: Ansible Automation Platform 2.5 (Hybrid pattern)
          :width: 900px
 
-         Ansible Automation Platform (Hybrid pattern)
+         Ansible Automation Platform 2.5 (Hybrid pattern)
 
-
-      .. list-table:: System communication requirements
-         :widths: 10 20 20 40 100
-         :header-rows: 1
-         :align: left
-
-         * - | Communication number
-             | ※1
-           - FROM
-           - TO
-           - | Protocol
-             | [Port number　※2]
-           - Main application
-         * - ①
-           - ITA system
-           - Hybrid node
-           - | http(s)
-             | [80(443)/tcp]
-           - Ansible Automation Platform control communication
-         * - ②
-           - ITA system
-           - Hybrid node
-           - ssh [22/tcp]
-           - Ansible Automation Platform execution communication
-         * - ③
-           - ITA system
-           - Git
-           - | http(s)
-             | [80(443)/tcp]
-           - File link
-         * - ④
-           - Hybrid node
-           - Target device
-           - | Any
-             | (ssh [22/tcp] telnet [23/tcp] etc. ※3）
-           - Run commands to aumtomatic configuration devices
-         * - ⑤
-           - Hybrid node
-           - Git
-           - | http(s)
-             | [80(443)/tcp]
-           - File link
-
-      | ※1 The communication numbers corresponds to the numbers illustrated in the Ansible Automation Platform (Hybrid pattern) diagram.
-      | ※2 The port numbers written are standard port numbers.
-      | ※3 These are examples. The protocols depends on the Ansible module.
-
-   .. tab:: Ansible Automation Platform (Seperate Execution node pattern)
-
-      The following diagram illustrates the configuration for Ansible Automation Platform (Seperate Execution node pattern).
-
-      .. figure:: /images/ja/diagram/aap_divide.png
-        :alt: Ansible Automation Platform (Seperate Execution node pattern)
-        :width: 1200px
-
-        Ansible Automation Platform (Seperate Execution node pattern)
+      | ※For details on communication within the Ansible Automation Platform configuration, please also refer to
+      | 　`Chapter 6. Network ports and protocols | Planning your installation | Red Hat Ansible Automation Platform | 2.5 | Red Hat Documentation <https://docs.redhat.com/en/documentation/red_hat_ansible_automation_platform/2.5/html/planning_your_installation/ref-network-ports-protocols_planning>`_.
 
       .. list-table:: System communication requirements
          :widths: 10 20 20 40 100
          :header-rows: 1
          :align: left
 
-         * - | Communication number
-             | ※1
+         * - | Number
            - FROM
            - TO
            - | Protocol
-             | [Port number　※2]
+             | [Port number ※1]
            - Main application
          * - ①
            - ITA system
-           - Control node
+           - Platform Gateway
            - | http(s)
              | [80(443)/tcp]
-           - Ansible Automation Platform control communication
+           - Control communication to Ansible Automation Platform
          * - ②
            - ITA system
-           - Control node
+           - Hybrid Node
            - ssh [22/tcp]
-           - Ansible Automation Platform execution communication
+           - Transfer materials to the ITA operation directory (/var/lib/exastro)
          * - ③
            - ITA system
-           - Git
+           - GitLab
            - | http(s)
              | [80(443)/tcp]
-           - File link
+           - Synchronize AnsibleProject (Playbook/Role/Inventory, etc.)
          * - ④
-           - Control node
-           - Target device
+           - Hybrid Node
+           - Managed node (work target)
            - | Any
-             | (ssh [22/tcp] telnet [23/tcp] etc. ※3）
-           - Run commands to aumtomatic configuration devices
+             | (ssh [22/tcp] WinRM [5985-5986/tcp] telnet [23/tcp] etc. ※2)
+           - Connection for Ansible execution
          * - ⑤
-           - Control node
-           - Git
+           - Hybrid Node
+           - GitLab
            - | http(s)
              | [80(443)/tcp]
-           - File link
+           - Synchronize AnsibleProject (Playbook/Role/Inventory, etc.)
 
-      | ※1 The communication numbers corresponds to the numbers illustrated in the Ansible Automation Platform (Seperate Execution node pattern) diagram.
-      | ※2 The port numbers written are standard port numbers.
-      | ※3 These are examples. The protocols depends on the Ansible module.
+      | ※1 Port numbers are standard port numbers for each protocol and may differ depending on the environment.
+      | ※2 The protocols for the communication ④ are typical examples. The protocol used may differ depending on the Ansible module.
 
+   .. tab:: AAP 2.5 (Separate Execution node)
+
+      Ansible Automation Platform 2.5 (Separate Execution node pattern) is described below.
+
+      .. figure:: /images/ja/diagram/aap25_divide.drawio.png
+         :alt: Ansible Automation Platform 2.5 (Separate Execution node pattern)
+         :width: 1200px
+
+         Ansible Automation Platform 2.5 (Separate Execution node pattern)
+
+      | ※For details on communication within the Ansible Automation Platform configuration, please also refer to
+      | 　`Chapter 6. Network ports and protocols | Planning your installation | Red Hat Ansible Automation Platform | 2.5 | Red Hat Documentation <https://docs.redhat.com/en/documentation/red_hat_ansible_automation_platform/2.5/html/planning_your_installation/ref-network-ports-protocols_planning>`_.
+
+      .. list-table:: System communication requirements
+         :widths: 10 20 20 40 100
+         :header-rows: 1
+         :align: left
+
+         * - | Number
+           - FROM
+           - TO
+           - | Protocol
+             | [Port number ※1]
+           - Main application
+         * - ①
+           - ITA system
+           - Platform Gateway
+           - | http(s)
+             | [80(443)/tcp]
+           - Control communication to Ansible Automation Platform
+         * - ②
+           - ITA system
+           - Execution Node
+           - ssh [22/tcp]
+           - Transfer materials to the ITA operation directory (/var/lib/exastro)
+         * - ③
+           - ITA system
+           - GitLab
+           - | http(s)
+             | [80(443)/tcp]
+           - Synchronize AnsibleProject (Playbook/Role/Inventory, etc.)
+         * - ④
+           - Execution Node
+           - Managed node (work target)
+           - | Any
+             | (ssh [22/tcp] WinRM [5985-5986/tcp] telnet [23/tcp] etc. ※2)
+           - Connection for Ansible execution
+         * - ⑤
+           - Controller Node
+           - GitLab
+           - | http(s)
+             | [80(443)/tcp]
+           - Synchronize AnsibleProject (Playbook/Role/Inventory, etc.)
+
+      | ※1 Port numbers are standard port numbers for each protocol and may differ depending on the environment.
+      | ※2 The protocols for the communication ④ are typical examples. The protocol used may differ depending on the Ansible module.
+
+   .. tab:: AAP (Material pull)
+
+      .. note::
+         | The execution engine "Ansible Automation Platform (Cloud)" targets AAP 2.5 or later and Red Hat Ansible Automation Platform (Managed Service).
+
+      The case of outbound communication only from EE to AAP for Ansible Automation Platform (Cloud) is described below.
+
+      | This configuration supports both the Hybrid pattern and the Separate Execution node pattern.
+      | In either pattern, a configuration that allows only outbound communication from the Execution Node to the Platform Gateway is possible.
+
+      .. figure:: /images/ja/diagram/aapcloud_hybrid.drawio.png
+         :alt: AAP pull type Hybrid pattern
+         :align: center
+         :width: 800px
+
+      .. figure:: /images/ja/diagram/aapcloud_divide.drawio.png
+         :alt: AAP pull type Separate Execution node pattern
+         :align: center
+         :width: 800px
+
+
+      .. list-table:: System communication requirements (common to Hybrid pattern and Separate Execution node pattern)
+         :widths: 5 25 25 15 40
+         :header-rows: 1
+         :align: left
+
+         * - | Number
+           - FROM
+           - TO
+           - | Protocol
+             | [Port number ※1]
+           - Main application
+         * - ①
+           - ITA system
+           - Platform Gateway
+           - | http(s)
+             | [80(443)/tcp]
+           - Control communication to Ansible Automation Platform
+         * - ②
+           - ITA system
+           - GitLab
+           - | http(s)
+             | [80(443)/tcp]
+           - Synchronize AnsibleProject (Playbook/Role/Inventory, etc.)
+         * - ③
+           - Controller Node
+           - GitLab
+           - | http(s)
+             | [80(443)/tcp]
+           - | Synchronize AnsibleProject (Playbook/Role/Inventory, etc.)
+             | ※For Ansible Automation Platform (Cloud), AAP must be able to communicate with GitLab
+         * - ④
+           - Execution Node
+           - ITA API
+           - | http(s)
+             | [80(443)/tcp]
+           - | Obtain ITA-specific materials
+             | Performed from localhost on the EE
+             | Endpoint: GET /api/{org_id}/workspaces/{ws_id}/aap/{exec_no}/populated_data
+             | Material link by the IaC method (input data, etc.)
+         * - ⑤
+           - Execution Node
+           - Managed node (work target)
+           - | Any
+             | (ssh [22/tcp] WinRM [5985-5986/tcp] telnet [23/tcp] etc. ※2)
+           - Connection for Ansible execution
+         * - ⑥
+           - Execution Node
+           - ITA API
+           - | http(s)
+             | [80(443)/tcp]
+           - | Send result files
+             | Send materials and result files managed on ITA (Conductor directory, etc.)
+             | Endpoint: POST /api/{org_id}/workspaces/{ws_id}/aap/{exec_no}/result_data
+
+      | ※1 Port numbers are standard port numbers for each protocol and may differ depending on the environment.
+      | ※2 The protocols for the communication ⑤ are typical examples. The protocol used may differ depending on the Ansible module.
+
+
+   .. tab:: AAP 2.4 (Hybrid)
+
+      Ansible Automation Platform 2.4 (Hybrid pattern) is described below.
+
+      .. figure:: /images/ja/diagram/aap24_hybrid.drawio.png
+         :alt: Ansible Automation Platform 2.4 (Hybrid pattern)
+         :width: 900px
+
+         Ansible Automation Platform 2.4 (Hybrid pattern)
+
+      | ※For details on communication within the Ansible Automation Platform configuration, please also refer to
+      | 　`Chapter 5. Network ports and protocols | Red Hat Ansible Automation Platform planning guide | Red Hat Ansible Automation Platform | 2.4 | Red Hat Documentation <https://docs.redhat.com/en/documentation/red_hat_ansible_automation_platform/2.4/html/red_hat_ansible_automation_platform_planning_guide/ref-network-ports-protocols_planning>`_.
+
+      .. list-table:: System communication requirements
+         :widths: 10 20 20 40 100
+         :header-rows: 1
+         :align: left
+
+         * - | Number
+           - FROM
+           - TO
+           - | Protocol
+             | [Port number ※1]
+           - Main application
+         * - ①
+           - ITA system
+           - Hybrid Node
+           - | http(s)
+             | [80(443)/tcp]
+           - Control communication to Ansible Automation Platform
+         * - ②
+           - ITA system
+           - Hybrid Node
+           - ssh [22/tcp]
+           - Transfer materials to the ITA operation directory (/var/lib/exastro)
+         * - ③
+           - ITA system
+           - GitLab
+           - | http(s)
+             | [80(443)/tcp]
+           - Synchronize AnsibleProject (Playbook/Role/Inventory, etc.)
+         * - ④
+           - Hybrid Node
+           - Managed node (work target)
+           - | Any
+             | (ssh [22/tcp] WinRM [5985-5986/tcp] telnet [23/tcp] etc. ※2)
+           - Connection for Ansible execution
+         * - ⑤
+           - Hybrid Node
+           - GitLab
+           - | http(s)
+             | [80(443)/tcp]
+           - Synchronize AnsibleProject (Playbook/Role/Inventory, etc.)
+
+      | ※1 Port numbers are standard port numbers for each protocol and may differ depending on the environment.
+      | ※2 The protocols for the communication ④ are typical examples. The protocol used may differ depending on the Ansible module.
+
+   .. tab:: AAP 2.4 (Separate Execution node)
+
+      Ansible Automation Platform 2.4 (Separate Execution node pattern) is described below.
+
+      .. figure:: /images/ja/diagram/aap24_divide.drawio.png
+         :alt: Ansible Automation Platform 2.4 (Separate Execution node pattern)
+         :width: 1200px
+
+         Ansible Automation Platform 2.4 (Separate Execution node pattern)
+
+      | ※For details on communication within the Ansible Automation Platform configuration, please also refer to
+      | 　`Chapter 5. Network ports and protocols | Red Hat Ansible Automation Platform planning guide | Red Hat Ansible Automation Platform | 2.4 | Red Hat Documentation <https://docs.redhat.com/en/documentation/red_hat_ansible_automation_platform/2.4/html/red_hat_ansible_automation_platform_planning_guide/ref-network-ports-protocols_planning>`_.
+
+      .. list-table:: System communication requirements
+         :widths: 10 20 20 40 100
+         :header-rows: 1
+         :align: left
+
+         * - | Number
+           - FROM
+           - TO
+           - | Protocol
+             | [Port number ※1]
+           - Main application
+         * - ①
+           - ITA system
+           - Controller Node
+           - | http(s)
+             | [80(443)/tcp]
+           - Control communication to Ansible Automation Platform
+         * - ②
+           - ITA system
+           - Execution Node
+           - ssh [22/tcp]
+           - Transfer materials to the ITA operation directory (/var/lib/exastro)
+         * - ③
+           - ITA system
+           - GitLab
+           - | http(s)
+             | [80(443)/tcp]
+           - Synchronize AnsibleProject (Playbook/Role/Inventory, etc.)
+         * - ④
+           - Execution Node
+           - Managed node (work target)
+           - | Any
+             | (ssh [22/tcp] WinRM [5985-5986/tcp] telnet [23/tcp] etc. ※2)
+           - Connection for Ansible execution
+         * - ⑤
+           - Controller Node
+           - GitLab
+           - | http(s)
+             | [80(443)/tcp]
+           - Synchronize AnsibleProject (Playbook/Role/Inventory, etc.)
+
+      | ※1 Port numbers are standard port numbers for each protocol and may differ depending on the environment.
+      | ※2 The protocols for the communication ④ are typical examples. The protocol used may differ depending on the Ansible module.
 
 
 System requirements
 ===================
 
-| The system requirements for Ansible driver are based on the ITA System requirements. See :doc:`../../installation/online/exastro/kubernetes` for more information.
-| The following are the system requirements for Ansible Automation Platform.
+| The system requirements for the Ansible driver conform to those of the Exastro IT Automation system. Please see :doc:`System requirements for the Kubernetes cluster<../kubernetes/kubernetes>`.
+
+| This section describes the system requirements for Ansible Automation Platform.
 
 ..  include:: ../../include/aap_versions.rst
 
@@ -186,52 +383,90 @@ System requirements
 Playbook link
 =============
 
-| The following diagram illustrates The Playbook links between ITA and Ansible Automation Platform.
+| This section describes the Playbook link between ITA and Ansible Automation Platform.
 
-.. figure:: /images/ja/diagram/playbook_link_between_aap_and_container.png
-   :alt: ITA and Ansible Automation Platform 2.x Playbook link Diagram
-   :width: 600px
+Differences in Playbook link depending on the execution engine
 
-   ITA and Ansible Automation Platform 2.x Playbook link Diagram
+- Ansible Automation Controller
+- Ansible Automation Platform (Cloud)
+
+.. tabs::
+
+   .. tab:: Ansible Automation Controller
+
+      .. figure:: /images/ja/diagram/playbook_link_between_aap_and_container.drawio.png
+         :alt: Playbook link diagram between ITA and Ansible Automation Platform 2.x
+         :width: 600px
+
+      Playbook link diagram between ITA and Ansible Automation Platform 2.x
+
+      - ① Extract the set of Playbooks
+      - ② Create a Git repository that links the set of Playbooks with Ansible Automation Controller
+      - ③ Generate the data resources required for Playbook execution (including Git connection information) via the REST API
+      - ④ Transfer the set of Playbooks to the ITA operation directory by file transfer (scp)
+      - ⑤ Link the Git repository created in ITA to the SCM management directory
+
+   .. tab:: Ansible Automation Platform (Cloud)
+
+      .. figure:: /images/ja/diagram/playbook_link_between_aaponcloud_and_container.drawio.png
+         :alt: Playbook link diagram between ITA and Ansible Automation Platform (pull type)
+         :width: 600px
+
+      Playbook link diagram between ITA and Ansible Automation Platform (Cloud)
+
+      - ① Extract the set of Playbooks
+      - ② Create a Git repository that links the set of Playbooks with Ansible Automation Platform
+      - ③ Generate the data resources required for Playbook execution (including Git connection information) via the REST API
+      - ④ Link the Git repository created in ITA to the SCM management directory
+      - ⑤ Link ITA-specific materials to the execution node (http[s]) (the execution node obtains the materials from ITA)
+
+      .. note::
+         |  For the link of ITA-specific materials in ⑤, see :ref:`operational_flow_of_ansible_automation_platform_cloud_approach`.
 
 
 Initial settings
 ================
 
-| After installing Ansible Automation Platform, configure the following settings depending on the Execution engine.
+| After installing Ansible Automation Platform, configure the following settings depending on the execution engine.
 
 .. list-table:: Ansible Core system requirements
-   :widths: 45 55
+   :widths: 45 35 20
    :header-rows: 1
    :align: center
 
    * - Setting
-     - Ansible Automation Platform 2.x
-   * - ITA Operation directory preparation
-     - 〇
-   * - ITA Operation directory publication
-     - 〇
+     - Ansible Automation Controller
+     - Ansible Automation Platform (Cloud)
+   * - ITA operation directory preparation
+     - ○
+     - ×
+   * - ITA operation directory publication
+     - ○
+     - ×
    * - Ansible Automation Platform file transfer user preparation
-     - 〇
-   * - Ansible Automation Platform Git user preparation
-     - 〇
+     - ○
+     - ×
+   * - Preparation of a user for Git linked with Ansible Automation Platform
+     - ○
+     - ○
    * - Proxy settings
      - △
+     - ×
 
 
-| 〇:Required　△:Required depending on user conditions
+| ○: Required　×: Not required　△: Required depending on user conditions
 
 
 
-ITA Operation directory preparation
------------------------------------
+ITA operation directory and file transfer user preparation
+----------------------------------------------------------
 
-| Create a directory for ITA operations in the Ansible Automation Platform server.
-| For cluster configurations, create the directory on all the configurating servers.
-| The Ansible Automation Platform's Hon node does not need a directory.
+| Create the ITA operation directory on the Execution Node of Ansible Automation Platform.
+| For cluster configurations, create the directory on all the configured Execution Nodes.
+| The directory does not need to be created on the Platform Gateway (2.5 only), Controller Node, or Hop Node of Ansible Automation Platform.
 |
 
-.. list-table:: ITA Operation directory information
+.. list-table:: ITA operation directory information
    :widths: 35 120
    :header-rows: 1
    :align: left
@@ -246,10 +481,10 @@ ITA Operation directory preparation
      - 0755
 
 
-ITA Operation directory publication
+ITA operation directory publication
 -----------------------------------
 
-| Log in to the Ansible Automation Platform through your browser and set:menuselection:`Settings --> Job --> Path for publishing seperated jobs` to :file:`/var/lib/exastro/`.
+| Log in to Ansible Automation Platform through your browser and set :file:`/var/lib/exastro/` in :menuselection:`Settings --> Job --> Paths to expose to isolated jobs`.
 
 .. figure:: /images/ja/diagram/publish_ita_operation_director.png
    :width: 600px
@@ -259,53 +494,32 @@ Ansible Automation Platform file transfer user preparation
 ----------------------------------------------------------
 
 | When generating Ansible Automation Platform projects from ITA, you must transfer a set of Playbook files to the following directory in Ansible Automation Platform.
-| Make sure to prepare a Linux user for file transfers.
+| Prepare a Linux user for file transfers.
+| ※We recommend setting a password for the awx user generated when Ansible Automation Platform is installed and using that user.
+
+| ・ITA operation directory (/var/lib/exastro)
+
+
+| The prepared Linux user needs to be registered in the ITA system.
+| Please refer to :ref:`ansible_common_ansible_automation_controller_hosts` and register the user.
+
+
+Preparing a user for GitLab linked with Ansible Automation Platform
+-------------------------------------------------------------------
+
+| The SCM type for projects generated from ITA to Ansible Automation Platform is Git.
+| The destination Git repository is created on the external GitLab server specified when ITA was built.
 |
-| ・SCM management directory(/var/lib/awx/projects)
-| 　※Use the linux user for Playbook transfers for Ansible Tower3.x.
-| ・ITA operation directory(/var/lib/exastro)
-
-| We highly recommend that the Linux user configures a password for the awx user generated when Ansible Automation Platform is installing.
-
-.. warning::
- | Preparing and using users other than the awx user to change SCM management path (/var/lib/awx/projects) permissions is not within the scope of Red Hat support.
-
-| The Linux user needs to be registered to the ITA System.
-
-
-Ansible Automation Platform Git user preparation
-----------------------------------------------------------
-
-| The SCM type for projects generated from ITA to Ansible Automation Platform is using Git.
-| The destination Git repository is created by the host installed by the Ansible driver backyard function.
-| Make sure to prepare a Linux user for connecting to the Git repository with ssh key authentication from Ansible Automation Platform.
-
-| The user will need a access token that allows them to create and operate.For more information, see :ref:`installation_kubernetes_gitlablinkage`.
-
-
-.. list-table:: ITA Generated Linux user information for SSH authentication
-   :widths: 35 200
-   :header-rows: 1
-   :align: left
-
-   * - Item
-     - Value
-   * - User
-     - awx
-   * - Password
-     - Not set
-   * - Secret key
-     - /home/awx/.ssh/rsa_awx_key
-   * - Public key
-     - /home/awx/.ssh/rsa_awx_key.pub
+| An access token that can create and operate users is required.
+| For the setting method, see :ref:`installation_kubernetes_gitlablinkage`.
 
 
 
 Proxy settings
 --------------
 
-| When running Operations with Ansible Automation Platform settings, an execution environment container image is downloaded from a website specified by Red Hat.
-| Log in to Ansible Automation Platform through your browser, access :menuselection:`Settings --> Job --> Add Environment variables` and configure the following environment variables.
+| Depending on the Ansible Automation Platform settings, an execution environment container image is downloaded from a website specified by Red Hat when running operations.
+| Log in to Ansible Automation Platform through your browser, access :menuselection:`Settings --> Job --> Extra environment variables` and configure the following environment variables.
 
 -  https_proxy
 -  http_proxy
@@ -318,7 +532,7 @@ Proxy settings
    :width: 600px
 
 .. warning::
-  | If the Ansible Automation Platform is running under a Proxy environment, the Proxy settings needs to be configured to Ansible Automation Platform. Running operations without Proxy settings might cause errors with unknown causes
+  | If Ansible Automation Platform is running in a Proxy environment, Proxy settings need to be configured in Ansible Automation Platform. Running operations without Proxy settings might make it impossible to obtain the cause of errors.
 
 
 Adding Organizations
@@ -479,18 +693,34 @@ Authentication token pay-out
 Add Workspaces
 ==========================
 
-.. _platform_ansible_execution_environment:
-
-Add Instances
+Create Instance
 ----------------------
 
-| Add the Ansible Execution Environment Instance (hereinafter written as Ansible ee).
+| This section describes how to create and build an instance. For the specific build procedure, please refer to the documentation of Red Hat and the service provider.
+
+#. Log in to Red Hat Ansible Automation Platform.
+#. In the navigation panel, select Instances and click Create instance.
+#. In the Host name field, enter the domain name or IP address of the execution node and click Create instance.
+#. Click the download icon next to Install bundle.
+#. Edit the inventory.
+#. Install receptor.
+
+.. note::
+    | The procedure for adding an instance differs depending on the deployment method (installation architecture) of Ansible Automation Platform.
+    | Create and integrate the instance according to the environment you built and the service you use.
+
+.. _platform_ansible_execution_environment:
+
+Integrate Instance
+----------------------
+
+| Integrate the instance, the Ansible Execution Environment (hereinafter also written as Ansible ee).
 
 
 Create Instance groups
 ------------------------
 
-| ※ If there already is an instance group for Ansible ee, jump to :ref:`platform_add_insetance`.
+| ※ If there already is an instance group to which the integrated instance (Ansible ee) is to be added, proceed to the next step, :ref:`platform_add_insetance`.
 
 | Log in as admin (administrator) to Ansible Automation Platform.
 |
@@ -555,3 +785,92 @@ Register Authentication token and Organization to ITA
 .. note:: | If a user created in the " :ref:`platform_organization_roles`" section has been granted multiple organization roles, a randomly selected organization will be used as the default value.
 
 
+.. _about_ansible_automation_platform_cloud:
+
+About Ansible Automation Platform (Cloud)
+=========================================
+
+Configuration example in a cloud environment
+--------------------------------------------
+
+| Ansible Automation Platform (Cloud) is suitable for using AAP in a cloud environment.
+| A configuration example in an AWS environment is shown below (the same approach can be applied to other cloud providers).
+| This is an example of Ansible Automation Platform on AWS with GitLab built in a cloud environment.
+
+
+.. figure:: /images/ja/configuration/ansible/ansible_overview_sample_aap_on_aws_diagram.drawio.png
+   :alt:  Configuration example when using Ansible Automation Platform on AWS
+   :width: 900px
+
+   Configuration example when using Ansible Automation Platform on AWS
+
+.. warning::
+   | The communications shown with red lines cross the network boundaries between AAP on AWS, GitLab.com, and the intranet environment.
+   | Before deployment, check the configuration and settings used when building ITA, verify connectivity of each communication path, and confirm that the communication requirements for Firewall, Proxy, DNS, etc. are satisfied.
+
+
+
+**Features of the network configuration:**
+
+- Outbound communication from the Execution Node to the Platform Gateway is allowed
+- SSH connection from ITA to AAP is not required
+- Outbound communication [HTTP(S)] from the Execution Node to the ITA API is allowed
+- Communication from AAP to GitLab is allowed
+
+.. note::
+  | The environment must be built in a configuration that allows connection from AAP in the cloud environment to GitLab.
+
+
+Material link method for ITA-specific materials by execution engine
+--------------------------------------------------------------------
+
+.. list-table:: Comparison of material link methods
+   :widths: 25 40 35
+   :header-rows: 1
+   :align: left
+
+   * - Item
+     - Ansible Automation Controller
+     - Ansible Automation Platform (Cloud)
+   * - Link method for ITA-specific materials
+     - SSH method
+     - IaC method
+   * - SSH connection from ITA to AAP (Execution Node)
+     - Required
+     - Not required
+   * - Material transfer direction
+     - Push from ITA to AAP
+     - Pull from AAP to ITA
+   * - Material transfer protocol
+     - SSH/SCP
+     - HTTPS (REST API)
+   * - ITA operation directory
+     - Required on the AAP side
+     - Not required
+   * - File transfer user
+     - Required on the AAP side
+     - Not required
+   * - Communication direction of the Execution Node
+     - Inbound (SSH receive)
+     - Outbound only
+   * - Playbook description
+     - No change
+     - No change
+
+.. note::
+   | Regarding Playbook descriptions, there is no difference between execution engines for Playbooks that use ITA-specific variables.
+   | The only difference is the material link method for ITA-specific materials; the behavior during Ansible execution is the same.
+
+
+Enabling the material menu for Ansible Automation Platform (Cloud) link
+-----------------------------------------------------------------------
+
+| To customize the IaC used with the Ansible Automation Platform (Cloud) method, you must enable the "Ansible Automation Platform (Cloud) link materials" menu in the role/menu link.
+| This menu is for internal processing, so it is hidden by default.
+
+| To display hidden menus, restore each menu in :menuselection:`Management console --> Role/menu link management`. For details, see :ref:`role_menu_link`.
+
+.. warning::
+   | The Ansible Automation Platform (Cloud) link materials menu is used for material linking during operation execution.
+   | Changing it may affect operation execution, so manual editing is not recommended.
+   | If you make changes, do so while taking the impact on material link processing into consideration.

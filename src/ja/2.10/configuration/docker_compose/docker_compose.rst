@@ -121,29 +121,29 @@ RPMパッケージ一覧
            - RHEL10
          * - podman
            - podmanエンジン
-           - 〇
-           - 〇
-           - 〇
+           - ○
+           - ○
+           - ○
          * - podman-docker
            - Docker互換コマンドパッケージ
-           - 〇
-           - 〇
-           - 〇
+           - ○
+           - ○
+           - ○
          * - git
            - ソースコード管理、バージョン管理
-           - 〇
-           - 〇
-           - 〇
+           - ○
+           - ○
+           - ○
          * - container-selinux
            - コンテナ実行時のSELinuxポリシー
-           - 〇
-           - 〇
-           - 〇
+           - ○
+           - ○
+           - ○
          * - createrepo
            - ローカルリポジトリ（オフライン作業時に必要）
-           - 〇
-           - 〇
-           - 〇
+           - ○
+           - ○
+           - ○
 
 
       .. list-table:: AlmaLinux
@@ -156,24 +156,24 @@ RPMパッケージ一覧
            - AlmaLinux 9
          * - podman
            - podmanエンジン
-           - 〇
-           - 〇
+           - ○
+           - ○
          * - podman-docker
            - Docker互換コマンドパッケージ
-           - 〇
-           - 〇
+           - ○
+           - ○
          * - git
            - ソースコード管理、バージョン管理
-           - 〇
-           - 〇
+           - ○
+           - ○
          * - container-selinux
            - コンテナ実行時のSELinuxポリシー
-           - 〇
-           - 〇
+           - ○
+           - ○
          * - createrepo
            - ローカルリポジトリ（オフライン作業時に必要）
-           - 〇
-           - 〇
+           - ○
+           - ○
 
 
    .. group-tab:: docker
@@ -189,28 +189,28 @@ RPMパッケージ一覧
            - AlmaLinux 9
          * - docker-ce
            - Dockerエンジン
-           - 〇
-           - 〇
+           - ○
+           - ○
          * - docker-ce-cli
            - Dockerコマンドラインインターフェース
-           - 〇
-           - 〇
+           - ○
+           - ○
          * - containerd.io
            - Dockerのコンテナランタイム
-           - 〇
-           - 〇
+           - ○
+           - ○
          * - git
            - ソースコード管理、バージョン管理
-           - 〇
-           - 〇
+           - ○
+           - ○
          * - container-selinux
            - コンテナ実行時のSELinuxポリシー
-           - 〇
-           - 〇
+           - ○
+           - ○
          * - createrepo
            - ローカルリポジトリ（オフライン作業時に必要）
-           - 〇
-           - 〇
+           - ○
+           - ○
 
 
 

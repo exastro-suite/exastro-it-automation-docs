@@ -14,6 +14,8 @@
 
    NAME                                                      READY   STATUS      RESTARTS   AGE
    ita-api-admin-6b8567596d-rgjms                            1/1     Running     0          7h40m
+   ita-api-ansible-execution-receiver-7776748868-kt7b2       1/1     Running     0          3m34s
+   ita-api-mcp-server-5b76bf9f96-75t66                       1/1     Running     0          3m34s
    ita-api-oase-receiver-6b74bdff6-zmcrw                     1/1     Running     0          7h40m
    ita-api-organization-559d7d8f89-ptphh                     1/1     Running     0          7h40m
    ita-by-ansible-execute-5dc444c999-w6gmr                   1/1     Running     0          7h40m
@@ -35,6 +37,7 @@
    ita-by-terraform-cloud-ep-execute-7f8b6d87cc-kfmfv        1/1     Running     0          7h40m
    ita-by-terraform-cloud-ep-vars-listup-6cccbd4899-6frcn    1/1     Running     0          7h40m
    ita-migration-1-3-6-lydz                                  0/1     Completed   0          7h40m
+   ita-qdrant-555c74d97-qkdsg                                1/1     Running     0          3m31s
    ita-web-server-b4cd4cdf8-wkx78                            1/1     Running     0          7h40m
    keycloak-0                                                1/1     Running     0          7h40m
    mariadb-778786f7d-ss4cq                                   1/1     Running     0          7h40m
