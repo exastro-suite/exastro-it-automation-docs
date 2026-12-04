@@ -6,356 +6,149 @@ Ansible Execution Agent - Online
 
 .. _ansible_execution_agent_purpose:
 
-Goal
-====
+Purpose
+=======
 
-| This document aims to explain how to install the Ansible Execution Agent, which is required in order to execute Ansible in PULL-form.
+| This document describes the procedure for installing the Ansible Execution Agent, which is required when running Ansible in PULL mode in Exastro IT Automation (hereinafter also referred to as ITA).
 
 
-.. _ansible_execution_agent_feature:
+.. tip::
+    | For work execution using the Ansible Execution Agent and its configuration, see the following in the manual.
 
-Features
-========
-
-| The Ansible Execution Agent comes with an agent function that allows users to execute Ansible-Legacy, Anslbie-Pioneer and Ansible-LegacyRole in PULL form in ITA.
-
-- The connection between the ITA system only accepts outbound http/https from closed environments (PULL-form)
-- Can generate Ansible execution environment by using Ansible Builder and Ansible Runner(Use any environment/module)
-- Allows for redundant systems（exclusive control）
-- Can confirm the version of the agent
-
+    - :ref:`ansible_execution_environment_definition_template_list`
+    - :ref:`ansible_execution_environment_list`
+    - :ref:`ansible_agent_list`
+    - :ref:`ansible_common_environment_definition_make`
 
 .. _ansible_execution_agent_precondition:
 
-Pre-requisites
-==============
+Prerequisites
+=============
 
-| The following must be finished.
+| For the system requirements, see the :ref:`Configuration and Setup Guide <ansible_execution_agent_system_requirements>`.
+| For registering a subscription and enabling repositories when using the paid versions of Ansible-builder and Ansible-runner, see the :ref:`Configuration and Setup Guide <ansible_execution_agent_rhel_support_requirements>`.
 
-- :ref:`ansible_exrcution_agent_hardware_requirements`
-- :ref:`ansible_exrcution_agent_os_requirements`
-- :ref:`ansible_exrcution_agent_oftware_requirements`
-- :ref:`ansible_exrcution_agent_communication_requirements`
-- :ref:`ansible_exrcution_agent_other_requirements`
+Recommendations
+===============
 
+.. _ansible_execution_user_recommendation:
 
-.. _ansible_exrcution_agent_hardware_requirements:
+Issuing a Dedicated User
+------------------------
 
-Hardware requirements
----------------------
-
-- Confirmed working specifications
-
-.. list-table:: Confirmed working minimal specs
-   :header-rows: 1
-   :align: left
-
-   * - Resource type
-     - Required resource
-   * - CPU
-     - 2 Cores (3.0 GHz, x86_64)
-   * - Memory
-     - 6GB
-   * - Storage
-     - 40GB
-
-.. list-table:: Confirmed working recommended specs
-   :header-rows: 1
-   :align: left
-
-   * - Resource type
-     - Required resource
-   * - CPU
-     - 4 Cores (3.0 GHz, x86_64)
-   * - Memory
-     - 8GB
-   * - Storage
-     - 80GB
-
-.. warning::
-  | ※The required disk space depends on the amount of Agent services, the Operation execution result deletion settings and the size of the image built.
-  | Make sure to maintain and size the disk space to fit the user's needs.
-
-.. _ansible_exrcution_agent_communication_requirements:
-
-Connection requirements
------------------------
-
-| エージェントサーバから、外部NWへの通信が可能である必要があります。
-
-- Connection destination ITA
-- 各種インストール、及びモジュール、BaseImage取得先等（インターネットへの接続を含む）
-- 作業対象サーバ
-
-.. figure:: /images/ja/installation/agent_service/ae_agent_nw.drawio.png
-   :alt: Agent server connection requirements
-   :align: center
-   :width: 600px
-
-.. _ansible_exrcution_agent_os_requirements:
-
-OS requirements
----------------
-
-| The confirmed compatible operation systems are as following.
-
-.. list-table:: Confirmed compatible OS.
-   :header-rows: 1
-   :align: left
-
-   * - OS type
-     - Version
-   * - RHEL9
-     - Red Hat Enterprise Linux release 9.4 (Plow)
-   * - Almalinux8
-     - AlmaLinux release 8.9 (Midnight Oncilla)
-
-
-.. tip::
-    | SELinux must be set to Permissive
-
-    .. code-block:: bash
-
-        $ sudo vi /etc/selinux/config
-        SELINUX=Permissive
-
-    .. code-block:: bash
-
-        $ getenforce
-        Permissive
-
-.. _ansible_exrcution_agent_oftware_requirements:
-
-Software requirements
----------------------
-
-- Python 3.9 must be installed and have an alias for python 3 commands and pip3 commands
-- The user must be able to run the following commands
-
-.. code-block:: bash
-
-    $ sudo
-
-.. code-block:: bash
-
-    $ python3 -V
-    Python 3.9.18
-
-    $ pip3 -V
-    pip 21.2.3 from /usr/lib/python3.9/site-packages/pip  *python 3.9
-
-.. _ansible_exrcution_agent_other_requirements:
-
-Other requirements
-------------------
-
-.. _ansible_exrcution_agent_rhel_support_requirements:
-
-RHEL(if using license with support)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-If the user is using the paid version of Ansible-builder or Ansible-runner, make sure to register the subscription and activate the repository before running the installer.
-
-- Red Hat container registry confirmation
-
-  .. code-block:: bash
-
-      podman login registry.redhat.io
-
-- Repository used
-
-  .. code-block:: bash
-
-      rhel-9-for-x86_64-baseos-rpms
-      rhel-9-for-x86_64-appstream-rpms
-      ansible-automation-platform-2.5-for-rhel-9-x86_64-rpms
-
-- Confirming activated repository/activating repository
-
-  .. code-block:: bash
-
-      sudo subscription-manager repos --list-enabled
-      sudo subscription-manager repos --enable=rhel-9-for-x86_64-baseos-rpms
-      sudo subscription-manager repos --enable=rhel-9-for-x86_64-appstream-rpms
-      sudo subscription-manager repos --enable=ansible-automation-platform-2.5-for-rhel-9-x86_64-rpms
-
-
-.. _ansible_exrcution_agent_base_images:
-
-Base images confirmed compatible with Ansible builder
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-- The following base images are confirmed to be compatible
-
-.. list-table:: Confirmed compatible base images
-   :header-rows: 1
-   :align: left
-
-   * - Base image type
-     - Image fetch destination
-     - Remarks
-   * - ubi9
-     - registry.access.redhat.com/ubi9/ubi-init:latest
-     -
-   * - rhel9
-     - registry.redhat.io/ansible-automation-platform-24/ee-supported-rhel9:latest
-     - For license with support
-
+| We recommend using a service account user created with the :doc:`Service Account User Management function<../../../manuals/organization_management/service_account_users>` to use the Ansible Execution Agent.
 
 .. _ansible_execution_agent_parameter_list:
 
-Parameter list
+Parameter List
 ==============
 
-| The following list contains inforamtio nregarding the parameters found in the env file generated by the installer.
+| About the parameters in the env file generated by the installer.
 
-.. list-table:: Parameters in env
-   :header-rows: 1
-   :align: left
-
-   * - Parameter name
-     - Contents
-     - Default value
-     - Changeable
-     - Added version
-     - Remarks
-   * - IS_NON_CONTAINER_LOG
-     - Settting item that outputs log as file
-     - 1
-     - No
-     - 2.5.1
-     -
-   * - LOG_LEVEL
-     - Level of information for the output log[INFO/DEBUG]
-     - INFO
-     - Yes
-     - 2.5.1
-     -
-   * - LOGGING_MAX_SIZE
-     - Log rotation file size
-     - 10485760
-     - Yes
-     - 2.5.1
-     - Default state is "Comment out"
-   * - LOGGING_MAX_FILE
-     - Log rotation backup numbers
-     - 30
-     - Yes
-     - 2.5.1
-     - Default state is "Comment out"
-   * - LANGUAGE
-     - Language settings
-     - en
-     - Yes
-     - 2.5.1
-     -
-   * - TZ
-     - Time zone
-     - Asia/Tokyo
-     - Yes
-     - 2.5.1
-     -
-   * - PYTHON_CMD
-     - python execution command of the executing virtual environment
-     - <PATH of the installed environment>/poetry run python3
-     - No
-     - 2.5.1
-     -
-   * - PYTHONPATH
-     - python execution command of the executing virtual environment
-     - <Installation path input in the interactive item>/ita_ag_ansible_execution/
-     - Yes
-     - 2.5.1
-     -
-   * - APP_PATH
-     - Install destination PATH
-     - <Installation path input in the interactive item>
-     - Yes
-     - 2.5.1
-     -
-   * - STORAGEPATH
-     - Data storage destination PATH
-     - <Save location input in the interactive item>/<Service unique identifier:yyyyMMddHHmmssfff or String specified in the interactive item>/storage
-     - Yes
-     - 2.5.1
-     -
-   * - LOGPATH
-     - Log storage destination PATH
-     - <Save location input in the interactive item>/<Service unique identifier:yyyyMMddHHmmssfff or String specified in the interactive item>/log
-     - Yes
-     - 2.5.1
-     -
-   * - EXASTRO_ORGANIZATION_ID
-     - Connection destination ORGANIZATION_ID
-     - <ORGANIZATION_ID input in the interactive item>
-     - Yes
-     - 2.5.1
-     -
-   * - EXASTRO_WORKSPACE_ID
-     - Connection destination WORKSPACE_ID
-     - <WORKSPACE_ID input in the interactive item>
-     - Yes
-     - 2.5.1
-     -
-   * - EXASTRO_URL
-     - Connection destination ITA URL
-     - <URL input in the interactive item>
-     - Yes
-     - 2.5.1
-     -
-   * - EXASTRO_REFRESH_TOKEN
-     - Connection destination ITAのEXASTRO_REFRESH_TOKEN
-     - <input in the interactive item EXASTRO_REFRESH_TOKEN>
-     - Yes
-     - 2.5.1
-     -
-   * - EXECUTION_ENVIRONMENT_NAMES
-     - | Users can specify the execution environment.
-       | If blank, all execution environments will be target.
-       | Divide execution environments with "," if specifying multiple.
-     - Blank
-     - Yes
-     - 2.5.1
-     -
-   * - AGENT_NAME
-     - Agent identifier registered to the service.
-     - ita-ag-ansible-execution-<Service unique identifier:yyyyMMddHHmmssfff or String specified in the interactive item>
-     - No
-     - 2.5.1
-     -
-   * - USER_ID
-     - Agent identifier.
-     - <Service unique identifier:yyyyMMddHHmmssfff or String specified in the interactive item>
-     - No
-     - 2.5.1
-     -
-   * - ITERATION
-     - Number of process iterations before the settings initialize
-     - 10
-     - Yes
-     - 2.5.1
-     -
-   * - EXECUTE_INTERVAL
-     - Interval after main processes
-     - 5
-     - Yes
-     - 2.5.1
-     -
+.. include:: ../../../include/ansible_execution_agent_parameter_list.rst
 
 
-.. tip::
-  | EXECUTION_ENVIRONMENT_NAMES: Specify if dividing the target execution environments.
-  | Divide with "," if specifying multiple.
+.. _ansible_execution_user_recommendation_detail:
 
+Parameter Details
+-----------------
+
+EXECUTION_ENVIRONMENT_NAMES
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+| By specifying execution environment names, you can make the agent handle only specific execution environments among those defined in ITA.
+| Specify this when you want to divide the execution environments handled by each agent.
+| To specify multiple execution environments, separate them with ",".
+
+
+.. code-block:: bash
+
+       EXECUTION_ENVIRONMENT_NAMES=<Execution environment name 1>,<Execution environment name 2>
+
+| For execution environment names, see :ref:`ansible_execution_environment_list`.
+
+
+MOVEMENT_LIMIT
+^^^^^^^^^^^^^^
+
+| MOVEMENT_LIMIT controls how work is distributed when multiple Ansible Execution Agents are configured in one workspace.
+
+- If MOVEMENT_LIMIT is set to a small value, work is distributed evenly across multiple Ansible Execution Agents.
+- If MOVEMENT_LIMIT is set to a large value, work tends to concentrate on a specific Ansible Execution Agent.
+
+.. code-block:: bash
+
+       MOVEMENT_LIMIT=1
+
+| For how to change the setting value and its impact, see :ref:`ansible_execution_limits_impact`.
+
+
+EXECUTION_LIMIT
+^^^^^^^^^^^^^^^
+
+| EXECUTION_LIMIT controls the maximum number of work items that an Ansible Execution Agent can execute concurrently.
+| If EXECUTION_LIMIT is set to a large value, the number of work items that the Ansible Execution Agent can execute concurrently increases.
+
+
+.. code-block:: bash
+
+       EXECUTION_LIMIT=5
+
+
+.. tip:: | When changing this setting value, take into account the specs and resource status of the server on which the Ansible Execution Agent is installed.
+
+
+| For how to change the setting value and its impact, see :ref:`ansible_execution_limits_impact`.
+
+
+Impact of Parameter Changes
+---------------------------
+
+.. _ansible_execution_parameter_change:
+
+How to Change and Apply Parameters
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+| To change a parameter in the env file, edit the env file directly and restart the service.
+| For the procedure to restart the service, see :ref:`ansible_execution_agent_service_cmd`.
+
+
+.. _ansible_execution_limits_impact:
+
+Impact of MOVEMENT_LIMIT and EXECUTION_LIMIT
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+| To change the number of concurrent executions of the agent or the number of work items it fetches at one time, change the following parameters and then apply the settings.
+
+- MOVEMENT_LIMIT: Changes the maximum number of unexecuted work items the agent fetches at one time
+- EXECUTION_LIMIT: Changes the maximum number of work items the agent can process concurrently
+
+
+
+| How unexecuted work items are fetched differs depending on the values of MOVEMENT_LIMIT and EXECUTION_LIMIT.
+| If there are work items being executed, the number of unexecuted work items to fetch is calculated from the difference between the EXECUTION_LIMIT value and the number of work items being executed.
+
+.. tip:: | For example, if MOVEMENT_LIMIT=5 and EXECUTION_LIMIT=10 are set, the agent behaves as follows.
 
   .. code-block:: bash
 
-         EXECUTION_ENVIRONMENT_NAMES=<Execution environment name 1>,<Execution environment name 2>
+       MOVEMENT_LIMIT=5
+       EXECUTION_LIMIT=10
+
+  | With EXECUTION_LIMIT=10, up to 10 work items are executed in parallel.
+  | With MOVEMENT_LIMIT=5, up to 5 unexecuted work items are fetched at one time. If there are work items being executed, the number of unexecuted work items fetched is the difference between the EXECUTION_LIMIT value and the number of work items being executed.
+
+  | The agent behaves as follows.
+
+  - When 0 work items are being executed: 5 unexecuted work items are fetched.
+  - When 5 work items are being executed: 5 unexecuted work items are fetched.
+  - When 8 work items are being executed: 2 unexecuted work items are fetched.
+  - When 10 work items are being executed: Fetching of unexecuted work items is skipped until the number of work items being executed falls below 10.
 
 
 .. _ansible_execution_agent_install:
 
 Install
-============
+=======
 
 Preparation
 -----------
@@ -369,8 +162,8 @@ Preparation
     $ chmod 755 ./setup.sh
 
 
-Interactive items
-----------------------
+Interactive Items
+-----------------
 
 - Agent's version information
 - Service name
@@ -484,7 +277,7 @@ Install Ansible Execution Agent
          Input WORKSPACE_ID.:
          Input Value :
 
-      | ⑪ Specify the connection destination ITA's refresh token.
+      | ⑪ Specify the connection destination ITA's refresh token. (We recommend using the token of a :ref:`service account user<ansible_execution_user_recommendation>`.)
       |
       |   Press Enter if the user wants to specify the refresh token later.
       |   Rewrite the .env's EXASTRO_REFRESH_TOKEN.
@@ -569,7 +362,7 @@ Install Ansible Execution Agent
          Input WORKSPACE_ID.:
          Input Value :
 
-      | ⑨ Specify the connection destination ITA's refresh token.
+      | ⑨ Specify the connection destination ITA's refresh token. (We recommend using the token of a :ref:`service account user<ansible_execution_user_recommendation>`.)
       |
       |   Press Enter if the user wants to specify the refresh token later.
       |   Rewrite the .env's EXASTRO_REFRESH_TOKEN.
@@ -633,7 +426,7 @@ Install Ansible Execution Agent
 .. _ansible_execution_agent_uninstall:
 
 Uninstall
-================
+=========
 
 | Run setup.sh and follow the instructions.
 
@@ -695,20 +488,210 @@ Uninstall
         Input a STORAGE_PATH.(e.g. /home/cloud-user/exastro/<SERVICE_ID>):
 
 
+
+Upgrade
+=======
+
+Preparing for the Upgrade
+-------------------------
+
+Checking the Software Requirements
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+| Check that the software requirements of the target upgrade version are met.
+| For details, see :ref:`ansible_execution_agent_software_requirements`.
+
+Obtaining the Target Service Information
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+| Obtain the information of the service to be upgraded in advance.
+
+.. list-table:: Required service information
+   :header-rows: 1
+   :align: left
+
+   * - Item
+     - Variable name in .env
+     - Example value
+     - Remarks
+   * - Service name
+     - AGENT_NAME
+     - ita-ag-ansible-execution-20250723015915991
+     -
+   * - Service identifier
+     - AGENT_NAME
+     - 20250723015915991
+     - The part of the service name after "ita-ag-ansible-execution-"
+   * - Installation directory
+     - PYTHONPATH
+     - /home/almalinux/exastro
+     - The part of the path before "/ita_ag_ansible_execution"
+   * - Storage directory
+     - STORAGEPATH
+     - /home/almalinux/exastro
+     - The part of the path before "/<service identifier>/storage"
+
+| ※The part "20250723015915991" is the unique service identifier set at the time of installation.
+
+
+Data Backup
+^^^^^^^^^^^
+| We recommend backing up the following data as needed.
+
+.. list-table:: Data recommended for backup
+   :header-rows: 1
+   :align: left
+
+   * - Item
+     - Path
+     - Remarks
+   * - Agent application log
+     - /<installation directory>/<service identifier>/log/ita-ag-ansible-execution-<service identifier>.log
+     -
+   * - Past work execution data
+     - /<storage directory>/<service identifier>/storage
+     - ※When "Delete runtime data" is set to False in Ansible Common - Interface Information
+   * - .env file
+     - /<installation directory>/<service identifier>/.env
+     -
+
+Notes
+^^^^^
+
+| The upgrade has an impact if both of the following conditions apply.
+
+- Multiple agent services are operated on one server
+- The above services share the same installation directory
+
+| Specific examples:
+
+- Multiple services are operated for the same workspace
+- An agent is operated for each of multiple workspaces in the same organization
+
+
+Running the Uninstall
+---------------------
+
+| Uninstall the service to be upgraded.
+| Specify mode 2 as the uninstall mode.
+| For the service to be uninstalled, specify the service name noted in the preparation.
+| For the procedure, see :ref:`ansible_execution_agent_uninstall`.
+
+
+Upgrade (Reinstall)
+-------------------
+
+1. Fetch the latest setup.sh in any directory and add execution permissions.
+
+.. code-block:: bash
+
+    $ wget https://raw.githubusercontent.com/exastro-suite/exastro-it-automation/refs/heads/main/ita_root/ita_ag_ansible_execution/setup.sh
+
+.. code-block:: bash
+
+    $ chmod 755 ./setup.sh
+
+2. Run setup.sh and follow the interactive instructions described below.
+
+.. code-block:: bash
+
+    $ ./setup.sh install
+
+3. Select 1 as the agent installation mode.
+
+.. code-block:: bash
+
+    Please select which process to execute.
+        1: Create ENV, Install, Register service
+        2: Create ENV, Register service
+        3: Register service
+        q: Quit installer
+    select value: (1, 2, 3, q)  : 1
+
+4. Press Enter in the following step to start entering the required settings interactively.
+
+.. code-block:: bash
+
+   'No value + Enter' is input while default value exists, the default value will be used.
+   ->  Enter
+
+5. Specify the version of the agent to install. To upgrade to the latest version, press Enter without entering anything.
+
+.. code-block:: bash
+
+   Input the version of the Agent. Tag specification: X.Y.Z, Branch specification: X.Y [default: No Input+Enter(Latest release version)]:
+   Input Value [default: main ]: 2.6.0
+
+
+6. For the agent service name setting, enter n.
+
+.. code-block:: bash
+
+   The Agent service name is in the following format: ita-ag-ansible-execution-20241112115209622. Select n to specify individual names. (y/n):
+   Input Value [default: y ]:
+
+7. Enter the service identifier noted in the preparation.
+
+.. code-block:: bash
+
+   Input the Agent service name . The string ita-ag-ansible-execution- is added to the start of the name.:
+   Input Value : <Service identifier>
+
+8. Specify the installation directory noted in the preparation.
+
+.. code-block:: bash
+
+   Specify full path for the install location.:
+   Input Value [default: /home/<Login user>/exastro ]: <Installation directory>
+
+9. Specify the storage directory noted in the preparation.
+
+.. code-block:: bash
+
+   Specify full path for the data storage location.:
+   Input Value [default: /home/<Login user>/exastro ]: <Storage directory>
+
+10. For the remaining items, enter the same information as for the initial installation.
+
+.. code-block:: bash
+
+   Select which Ansible-builder and/or Ansible-runner to use(1, 2) [1=Ansible 2=Red Hat Ansible Automation Platform] :
+   Input Value [default: 1 ]: 1
+
+   Input the ITA connection URL.:
+   Input Value : http://xx.xx.xx.xx
+
+   Input ORGANIZATION_ID.:
+   Input Value : your_org_id
+
+   Input WORKSPACE_ID.:
+   Input Value : your_ws_id
+
+   Input a REFRESH_TOKEN for a user that can log in to ITA. If the token cannot be input here, change the EXASTRO_REFRESH_TOKEN in the generated .env file.:
+   Input Value [default:  ]: your_token (invisible)
+
+.. tip::
+   | We recommend updating the refresh token according to its remaining validity period.
+
+11. Enter y to delete the existing source and reinstall.
+
+.. code-block:: bash
+
+   A source already exists in the installation destination. Do you want to delete it and re-install?  (y:Re-install/n:Move to the next process without installing) (y/n)
+   ※If a registered service already exists with a different version, the existing service might be affected.(y/n): y
+
 .. _ansible_execution_agent_service_cmd:
 
-Manually operating/confirming service.
-======================================
+Manually Operating and Checking the Service
+===========================================
 
-| The user can use the following commands to check the service state.
+| You can check the service status with the following commands.
 
 .. tabs::
 
-   .. tab:: AlmaLinux8
+   .. tab:: AlmaLinux
 
      .. code-block:: bash
 
-        # Displaying changes in the setting file
+        # Apply changes to the configuration file
         $ sudo systemctl daemon-reload
         # Check service status
         $ sudo systemctl status  ita-ag-ansible-execution-<Service unique identifier:yyyyMMddHHmmssfff or String specified in the interactive item>
@@ -723,7 +706,7 @@ Manually operating/confirming service.
 
      .. code-block:: bash
 
-        # Displaying changes in the setting file
+        # Apply changes to the configuration file
         $ systemctl --user daemon-reload
         # Check service status
         $ systemctl --user status  ita-ag-ansible-execution-<Service unique identifier:yyyyMMddHHmmssfff or String specified in the interactive item>
@@ -737,23 +720,33 @@ Manually operating/confirming service.
 
 .. _ansible_execution_agent_service_log:
 
-Confirming service log
-======================
+Checking the Service Logs
+=========================
 
 - | Application log
 
-.. code-block:: bash
+  | Stored in the following folder and file names.
+
+.. code-block::
+   :caption: Folder
 
    /home/<Login user>/exastro/<Service unique identifier:yyyyMMddHHmmssfff or String specified in the interactive item>/log/
-        ita-ag-ansible-execution-<Service unique identifier:yyyyMMddHHmmssfff or String specified in the interactive item>.log
-        ita-ag-ansible-execution-<Service unique identifier:yyyyMMddHHmmssfff or String specified in the interactive item>.log.xx
 
-  ※Log rotated files have numeric values added to the end. Use it to find log rotation size and storage period.
+.. code-block::
+   :caption: File name
 
-- | System and components logs
+   ita-ag-ansible-execution-<Service unique identifier:yyyyMMddHHmmssfff or String specified in the interactive item>.log
+   ita-ag-ansible-execution-<Service unique identifier:yyyyMMddHHmmssfff or String specified in the interactive item>.log.xx
 
-.. code-block:: bash
+.. tip::
+  | Log-rotated files have a number appended to the end. For the log rotation size and retention period, see LOGGING_MAX_SIZE and LOGGING_MAX_FILE in ":ref:`ansible_execution_agent_parameter_list`".
+
+- | System log and logs of each component
+
+.. code-block::
+   :caption: Folder
 
    /var/log/message
 
-※For information regarding Ansible-builder, Ansible-runner, podman and other related components, see the different component's log output destination.
+.. tip::
+  | For podman, Ansible-builder, Ansible-runner, and other related components, see the log output destination of each component.

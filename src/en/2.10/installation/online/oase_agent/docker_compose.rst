@@ -23,16 +23,11 @@ OASE Agent on Docker Compose - Online
 Introduction
 ============
 
-| This document aims to explain how to install the Exastro OASE Agent, which is used to link with external services when using OASE.
+| This document explains how to install the Exastro OASE Agent, which is required for linking with external services when using OASE in Exastro IT Automation.
+| For the configuration and operation of the Exastro OASE Agent, refer to :ref:`Agent overview<agent_about>`.
 
-Features
-========
-
-| This document contains information on how to install the Exastro OASE Agent, which is required in order to use Exastro OASE.
-| Users can easily boot the Exastro OASE Agent by using Docker Compose.
-
-Pre-requisites
-==============
+Prerequisites
+=============
 
 - Exastro IT Automation
 
@@ -40,57 +35,9 @@ Pre-requisites
 
 - Deploy environment
 
-  | The following describes confirmed compatible container environments as well as their resources and versions.
+  | For the system requirements of the deploy environment, refer to the :doc:`Configuration and Construction Guide<../../../configuration/OASE_agent/docker_compose>`.
 
-  .. list-table:: Hardware requirements(Minimum)
-   :widths: 1, 1
-   :header-rows: 1
-
-   * - Resource type
-     - Required resource
-   * - CPU
-     - 2 Cores (3.0 GHz, x86_64)
-   * - Memory
-     - 4GB
-   * - Storage (Container image size)
-     - 10GB
-
-- Confirmed compatible Operation systems
-
-  The following describes confirmed compatible operation systems as well as their versions.
-
-  .. list-table:: Operating systems
-   :widths: 20, 20
-   :header-rows: 1
-
-   * - Type
-     - Version
-   * - Red Hat Enterprise Linux
-     - Version	8
-   * - AlmaLinux
-     - Version	8
-   * - Ubuntu
-     - Version	22.04
-
-- Confirmed compatible Operation systems and container platforms
-
-  The following describes confirmed compatible operation systems as well as their versions.
-
-  .. list-table:: Container Platforms
-   :widths: 20, 10
-   :header-rows: 1
-
-   * - Software
-     - Version
-   * - Podman Engine ※When using Podman
-     - Version	4.4
-   * - Docker Compose ※When using Podman
-     - Version	2.20
-   * - Docker Engine ※When using Docker
-     - Version	24
-
-
-Application
+- Application
 
   | The user must be able to run :command:`sudo` commands.
 
@@ -99,8 +46,10 @@ Application
    | Any normal users must be sudoer and have complete permissions.
 
 
+.. include:: ../../../include/oase_agent_recommendations.rst
+
 Install
-============
+=======
 
 Preparation
 -----------
@@ -152,6 +101,8 @@ Boot
 
 Parameter list
 ==============
+
+| The relationship between the specifications of the Exastro OASE Agent and some of the parameters is explained in :ref:`oase_agent_flow`.
 
 .. list-table::
  :widths: 5, 7, 1, 5
@@ -218,13 +169,12 @@ Parameter list
    - Required
    - None
  * - EXASTRO_REFRESH_TOKEN
-   - | Refresh token fetched from the Exastro System management page※
-     | ※The user's role must have edit permission for the OASE - Event - Event history menu.
+   - | Refresh token obtained with the :doc:`service account user management function<../../../manuals/organization_management/service_account_users>`
    - Yes
    - None
  * - EXASTRO_USERNAME
    - | Username created in Exastro IT Automation
-     | ※Refresh token fetched from the Exastro System management page.
+     | ※The user's role must have edit permission for the OASE - Event - Event history menu.
      | ※If not using EXASTRO_REFRESH_TOKEN（Not recommended）
    - Yes
    - admin
@@ -233,6 +183,14 @@ Parameter list
      | ※If not using EXASTRO_REFRESH_TOKEN（Not recommended）
    - Yes
    - Ch@ngeMe
+ * - AGENT_SSL_VERIFY_ENABLED
+   - Whether to verify the SSL certificate when communicating with Exastro IT Automation
+   - Yes
+   - FALSE
+ * - EVENT_COLLECTION_SSL_VERIFY_ENABLED
+   - Whether to verify the SSL certificate when communicating with the event collection destination
+   - Yes
+   - FALSE
  * - EVENT_COLLECTION_SETTINGS_NAMES
    - The Event collection setting name created in Exastro IT Automation's OASE Management event collection.
    - Required
@@ -250,6 +208,7 @@ Parameter list
    - Yes
    - INFO
 
+| ※For how to obtain the refresh token, refer to :ref:`exastro_refresh_token`.
 
 Update
 ==============
@@ -262,7 +221,7 @@ Update preparation
 
 .. warning::
   | We highly recommend taking a backup before updating the system.
-  | Backup target is :file:`~/exastro-docker-compose/ita_ag_oase/.volumes/`.
+  | Backup target is :file:`~/exastro-docker-compose/ita_ag_oase/.volumes/storage/<{OrganizationID}>/<{WorkspaceID}>/sqlite`.
 
 Update repository
 ^^^^^^^^^^^^^^^^^

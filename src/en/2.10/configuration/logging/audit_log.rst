@@ -95,7 +95,7 @@ Monitoring log contents
      - null
      - If not contents, "null" will be output.
    * - request_form
-     - Request from when the API is called.
+     - Request form when the API is called.
      - null
      - If not contents, "null" will be output.
    * - request_files
@@ -199,7 +199,7 @@ Fetching Monitoring log
    * - Target period
      - Displays the target period in the following format: [To] ～ [From]
    * - Number of output targets
-     - Displays the number of monitoring logs within the specified period.指定した対象期間範囲内での監査ログの件数が表示されます。
+     - Displays the number of monitoring logs within the specified period.
    * - Process result message
      - Displays an error message if an error occurs while the Archive is being created.
    * - User
