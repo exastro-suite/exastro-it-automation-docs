@@ -324,6 +324,8 @@ Exastro Platform API
 Exastro IT Automation Admin API
 -------------------------------
 
+| ``/internal-api/...`` で始まるAPIは、Exastroの内部で使用するため、どのロールからも利用できません。
+
 .. list-table::
    :header-rows: 1
    :widths: 8, 30, 22, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9
@@ -519,6 +521,32 @@ Exastro IT Automation Admin API
      - ✕
      - ✕
      - ○
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+   * - ``GET``
+     - ``/internal-api/health-check/liveness``
+     - Internal health check liveness
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+   * - ``GET``
+     - ``/internal-api/health-check/readiness``
+     - Internal health check readiness
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
      - ✕
      - ✕
      - ✕

@@ -704,6 +704,8 @@ Exastro IT Automation Organization API
 
 | ロール・メニュー紐付管理（:ref:`role_menu_link`）の設定によって、メニューごとに実行できる操作が変わります。紐付がない場合は実行できません。権限は、閲覧のみ、メンテナンス可、メンテナンス可＋削除可の3種類があります。
 
+| ``/internal-api/...`` で始まるAPIは、Exastroの内部で使用するため、どのロールからも利用できません。
+
 .. list-table::
    :header-rows: 1
    :widths: 8, 30, 22, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9
@@ -2047,9 +2049,37 @@ Exastro IT Automation Organization API
      - ✕
      - ✕
      - ✕
+   * - ``GET``
+     - ``/internal-api/health-check/liveness``
+     - Internal health check liveness
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+   * - ``GET``
+     - ``/internal-api/health-check/readiness``
+     - Internal health check readiness
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
 
 Exastro ITA OASE Receiver API
 -----------------------------
+
+| ``/internal-api/...`` で始まるAPIは、Exastroの内部で使用するため、どのロールからも利用できません。
 
 .. list-table::
    :header-rows: 1
@@ -2094,9 +2124,37 @@ Exastro ITA OASE Receiver API
      - ✕
      - ○
      - ✕
+   * - ``GET``
+     - ``/internal-api/health-check/liveness``
+     - Internal health check liveness
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+   * - ``GET``
+     - ``/internal-api/health-check/readiness``
+     - Internal health check readiness
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
 
 Exastro ITA Ansible Execution Receiver API
 ------------------------------------------
+
+| ``/internal-api/...`` で始まるAPIは、Exastroの内部で使用するため、どのロールからも利用できません。
 
 .. list-table::
    :header-rows: 1
@@ -2219,3 +2277,29 @@ Exastro ITA Ansible Execution Receiver API
      - ✕
      - ✕
      - ○
+   * - ``GET``
+     - ``/internal-api/health-check/liveness``
+     - Internal health check liveness
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+   * - ``GET``
+     - ``/internal-api/health-check/readiness``
+     - Internal health check readiness
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
+     - ✕
