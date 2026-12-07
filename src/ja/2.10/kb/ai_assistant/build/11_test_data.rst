@@ -11,8 +11,8 @@
 前提
 ----
 
--  スキーマができている（「オンプレミスのデータベースへのスキーマ作成」「RDS のスキーマ作成と接続確認」を参照）
--  商品マスタと在庫のスナップショットは、連携で RDS に入る（「AWS との連携の仕組みの構築」を参照）
+-  スキーマができている（「:doc:`/kb/ai_assistant/build/10_onprem_db_schema`」「:doc:`/kb/ai_assistant/build/16_rds_schema`」を参照）
+-  商品マスタと在庫のスナップショットは、連携で RDS に入る（「:doc:`/kb/ai_assistant/build/12_aws_integration`」を参照）
 
 手順
 ----

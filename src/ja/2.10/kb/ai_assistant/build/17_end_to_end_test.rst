@@ -11,7 +11,7 @@ RDS とアプリ層を起こして、受注から出荷まで、AWS とオンプ
 前提
 ----
 
--  RDS のスキーマと、オンプレミスの業務処理、連携の仕組みができている（「RDS のスキーマ作成と接続確認」「AWS との連携の仕組みの構築」「オンプレミスの業務処理の実装」を参照）
+-  RDS のスキーマと、オンプレミスの業務処理、連携の仕組みができている（「:doc:`/kb/ai_assistant/build/16_rds_schema`」「:doc:`/kb/ai_assistant/build/12_aws_integration`」「:doc:`/kb/ai_assistant/build/13_business_processing`」を参照）
 -  試験用の Playbook（読むだけのもの、書くもの）を、あらかじめ作ってある
 
 手順
