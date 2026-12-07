@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-144561796-1"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'UA-144561796-1');
+    </script>
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    
+    <title>Procedure for Creating AWS Resources with CloudFormation &#8212; Documentation  documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=fe63c2af" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/option.css?v=49ab891d" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/exastro_documents.css?v=826bbf11" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/swagger/swagger-ui.css?v=ab82c586" />
+    
+    <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=3e58b9f8"></script>
+    <script src="../../../_static/jquery-3.6.3.min.js?v=25455f10"></script>
+    <script src="../../../_static/exastro_documents.js?v=ff50fb31"></script>
+    <script src="../../../_static/swagger/swagger-ui-bundle.js?v=ec73a32a"></script>
+    <script src="../../../_static/swagger/swagger-ui-standalone-preset.js?v=88d26966"></script>
+    <link rel="icon" href="../../../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Cleaning Up After a Failed Creation and Deletion Protection" href="07_failed_stack_cleanup.html" />
+    <link rel="prev" title="Building AWS" href="group_aws_build.html" /> 
+  </head>
+<body id="page" class="en">
+
+
+<div id="container">
+
+<div id="header">
+  <header class="divInner">
+    <!-- Exastro logo -->
+    <div id="logo"><a href="https://ita.exastro.org/"><img src="../../../_static/img/exastro.svg" alt="Exastro"></a></div>
+    <!-- Project name -->
+    <div id="projectName"><a href="../../../index.html">Documentation</a></div>
+    <!-- Heaedr navigation -->
+    <div id="headerSearch">
+      <form class="search" action="../../../search.html" method="get">
+        <input type="text" name="q" aria-labelledby="searchlabel">
+        <button type="submit" value="Go"><img src="../../../_static/img/search.png" alt="Go"></button>
+      </form>
+    </div>
+  </header>
+</div><!-- End #header -->
+
+
+<div id="toolbar">
+  <div class="divInner">
+    
+    <div id="documentVersion">
+      <dl>
+        <dt>Document version</dt>
+        <dd>
+          <div>
+            <select name="version" style="height: 20px;" onchange="location.href=value;">
+              <option value="../../../../../en/2.10/kb/ai_assistant/build/06_cloudformation_plan_apply.html" selected>current</option>
+              <option value="../../../../../en/2.10/kb/ai_assistant/build/06_cloudformation_plan_apply.html" selected>2.10(current)</option>
+              <option value="../../../../../en/2.9/kb/ai_assistant/build/06_cloudformation_plan_apply.html">2.9</option>
+              <option value="../../../../../en/2.8/kb/ai_assistant/build/06_cloudformation_plan_apply.html">2.8</option>
+              <option value="../../../../../en/2.7/kb/ai_assistant/build/06_cloudformation_plan_apply.html">2.7</option>
+              <option value="../../../../../en/2.6/kb/ai_assistant/build/06_cloudformation_plan_apply.html">2.6</option>
+              <option value="../../../../../en/2.5/kb/ai_assistant/build/06_cloudformation_plan_apply.html">2.5</option>
+              <option value="../../../../../en/2.4/kb/ai_assistant/build/06_cloudformation_plan_apply.html">2.4</option>
+              <option value="../../../../../en/2.3/kb/ai_assistant/build/06_cloudformation_plan_apply.html">2.3</option>
+              <option value="../../../../../en/2.2/kb/ai_assistant/build/06_cloudformation_plan_apply.html">2.2</option>
+              <option value="../../../../../en/2.1/kb/ai_assistant/build/06_cloudformation_plan_apply.html">2.1</option>
+              <option value="../../../../../en/2.0/kb/ai_assistant/build/06_cloudformation_plan_apply.html">2.0</option>
+            </select>
+          </div>
+        </dd>
+      </dl>
+    </div>
+
+    <div id="documentLanguage">
+      <dl>
+        <dt>Language</dt>
+        <dd>
+          <div>
+            <select name="lang" style="height: 20px;" onchange="location.href=value;">
+              <option value="../../../../../ja/2.10/kb/ai_assistant/build/06_cloudformation_plan_apply.html">日本語</option>
+              <option value="../../../../../en/2.10/kb/ai_assistant/build/06_cloudformation_plan_apply.html" selected>English</option>
+            </select>
+          </div>
+        </dd>
+      </dl>
+    </div>
+    <div id="toolbarNavigation">
+      <ul>
+        <li class="prev"><a href="group_aws_build.html" title="Previous topic">Building AWS</a></li>
+        <li class="next"><a href="07_failed_stack_cleanup.html" title="Next topic">Cleaning Up After a Failed Creation and Deletion Protection</a></li>
+      </ul>
+    </div>
+  </div>
+</div><!-- End #toolbar -->
+
+<div id="sideMenu">
+
+  <div id="menuButton"></div>
+  
+  <aside class="divInner">
+   <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../overview/index.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../configuration/index.html">Configuration and Construction guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../installation/index.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../learn/index.html">Learn</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../manuals/index.html">Manuals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../templates/index.html">Templates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../reference/index.html">Reference</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">Knowledge Base</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../performance/index.html">Performance Improvement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../availability/index.html">Availability and Stable Operation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../resource_design/index.html">Resource Design</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">Automation Using the AI Assistant Feature</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../introduction/index.html">Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../design/index.html">Design</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="index.html">Build</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="group_overview.html">Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="group_preparation.html">Preparation</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="group_aws_build.html">Building AWS</a><ul class="current">
+<li class="toctree-l5 current"><a class="current reference internal" href="#">Procedure for Creating AWS Resources with CloudFormation</a></li>
+<li class="toctree-l5"><a class="reference internal" href="07_failed_stack_cleanup.html">Cleaning Up After a Failed Creation and Deletion Protection</a></li>
+<li class="toctree-l5"><a class="reference internal" href="08_change_set.html">Checking Before Updating an Existing Stack</a></li>
+<li class="toctree-l5"><a class="reference internal" href="09_aws_parameter_values.html">Notes on Values Passed to AWS</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="group_onprem_build.html">Building On-Premises</a></li>
+<li class="toctree-l4"><a class="reference internal" href="group_aws_app.html">Creating AWS Applications</a></li>
+<li class="toctree-l4"><a class="reference internal" href="group_verification.html">Verifying Operation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="group_tips.html">Tips for Proceeding</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../operation/index.html">Operation</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../glossary/index.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../release_notes/index.html">Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../contribute/index.html">Contribute</a></li>
+</ul>
+
+   <!-- <ul>
+      <li class="toctree-l1"><a class="reference internal" href="../../../../genindex.html">索引</a></li>
+    </ul> -->
+    
+  </aside>
+</div><!-- End #sideMenu -->
+
+
+<div id="tableOfContents">
+  <div id="tocButton"></div>
+  <ul>
+<li><a class="reference internal" href="#">Procedure for Creating AWS Resources with CloudFormation</a><ul>
+<li><a class="reference internal" href="#overview">Overview</a></li>
+<li><a class="reference internal" href="#prerequisites">Prerequisites</a></li>
+<li><a class="reference internal" href="#procedure">Procedure</a></li>
+<li><a class="reference internal" href="#points-to-note">Points to Note</a></li>
+</ul>
+</li>
+</ul>
+
+</div>
+
+
+<div id="contents">
+<main class="divInner">
+
+ <div id="breadcrumbs">
+  <ul>
+    <li><a href="../../../index.html">HOME</a></li>
+    <li><a href="../../index.html">Knowledge Base</a></li>
+    <li><a href="../index.html">Automation Using the AI Assistant Feature</a></li>
+    <li><a href="index.html">Build</a></li>
+    <li><a href="group_aws_build.html">Building AWS</a></li>
+    
+    <li>Procedure for Creating AWS Resources with CloudFormation</li>
+  </ul>
+</div>
+
+<div id="article">
+<article class="divInner">
+<div class="body" role="main">
+
+  <section id="procedure-for-creating-aws-resources-with-cloudformation">
+<h1>Procedure for Creating AWS Resources with CloudFormation<a class="headerlink" href="#procedure-for-creating-aws-resources-with-cloudformation" title="Link to this heading">¶</a></h1>
+<section id="overview">
+<h2>Overview<a class="headerlink" href="#overview" title="Link to this heading">¶</a></h2>
+<p>The AWS build was done by creating CloudFormation stacks from ITA. There are four stacks (network foundation, data store, application layer, and receiving process). Before creating anything, the content is checked with plan, and after that it is created with apply.
+In this knowledge article, checking the changes is called plan, and actually applying them is called apply. These are not the names of CloudFormation features. They are the names of the two ways the ITA work was run this time.
+This section describes how to proceed with plan and apply.</p>
+</section>
+<section id="prerequisites">
+<h2>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>A Playbook shared by the four stacks (stack operations), small Playbooks that pass the differences between stacks (the template to use, the time after which creation is aborted, and termination protection), and a parameter sheet are registered in ITA (for how to create them, see “<a class="reference internal" href="21_small_iteration.html"><span class="doc">Creating and Testing Playbooks and Parameter Sheets in Small Units</span></a>”)</p></li>
+<li><p>The shared IAM user has the necessary permissions (see “<a class="reference internal" href="05_aws_permissions.html"><span class="doc">Handling Insufficient AWS Permissions</span></a>”)</p></li>
+</ul>
+</section>
+<section id="procedure">
+<h2>Procedure<a class="headerlink" href="#procedure" title="Link to this heading">¶</a></h2>
+<p>Proceed in the following order. Steps marked (AI Assistant) are performed by the AI Assistant, and steps without a tag are performed by a person.</p>
+<ol class="arabic simple">
+<li><p>Tell the AI Assistant which stack to create, and instruct it to start with plan</p></li>
+<li><p>(AI Assistant) Create a new operation for every execution. For rows with the same values, copy the previous row and write the source of the copy in the remarks</p></li>
+<li><p>(AI Assistant) Set ‘how to run’ on the sheet to plan, and execute. For a new creation, a list of the resources to be created is displayed. For an update of an existing stack, it creates a change set, displays its contents (action, logical ID, type, and whether a replacement occurs), and then deletes the change set</p></li>
+<li><p>Check the result of plan. Check whether any Replacement is included and whether the number of resources is as expected</p></li>
+<li><p>(AI Assistant) For a build that incurs charges, show an estimated cost (for how to handle the estimate, see “<a class="reference internal" href="19_cost_saving.html"><span class="doc">Ways to Reduce Costs</span></a>”)</p></li>
+<li><p>Check the estimated cost and decide whether to proceed to apply</p></li>
+<li><p>(AI Assistant) Set ‘how to run’ to apply, and execute. After apply, it performs an evaluation, and stops as a failure unless all items pass. When updating an existing stack, it creates another change set just before apply to check, and stops if the change set includes a replacement. If it passes, the stack is updated by the module (see “<a class="reference internal" href="08_change_set.html"><span class="doc">Checking Before Updating an Existing Stack</span></a>”)</p></li>
+<li><p>(AI Assistant) Check the result and report it. The approximate creation times are about 15 minutes for the data store, about 4 minutes for the application layer, and about 4 minutes for the receiving process. Deleting the application layer takes about 3 minutes</p></li>
+</ol>
+<p>This time, the stacks were created in the following order.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Order</p></th>
+<th class="head"><p>Stack</p></th>
+<th class="head"><p>When created</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>Network foundation (only the S3 VPC endpoint)</p></td>
+<td><p>1 day after the start</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>Data store, application layer, receiving process</p></td>
+<td><p>9 days after the start</p></td>
+</tr>
+</tbody>
+</table>
+<p>The application layer was deleted on the same day it was created (to save costs). RDS was stopped. The receiving process was created with temporary code for checking, and the schedule rule was disabled.</p>
+<img alt="Flow of plan and apply" src="../../../_images/06_cloudformation_plan_apply_1.svg" />
+</section>
+<section id="points-to-note">
+<h2>Points to Note<a class="headerlink" href="#points-to-note" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>If you run plan with a template that has no changes, the change set fails with ‘no changes’. Only when the reason text says ‘no changes’, plan is regarded as successful (see “<a class="reference internal" href="08_change_set.html"><span class="doc">Checking Before Updating an Existing Stack</span></a>”).</p></li>
+<li><p>apply is performed all at once, after the preparations that incur no charges are finished. Checks are done once for read-only work and plan. apply, fixes to existing assets, and anything that requires a decision are done one at a time.</p></li>
+<li><p>plan may fail several times. Fix the cause and repeat the same operation. This time, plan for the DB connection settings passed on the third attempt (see “<a class="reference internal" href="20_secret_protection.html"><span class="doc">Protecting Secret Values</span></a>” and “<a class="reference internal" href="21_small_iteration.html"><span class="doc">Creating and Testing Playbooks and Parameter Sheets in Small Units</span></a>”).</p></li>
+</ul>
+</section>
+</section>
+
+
+</div>
+
+
+<div id="articleNavigation">
+  <ul>
+    <li class="prev"><a href="group_aws_build.html" title="Previous topic"><span>Previous topic</span>Building AWS</a></li>
+    <li class="next"><a href="07_failed_stack_cleanup.html" title="Next topic"><span>Next topic</span>Cleaning Up After a Failed Creation and Deletion Protection</a></li>
+  </ul>
+</div>
+
+
+<div id="pageTopLink">
+  <a href="#container"><i>↑</i> Page Top</a>
+</div>
+
+</article>
+</div>
+</main>
+</div><!-- End #contents -->
+<div id="footer">
+  <footer class="divInner">
+    <small>Copyright © 2019-2026 NEC Corporation</small>
+    <small><a href="/en/2.10/terms/en.html">サイト規約</a></small>
+  </footer>
+</div><!-- End #footer -->
+
+<div id="overlay"></div>
+<div id="grayBack"></div>
+
+</div><!-- End #container -->
+  </body>
+</html>

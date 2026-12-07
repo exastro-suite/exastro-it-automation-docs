@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-144561796-1"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'UA-144561796-1');
+    </script>
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    
+    <title>Cleaning Up After a Failed Creation and Deletion Protection &#8212; Documentation  documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=fe63c2af" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/option.css?v=49ab891d" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/exastro_documents.css?v=826bbf11" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/swagger/swagger-ui.css?v=ab82c586" />
+    
+    <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=3e58b9f8"></script>
+    <script src="../../../_static/jquery-3.6.3.min.js?v=25455f10"></script>
+    <script src="../../../_static/exastro_documents.js?v=ff50fb31"></script>
+    <script src="../../../_static/swagger/swagger-ui-bundle.js?v=ec73a32a"></script>
+    <script src="../../../_static/swagger/swagger-ui-standalone-preset.js?v=88d26966"></script>
+    <link rel="icon" href="../../../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Checking Before Updating an Existing Stack" href="08_change_set.html" />
+    <link rel="prev" title="Procedure for Creating AWS Resources with CloudFormation" href="06_cloudformation_plan_apply.html" /> 
+  </head>
+<body id="page" class="en">
+
+
+<div id="container">
+
+<div id="header">
+  <header class="divInner">
+    <!-- Exastro logo -->
+    <div id="logo"><a href="https://ita.exastro.org/"><img src="../../../_static/img/exastro.svg" alt="Exastro"></a></div>
+    <!-- Project name -->
+    <div id="projectName"><a href="../../../index.html">Documentation</a></div>
+    <!-- Heaedr navigation -->
+    <div id="headerSearch">
+      <form class="search" action="../../../search.html" method="get">
+        <input type="text" name="q" aria-labelledby="searchlabel">
+        <button type="submit" value="Go"><img src="../../../_static/img/search.png" alt="Go"></button>
+      </form>
+    </div>
+  </header>
+</div><!-- End #header -->
+
+
+<div id="toolbar">
+  <div class="divInner">
+    
+    <div id="documentVersion">
+      <dl>
+        <dt>Document version</dt>
+        <dd>
+          <div>
+            <select name="version" style="height: 20px;" onchange="location.href=value;">
+              <option value="../../../../../en/2.10/kb/ai_assistant/build/07_failed_stack_cleanup.html" selected>current</option>
+              <option value="../../../../../en/2.10/kb/ai_assistant/build/07_failed_stack_cleanup.html" selected>2.10(current)</option>
+              <option value="../../../../../en/2.9/kb/ai_assistant/build/07_failed_stack_cleanup.html">2.9</option>
+              <option value="../../../../../en/2.8/kb/ai_assistant/build/07_failed_stack_cleanup.html">2.8</option>
+              <option value="../../../../../en/2.7/kb/ai_assistant/build/07_failed_stack_cleanup.html">2.7</option>
+              <option value="../../../../../en/2.6/kb/ai_assistant/build/07_failed_stack_cleanup.html">2.6</option>
+              <option value="../../../../../en/2.5/kb/ai_assistant/build/07_failed_stack_cleanup.html">2.5</option>
+              <option value="../../../../../en/2.4/kb/ai_assistant/build/07_failed_stack_cleanup.html">2.4</option>
+              <option value="../../../../../en/2.3/kb/ai_assistant/build/07_failed_stack_cleanup.html">2.3</option>
+              <option value="../../../../../en/2.2/kb/ai_assistant/build/07_failed_stack_cleanup.html">2.2</option>
+              <option value="../../../../../en/2.1/kb/ai_assistant/build/07_failed_stack_cleanup.html">2.1</option>
+              <option value="../../../../../en/2.0/kb/ai_assistant/build/07_failed_stack_cleanup.html">2.0</option>
+            </select>
+          </div>
+        </dd>
+      </dl>
+    </div>
+
+    <div id="documentLanguage">
+      <dl>
+        <dt>Language</dt>
+        <dd>
+          <div>
+            <select name="lang" style="height: 20px;" onchange="location.href=value;">
+              <option value="../../../../../ja/2.10/kb/ai_assistant/build/07_failed_stack_cleanup.html">日本語</option>
+              <option value="../../../../../en/2.10/kb/ai_assistant/build/07_failed_stack_cleanup.html" selected>English</option>
+            </select>
+          </div>
+        </dd>
+      </dl>
+    </div>
+    <div id="toolbarNavigation">
+      <ul>
+        <li class="prev"><a href="06_cloudformation_plan_apply.html" title="Previous topic">Procedure for Creating AWS Resources with CloudFormation</a></li>
+        <li class="next"><a href="08_change_set.html" title="Next topic">Checking Before Updating an Existing Stack</a></li>
+      </ul>
+    </div>
+  </div>
+</div><!-- End #toolbar -->
+
+<div id="sideMenu">
+
+  <div id="menuButton"></div>
+  
+  <aside class="divInner">
+   <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../overview/index.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../configuration/index.html">Configuration and Construction guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../installation/index.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../learn/index.html">Learn</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../manuals/index.html">Manuals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../templates/index.html">Templates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../reference/index.html">Reference</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">Knowledge Base</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../performance/index.html">Performance Improvement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../availability/index.html">Availability and Stable Operation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../resource_design/index.html">Resource Design</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">Automation Using the AI Assistant Feature</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../introduction/index.html">Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../design/index.html">Design</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="index.html">Build</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="group_overview.html">Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="group_preparation.html">Preparation</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="group_aws_build.html">Building AWS</a><ul class="current">
+<li class="toctree-l5"><a class="reference internal" href="06_cloudformation_plan_apply.html">Procedure for Creating AWS Resources with CloudFormation</a></li>
+<li class="toctree-l5 current"><a class="current reference internal" href="#">Cleaning Up After a Failed Creation and Deletion Protection</a></li>
+<li class="toctree-l5"><a class="reference internal" href="08_change_set.html">Checking Before Updating an Existing Stack</a></li>
+<li class="toctree-l5"><a class="reference internal" href="09_aws_parameter_values.html">Notes on Values Passed to AWS</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="group_onprem_build.html">Building On-Premises</a></li>
+<li class="toctree-l4"><a class="reference internal" href="group_aws_app.html">Creating AWS Applications</a></li>
+<li class="toctree-l4"><a class="reference internal" href="group_verification.html">Verifying Operation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="group_tips.html">Tips for Proceeding</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../operation/index.html">Operation</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../glossary/index.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../release_notes/index.html">Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../contribute/index.html">Contribute</a></li>
+</ul>
+
+   <!-- <ul>
+      <li class="toctree-l1"><a class="reference internal" href="../../../../genindex.html">索引</a></li>
+    </ul> -->
+    
+  </aside>
+</div><!-- End #sideMenu -->
+
+
+<div id="tableOfContents">
+  <div id="tocButton"></div>
+  <ul>
+<li><a class="reference internal" href="#">Cleaning Up After a Failed Creation and Deletion Protection</a><ul>
+<li><a class="reference internal" href="#overview">Overview</a></li>
+<li><a class="reference internal" href="#prerequisites">Prerequisites</a></li>
+<li><a class="reference internal" href="#procedure">Procedure</a></li>
+<li><a class="reference internal" href="#points-to-note">Points to Note</a></li>
+</ul>
+</li>
+</ul>
+
+</div>
+
+
+<div id="contents">
+<main class="divInner">
+
+ <div id="breadcrumbs">
+  <ul>
+    <li><a href="../../../index.html">HOME</a></li>
+    <li><a href="../../index.html">Knowledge Base</a></li>
+    <li><a href="../index.html">Automation Using the AI Assistant Feature</a></li>
+    <li><a href="index.html">Build</a></li>
+    <li><a href="group_aws_build.html">Building AWS</a></li>
+    
+    <li>Cleaning Up After a Failed Creation and Deletion Protection</li>
+  </ul>
+</div>
+
+<div id="article">
+<article class="divInner">
+<div class="body" role="main">
+
+  <section id="cleaning-up-after-a-failed-creation-and-deletion-protection">
+<h1>Cleaning Up After a Failed Creation and Deletion Protection<a class="headerlink" href="#cleaning-up-after-a-failed-creation-and-deletion-protection" title="Link to this heading">¶</a></h1>
+<section id="overview">
+<h2>Overview<a class="headerlink" href="#overview" title="Link to this heading">¶</a></h2>
+<p>When creating a stack fails, a leftover failed stack gets in the way of a retry. This time, we decided to ‘delete the stack if creation fails’, to ‘set a time after which creation is aborted’, and to ‘set termination protection only after creation succeeds’.
+This section describes what happens on a failure and the procedure for deleting.</p>
+</section>
+<section id="prerequisites">
+<h2>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>CloudFormation stacks are created from the ITA Playbook shared by the four stacks (see “<a class="reference internal" href="06_cloudformation_plan_apply.html"><span class="doc">Procedure for Creating AWS Resources with CloudFormation</span></a>”)</p></li>
+</ul>
+</section>
+<section id="procedure">
+<h2>Procedure<a class="headerlink" href="#procedure" title="Link to this heading">¶</a></h2>
+<p>Proceed in the following order. Steps marked (AI Assistant) are performed by the AI Assistant, and steps without a tag are performed by a person.</p>
+<ol class="arabic">
+<li><p>Instruct the AI Assistant to prepare a proposal for what happens when creation fails and the procedure for deleting</p></li>
+<li><p>(AI Assistant) Prepare proposals a to d below</p>
+<ul>
+<li><div class="line-block">
+<div class="line">a. What happens when creation fails (on_create_failure). Choose from DO_NOTHING, ROLLBACK, and DELETE. It cannot be used together with disable_rollback. This time, DELETE (delete the stack if creation fails) was chosen</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line">b. The time after which creation is aborted, for each stack (create_timeout, in minutes). This time, 40 minutes for the data store, and 20 minutes for the application layer and the receiving process</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line">c. Termination protection. Set it after creation succeeds. The application layer is deleted every time, so no termination protection is set</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line">d. The procedure for deleting. Deleting the application layer stack takes about 3 minutes. Empty the S3 bucket before deleting it. An ALB cannot be stopped, so delete the whole stack. RDS can be stopped (it starts automatically after 7 days, so stop it again). For RDS, the setting was made so that a snapshot remains when the stack is deleted (DeletionPolicy set to Snapshot). Because the snapshot remains even after the stack is deleted, storage charges apply and the data is kept (for how to handle deleting everything, see “<a class="reference internal" href="19_cost_saving.html"><span class="doc">Ways to Reduce Costs</span></a>”)</div>
+</div>
+</li>
+</ul>
+</li>
+<li><p>Check the proposals and decide</p></li>
+<li><p>(AI Assistant) Put the decisions into the Playbook and templates. The module checks the creation, update, and deletion status every 5 seconds and waits until it completes. The module’s wait has no upper limit, so set the time after which creation is aborted for each stack (b in step 2). For waiting on change set creation, an upper limit is set in the Playbook (600 seconds this time), and if it is exceeded, the change set is deleted and the run stops</p></li>
+</ol>
+</section>
+<section id="points-to-note">
+<h2>Points to Note<a class="headerlink" href="#points-to-note" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>When the cause of a failure cannot be seen (for example, in a no_log task), look at the stack events or the CloudTrail event history, depending on the type of error (see “<a class="reference internal" href="09_aws_parameter_values.html"><span class="doc">Notes on Values Passed to AWS</span></a>”). This time, the cause of the rejection in the first apply of the network foundation was found in CloudTrail.</p></li>
+<li><p>RDS starts automatically after 7 days. Do not forget to stop it again after stopping it (see the <a class="reference internal" href="../operation/index.html"><span class="doc">Operation</span></a> part).</p></li>
+<li><p>An ALB cannot be stopped. To reduce costs, delete the application layer together with the whole stack and recreate it when needed (see “<a class="reference internal" href="19_cost_saving.html"><span class="doc">Ways to Reduce Costs</span></a>”).</p></li>
+</ul>
+</section>
+</section>
+
+
+</div>
+
+
+<div id="articleNavigation">
+  <ul>
+    <li class="prev"><a href="06_cloudformation_plan_apply.html" title="Previous topic"><span>Previous topic</span>Procedure for Creating AWS Resources with CloudFormation</a></li>
+    <li class="next"><a href="08_change_set.html" title="Next topic"><span>Next topic</span>Checking Before Updating an Existing Stack</a></li>
+  </ul>
+</div>
+
+
+<div id="pageTopLink">
+  <a href="#container"><i>↑</i> Page Top</a>
+</div>
+
+</article>
+</div>
+</main>
+</div><!-- End #contents -->
+<div id="footer">
+  <footer class="divInner">
+    <small>Copyright © 2019-2026 NEC Corporation</small>
+    <small><a href="/en/2.10/terms/en.html">サイト規約</a></small>
+  </footer>
+</div><!-- End #footer -->
+
+<div id="overlay"></div>
+<div id="grayBack"></div>
+
+</div><!-- End #container -->
+  </body>
+</html>

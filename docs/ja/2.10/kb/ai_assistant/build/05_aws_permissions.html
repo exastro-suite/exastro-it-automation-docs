@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+
+<html lang="ja" data-content_root="../../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-144561796-1"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'UA-144561796-1');
+    </script>
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    
+    <title>AWS の権限が足りないときの対処 &#8212; Documentation  ドキュメント</title>
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=fe63c2af" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/option.css?v=49ab891d" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/exastro_documents.css?v=826bbf11" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/swagger/swagger-ui.css?v=ab82c586" />
+    
+    <script src="../../../_static/documentation_options.js?v=c033477b"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=3e58b9f8"></script>
+    <script src="../../../_static/translations.js?v=4755f45a"></script>
+    <script src="../../../_static/jquery-3.6.3.min.js?v=25455f10"></script>
+    <script src="../../../_static/exastro_documents.js?v=ff50fb31"></script>
+    <script src="../../../_static/swagger/swagger-ui-bundle.js?v=ec73a32a"></script>
+    <script src="../../../_static/swagger/swagger-ui-standalone-preset.js?v=88d26966"></script>
+    <link rel="icon" href="../../../_static/favicon.ico"/>
+    <link rel="index" title="索引" href="../../../genindex.html" />
+    <link rel="search" title="検索" href="../../../search.html" />
+    <link rel="next" title="AWS を構築する" href="group_aws_build.html" />
+    <link rel="prev" title="実行環境の仕様とエージェント設定の確認" href="04_runtime_agent.html" /> 
+  </head>
+<body id="page" class="ja">
+
+
+<div id="container">
+
+<div id="header">
+  <header class="divInner">
+    <!-- Exastro logo -->
+    <div id="logo"><a href="https://ita.exastro.org/"><img src="../../../_static/img/exastro.svg" alt="Exastro"></a></div>
+    <!-- Project name -->
+    <div id="projectName"><a href="../../../index.html">Documentation</a></div>
+    <!-- Heaedr navigation -->
+    <div id="headerSearch">
+      <form class="search" action="../../../search.html" method="get">
+        <input type="text" name="q" aria-labelledby="searchlabel">
+        <button type="submit" value="検索"><img src="../../../_static/img/search.png" alt="検索"></button>
+      </form>
+    </div>
+  </header>
+</div><!-- End #header -->
+
+
+<div id="toolbar">
+  <div class="divInner">
+    
+    <div id="documentVersion">
+      <dl>
+        <dt>Document version</dt>
+        <dd>
+          <div>
+            <select name="version" style="height: 20px;" onchange="location.href=value;">
+              <option value="../../../../../ja/2.10/kb/ai_assistant/build/05_aws_permissions.html" selected>current</option>
+              <option value="../../../../../ja/2.10/kb/ai_assistant/build/05_aws_permissions.html" selected>2.10(current)</option>
+              <option value="../../../../../ja/2.9/kb/ai_assistant/build/05_aws_permissions.html">2.9</option>
+              <option value="../../../../../ja/2.8/kb/ai_assistant/build/05_aws_permissions.html">2.8</option>
+              <option value="../../../../../ja/2.7/kb/ai_assistant/build/05_aws_permissions.html">2.7</option>
+              <option value="../../../../../ja/2.6/kb/ai_assistant/build/05_aws_permissions.html">2.6</option>
+              <option value="../../../../../ja/2.5/kb/ai_assistant/build/05_aws_permissions.html">2.5</option>
+              <option value="../../../../../ja/2.4/kb/ai_assistant/build/05_aws_permissions.html">2.4</option>
+              <option value="../../../../../ja/2.3/kb/ai_assistant/build/05_aws_permissions.html">2.3</option>
+              <option value="../../../../../ja/2.2/kb/ai_assistant/build/05_aws_permissions.html">2.2</option>
+              <option value="../../../../../ja/2.1/kb/ai_assistant/build/05_aws_permissions.html">2.1</option>
+              <option value="../../../../../ja/2.0/kb/ai_assistant/build/05_aws_permissions.html">2.0</option>
+            </select>
+          </div>
+        </dd>
+      </dl>
+    </div>
+
+    <div id="documentLanguage">
+      <dl>
+        <dt>Language</dt>
+        <dd>
+          <div>
+            <select name="lang" style="height: 20px;" onchange="location.href=value;">
+              <option value="../../../../../ja/2.10/kb/ai_assistant/build/05_aws_permissions.html" selected>日本語</option>
+              <option value="../../../../../en/2.10/kb/ai_assistant/build/05_aws_permissions.html">English</option>
+            </select>
+          </div>
+        </dd>
+      </dl>
+    </div>
+    <div id="toolbarNavigation">
+      <ul>
+        <li class="prev"><a href="04_runtime_agent.html" title="前のトピックへ">実行環境の仕様とエージェント設定の確認</a></li>
+        <li class="next"><a href="group_aws_build.html" title="次のトピックへ">AWS を構築する</a></li>
+      </ul>
+    </div>
+  </div>
+</div><!-- End #toolbar -->
+
+<div id="sideMenu">
+
+  <div id="menuButton"></div>
+  
+  <aside class="divInner">
+   <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../overview/index.html">概要</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../configuration/index.html">構成・構築ガイド</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../installation/index.html">インストール／アップグレード</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../learn/index.html">Learn</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../manuals/index.html">マニュアル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../templates/index.html">テンプレート</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../reference/index.html">リファレンス</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">ナレッジベース</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../performance/index.html">パフォーマンス改善</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../availability/index.html">可用性・安定稼働</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../resource_design/index.html">リソース設計</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">AIアシスタント機能による自動化</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../introduction/index.html">はじめに</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../design/index.html">設計編</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="index.html">構築編</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="group_overview.html">概要</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="group_preparation.html">準備</a><ul class="current">
+<li class="toctree-l5"><a class="reference internal" href="03_register_onprem.html">オンプレミス機器の登録と AWS 接続確認</a></li>
+<li class="toctree-l5"><a class="reference internal" href="04_runtime_agent.html">実行環境の仕様とエージェント設定の確認</a></li>
+<li class="toctree-l5 current"><a class="current reference internal" href="#">AWS の権限が足りないときの対処</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="group_aws_build.html">AWS を構築する</a></li>
+<li class="toctree-l4"><a class="reference internal" href="group_onprem_build.html">オンプレミスを構築する</a></li>
+<li class="toctree-l4"><a class="reference internal" href="group_aws_app.html">AWS のアプリを作る</a></li>
+<li class="toctree-l4"><a class="reference internal" href="group_verification.html">動作を確かめる</a></li>
+<li class="toctree-l4"><a class="reference internal" href="group_tips.html">進め方の工夫</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../operation/index.html">運用編</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../glossary/index.html">用語集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../release_notes/index.html">リリースノート</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../contribute/index.html">貢献</a></li>
+</ul>
+
+   <!-- <ul>
+      <li class="toctree-l1"><a class="reference internal" href="../../../../genindex.html">索引</a></li>
+    </ul> -->
+    
+  </aside>
+</div><!-- End #sideMenu -->
+
+
+<div id="tableOfContents">
+  <div id="tocButton"></div>
+  <ul>
+<li><a class="reference internal" href="#">AWS の権限が足りないときの対処</a><ul>
+<li><a class="reference internal" href="#id1">概要</a></li>
+<li><a class="reference internal" href="#id2">前提</a></li>
+<li><a class="reference internal" href="#id3">手順</a></li>
+<li><a class="reference internal" href="#id4">気をつけること</a></li>
+</ul>
+</li>
+</ul>
+
+</div>
+
+
+<div id="contents">
+<main class="divInner">
+
+ <div id="breadcrumbs">
+  <ul>
+    <li><a href="../../../index.html">HOME</a></li>
+    <li><a href="../../index.html">ナレッジベース</a></li>
+    <li><a href="../index.html">AIアシスタント機能による自動化</a></li>
+    <li><a href="index.html">構築編</a></li>
+    <li><a href="group_preparation.html">準備</a></li>
+    
+    <li>AWS の権限が足りないときの対処</li>
+  </ul>
+</div>
+
+<div id="article">
+<article class="divInner">
+<div class="body" role="main">
+
+  <section id="aws">
+<h1>AWS の権限が足りないときの対処<a class="headerlink" href="#aws" title="Link to this heading">¶</a></h1>
+<section id="id1">
+<h2>概要<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
+<p>環境担当チームの資料と実物が違い、共用 IAM ユーザーの権限が足りませんでした。権限を追加してもらい、IAM ロールは、権限の上限（Permissions boundary）を必ず付ける形に組み直しました。
+この部分は、自動ではできません。権限を足すのは環境担当チームで、依頼するのは人です。AIアシスタント機能は、要る権限の一覧と、対策の形と、依頼の文の案を作ります。
+本セクションでは、権限が足りないと分かってから、形が決まるまでの進め方を紹介します。ポリシーの形は今回の環境での事例です。そのまま流用せず、自分の環境に合わせて確かめてください。</p>
+</section>
+<section id="id2">
+<h2>前提<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>AWS の操作は、環境担当チームが用意した共用 IAM ユーザーで行う</p></li>
+<li><p>環境担当チームの資料では、グループに入れる前提だった</p></li>
+</ul>
+</section>
+<section id="id3">
+<h2>手順<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
+<p>次の順に進みます。（AIアシスタント機能）と書いた手順は AIアシスタント機能が、（環境担当チーム）と書いた手順は環境担当チームが行い、札のない手順は人が行います。</p>
+<ol class="arabic">
+<li><p>実物で、権限を確かめる。今回は、共用ユーザーがどのグループにも入っておらず、権限が東京の CloudFormation と EC2 だけだった</p></li>
+<li><p>（AIアシスタント機能）必要な権限の一覧と、依頼の文の案を作る。今回は、S3、RDS、ロードバランサー、Lambda、EventBridge、ログ、SSM、証明書、IAM ロールの作成</p></li>
+<li><p>一覧と依頼の文を確かめて、環境担当チームに依頼する</p></li>
+<li><p>（環境担当チーム）共用ユーザーのポリシーに、権限を追加する。今回は、グループには入らず、ポリシーに追加してもらった</p></li>
+<li><p>（AIアシスタント機能）IAM ロールの作成は、権限の上限（Permissions boundary）を必ず付ける形にする。公式ドキュメント（IAM ユーザーガイド、サービスの権限の一覧、CloudFormation のリソースタイプのスキーマ）を確かめて、対策の形と依頼の文を作る。最初に送った例では塞ぎきれない点があり、差し替えた。形は次のとおり</p>
+<ul>
+<li><p>上限のポリシーを作る（ユーザーには付けない）</p></li>
+<li><div class="line-block">
+<div class="line">委任のポリシーを作り、共用ユーザーに付ける。ロールの操作は、「上限を付けること」「本システム用（名前が oims- で始まる）のロールとインスタンスプロファイルであること」を条件にする</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line">共用ユーザーのインラインポリシーから、条件のない IAM の許可を消す（残すと、対策が効かない）</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line">インラインポリシーには大きさの上限（2,048文字）があるので、IAM の部分は管理ポリシーに分けた</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line">IAM の部分を組み直すときも、共用ユーザーのそのほかの権限（手順4 で足したものを含む、EC2、CloudFormation、RDS など）は変えない。IAM ロールに関する条件は、本システム用のロールにだけかけるので、ほかのシステムのロールには影響しない</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line">Permissions boundary は、権限を付与するものではなく、ロールに付与された権限の上限を定めます。ロールのポリシーに許可が書かれていても、boundary で許可されない操作は実行できません。</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line">ロールの作成やポリシーの設定ができるかどうかは、作成する側（今回は共用ユーザー）の権限にも依存します。</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line">今回の操作とポリシーでは、上限に入っていない権限は、ロールを作るときにはエラーにならず、使うときに AccessDenied になりました。作るときと使うときの動きは、操作やポリシーの書き方によって変わることがあり、いつも同じ結果になるとは限りません。今回は、作る前に、使う権限と上限を照らし合わせました。</div>
+</div>
+</li>
+</ul>
+</li>
+<li><p>対策の形と依頼の文を確かめて、環境担当チームに依頼する</p></li>
+<li><p>（環境担当チーム）ポリシーを設定する</p></li>
+<li><p>ポリシーシミュレーターで確かめる。今回は8項目（上限なしのロール作成は拒否、上限付きは許可、上限の外しは明示的に拒否 など）が、期待どおりだった</p></li>
+<li><p>（AIアシスタント機能）環境担当チームのロールは使わず、本システム用のロールを作る。環境担当チームのロールに権限を足すと、そのロールを使うほかのものにも影響するため、ほかになるべく影響を与えないようにした。共用ユーザーには、ロールの受け渡し（iam:PassRole）が、名前が oims- で始まるロールを、EC2 と Lambda に渡す場合に限って許可されている（iam:PassedToService の条件）。ロールは、サービスロールを指定せず、共用ユーザー自身の権限で、CloudFormation から作る</p></li>
+<li><p>（AIアシスタント機能）実際に使う操作が通ることを確かめる。今回は、そのあとの4つのスタックの作成と、通しの試験（「<a class="reference internal" href="17_end_to_end_test.html"><span class="doc">AWS とオンプレミスの連携の通し確認</span></a>」を参照）で、本システム用のロールを使う EC2 と Lambda が動いた</p></li>
+</ol>
+</section>
+<section id="id4">
+<h2>気をつけること<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>権限の問題は、分かってから形が決まるまで、4日かかりました。早く確かめるほど、あとの手戻りが減ります。</p></li>
+<li><p>作業計画では、32件の作業を「待ち」にしていました。その多くは、共用ユーザーを環境担当チームのグループに入れてもらうのを待つものでした。実際は、グループには入らず、ポリシーに権限を足す形になりました。待つ前に、待っている前提が実物と合っているかを確かめます。</p></li>
+<li><p>共用ユーザーを、ほかのシステムも使う場合があります。ほかのシステムのために IAM ロールの権限を足すときは、対象をそのシステムのロールの名前に絞ってもらうよう、環境担当チームに頼みました。対象を「*」にすると、本システムのロールにも条件のない許可が効き、上限の対策が効かなくなります。</p></li>
+<li><p>ポリシーの条件（ロールの名前の付け方、iam:PassedToService など）は、環境によって違います。そのまま流用せず、自分の環境のポリシーと公式ドキュメントで確かめてから使います。</p></li>
+<li><p>スタックのタグの値の「・」を、作るときに断られました。AWS に渡す文字列は、先に確かめます（「<a class="reference internal" href="09_aws_parameter_values.html"><span class="doc">AWS に渡す値の注意</span></a>」を参照）。</p></li>
+</ul>
+</section>
+</section>
+
+
+</div>
+
+
+<div id="articleNavigation">
+  <ul>
+    <li class="prev"><a href="04_runtime_agent.html" title="前のトピックへ"><span>前のトピックへ</span>実行環境の仕様とエージェント設定の確認</a></li>
+    <li class="next"><a href="group_aws_build.html" title="次のトピックへ"><span>次のトピックへ</span>AWS を構築する</a></li>
+  </ul>
+</div>
+
+
+<div id="pageTopLink">
+  <a href="#container"><i>↑</i> Page Top</a>
+</div>
+
+</article>
+</div>
+</main>
+</div><!-- End #contents -->
+<div id="footer">
+  <footer class="divInner">
+    <small>Copyright © 2019-2026 NEC Corporation</small>
+    <small><a href="/ja/2.10/terms/ja.html">サイト規約</a></small>
+  </footer>
+</div><!-- End #footer -->
+
+<div id="overlay"></div>
+<div id="grayBack"></div>
+
+</div><!-- End #container -->
+  </body>
+</html>
