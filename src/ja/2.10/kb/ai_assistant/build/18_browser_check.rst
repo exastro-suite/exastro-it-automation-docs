@@ -11,7 +11,7 @@ ITA の実行環境からは、ALB の画面が開けるのに、社内の PC �
 前提
 ----
 
--  ALB は、自己署名の証明書で、HTTPS を受けている（「証明書の作成と設定」を参照）
+-  ALB は、自己署名の証明書で、HTTPS を受けている（「:doc:`/kb/ai_assistant/build/15_certificate`」を参照）
 -  社内の PC から、プロキシ経由で、AWS に通信する
 
 手順
