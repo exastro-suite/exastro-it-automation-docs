@@ -1,11 +1,29 @@
 
-.. list-table:: Verified versions
- :widths: 25, 25, 25
+.. list-table:: Verified Environments
+ :widths: 15, 25, 30, 25
  :header-rows: 1
 
- * - DB version (MariaDB/MySQL)
-   - GitLab version
-   - Mongo version
- * - MariaDB:10.11.4
-   - GitLab-ce:16.0.1 / GitLab-ce:19.5.8
+ * - ITAバージョン
+   - DBバージョン(MariaDB/MySQL)
+   - GitLabバージョン
+   - Mongoバージョン
+ * - 2.7
+   - MariaDB:10.11.4
+   - GitLab-ce:16.0.1
    - Mongo:6.0.7
+ * - 2.8
+   - MariaDB:10.11.4
+   - GitLab-ce:16.0.1
+   - Mongo:6.0.7
+ * - 2.9
+   - MariaDB:10.11.4
+   - GitLab-ce:16.0.1
+   - Mongo:6.0.7
+ * - 2.10.0
+   - MariaDB:10.11.4
+   - GitLab-ce:16.0.1
+   - Mongo:6.0.7/6.0.18
+ * - 2.10.1
+   - MariaDB:10.11.4
+   - GitLab-ce:19.5.8
+   - Mongo:6.0.7/6.0.18
