@@ -3,10 +3,10 @@
  :widths: 15, 25, 30, 25
  :header-rows: 1
 
- * - ITAバージョン
-   - DBバージョン(MariaDB/MySQL)
-   - GitLabバージョン
-   - Mongoバージョン
+ * - ITA Version
+   - DB Version(MariaDB/MySQL)
+   - GitLab Version
+   - Mongo Version
  * - 2.7
    - MariaDB:10.11.4
    - GitLab-ce:16.0.1
