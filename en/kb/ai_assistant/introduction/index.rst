@@ -89,7 +89,7 @@ Reading the Design, Build, and Operation parts in that order gives you the whole
 Prerequisites
 -------------
 
-For environment preparation (ITA installation procedure and Amazon Bedrock settings), see `the environment preparation page <https://ita-docs-staging.exastro.org/ja/2.10/index.html>`__. The following are the prerequisites of this case.
+For environment preparation (ITA installation procedure and Amazon Bedrock settings), see :doc:`the environment preparation page </index>`. The following are the prerequisites of this case.
 
 -  ITA version: 2.8.0 at the start of the build. It was replaced with the official release of 2.10.0 during the build
 -  Platform version: 1.12.0 at the start of the build. It was replaced with 2.10.0 during the build
