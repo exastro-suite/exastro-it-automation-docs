@@ -1,88 +1,54 @@
-# Minimal makefile for Sphinx documentation
+# Exastro IT Automation Documentation
 #
+# ソースはバージョンごとのブランチ release/<version> にあり、
+# git worktree で src/<version>/ に取り出して使う(詳細は README.md)。
+#
+#   make list                       バージョン一覧と取り出し状況
+#   make worktree [V=2.9]           src/<V>/ に release/<V> を取り出す(V 省略時は current)
+#   make worktree-all               全バージョンを取り出す
+#   make html [V=2.9]               指定バージョンをビルドして docs/ に出力(V 省略時は current)
+#   make html-2.9                   同上(従来の書き方)
+#   make html-all                   全バージョンをビルド(CI と同じ)
+#   make new-version V=2.11 FROM=2.10   新しいバージョンのブランチを作る
+#   make clean                      ビルド結果を削除
 
-# You can set these variables from the command line, and also
-# from the environment for the first two.
-SPHINXOPTS    ?=
-SPHINXBUILD   ?= sphinx-build
-PROJECTDIR    = .
-VERSION       = 2.10
-VERSIONS      = 2.0 2.1 2.2 2.3 2.4 2.5 2.6 2.7 2.8 2.9 2.10
-SOURCEDIR     = $(PROJECTDIR)/src
-BUILDDIR      = $(PROJECTDIR)/_build
-DOCSDIR       = $(PROJECTDIR)/docs
-POTDIR        = $(BUILDDIR)/$(VERSION)/gettext
-LANGUAGES     = en ja
-LOCALE_DIR    = $(PROJECTDIR)/locale
+PYTHON      ?= python3
+SPHINXOPTS  ?=
+DOCS        = $(PYTHON) tools/docs.py
+DOCSDIR     = docs
+BUILDDIR    = _build
 
-# Put it first so that "make" without argument is like "make help".
+export SPHINXOPTS
+
+.PHONY: help list current worktree worktree-all html html-all new-version clean
+
 help:
-	@$(SPHINXBUILD) -M help "$(SOURCEDIR)" "$(BUILDDIR)" $(SPHINXOPTS) $(O)
+	@sed -n '3,15p' Makefile | sed 's/^# \{0,1\}//'
 
-.PHONY: help Makefile
+list:
+	@$(DOCS) list
 
-# Catch-all target: route all unknown targets to Sphinx using the new
-# "make mode" option.  $(O) is meant as a shortcut for $(SPHINXOPTS).
-%: Makefile
-	@$(SPHINXBUILD) -M $@ "$(SOURCEDIR)" "$(BUILDDIR)" $(SPHINXOPTS) $(O)
+current:
+	@$(DOCS) current
 
-# # gettext ターゲット: .pot ファイルを取り出し
-# gettext:
-# 	@$(SPHINXBUILD) -M gettext $(SOURCEDIR)/$(VERSION) $(BUILDDIR)/$(VERSION)
+worktree:
+	@$(DOCS) worktree $(V)
 
-# gettext-all:
-# 	@for version in $(VERSIONS) ; do \
-# 	$(SPHINXBUILD) -M gettext $(SOURCEDIR)/$$version $(BUILDDIR)/$$version ; \
-# 	done
+worktree-all:
+	@$(DOCS) worktree --all
 
-# # resources ターゲット: .po ファイルを更新し、.mo ファイルを生成
-# resources: gettext
-# 	@for lang in $(LANGUAGES) ; do \
-# 	cd $(SOURCEDIR)/$(VERSION) ; \
-# 	sphinx-intl update -p $(POTDIR) -l $$lang ; \
-# 	done
-
-# resources-all: gettext-all
-# 	@for version in $(VERSIONS) ; do \
-# 	cd $(SOURCEDIR)/$$version ; \
-#  for lang in $(LANGUAGES) ; do \
-# 	sphinx-intl update -p ../../$(BUILDDIR)/$$version/gettext -l $$lang ; \
-# 	done ; \
-# 	cd ../../ ; \
-# 	done
-
-html: Makefile
-# 	@$(SPHINXBUILD) -b html "$(SOURCEDIR)" "$(DOCSDIR)" $(SPHINXOPTS) $(O)
-# 	touch $(DOCSDIR)/.nojekyll
-	version=`git branch --contains | cut -d " " -f 2` ; \
-	sed -e "s/#__version__#/$$version/" $(SOURCEDIR)/index.html > $(DOCSDIR)/index.html ; \
-	sed -e "s/#__version__#/$$version/" $(SOURCEDIR)/redirect.html > $(DOCSDIR)/redirect.html
-
-html-%: $(addprefix html-, $(NAMES))
-
-html-%:
-	@for lang in $(LANGUAGES) ; do \
-	if [ -d "$(SOURCEDIR)/$$lang/${@:html-%=%}" ] && [ -e "$(SOURCEDIR)/$$lang/${@:html-%=%}/conf.py" ] ; then \
-	$(SPHINXBUILD) -b html "$(SOURCEDIR)/$$lang/${@:html-%=%}" "$(DOCSDIR)/$$lang/${@:html-%=%}" $(SPHINXOPTS) $(O) ; \
-	fi \
-	done
-	touch $(DOCSDIR)/.nojekyll
-	version=`git branch --contains | cut -d " " -f 2` ; \
-	sed -e "s/#__version__#/$$version/" $(SOURCEDIR)/index.html > $(DOCSDIR)/index.html ; \
-	sed -e "s/#__version__#/$$version/" $(SOURCEDIR)/redirect.html > $(DOCSDIR)/redirect.html
+html:
+	@$(DOCS) build $(V) --out $(DOCSDIR)
 
 html-all:
-	@for version in `ls -1 $(SOURCEDIR)/ja` ; do \
-	for lang in $(LANGUAGES) ; do \
-	if [ -d "$(SOURCEDIR)/$$lang/$$version" ] && [ -e "$(SOURCEDIR)/$$lang/$$version/conf.py" ] ; then \
-	$(SPHINXBUILD) -b html "$(SOURCEDIR)/$$lang/$$version" "$(DOCSDIR)/$$lang/$$version" $(SPHINXOPTS) $(O) ; \
-	fi \
-	done ; \
-	done
-	touch $(DOCSDIR)/.nojekyll
-	version=`ls -1 "$(SOURCEDIR)/ja/" | sort -V | tail -n 1` ; \
-	sed -e "s/#__version__#/$$version/" $(SOURCEDIR)/index.html > $(DOCSDIR)/index.html ; \
-	sed -e "s/#__version__#/$$version/" $(SOURCEDIR)/redirect.html > $(DOCSDIR)/redirect.html
+	@$(DOCS) build --all --out $(DOCSDIR)
+
+html-%:
+	@$(DOCS) build $* --out $(DOCSDIR)
+
+new-version:
+	@test -n "$(V)" -a -n "$(FROM)" || { echo "使い方: make new-version V=2.11 FROM=2.10"; exit 1; }
+	@$(DOCS) new-version $(V) --from $(FROM)
 
 clean:
-	rm -rf $(BUILDDIR) $(DOCSDIR)/*
+	rm -rf $(BUILDDIR) $(DOCSDIR)

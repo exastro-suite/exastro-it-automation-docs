@@ -1,66 +1,79 @@
 name: RST2HTML
+# ドキュメントのソースはバージョンごとのブランチ release/<version> にあり、
+# main にはテーマ・ビルドスクリプト・バージョン一覧(src/versions.json)がある。
+# どちらかが更新されたら全バージョンをビルドし、gh-pages ブランチに公開する。
+# gh-pages は毎回 1 コミットだけで作り直す(ビルド済み HTML の履歴を残さない)。
 on:
   push:
     branches:
     - 'main'
-    - 'current'
+    - 'release/**'
+  workflow_dispatch:
+
+concurrency:
+  group: rst2html
+  cancel-in-progress: true
 
 jobs:
-  if_merged:
-    name: Build
+  build:
+    name: Build and deploy
     runs-on: ubuntu-latest
-    if: "!contains(github.event.head_commit.message, 'auto rebuilding site') \
-      && ((github.repository_owner == 'exastro-suite' && github.ref_name == 'main') \
-       || (github.repository_owner != 'exastro-suite' && github.ref_name != 'main') \
-       || (github.repository == 'exastro-suite/exastro-it-automation-docs-dev' && github.ref_name != 'main'))"
     steps:
+    - name: Checkout main
+      uses: actions/checkout@v4
+      with:
+        ref: main
+
+    - name: Fetch release branches
+      run: |
+          git fetch --no-tags --depth=1 origin '+refs/heads/release/*:refs/remotes/origin/release/*'
+
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.12'
+
+    - name: Install dependencies
+      run: |
+          python -m pip install --upgrade pip
+          pip install -r src/requirements.txt
+
+    - name: Build
+      run: |
+          python tools/docs.py build --all --detach --out site
+
+    - name: Set custom domain
+      # ドメインはリポジトリの変数 PAGES_CNAME で決める(公開用 ita-docs.exastro.org、開発用 ita-docs-staging.exastro.org)。
+      # 未設定のとき(切り替え前の仮のリポジトリ、個人のフォーク)は CNAME を置かない。
+      env:
+        PAGES_CNAME: ${{ vars.PAGES_CNAME }}
+      run: |
+          # 取り違え防止: 本番のドメインは本番のリポジトリだけ、ステージングのドメインは開発用だけで使う
+          case "${GITHUB_REPOSITORY}:${PAGES_CNAME}" in
+            *-dev:ita-docs.exastro.org) echo "::error::開発用に本番のドメインが設定されています"; exit 1;;
+            *:ita-docs-staging.exastro.org) [[ "${GITHUB_REPOSITORY}" == *-dev ]] || { echo "::error::本番にステージングのドメインが設定されています"; exit 1; };;
+          esac
+          if [ -n "$PAGES_CNAME" ]; then echo "$PAGES_CNAME" > site/CNAME; else rm -f site/CNAME; fi
+
     - name: Deploy Configuration
       env:
         GITHUB_USER: "builduser"
         GITHUB_EMAIL: "test-builduser@example.com"
       run: |
-          mkdir ~/.ssh
+          mkdir -p ~/.ssh
           ssh-keyscan -t rsa github.com >> ~/.ssh/known_hosts
           echo "${{ secrets.MY_ACTIONS_DEPLOY_KEY }}" > ~/.ssh/id_rsa
           chmod 400 ~/.ssh/id_rsa
           git config --global user.name "${GITHUB_USER}"
           git config --global user.email "${GITHUB_EMAIL}"
 
-    - name: Checkout
+    - name: Deploy to gh-pages
       run: |
-          git clone git@github.com:${GITHUB_REPOSITORY}.git workspace -b main
-
-    - name: Merge ${{ github.ref_name }} to main
-      run: |
-          cd workspace
-          git merge -m "auto merge" origin/${{ github.ref_name }}
-
-    - name: Set up Python
-      uses: actions/setup-python@v1
-      with:
-        python-version: 3.12.16
-
-    - name: Install dependencies
-      run: |
-          cd workspace
-          python -m pip install --upgrade pip
-          pip install -r src/requirements.txt
-
-    - name: Build
-      run: |
-          cd workspace
-          rm -rf docs/ja
-          rm -rf docs/en
-          make html-all
-
-    - name: Commit
-      run: |
-          cd workspace
-          git remote set-url origin git@github.com:${GITHUB_REPOSITORY}.git
-          git add -f docs
-          git commit -m "auto rebuilding site"
-
-    - name: Push
-      run: |
-          cd workspace
-          git push origin main
+          cd site
+          git init -q -b gh-pages
+          git remote add origin git@github.com:${GITHUB_REPOSITORY}.git
+          # 公開中の内容を取得しておくと、push では変更されたファイルだけが送られる
+          git fetch -q --depth=1 origin gh-pages || echo "gh-pages はまだありません"
+          git add -A
+          git commit -q -m "auto rebuilding site (main ${GITHUB_SHA::8})"
+          git push -f origin gh-pages

@@ -14,11 +14,14 @@ jobs:
   #       run: echo '${{ toJSON(github) }}'
   review_requested:
     runs-on: ubuntu-latest
+    # リポジトリ名に依存しない判定(公開用 <name> と開発用 <name>-dev の組であれば動く)
+    #   公開用: 同じリポジトリか、<name>-dev からのプルリクエストを受け付ける
+    #   開発用: 組織外のフォークから、送り元と宛先が同じ名前のブランチのプルリクエストを受け付ける
     if: "!((github.repository == github.event.pull_request.head.repo.full_name) \
-      || (github.repository == 'exastro-suite/exastro-it-automation-docs' \
-        && github.event.pull_request.head.repo.full_name == 'exastro-suite/exastro-it-automation-docs-dev') \
-      || (github.repository == 'exastro-suite/exastro-it-automation-docs-dev' \
-        && !startsWith(github.event.pull_request.head.repo.full_name, 'exastro-suite/') \
+      || (!endsWith(github.repository, '-dev') \
+        && github.event.pull_request.head.repo.full_name == format('{0}-dev', github.repository)) \
+      || (endsWith(github.repository, '-dev') \
+        && !startsWith(github.event.pull_request.head.repo.full_name, format('{0}/', github.repository_owner)) \
         && github.base_ref == github.head_ref))"
     steps:
     - name: Check organization and repository

@@ -1,0 +1,38 @@
+name: Check build
+# release/<version> へのプルリクエストで、そのバージョンだけをビルドして確認する(公開はしない)
+on:
+  pull_request:
+    branches:
+    - 'release/**'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout main
+      uses: actions/checkout@v4
+      with:
+        ref: main
+
+    - name: Checkout pull request into src/<version>
+      env:
+        BASE_REF: ${{ github.base_ref }}
+      run: |
+          version=${BASE_REF#release/}
+          echo "VERSION=${version}" >> $GITHUB_ENV
+          git fetch --no-tags --depth=1 origin "+refs/pull/${{ github.event.pull_request.number }}/merge:refs/remotes/pr/merge"
+          git worktree add --detach "src/${version}" pr/merge
+
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.12'
+
+    - name: Install dependencies
+      run: |
+          python -m pip install --upgrade pip
+          pip install -r src/requirements.txt
+
+    - name: Build
+      run: |
+          python tools/docs.py build "${VERSION}" --strict --out site

@@ -19,12 +19,18 @@ if [ "$sp_en_port" -ne 0 ]; then
   lsof -i :$sp_en_port | grep -c $sp_en_port && kill -9 `lsof -i :$sp_en_port|grep $sp_en_port|awk '{print $2}'`
 fi
 
-# version=`git branch --contains | cut -d " " -f 2`
-version=2.10
+cd /workspace
+
+# 編集対象のバージョン。.devcontainer/.env の DOC_VERSION で指定できる(未指定時は current)
+version=${DOC_VERSION:-`python3 tools/docs.py current`}
+
+# src/<version>/ に release/<version> がなければ取り出す
+python3 tools/docs.py worktree ${version} || exit 1
+
 sed "s/#__version__#/$version/" template.code-workspace > /workspace/exastro-it-automation-docs.code-workspace
 
-# make html-all
-
-echo "start sphinx_autobuild."
-python -msphinx_autobuild /workspace/src/en/${version} /workspace/docs/en/${version} --port=$sp_en_port &
-python -msphinx_autobuild /workspace/src/ja/${version} /workspace/docs/ja/${version} --port=$sp_ja_port
+echo "start sphinx_autobuild. (version ${version})"
+if [ -f /workspace/src/${version}/en/conf.py ]; then
+  python -msphinx_autobuild /workspace/src/${version}/en /workspace/docs/en/${version} --port=$sp_en_port &
+fi
+python -msphinx_autobuild /workspace/src/${version}/ja /workspace/docs/ja/${version} --port=$sp_ja_port
