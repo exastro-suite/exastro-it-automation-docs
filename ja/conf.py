@@ -112,26 +112,19 @@ copybutton_prompt_text = "Copied it!"
 version = '2.11'
 # locale_dirs = ['../locale/' + version ]
 
+# Document version のプルダウンの一覧は、main ブランチの src/versions.json で一元管理する。
+# (このディレクトリは main の作業ツリーの src/<version>/ に git worktree で配置して使う)
+import os as _os
+import sys as _sys
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', '..'))
+from exastro_versions import html_versions  # noqa: E402
+
 html_context = {
     'languages': {
         'ja': '日本語',
         'en': 'English'
     },
-    'versions': {
-        'current': '2.11',
-        '2.11(current)': '2.11',
-        '2.10': '2.10',
-        '2.9': '2.9',
-        '2.8': '2.8',
-        '2.7': '2.7',
-        '2.6': '2.6',
-        '2.5': '2.5',
-        '2.4': '2.4',
-        '2.3': '2.3',
-        '2.2': '2.2',
-        '2.1': '2.1',
-        '2.0': '2.0'
-    }
+    'versions': html_versions()
 }
 
 source_suffix = {
