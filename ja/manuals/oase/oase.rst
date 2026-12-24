@@ -1168,13 +1168,15 @@ OASE メニュー
      - 通知先を選択します。
      - ー
      - リスト選択
-     - ー
+     - | ー
+       | ※2
    * - アクション名
      - | [元データ]
        | OASE/アクション/アクション名
      - ー
      - リスト選択
-     - ー
+     - | ー
+       | ※2
    * - 事後通知
      -
      - ー
@@ -1190,7 +1192,8 @@ OASE メニュー
      - 通知先を選択します。
      - ー
      - リスト選択
-     - ー
+     - | ー
+       | ※2
    * - アクション（元イベントのラベル継承）
      - ルールに利用した元イベントのラベルをアクションのパラメーターとして利用するかどうかを選択します。
      - ー
@@ -1220,6 +1223,7 @@ OASE メニュー
      - 最大長4000バイト
 
 | ※1 事前・事後通知に使用できるテンプレートに関しては、 :ref:`variables_available_templates` を参照してください。
+| ※2 事前通知・アクション・事後通知の設定パターンと、通知の実施可否に関しては、 :ref:`notification_pattern_matrix` を参照してください。
 
 結論ラベルについては :guilabel:`結論ラベル設定` 欄をクリックすることで表示されるウインドウから設定できます。
 
@@ -1396,6 +1400,67 @@ OASE メニュー
           }
       }
 
+   | 事前通知・事後通知を設定している場合、アクション結果には合わせて `before_action` （事前通知の結果）・`after_action` （事後通知の結果）も表示されます。
+   | `notification_ids` は、宛先ID（通知先ID）をキーに、その宛先へ送信した通知の通知IDを値とした辞書です。
+   | 事前通知・事後通知の宛先が同一の場合、同じ宛先IDが `before_action.notification_ids` と `after_action.notification_ids` の両方に含まれます（ServiceNow宛先の場合、このときsys_id連携が行われます。 :ref:`variables_available_templates` を参照してください）。
+
+   .. code-block:: none
+      :name: 事前通知・事後通知・アクションが設定されている場合の表示例（ドキュメント用に整形済み）
+      :caption: 事前通知・事後通知・アクションが設定されている場合の表示例（ドキュメント用に整形済み）
+      :lineno-start: 1
+
+      # 事前通知・事後通知・アクションが設定されている場合の例（通知先が1つの場合）
+      {
+          "action": {
+              "msg": null,
+              "result": true,
+              "type": "Conductor"
+          },
+          "after_action": {
+              "msg": null,
+              "notification_ids": {
+                  "DESTINATION_ID_xxxxxxxxxxxx": "NOTIFICATION_ID_AFTER_xxxxxxxxxxxx"
+              },
+              "result": true,
+              "type": "after_notification"
+          },
+          "before_action": {
+              "msg": null,
+              "notification_ids": {
+                  "DESTINATION_ID_xxxxxxxxxxxx": "NOTIFICATION_ID_BEFORE_xxxxxxxxxxxx"
+              },
+              "result": true,
+              "type": "before_notification"
+          }
+      }
+
+      # 事前通知・事後通知・アクションが設定されている場合の例（通知先が2つの場合）
+      {
+          "action": {
+              "msg": null,
+              "result": true,
+              "type": "Conductor"
+          },
+          "after_action": {
+              "msg": null,
+              "notification_ids": {
+                  "DESTINATION_ID_A_xxxxxxxxxxxx": "NOTIFICATION_ID_AFTER_A_xxxxxxxxxxxx",
+                  "DESTINATION_ID_B_xxxxxxxxxxxx": "NOTIFICATION_ID_AFTER_B_xxxxxxxxxxxx"
+              },
+              "result": true,
+              "type": "after_notification"
+          },
+          "before_action": {
+              "msg": null,
+              "notification_ids": {
+                  "DESTINATION_ID_A_xxxxxxxxxxxx": "NOTIFICATION_ID_BEFORE_A_xxxxxxxxxxxx",
+                  "DESTINATION_ID_B_xxxxxxxxxxxx": "NOTIFICATION_ID_BEFORE_B_xxxxxxxxxxxx"
+              },
+              "result": true,
+              "type": "before_notification"
+          }
+      }
+
 
 付録
 =====
@@ -1533,7 +1598,7 @@ OASE メニュー
  | グルーピング情報                  | 検索ヒットする | 検索ヒットする       | 表示なし             |
  +-----------------------------------+----------------+----------------------+----------------------+
 
- 
+
 
 | ※1 イベント収集日時とイベント有効日時の部分一致に関しては以下の通りです。
 
@@ -1580,7 +1645,7 @@ OASE メニュー
   | 複数個
   | xxxxxxxxxxxxxxxxxxxxxxxx,... yyyyyyyyyyyyyyyyyyyyyyyy
   | 1個
-  | xxxxxxxxxxxxxxxxxxxxxxxx'  
+  | xxxxxxxxxxxxxxxxxxxxxxxx'
   |
 
 
@@ -1726,6 +1791,60 @@ OASE メニュー
      備考                     ： {{ conductor.note }}
 
 
+テンプレートで使用できる変数
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+| 事前通知・事後通知のテンプレートで使用できる主な変数は以下の通りです。
+
+.. list-table::
+   :widths: 25 15 15 60
+   :header-rows: 1
+   :align: left
+
+   * - 変数
+     - 事前通知
+     - 事後通知
+     - 備考
+   * - events
+     - 〇
+     - 〇
+     - ルール判定に使用されたイベントの一覧。
+   * - rule
+     - 〇
+     - 〇
+     - マッチしたルールの情報。
+   * - action
+     - 〇
+     - 〇
+     - | 設定されているアクションの情報。
+       | アクションが設定されていない場合は値を持ちません。
+   * - action_log
+     - 〇
+     - 〇
+     - アクション履歴の情報。
+   * - conclusion_event
+     - 〇
+     - 〇
+     - 結論イベントの情報。
+   * - conductor
+     - ー
+     - 〇
+     - | Conductorの実行状況。
+       | 事前通知の時点ではConductorは未起動のため使用できません。
+   * - _servicenow_sys_ids
+     - ー
+     - 〇
+     - | 通知先IDをキーにした辞書です。
+       | 事前通知・事後通知の通知先が同一のServiceNow宛先として設定されている場合にのみ値が設定されます。
+       | 事前通知で登録したレコードのsys_idを参照するための変数であり、値を更新したり任意の値を設定したりすることはできません（参照専用）。
+       | 事前・事後通知のServiceNow連携については、 :doc:`../organization_management/notification` を参照してください。
+
+| `_servicenow_sys_ids` の構造の例は以下の通りです。キーが通知先ID、値が当該の通知先に対してServiceNowに登録されたレコードのsys_idです。
+
+.. code-block:: none
+
+   {'DESTINATION_ID_xxxxxxxxxxxx': 'SYS_ID_xxxxxxxxxxxxxxxxxxxxxxxxxx'}
+
 変数を使用した際の結果パターン
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -1769,3 +1888,151 @@ OASE メニュー
 - | conductor.note
   | 発令済み → Issued
   | 未発令   → not issued
+
+
+.. _notification_pattern_matrix:
+
+事前通知・アクション・事後通知の設定パターン
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+| ルール設定における、事前通知・アクション・事後通知の設定パターンと、それぞれの通知の実施可否は以下の通りです。
+| アクションを設定せずに事後通知のみ、または事前通知＋事後通知を設定した場合は、事後通知が発火しない設定になるため、登録・更新時にエラーとなり設定できません。
+
+.. list-table::
+   :widths: 35 15 30 10
+   :header-rows: 1
+   :align: left
+
+   * - 設定パターン
+     - 事前通知
+     - 事後通知
+     - 設定可否
+   * - 事前通知・事後通知のどちらも設定しない（アクションのみ）
+     - 送信しない
+     - 送信しない
+     - 可
+   * - 事前通知のみ設定（アクションあり）
+     - 送信する
+     - 送信しない
+     - 可
+   * - 事前通知のみ設定（アクションなし）
+     - 送信する
+     - 送信しない
+     - 可
+   * - 事前通知＋事後通知を設定（アクションあり）
+     - 送信する
+     - | 送信する
+       | （アクションの完了／完了（異常）／起動失敗、いずれの結果でも送信する）
+     - 可
+   * - 事前通知＋事後通知を設定（アクションなし）
+     - ー
+     - ー
+     - | 不可
+       | （登録・更新時にエラー）
+   * - 事後通知のみ設定（事前通知なし）
+     - ー
+     - ー
+     - | 不可
+       | （登録・更新時にエラー。事後通知を設定する場合はアクションの設定が必須のため）
+
+| 上記のうち「事前通知＋事後通知を設定（アクションあり）」のパターンにおいて、事前通知・事後通知の通知先が同一のServiceNow宛先として設定されている場合のみ、事前通知で登録したレコードのsys_idが事後通知に引き継がれ、 :ref:`variables_available_templates` で説明する`_servicenow_sys_ids`が使用できます。
+
+
+.. _notification_template_sample_servicenow_update:
+
+ServiceNow（インシデント登録・更新）の設定例
+--------------------------------------------
+
+| ServiceNowへの通知は、新規レコードの登録（POST）に加えて、既存レコードの更新（PATCH）にも対応しています。
+| ここでは、ルールの事前通知でインシデントを登録し、同じルールの事後通知（アクションの実行結果）で、登録したインシデントを更新・クローズする設定例を示します。
+
+.. tip:: | イベント受信時などに、都度新しいレコードを登録する設定例については、 :doc:`oase_management` の :ref:`notification_template_sample_servicenow_register` を参照してください。
+
+.. note:: | 本項の設定例を利用するには、以下が前提となります。
+   | ・ルール設定で、事前通知・事後通知の両方に、同一のServiceNow宛先を設定していること
+   | ・ルール設定（事前通知・事後通知・アクション）については、本ページの :ref:`variables_available_templates` 、および :ref:`notification_pattern_matrix` を参照してください
+   | ・ServiceNowの通知先設定、登録（POST）／更新（PATCH）の挙動については、 :doc:`../organization_management/notification` を参照してください
+
+.. include:: ../../include/oase_servicenow_template_title_body_tip.rst
+
+事前通知テンプレート例（インシデント登録）
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+| ルールにマッチした時点で、ServiceNowにインシデントを新規登録（POST）するテンプレート例です。
+
+.. code-block:: jinja
+
+   [TITLE]
+   事前通知テンプレート（インシデント登録）
+   [BODY]
+   {
+     "short_description": "[Email Service] 自動検知によるインシデント発生",
+     "description": "before{% for event in events %} event_id={{ event.labels._id }}{% endfor %}{% if conclusion_event.labels._id %} conclusion_event_id={{ conclusion_event.labels._id }}{% endif %} description",
+     "caller_id": "{{ conclusion_event.labels.label_act }}",
+     "impact": "2",
+     "urgency": "2",
+     "category": "Software",
+     "contact_type": "Phone",
+     "subcategory": "Email",
+     "priority": "3",
+     "service": "Email Service",
+     "state": "2"
+   }
+
+事後通知テンプレート例（インシデント更新・クローズ）
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+| アクションの実行結果に応じて、事前通知で登録したインシデントを更新（PATCH）するテンプレート例です。
+| `conductor.status` ・ `action_log.status` の値により、クローズするか、クローズを見送るかを分岐しています。
+
+.. code-block:: jinja
+
+   [TITLE]
+   事後通知テンプレート（インシデント更新・クローズ）
+   [BODY]
+   {
+   {% if conductor is defined and conductor.status == "Completed" %}
+     "state": "7",
+     "close_code": "Resolved - Permanent Fix Applied",
+     "close_notes": "自動対処が完了したためクローズします。conductor.status={{ conductor.status }} / conductor_instance_id={{ action_log.conductor_instance_id }}"
+   {% elif action_log is defined and action_log.status == "Launch failed" %}
+     "work_notes": "アクションによる対処が実施されませんでした。状況を確認してください。クローズを見送ります。{% for event in events %} event_id={{ event.labels._id }}{% endfor %}"
+   {% else %}
+     "work_notes": "アクションによる対処中に異常が発生しました。状況を確認してください。クローズを見送ります。{% for event in events %} event_id={{ event.labels._id }}{% endfor %} / conductor.status={{ conductor.status }} / conductor_instance_id={{ action_log.conductor_instance_id }}"
+   {% endif %}
+   }
+
+| 上記テンプレートの `{% if %}` ～ `{% endif %}` の各分岐が、どのようなケースで実行されるかは以下の通りです。
+
+.. list-table:: 事後通知テンプレートの分岐ごとのユースケース
+   :widths: 25 35 40
+   :header-rows: 1
+   :align: left
+
+   * - 分岐
+     - 発生するケース
+     - テンプレートの挙動
+   * - | if conductor is defined and
+       | conductor.status == "Completed"
+     - アクションが起動し、Conductorが正常終了した場合
+     - | インシデントをクローズする。
+       | （ `state` ・ `close_code` ・ `close_notes` を設定）
+   * - | elif action_log is defined and
+       | action_log.status == "Launch failed"
+     - | アクションが起動できなかった場合（起動失敗）。
+       | イベントからアクションへの連携情報（パラメータシート連携や対象ホストなど）の不備が原因で、Conductor自体が起動していない状態。
+     - | クローズを見送る。
+       | （ `work_notes` に状況確認を促す文言を追記）
+   * - else（上記いずれにも該当しない場合）
+     - | 上記以外の場合。アクションは起動したが、Conductorが異常終了・警告終了・緊急停止・予約取消・想定外エラーのいずれかで終了した場合、
+       | またはConductor・ルールのリンク先データ不整合により状態が「完了（異常）」に強制された場合。
+     - | クローズを見送る。
+       | （ `work_notes` に状況確認を促す文言と、 `conductor.status` ・ `conductor_instance_id` を追記）
+
+| アクション・事前通知・事後通知の設定パターンや、ステータスの詳細な対応関係については、本ページの :ref:`notification_pattern_matrix` 、および :ref:`variables_available_templates` の「変数を使用した際の結果パターン」を参照してください。
+
+.. tip:: | PATCH先の決定について
+   | 上記の事後通知テンプレートには、PATCH先（更新対象のインシデント）を指定する記述は含まれていません。
+   | 事前通知・事後通知の宛先が同一のServiceNow宛先として設定されている場合、Platform側が自動的にsys_idを引き継ぎ、PATCH先を決定します。
+   | この仕組みの詳細は :ref:`variables_available_templates` （`_servicenow_sys_ids` の説明）を参照してください。
+

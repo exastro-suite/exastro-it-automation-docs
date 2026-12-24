@@ -1491,20 +1491,24 @@ EXASTRO_EVENT_COLLECTION_SETTINGで参照できる項目一覧
 通知テンプレート（共通）の設定例
 ----------------------------------
 
-設定項目（ServiceNow（レコード登録）の場合）
+| ServiceNowを通知方法として選択した場合の設定例として、以下に、都度新しいレコードを登録する例を示します。
+
+.. tip:: | ルールの事前通知・事後通知を利用して、ServiceNowへのインシデントの登録と更新（クローズ）を一連の流れで行う設定例については、 :doc:`oase` の :ref:`notification_template_sample_servicenow_update` （付録）を参照してください。
+
+設定項目（ServiceNowの場合）
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-通知テンプレート（共通）で、ServiceNow (レコード登録) を通知方法として選択した場合の、TITLE、BODY について説明します。
+通知テンプレート（共通）で、ServiceNow を通知方法として選択した場合の、TITLE、BODY について説明します。
 
 TITLEについて
 """""""""""""
 
-| ServiceNow (レコード登録) を通知方法として選択した場合、TITLE に記載した内容は使用されません。
+| ServiceNow を通知方法として選択した場合、TITLE に記載した内容は使用されません。
 
 BODYについて
 """"""""""""
 
-| ServiceNow (レコード登録) を通知方法として選択した場合、BODY にはServiceNow の REST API でレコード登録を行う際のリクエストボディの形式で記載する必要があります。
+| ServiceNow を通知方法として選択した場合、BODY にはServiceNow の REST API でレコード登録を行う際のリクエストボディの形式で記載する必要があります。
 
 - テンプレート例はあくまで一例です。実際の運用に合わせて、適宜カスタマイズしてください。
 
@@ -1552,6 +1556,7 @@ ServiceNowのインシデントテーブルにレコード登録を行う設定�
 | ここでは、デフォルトのテンプレートの内容から、TITLE の内容をServiceNowの short_description に、BODY に、イベントRAWデータ, エージェント の内容をServiceNowの description に設定する例を示します。
 | イベントRAWデータ(raw_event_data), エージェント(exastro_agents) の内容は、Jinjaテンプレートのループ処理を使用して、動的に設定しています。
 
+.. include:: ../../include/oase_servicenow_template_title_body_tip.rst
 
 - | 1.新規イベント（受信時）のテンプレート例: New(received).j2
 
@@ -1610,25 +1615,4 @@ ServiceNowのインシデントテーブルにレコード登録を行う設定�
 .. figure:: /images/ja/oase/oase_management/snow_incident_sample_02_merged.drawio.png
   :width: 800px
   :alt: 新規イベント（統合予定）: ServiceNow(インシデント)
-
-.. tip:: | TITLEについて
-   | ServiceNow (レコード登録) を通知方法として選択した場合、TITLE に記載した内容は使用されません。
-
-.. tip:: | BODYについて
-
-   | ServiceNow (レコード登録) を通知方法として選択した場合、BODY に記載した内容をリクエストボディとして使用します。
-
-   | そのため、BODY には、ServiceNow の REST API でレコード登録を行う際のリクエストボディの形式で記載する必要があります。
-
-   - テンプレート例はあくまで一例です。実際の運用に合わせて、適宜カスタマイズしてください。
-
-   - 使用するパラメータについては、ServiceNow の 利用するアプリケーションに応じて、 マニュアルや、REST API リファレンスを参照してください。
-
-     - `ServiceNowテーブルAPIマニュアル <https://www.servicenow.com/docs/ja-JP/bundle/washingtondc-api-reference/page/integrate/inbound-rest/concept/c_TableAPI.html>`_ を参照してください
-
-     - REST APIエクスプローラー
-
-       - `https://<instance-name>.service-now.com/$restapi.do`
-
-       -  REST APIエクスプローラーの利用については、`ServiceNowのマニュアル <https://www.servicenow.com/docs/ja-JP/bundle/washingtondc-api-reference/page/integrate/inbound-rest/task/t_GetStartedAccessExplorer.html>`_ を参照してください
 

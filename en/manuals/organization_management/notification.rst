@@ -51,7 +51,7 @@ Procedure for registering notification destination settings
 
    - New notification destination settings screen (common section, send settings)
 
-     .. figure:: /images/ja/manuals/platform/notification/新規通知先設定画面_共通_v2-8.png
+     .. figure:: /images/ja/manuals/platform/notification/新規通知先設定画面_共通_v2-11.png
         :width: 600px
         :align: left
 
@@ -80,7 +80,7 @@ Procedure for registering notification destination settings
 
    - Screen when the notification method is Mail
 
-     .. figure:: /images/ja/manuals/platform/notification/新規通知先設定画面_Mail_v2-8.png
+     .. figure:: /images/ja/manuals/platform/notification/新規通知先設定画面_Mail_v2-11.png
         :width: 600px
         :align: left
 
@@ -98,7 +98,7 @@ Procedure for registering notification destination settings
 
    - Screen when the notification method is Teams (Workflows)
 
-     .. figure:: /images/ja/manuals/platform/notification/新規通知先設定画面_TeamsWF_v2-8.png 
+     .. figure:: /images/ja/manuals/platform/notification/新規通知先設定画面_TeamsWF_v2-11.png 
         :width: 600px
         :align: left
 
@@ -116,7 +116,7 @@ Procedure for registering notification destination settings
 
    - Screen when the notification method is Webhook
 
-     .. figure:: /images/ja/manuals/platform/notification/新規通知先設定画面_Webhook_v2-8.png
+     .. figure:: /images/ja/manuals/platform/notification/新規通知先設定画面_Webhook_v2-11.png
         :width: 600px
         :align: left
 
@@ -139,13 +139,13 @@ Procedure for registering notification destination settings
 
    |
 
-   - Screen when the notification method is ServiceNow (record registration)
+   - Screen when the notification method is ServiceNow
 
-     .. figure:: /images/ja/manuals/platform/notification/新規通知先設定画面_ServiceNow_v2-8.png
+     .. figure:: /images/ja/manuals/platform/notification/新規通知先設定画面_ServiceNow_v2-11.png
         :width: 600px
         :align: left
 
-     .. list-table:: New notification destination registration - ServiceNow (record registration)
+     .. list-table:: New notification destination registration - ServiceNow
         :widths: 30 70
         :header-rows: 1
         :align: left
@@ -169,8 +169,20 @@ Procedure for registering notification destination settings
 
    |
 
+   .. note:: | About notifications to ServiceNow (registration/update)
+      | Notifications to ServiceNow support both registering a new record (POST) and updating an existing record (PATCH).
+      | When a notification job is registered, if information that uniquely identifies the record to update (sys_id) has been passed along, the notification is sent as an update (PATCH); otherwise it is sent as a new registration (POST).
+      | Example: when OASE opens an incident, takes remedial action on it, and then closes it, the incident is newly registered (POST) when it's opened, and if the same destination is used, the record opened earlier is updated (PATCH) when the action completes and the incident is closed.
+      |
+      | In the OASE rule settings, if the pre-notification and post-notification destinations are configured as the same ServiceNow destination, the sys_id of the record newly registered by the pre-notification is automatically carried over to the post-notification, and the post-notification is sent as an update (PATCH) to that record.
+      | If the pre-notification and post-notification destinations differ, or if no pre-notification is sent, the sys_id is not carried over, and the post-notification is sent as a new registration (POST).
+      | For the OASE rule settings (pre- and post-notification), see :doc:`../oase/oase`.
+      | You can check the registration (POST) / update (PATCH) results of sent notifications from :ref:`notification_job_list`.
+
+   |
+
    .. tip:: | About notification templates
-      | When using the ServiceNow (record registration) notification method, you must adjust the template format.
+      | When using the ServiceNow notification method, you must adjust the template format.
       | For notification templates, see :ref:`notification_template_common`.
       | For how to change settings and for configuration examples, see :ref:`notification_template_sample_servicenow_register`.
 
@@ -207,7 +219,7 @@ Checking notification destination settings in detail
 #. | The :menuselection:`Notification Destination Settings Details` screen is displayed.
    | In addition to checking the details, you can edit, delete, and run a notification test.
 
-   .. figure:: /images/ja/manuals/platform/notification/通知先設定詳細画面_v2-8.png
+   .. figure:: /images/ja/manuals/platform/notification/通知先設定詳細画面_v2-11.png
       :width: 600px
       :align: left
 
@@ -248,7 +260,7 @@ Editing notification destination settings
 
 #. | The :menuselection:`Edit Notification Destination Settings` screen is displayed. Edit the notification destination information and click :guilabel:`Register`.
 
-   .. figure:: /images/ja/manuals/platform/notification/新規通知先設定画面_Mail_v2-8.png
+   .. figure:: /images/ja/manuals/platform/notification/新規通知先設定画面_Mail_v2-11.png
       :width: 600px
       :align: left
 
@@ -305,3 +317,154 @@ Deleting notification destination settings
 
    .. tip::
       | A notification destination setting that has been deleted cannot be restored.
+
+.. _notification_job_list:
+
+Checking notification jobs
+===========================
+
+| Notifications sent based on the notification management settings (including ServiceNow incident registration/update) are recorded as "notification jobs", and you can check their send results on the list and detail screens.
+
+Checking the notification job list
+-------------------------------------
+
+| Check the notification job list with the following procedure.
+
+#. | Log in to the Exastro system as an Organization administrator.
+
+#. | Click :menuselection:`Job Management --> Notification Job List` from the menu.
+
+#. | The :menuselection:`Notification Job Target Workspace List` screen is displayed. Select the Workspace you want to check, or click :guilabel:`Notification Job List`.
+
+   .. figure:: /images/ja/manuals/platform/notification/通知ジョブ対象ワークスペース一覧画面_v2-11.png
+      :width: 600px
+      :align: left
+
+   .. tip:: | Only Workspaces you have access permission for are displayed.
+
+#. | The :menuselection:`Notification Job List` screen is displayed.
+
+   .. figure:: /images/ja/manuals/platform/notification/通知ジョブ一覧画面_v2-11.png
+      :width: 900px
+      :align: left
+
+   | On the list screen, you can filter and sort (ascending/descending) using the following search conditions.
+
+   .. list-table:: Notification job list - search conditions
+      :widths: 30 70
+      :header-rows: 1
+      :align: left
+
+      * - Item name
+        - Description
+      * - Notification ID
+        - Filters by specifying the notification job ID (exact match).
+      * - Status
+        - | Filters by selecting the notification send result status (Unsent / Successful / Failed / AbortedExpired) from a drop-down list.
+      * - Notification method
+        - | Filters by selecting Mail / Teams (Workflows) / Teams / Webhook / ServiceNow from a drop-down list.
+      * - Destination name
+        - Filters by specifying the notification destination name (partial match).
+      * - Registration date/time (From/To)
+        - Filters by the range of the date/time the notification job was registered.
+      * - Send date/time (From/To)
+        - Filters by the range of the date/time the notification was sent (successfully). Unsent or failed notification jobs are not included.
+      * - HTTP response code
+        - Filters by specifying the HTTP response code returned by the destination.
+      * - Retry count
+        - Filters by specifying the number of times the notification was retried.
+
+   | If you specify multiple conditions, notification jobs are filtered by all of them (AND condition).
+
+   | The list screen displays the following items.
+
+   .. list-table:: Notification job list - displayed items
+      :widths: 30 70
+      :header-rows: 1
+      :align: left
+
+      * - Item name
+        - Description
+      * - Notification ID
+        - Displays the ID that uniquely identifies the notification job.
+      * - Destination name
+        - Displays the notification destination name of the recipient.
+      * - Notification method
+        - Displays one of Mail / Teams (Workflows) / Teams / Webhook / ServiceNow.
+      * - Status
+        - | Displays the notification send result status.
+          | Unsent: not yet sent, Successful: sent successfully, Failed: send failed, AbortedExpired: processing was cancelled due to expiration (when the send queue could not be processed within a certain amount of time).
+      * - Registration date/time
+        - Displays the date/time the notification job was registered.
+      * - Send date/time
+        - Displays the date/time the notification was sent (successfully).
+      * - HTTP response
+        - Displays the HTTP response code returned by the destination.
+      * - ServiceNow send method
+        - | Displayed only when the notification method is ServiceNow.
+          | Displays whether the notification was sent as a new registration (POST) or an update (PATCH).
+      * - Retry count
+        - Displays the number of times the notification was retried.
+
+   | You can also export the contents of the list in CSV format.
+
+Checking notification job details
+-------------------------------------
+
+| Check notification job details with the following procedure.
+
+#. | Following the procedure in :ref:`notification_job_list`, display the :menuselection:`Notification Job List` screen.
+
+#. | Click the notification job whose details you want to check.
+
+#. | The :menuselection:`Notification Job Details` screen is displayed.
+
+   .. figure:: /images/ja/manuals/platform/notification/通知ジョブ詳細画面_v2-11.png
+      :width: 900px
+      :align: left
+
+   | The detail screen lets you check the following items.
+
+   .. list-table:: Notification job details - displayed items
+      :widths: 30 70
+      :header-rows: 1
+      :align: left
+
+      * - Item name
+        - Description
+      * - Notification ID
+        - Displays the ID that uniquely identifies the notification job.
+      * - Destination ID
+        - Displays the notification destination ID of the recipient.
+      * - Destination name
+        - Displays the notification destination name of the recipient.
+      * - Notification method
+        - Displays one of Mail / Teams (Workflows) / Teams / Webhook / ServiceNow.
+      * - Func ID
+        - Displays the ID of the feature that triggered the notification.
+      * - Status
+        - | Displays the notification send result status.
+          | Unsent: not yet sent, Successful: sent successfully, Failed: send failed, AbortedExpired: processing was cancelled due to expiration (when the send queue could not be processed within a certain amount of time).
+      * - Send date/time
+        - Displays the date/time the notification was sent (successfully).
+      * - ServiceNow send method
+        - | Displayed only when the notification method is ServiceNow.
+          | Displays whether the notification was sent as a new registration (POST) or an update (PATCH).
+      * - Func information
+        - Displays additional information passed from the source of the notification.
+      * - Notification message content
+        - Displays the title and body content of the sent notification.
+      * - HTTP response code
+        - Displays the HTTP response code returned by the destination.
+      * - HTTP response body
+        - Displays the content of the HTTP response body returned by the destination.
+      * - Retry enabled
+        - Displays whether retry is enabled for send failures.
+      * - Retry count
+        - Displays the number of times the notification was actually retried.
+      * - Retry limit
+        - Displays the maximum number of retries for sending.
+      * - Registration date/time
+        - Displays the date/time the notification job was registered.
+      * - Update date/time
+        - Displays the date/time the notification job was last updated.

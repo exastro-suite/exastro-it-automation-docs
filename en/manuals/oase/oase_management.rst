@@ -1491,20 +1491,24 @@ Usage example in the parameter
 Setting examples of the notification template (common)
 ------------------------------------------------------
 
-Setting items (for ServiceNow (record registration))
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+| As a setting example when ServiceNow is selected as the notification method, the following shows an example that registers a new record each time.
 
-This section describes TITLE and BODY when ServiceNow (record registration) is selected as the notification method in the notification template (common).
+.. tip:: | For a setting example that uses a rule's pre-notification and post-notification to register and then update (close) a ServiceNow incident in one flow, see :ref:`notification_template_sample_servicenow_update` (Appendix) in :doc:`oase`.
+
+Setting items (for ServiceNow)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+This section describes TITLE and BODY when ServiceNow is selected as the notification method in the notification template (common).
 
 About TITLE
 """""""""""
 
-| When ServiceNow (record registration) is selected as the notification method, what is written in TITLE is not used.
+| When ServiceNow is selected as the notification method, what is written in TITLE is not used.
 
 About BODY
 """"""""""
 
-| When ServiceNow (record registration) is selected as the notification method, BODY must be written in the format of the request body used when registering a record with the ServiceNow REST API.
+| When ServiceNow is selected as the notification method, BODY must be written in the format of the request body used when registering a record with the ServiceNow REST API.
 
 - The template example is only an example. Customize it as appropriate for your actual operation.
 
@@ -1552,6 +1556,7 @@ Setting example for registering a record in the ServiceNow incident table
 | This shows an example in which, starting from the contents of the default template, the contents of TITLE are set in the short_description of ServiceNow, and the contents of the event RAW data and the agent are set in BODY as the description of ServiceNow.
 | The contents of the event RAW data (raw_event_data) and the agent (exastro_agents) are set dynamically using the loop processing of the Jinja template.
 
+.. include:: ../../include/oase_servicenow_template_title_body_tip.rst
 
 - | Template example for 1. New event (on receipt): New(received).j2
 
@@ -1610,25 +1615,4 @@ Setting example for registering a record in the ServiceNow incident table
 .. figure:: /images/ja/oase/oase_management/snow_incident_sample_02_merged.drawio.png
   :width: 800px
   :alt: New event (to be consolidated): ServiceNow (incident)
-
-.. tip:: | About TITLE
-   | When ServiceNow (record registration) is selected as the notification method, what is written in TITLE is not used.
-
-.. tip:: | About BODY
-
-   | When ServiceNow (record registration) is selected as the notification method, what is written in BODY is used as the request body.
-
-   | Therefore, BODY must be written in the format of the request body used when registering a record with the ServiceNow REST API.
-
-   - The template example is only an example. Customize it as appropriate for your actual operation.
-
-   - For the parameters to use, see the manuals and the REST API reference for the ServiceNow application you use.
-
-     - See the `ServiceNow Table API manual <https://www.servicenow.com/docs/en-US/bundle/washingtondc-api-reference/page/integrate/inbound-rest/concept/c_TableAPI.html>`_.
-
-     - REST API Explorer
-
-       - `https://<instance-name>.service-now.com/$restapi.do`
-
-       -  For how to use the REST API Explorer, see the `ServiceNow manual <https://www.servicenow.com/docs/en-US/bundle/washingtondc-api-reference/page/integrate/inbound-rest/task/t_GetStartedAccessExplorer.html>`_.
 
