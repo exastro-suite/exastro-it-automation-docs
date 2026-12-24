@@ -51,7 +51,7 @@
 
    - 新規通知先設定画面（共通部、送信設定）
 
-     .. figure:: /images/ja/manuals/platform/notification/新規通知先設定画面_共通_v2-8.png
+     .. figure:: /images/ja/manuals/platform/notification/新規通知先設定画面_共通_v2-11.png
         :width: 600px
         :align: left
 
@@ -80,7 +80,7 @@
 
    - 通知方法がMailの時の画面
 
-     .. figure:: /images/ja/manuals/platform/notification/新規通知先設定画面_Mail_v2-8.png
+     .. figure:: /images/ja/manuals/platform/notification/新規通知先設定画面_Mail_v2-11.png
         :width: 600px
         :align: left
 
@@ -98,7 +98,7 @@
 
    - 通知方法がTeams(Workflows)の時の画面
 
-     .. figure:: /images/ja/manuals/platform/notification/新規通知先設定画面_TeamsWF_v2-8.png 
+     .. figure:: /images/ja/manuals/platform/notification/新規通知先設定画面_TeamsWF_v2-11.png
         :width: 600px
         :align: left
 
@@ -116,7 +116,7 @@
 
    - 通知方法がWebhookの時の画面
 
-     .. figure:: /images/ja/manuals/platform/notification/新規通知先設定画面_Webhook_v2-8.png
+     .. figure:: /images/ja/manuals/platform/notification/新規通知先設定画面_Webhook_v2-11.png
         :width: 600px
         :align: left
 
@@ -139,13 +139,13 @@
 
    |
 
-   - 通知方法がServiceNow(レコード登録)の時の画面
+   - 通知方法がServiceNowの時の画面
 
-     .. figure:: /images/ja/manuals/platform/notification/新規通知先設定画面_ServiceNow_v2-8.png
+     .. figure:: /images/ja/manuals/platform/notification/新規通知先設定画面_ServiceNow_v2-11.png
         :width: 600px
         :align: left
 
-     .. list-table:: 新規通知先設定登録 - ServiceNow(レコード登録)
+     .. list-table:: 新規通知先設定登録 - ServiceNow
         :widths: 30 70
         :header-rows: 1
         :align: left
@@ -169,12 +169,24 @@
 
    |
 
+   .. note:: | ServiceNowへの通知（登録／更新）について
+      | ServiceNowへの通知は、新規レコードの登録（POST）と、既存レコードの更新（PATCH）の両方に対応しています。
+      | 通知ジョブの登録時に、更新先のレコードを一意に特定する情報（sys_id）が連携された場合は更新（PATCH）、連携されなかった場合は新規登録（POST）として送信されます。
+      | 例：OASEでインシデントの起票→対処→クローズを行う場合、起票時は新規登録（POST）され、対処・クローズ時は同じ通知先であれば起票時のレコードが更新（PATCH）されます。
+      |
+      | OASEのルール設定で、事前通知と事後通知の通知先が同一のServiceNow宛先として設定されている場合、事前通知で新規登録されたレコードのsys_idが自動的に事後通知に引き継がれ、事後通知は当該レコードの更新（PATCH）として送信されます。
+      | 事前通知と事後通知の通知先が異なる場合や、事前通知を行っていない場合は、sys_idの引き継ぎは行われず、事後通知は新規登録（POST）として送信されます。
+      | OASEのルール設定（事前・事後通知）については、 :doc:`../oase/oase` を参照してください。
+      | 送信された通知の登録（POST）／更新（PATCH）の結果は、 :ref:`notification_job_list` から確認できます。
+
+   |
+
    .. tip:: | 通知のテンプレートについて
-      | ServiceNow (レコード登録)の通知方法を利用する場合は、テンプレートのフォーマット調整が必須です。
+      | ServiceNowの通知方法を利用する場合は、テンプレートのフォーマット調整が必須です。
       | 通知のテンプレートについては、 :ref:`notification_template_common` を参照してください。
       | 設定変更、設定例については、 :ref:`notification_template_sample_servicenow_register` を参照してください。
 
-   | 
+   |
    | 送信設定で選択可能なイベント種別とタイミングは :ref:`こちら<oase_event_category>` を参照してください。
 
 通知先設定の詳細確認
@@ -207,7 +219,7 @@
 #. | :menuselection:`通知先設定詳細` 画面が表示されます。
    | 詳細確認の他、編集、削除、通知テストが実施できます。
 
-   .. figure:: /images/ja/manuals/platform/notification/通知先設定詳細画面_v2-8.png
+   .. figure:: /images/ja/manuals/platform/notification/通知先設定詳細画面_v2-11.png
       :width: 600px
       :align: left
 
@@ -248,12 +260,12 @@
 
 #. | :menuselection:`通知先設定編集` 画面が表示されるので、通知先の情報を編集し、 :guilabel:`登録` をクリックします。
 
-   .. figure:: /images/ja/manuals/platform/notification/新規通知先設定画面_Mail_v2-8.png
+   .. figure:: /images/ja/manuals/platform/notification/新規通知先設定画面_Mail_v2-11.png
       :width: 600px
       :align: left
 
    |
-   
+
    .. list-table:: 通知先設定編集
       :widths: 30 70
       :header-rows: 1
@@ -305,4 +317,154 @@
 
    .. tip::
       | 一度削除した通知先設定を復元することは出来ません。
-      
+
+.. _notification_job_list:
+
+通知ジョブの確認
+================
+
+| 通知管理の設定に基づいて送信された通知（ServiceNowへのインシデント登録・更新を含む）は、「通知ジョブ」として記録されており、一覧・詳細画面でその送信結果を確認することができます。
+
+通知ジョブ一覧の確認
+---------------------
+
+| 通知ジョブ一覧の確認は、下記の手順で行ないます。
+
+#. | Exastro システムにオーガナイゼーション管理者でログインします。
+
+#. | メニューより :menuselection:`ジョブ管理 --> 通知ジョブ一覧` をクリックします。
+
+#. | :menuselection:`通知ジョブ対象ワークスペース一覧` 画面が表示されるので、確認したいワークスペースを選択、または :guilabel:`通知ジョブ一覧` をクリックします。
+
+   .. figure:: /images/ja/manuals/platform/notification/通知ジョブ対象ワークスペース一覧画面_v2-11.png
+      :width: 600px
+      :align: left
+
+   .. tip:: | アクセス権限のあるワークスペースのみ表示されます。
+
+#. | :menuselection:`通知ジョブ一覧` 画面が表示されます。
+
+   .. figure:: /images/ja/manuals/platform/notification/通知ジョブ一覧画面_v2-11.png
+      :width: 900px
+      :align: left
+
+   | 一覧画面では、以下の検索条件での絞り込みおよび並び替え（昇順／降順）ができます。
+
+   .. list-table:: 通知ジョブ一覧 - 検索条件
+      :widths: 30 70
+      :header-rows: 1
+      :align: left
+
+      * - 項目名
+        - 説明
+      * - 通知ID
+        - 通知ジョブIDを指定して絞り込みます（完全一致）。
+      * - ステータス
+        - | 通知の送信結果ステータス（Unsent／Successful／Failed／AbortedExpired）をプルダウンから選択して絞り込みます。
+      * - 通知方式
+        - | Mail／Teams(Workflows)／Teams／Webhook／ServiceNowをプルダウンから選択して絞り込みます。
+      * - 宛先名
+        - 通知先名を指定して絞り込みます（部分一致）。
+      * - 登録日時（From/To）
+        - 通知ジョブが登録された日時の範囲で絞り込みます。
+      * - 送信日時（From/To）
+        - 通知が送信（成功）された日時の範囲で絞り込みます。未送信・送信失敗の通知ジョブは対象になりません。
+      * - HTTPレスポンスコード
+        - 送信先から返却されたHTTPレスポンスコードを指定して絞り込みます。
+      * - リトライ回数
+        - 送信リトライが行われた回数を指定して絞り込みます。
+
+   | 複数の条件を指定した場合は、すべての条件を満たす通知ジョブに絞り込まれます（AND条件）。
+
+   | 一覧画面には、以下の項目が表示されます。
+
+   .. list-table:: 通知ジョブ一覧 - 表示項目
+      :widths: 30 70
+      :header-rows: 1
+      :align: left
+
+      * - 項目名
+        - 説明
+      * - 通知ID
+        - 通知ジョブを一意に識別するIDを表示します。
+      * - 宛先名
+        - 送信先の通知先名を表示します。
+      * - 通知方式
+        - Mail／Teams(Workflows)／Teams／Webhook／ServiceNowのいずれかを表示します。
+      * - ステータス
+        - | 通知の送信結果ステータスを表示します。
+          | Unsent：未送信、Successful：送信成功、Failed：送信失敗、AbortedExpired：有効期限切れで処理中止（送信キューを捌き切れず一定時間以上経過した場合）
+      * - 登録日時
+        - 通知ジョブが登録された日時を表示します。
+      * - 送信日時
+        - 通知が送信（成功）した日時を表示します。
+      * - HTTP応答
+        - 送信先から返却されたHTTPレスポンスコードを表示します。
+      * - ServiceNow送信方式
+        - | 通知方式がServiceNowの場合のみ表示されます。
+          | 新規登録（POST）／更新（PATCH）のいずれで送信されたかを表示します。
+      * - リトライ回数
+        - 送信リトライが行われた回数を表示します。
+
+   | また、一覧の内容はCSV形式で出力することができます。
+
+通知ジョブ詳細の確認
+---------------------
+
+| 通知ジョブ詳細の確認は、下記の手順で行ないます。
+
+#. | :ref:`notification_job_list` の手順に従い、 :menuselection:`通知ジョブ一覧` 画面を表示します。
+
+#. | 詳細を確認したい通知ジョブをクリックします。
+
+#. | :menuselection:`通知ジョブ詳細` 画面が表示されます。
+
+   .. figure:: /images/ja/manuals/platform/notification/通知ジョブ詳細画面_v2-11.png
+      :width: 900px
+      :align: left
+
+   | 詳細画面では、以下の項目を確認できます。
+
+   .. list-table:: 通知ジョブ詳細 - 表示項目
+      :widths: 30 70
+      :header-rows: 1
+      :align: left
+
+      * - 項目名
+        - 説明
+      * - 通知ID
+        - 通知ジョブを一意に識別するIDを表示します。
+      * - 宛先ID
+        - 送信先の通知先IDを表示します。
+      * - 宛先名
+        - 送信先の通知先名を表示します。
+      * - 通知方式
+        - Mail／Teams(Workflows)／Teams／Webhook／ServiceNowのいずれかを表示します。
+      * - Func ID
+        - 通知の発生元となった機能のIDを表示します。
+      * - ステータス
+        - | 通知の送信結果ステータスを表示します。
+          | Unsent：未送信、Successful：送信成功、Failed：送信失敗、AbortedExpired：有効期限切れで処理中止（送信キューを捌き切れず一定時間以上経過した場合）
+      * - 送信日時
+        - 通知が送信（成功）した日時を表示します。
+      * - ServiceNow送信方式
+        - | 通知方式がServiceNowの場合のみ表示されます。
+          | 新規登録（POST）／更新（PATCH）のいずれで送信されたかを表示します。
+      * - Func情報
+        - 通知の発生元から連携された付加情報を表示します。
+      * - 通知メッセージ内容
+        - 送信した通知のタイトル・本文の内容を表示します。
+      * - HTTPレスポンスコード
+        - 送信先から返却されたHTTPレスポンスコードを表示します。
+      * - HTTPレスポンスボディ
+        - 送信先から返却されたHTTPレスポンスボディの内容を表示します。
+      * - リトライ有効
+        - 送信失敗時のリトライが有効かどうかを表示します。
+      * - リトライ回数
+        - 実際に送信リトライが行われた回数を表示します。
+      * - リトライ上限
+        - 送信リトライの上限回数を表示します。
+      * - 登録日時
+        - 通知ジョブが登録された日時を表示します。
+      * - 更新日時
+        - 通知ジョブが最後に更新された日時を表示します。

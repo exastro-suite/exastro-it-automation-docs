@@ -1175,13 +1175,15 @@ Rule screen
      - Select the notification destination.
      - \-
      - Select from list
-     - \-
+     - | \-
+       | ※2
    * - Action name
      - | [Source data]
        | OASE/Action/Action name
      - \-
      - Select from list
-     - \-
+     - | \-
+       | ※2
    * - Post-event notification
      -
      - \-
@@ -1197,7 +1199,8 @@ Rule screen
      - Select the notification destination.
      - \-
      - Select from list
-     - \-
+     - | \-
+       | ※2
    * - Action (Label Inheritance)
      - Select whether to use the labels of the original event used in the rule as the parameters of the action.
      - \-
@@ -1227,6 +1230,7 @@ Rule screen
      - Maximum length 4000 bytes
 
 | \*1 For the templates that can be used for pre- and post-notifications, see :ref:`variables_available_templates`.
+| \*2 For the pre-notification/action/post-notification setting patterns and whether each notification is actually sent, see :ref:`notification_pattern_matrix`.
 
 Conclusion labels can be set in the window displayed by clicking the :guilabel:`Conclusion label settings` field.
 
@@ -1400,6 +1404,67 @@ Evaluation Result
               "msg": null,
               "result": false,
               "type": "Conductor"
+          }
+      }
+
+   | When pre-notification and post-notification are configured, the action result also includes `before_action` (the pre-notification result) and `after_action` (the post-notification result).
+   | `notification_ids` is a dictionary keyed by the destination ID (notification destination ID), whose value is the notification ID of the notification sent to that destination.
+   | When the pre-notification and post-notification destinations are the same, the same destination ID is included in both `before_action.notification_ids` and `after_action.notification_ids` (for a ServiceNow destination, this is when the sys_id is carried over — see :ref:`variables_available_templates` for details).
+
+   .. code-block:: none
+      :name: Display example when pre-notification, post-notification, and an action are all configured (formatted for documentation)
+      :caption: Display example when pre-notification, post-notification, and an action are all configured (formatted for documentation)
+      :lineno-start: 1
+
+      # Example when pre-notification, post-notification, and an action are all configured (one notification destination)
+      {
+          "action": {
+              "msg": null,
+              "result": true,
+              "type": "Conductor"
+          },
+          "after_action": {
+              "msg": null,
+              "notification_ids": {
+                  "DESTINATION_ID_xxxxxxxxxxxx": "NOTIFICATION_ID_AFTER_xxxxxxxxxxxx"
+              },
+              "result": true,
+              "type": "after_notification"
+          },
+          "before_action": {
+              "msg": null,
+              "notification_ids": {
+                  "DESTINATION_ID_xxxxxxxxxxxx": "NOTIFICATION_ID_BEFORE_xxxxxxxxxxxx"
+              },
+              "result": true,
+              "type": "before_notification"
+          }
+      }
+
+      # Example when pre-notification, post-notification, and an action are all configured (two notification destinations)
+      {
+          "action": {
+              "msg": null,
+              "result": true,
+              "type": "Conductor"
+          },
+          "after_action": {
+              "msg": null,
+              "notification_ids": {
+                  "DESTINATION_ID_A_xxxxxxxxxxxx": "NOTIFICATION_ID_AFTER_A_xxxxxxxxxxxx",
+                  "DESTINATION_ID_B_xxxxxxxxxxxx": "NOTIFICATION_ID_AFTER_B_xxxxxxxxxxxx"
+              },
+              "result": true,
+              "type": "after_notification"
+          },
+          "before_action": {
+              "msg": null,
+              "notification_ids": {
+                  "DESTINATION_ID_A_xxxxxxxxxxxx": "NOTIFICATION_ID_BEFORE_A_xxxxxxxxxxxx",
+                  "DESTINATION_ID_B_xxxxxxxxxxxx": "NOTIFICATION_ID_BEFORE_B_xxxxxxxxxxxx"
+              },
+              "result": true,
+              "type": "before_notification"
           }
       }
 
@@ -1735,6 +1800,60 @@ Pre- and post-notification templates
      Remarks                  : {{ conductor.note }}
 
 
+Variables available in templates
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+| The main variables available in the pre-notification and post-notification templates are as follows.
+
+.. list-table::
+   :widths: 25 15 15 60
+   :header-rows: 1
+   :align: left
+
+   * - Variable
+     - Pre-notification
+     - Post-notification
+     - Remarks
+   * - events
+     - Yes
+     - Yes
+     - The list of events used for rule evaluation.
+   * - rule
+     - Yes
+     - Yes
+     - Information about the matched rule.
+   * - action
+     - Yes
+     - Yes
+     - | Information about the configured action.
+       | Has no value if no action is configured.
+   * - action_log
+     - Yes
+     - Yes
+     - Action history information.
+   * - conclusion_event
+     - Yes
+     - Yes
+     - Information about the conclusion event.
+   * - conductor
+     - \-
+     - Yes
+     - | The Conductor's execution status.
+       | Not available at the time of pre-notification, because the Conductor has not been launched yet.
+   * - _servicenow_sys_ids
+     - \-
+     - Yes
+     - | A dictionary keyed by the destination ID.
+       | A value is set only when the pre-notification and post-notification destinations are configured as the same ServiceNow destination.
+       | This variable is for referencing the sys_id of the record registered by the pre-notification — its value cannot be updated or set to an arbitrary value (read-only).
+       | For the ServiceNow integration in pre-/post-notification, see :doc:`../organization_management/notification`.
+
+| An example of the `_servicenow_sys_ids` structure is as follows. The key is the destination ID, and the value is the sys_id of the record registered in ServiceNow for that destination.
+
+.. code-block:: none
+
+   {'DESTINATION_ID_xxxxxxxxxxxx': 'SYS_ID_xxxxxxxxxxxxxxxxxxxxxxxxxx'}
+
 Result patterns when variables are used
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -1778,3 +1897,149 @@ Result patterns when variables are used
 - | conductor.note
   | Issued
   | Not issued
+
+
+.. _notification_pattern_matrix:
+
+Pre-notification/action/post-notification setting patterns
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+| The setting patterns for pre-notification, action, and post-notification in the rule settings, and whether each notification is actually sent, are as follows.
+| If you configure post-notification only, or both pre-notification and post-notification, without configuring an action, post-notification would never fire, so this combination cannot be registered/updated and results in an error.
+
+.. list-table::
+   :widths: 35 15 30 10
+   :header-rows: 1
+   :align: left
+
+   * - Setting pattern
+     - Pre-notification
+     - Post-notification
+     - Allowed
+   * - Neither pre- nor post-notification configured (action only)
+     - Not sent
+     - Not sent
+     - Yes
+   * - Pre-notification only, with an action
+     - Sent
+     - Not sent
+     - Yes
+   * - Pre-notification only, without an action
+     - Sent
+     - Not sent
+     - Yes
+   * - Pre-notification + post-notification, with an action
+     - Sent
+     - | Sent
+       | (sent regardless of whether the result is Completed, Completed (abnormal), or Launch failed)
+     - Yes
+   * - Pre-notification + post-notification, without an action
+     - \-
+     - \-
+     - | No
+       | (error at registration/update time)
+   * - Post-notification only (no pre-notification)
+     - \-
+     - \-
+     - | No
+       | (error at registration/update time — configuring an action is required whenever post-notification is configured)
+
+| In the "pre-notification + post-notification, with an action" pattern above, when the pre-notification and post-notification destinations are configured as the same ServiceNow destination, the sys_id of the record registered by the pre-notification is carried over to the post-notification, and `_servicenow_sys_ids` described in :ref:`variables_available_templates` becomes available.
+
+
+.. _notification_template_sample_servicenow_update:
+
+ServiceNow incident registration/update setting example
+---------------------------------------------------------
+
+| In addition to registering new records (POST), notifications to ServiceNow also support updating existing records (PATCH).
+| This section shows a setting example that registers an incident with a rule's pre-notification, and then updates and closes that same incident with the same rule's post-notification (the result of the action's execution).
+
+.. tip:: | For a setting example that registers a new record each time, such as upon event reception, see :ref:`notification_template_sample_servicenow_register` in :doc:`oase_management`.
+
+.. note:: | Using the setting example in this section requires the following prerequisites.
+   | - In the rule settings, the same ServiceNow destination must be configured for both pre-notification and post-notification.
+   | - For the rule settings (pre-notification, post-notification, and action), see :ref:`variables_available_templates` and :ref:`notification_pattern_matrix` on this page.
+   | - For the ServiceNow destination settings and the registration (POST) / update (PATCH) behavior, see :doc:`../organization_management/notification`.
+
+.. include:: ../../include/oase_servicenow_template_title_body_tip.rst
+
+Pre-notification template example (incident registration)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+| This is a template example that newly registers (POST) an incident in ServiceNow as soon as the rule matches.
+
+.. code-block:: jinja
+
+   [TITLE]
+   Pre-notification template (incident registration)
+   [BODY]
+   {
+     "short_description": "[Email Service] Incident automatically detected",
+     "description": "before{% for event in events %} event_id={{ event.labels._id }}{% endfor %}{% if conclusion_event.labels._id %} conclusion_event_id={{ conclusion_event.labels._id }}{% endif %} description",
+     "caller_id": "{{ conclusion_event.labels.label_act }}",
+     "impact": "2",
+     "urgency": "2",
+     "category": "Software",
+     "contact_type": "Phone",
+     "subcategory": "Email",
+     "priority": "3",
+     "service": "Email Service",
+     "state": "2"
+   }
+
+Post-notification template example (incident update/close)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+| This is a template example that updates (PATCH) the incident registered by the pre-notification, depending on the result of the action's execution.
+| It branches on the values of `conductor.status` and `action_log.status` to decide whether to close the incident or hold off on closing it.
+
+.. code-block:: jinja
+
+   [TITLE]
+   Post-notification template (incident update/close)
+   [BODY]
+   {
+   {% if conductor is defined and conductor.status == "Completed" %}
+     "state": "7",
+     "close_code": "Resolved - Permanent Fix Applied",
+     "close_notes": "Closing because the automated remediation has completed. conductor.status={{ conductor.status }} / conductor_instance_id={{ action_log.conductor_instance_id }}"
+   {% elif action_log is defined and action_log.status == "Launch failed" %}
+     "work_notes": "The action-based remediation was not performed. Please check the situation. Closing is being held off.{% for event in events %} event_id={{ event.labels._id }}{% endfor %}"
+   {% else %}
+     "work_notes": "An error occurred during the action-based remediation. Please check the situation. Closing is being held off.{% for event in events %} event_id={{ event.labels._id }}{% endfor %} / conductor.status={{ conductor.status }} / conductor_instance_id={{ action_log.conductor_instance_id }}"
+   {% endif %}
+   }
+
+| The cases in which each branch of the `{% if %}` to `{% endif %}` in the template above is executed are as follows.
+
+.. list-table:: Use cases for each branch of the post-notification template
+   :widths: 25 35 40
+   :header-rows: 1
+   :align: left
+
+   * - Branch
+     - Case
+     - Template behavior
+   * - | if conductor is defined and
+       | conductor.status == "Completed"
+     - The action was launched and the Conductor ended normally.
+     - Closes the incident, setting `state`, `close_code`, and `close_notes`.
+   * - | elif action_log is defined and
+       | action_log.status == "Launch failed"
+     - | The action could not be launched (launch failed).
+       | This happens when the Conductor itself never launched, due to a defect in the information passed from the event to the action (e.g. parameter sheet linkage or the target host).
+     - Holds off on closing, appending a message to `work_notes` asking to check the situation.
+   * - else (any case not covered above)
+     - | All other cases. The action was launched, but the Conductor ended abnormally, ended with a warning, was emergency-stopped, had its reservation cancelled, or ended with an unexpected error,
+       | or the status was forced to Completed (abnormal) due to a data-link inconsistency between the Conductor and the rule.
+     - Holds off on closing, appending a message to `work_notes` asking to check the situation, along with `conductor.status` and `conductor_instance_id` information.
+
+| For the setting patterns of actions, pre-notification, and post-notification, and the detailed correspondence of statuses, see :ref:`notification_pattern_matrix` and "Result patterns when variables are used" in :ref:`variables_available_templates` on this page.
+
+.. tip:: | How the PATCH destination is determined
+   | The post-notification template above contains no description that specifies the PATCH destination (the incident to update).
+   | When the pre-notification and post-notification destinations are configured as the same ServiceNow destination, the Platform side automatically carries over the sys_id and determines the PATCH destination.
+   | For details on this mechanism, see the description of `_servicenow_sys_ids` in :ref:`variables_available_templates`.
+
+.. note:: | Screen captures and notification result examples for this section will be added separately.
