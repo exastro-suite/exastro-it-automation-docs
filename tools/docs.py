@@ -10,11 +10,11 @@ conf.py からテーマ(../../exastro_documents)などを相対パスで参照�
 置き場所は src/<version>/ でなければならない。
 
 サブコマンド:
-  list                         バージョン一覧と worktree の状態を表示する
+  list                         バージョン一覧(開発中のものを含む)と worktree の状態を表示する
   current                      公開中の最新バージョン(current)を表示する
   worktree [V ...] [--all]     src/<V>/ に release/<V> を取り出す
   build    [V ...] [--all]     HTML をビルドする(既定の出力先は docs/)
-  new-version NEW --from OLD   release/OLD から release/NEW を作る
+  new-version NEW --from OLD   release/OLD から release/NEW を作る(src/versions.json は公開時に手で変更する)
 """
 import argparse
 import json
@@ -47,22 +47,16 @@ def load_versions():
         return json.load(f)
 
 
-def save_versions(data):
-    with open(VERSIONS_FILE, "w", encoding="utf-8") as f:
-        f.write("{\n")
-        f.write(f'    "current": "{data["current"]}",\n')
-        f.write('    "versions": [' + ", ".join(f'"{v}"' for v in data["versions"]) + "]\n")
-        f.write("}\n")
-
-
 def resolve_versions(args):
     data = load_versions()
     if args.all:
         return list(data["versions"])
     if args.versions:
-        unknown = [v for v in args.versions if v not in data["versions"]]
+        # 開発中で src/versions.json にまだ載せていないバージョンも、ブランチか worktree があれば扱う
+        remote = getattr(args, "remote", "origin")
+        unknown = [v for v in args.versions if v not in data["versions"] and not version_exists(v, remote)]
         if unknown:
-            sys.exit(f"src/versions.json にないバージョンです: {' '.join(unknown)}")
+            sys.exit(f"バージョンが見つかりません(src/versions.json にも release/<version> ブランチにもない): {' '.join(unknown)}")
         return args.versions
     return [data["current"]]
 
@@ -73,6 +67,12 @@ def worktree_dir(v):
 
 def has_ref(ref):
     return git("show-ref", "--verify", "-q", ref, check=False).returncode == 0
+
+
+def version_exists(v, remote="origin"):
+    branch = BRANCH_PREFIX + v
+    return (os.path.exists(os.path.join(worktree_dir(v), ".git"))
+            or has_ref(f"refs/heads/{branch}") or has_ref(f"refs/remotes/{remote}/{branch}"))
 
 
 def ensure_worktree(v, detach=False, remote="origin"):
@@ -122,6 +122,16 @@ def cmd_list(args):
             state = f"src/{v} ({head})"
         mark = " (current)" if v == data["current"] else ""
         log(f"{v:<8}{mark:<11}{state}")
+    listed = set(data["versions"])
+    refs = git("for-each-ref", "--format=%(refname)", f"refs/heads/{BRANCH_PREFIX}", f"refs/remotes/origin/{BRANCH_PREFIX}").stdout.split()
+    devs = sorted({r.rsplit(BRANCH_PREFIX, 1)[1] for r in refs} - listed, key=lambda x: [int(n) for n in x.split(".") if n.isdigit()], reverse=True)
+    for v in devs:
+        path = worktree_dir(v)
+        state = "未取得"
+        if os.path.exists(os.path.join(path, ".git")):
+            head = git("rev-parse", "--abbrev-ref", "HEAD", cwd=path).stdout.strip()
+            state = f"src/{v} ({head})"
+        log(f"{v:<8}{' (開発中)':<11}{state}")
 
 
 def cmd_current(args):
@@ -199,14 +209,9 @@ def cmd_new_version(args):
         git("add", *changed, cwd=path)
         git("commit", "-q", "-m", f"ドキュメント {new} を {old} から作成", cwd=path)
 
-    data["versions"].insert(0, new)
-    if args.make_current:
-        data["current"] = new
-    save_versions(data)
     log(f"release/{new} を作成し、src/{new} に取り出しました。")
-    log("src/versions.json を更新しました(main ブランチにコミットしてください)。")
-    if not args.make_current:
-        log(f"公開時は src/versions.json の current を {new} に変更してください。")
+    log(f"公開するまで src/versions.json には載せません(載せると main のビルドで公開されます)。")
+    log(f"公開するときに src/versions.json の versions へ {new} を追加し、current を {new} に変更してください。")
 
 
 def main():
@@ -237,7 +242,6 @@ def main():
     p = sub.add_parser("new-version")
     p.add_argument("new")
     p.add_argument("--from", dest="from_", required=True)
-    p.add_argument("--make-current", action="store_true", help="current も新バージョンに変更する")
     p.set_defaults(func=cmd_new_version)
 
     args = ap.parse_args()

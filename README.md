@@ -60,7 +60,7 @@
 `src/<バージョン>/` の中で `git` を実行すると、`release/<バージョン>` ブランチに対する操作になります。
 
 ```bash
-make list                 # バージョン一覧と取り出し状況
+make list                 # バージョン一覧(開発中のものを含む)と取り出し状況
 make worktree V=2.9       # src/2.9/ に release/2.9 を取り出す(V 省略時は current)
 make html V=2.9           # 2.9 をビルドして docs/ に出力
 make html-all             # 全バージョンをビルド
@@ -94,13 +94,26 @@ make html-all             # 全バージョンをビルド
 ### 新しいバージョンを作る
 
 ```bash
-make new-version V=2.11 FROM=2.10
+make new-version V=2.12 FROM=2.11
 ```
 
-- `release/2.10` から `release/2.11` を作り、`src/2.11/` に取り出します。`conf.py` の `version` も書き換えてコミットします。
-- `src/versions.json` の `versions` に `2.11` が追加されます。これは `main` にコミットしてください。
-- 公開するときは `src/versions.json` の `current` を `2.11` に変更して `main` にコミットします。
-  全バージョンの Document version プルダウンとトップページのリダイレクト先が切り替わります(各バージョンの `conf.py` を変更する必要はありません)。
+- `release/2.11` から `release/2.12` を作り、`src/2.12/` に取り出します。`conf.py` の `version` も書き換えてコミットします。
+- 作ったブランチを push します(`cd src/2.12 && git push origin release/2.12`)。
+- 開発中のバージョンは `src/versions.json` に**載せません**。載せると、`main` のビルドで公開されてしまいます。
+  載っていなくても、`make worktree V=2.12`、`.devcontainer/.env` の `DOC_VERSION=2.12`、`release/2.12` 宛てのプルリクエストの確認ビルドは使えます(`make list` では「開発中」と表示されます)。
+
+### 新しいバージョンを公開する
+
+`src/versions.json` の `versions` の先頭に新しいバージョンを追加し、`current` をそのバージョンに変更して、`main` にコミットします。
+
+```json
+{
+    "current": "2.12",
+    "versions": ["2.12", "2.11", "2.10", ...]
+}
+```
+
+全バージョンの Document version プルダウンとトップページのリダイレクト先が切り替わります(各バージョンの `conf.py` を変更する必要はありません)。
 
 ### 注意事項
 

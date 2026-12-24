@@ -9,7 +9,7 @@
 #   make html [V=2.9]               指定バージョンをビルドして docs/ に出力(V 省略時は current)
 #   make html-2.9                   同上(従来の書き方)
 #   make html-all                   全バージョンをビルド(CI と同じ)
-#   make new-version V=2.11 FROM=2.10   新しいバージョンのブランチを作る
+#   make new-version V=2.12 FROM=2.11   新しいバージョンのブランチを作る(versions.json は公開時に変更)
 #   make clean                      ビルド結果を削除
 
 PYTHON      ?= python3
@@ -47,7 +47,7 @@ html-%:
 	@$(DOCS) build $* --out $(DOCSDIR)
 
 new-version:
-	@test -n "$(V)" -a -n "$(FROM)" || { echo "使い方: make new-version V=2.11 FROM=2.10"; exit 1; }
+	@test -n "$(V)" -a -n "$(FROM)" || { echo "使い方: make new-version V=2.12 FROM=2.11"; exit 1; }
 	@$(DOCS) new-version $(V) --from $(FROM)
 
 clean:
