@@ -57,8 +57,8 @@ List of Configurable Resource Plan Items
      - | Maximum number of roles
        | Set this if you want to adjust the maximum number of roles that can be registered.
    * - | platform.users
-     - | 1000
-     - | 1000
+     - | 10000
+     - | 10000
      - | Maximum number of users
        | Set this if you want to adjust the maximum number of users that can be registered.
    * - | platform.workspaces
