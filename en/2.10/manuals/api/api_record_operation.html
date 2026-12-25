@@ -1,0 +1,1768 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-144561796-1"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'UA-144561796-1');
+    </script>
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    
+    <title>1. About API Access (Authentication) &#8212; Documentation  documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=fe63c2af" />
+    <link rel="stylesheet" type="text/css" href="../../_static/option.css?v=49ab891d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/exastro_documents.css?v=826bbf11" />
+    <link rel="stylesheet" type="text/css" href="../../_static/swagger/swagger-ui.css?v=ab82c586" />
+    
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=3e58b9f8"></script>
+    <script src="../../_static/jquery-3.6.3.min.js?v=25455f10"></script>
+    <script src="../../_static/exastro_documents.js?v=ff50fb31"></script>
+    <script src="../../_static/swagger/swagger-ui-bundle.js?v=ec73a32a"></script>
+    <script src="../../_static/swagger/swagger-ui-standalone-preset.js?v=88d26966"></script>
+    <link rel="icon" href="../../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Maintenance" href="../maintenance/index.html" />
+    <link rel="prev" title="API" href="index.html" /> 
+  </head>
+<body id="page" class="en">
+
+
+<div id="container">
+
+<div id="header">
+  <header class="divInner">
+    <!-- Exastro logo -->
+    <div id="logo"><a href="https://ita.exastro.org/"><img src="../../_static/img/exastro.svg" alt="Exastro"></a></div>
+    <!-- Project name -->
+    <div id="projectName"><a href="../../index.html">Documentation</a></div>
+    <!-- Heaedr navigation -->
+    <div id="headerSearch">
+      <form class="search" action="../../search.html" method="get">
+        <input type="text" name="q" aria-labelledby="searchlabel">
+        <button type="submit" value="Go"><img src="../../_static/img/search.png" alt="Go"></button>
+      </form>
+    </div>
+  </header>
+</div><!-- End #header -->
+
+
+<div id="toolbar">
+  <div class="divInner">
+    
+    <div id="documentVersion">
+      <dl>
+        <dt>Document version</dt>
+        <dd>
+          <div>
+            <select name="version" style="height: 20px;" onchange="location.href=value;">
+              <option value="../../../../en/2.10/manuals/api/api_record_operation.html" selected>current</option>
+              <option value="../../../../en/2.10/manuals/api/api_record_operation.html" selected>2.10(current)</option>
+              <option value="../../../../en/2.9/manuals/api/api_record_operation.html">2.9</option>
+              <option value="../../../../en/2.8/manuals/api/api_record_operation.html">2.8</option>
+              <option value="../../../../en/2.7/manuals/api/api_record_operation.html">2.7</option>
+              <option value="../../../../en/2.6/manuals/api/api_record_operation.html">2.6</option>
+              <option value="../../../../en/2.5/manuals/api/api_record_operation.html">2.5</option>
+              <option value="../../../../en/2.4/manuals/api/api_record_operation.html">2.4</option>
+              <option value="../../../../en/2.3/manuals/api/api_record_operation.html">2.3</option>
+              <option value="../../../../en/2.2/manuals/api/api_record_operation.html">2.2</option>
+              <option value="../../../../en/2.1/manuals/api/api_record_operation.html">2.1</option>
+              <option value="../../../../en/2.0/manuals/api/api_record_operation.html">2.0</option>
+            </select>
+          </div>
+        </dd>
+      </dl>
+    </div>
+
+    <div id="documentLanguage">
+      <dl>
+        <dt>Language</dt>
+        <dd>
+          <div>
+            <select name="lang" style="height: 20px;" onchange="location.href=value;">
+              <option value="../../../../ja/2.10/manuals/api/api_record_operation.html">日本語</option>
+              <option value="../../../../en/2.10/manuals/api/api_record_operation.html" selected>English</option>
+            </select>
+          </div>
+        </dd>
+      </dl>
+    </div>
+    <div id="toolbarNavigation">
+      <ul>
+        <li class="prev"><a href="index.html" title="Previous topic">API</a></li>
+        <li class="next"><a href="../maintenance/index.html" title="Next topic">Maintenance</a></li>
+      </ul>
+    </div>
+  </div>
+</div><!-- End #toolbar -->
+
+<div id="sideMenu">
+
+  <div id="menuButton"></div>
+  
+  <aside class="divInner">
+   <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../overview/index.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../configuration/index.html">Configuration and Construction guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation/index.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../learn/index.html">Learn</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Manuals</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../platform_management/index.html">System Management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../organization_management/index.html">Organization Management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../it_automation_base/index.html">Basic Operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../create_param/index.html">Parameter Sheet Management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../host_group/index.html">Host Groups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ansible-driver/index.html">Ansible Driver</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../terraform_driver/index.html">Terraform Driver</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../export_import/index.html">Export / Import</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cicd_for_iac/index.html">CI/CD for IaC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ai_assistant/index.html">AI Assistant</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../oase/index.html">OASE</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">API</a><ul class="current">
+<li class="toctree-l3 current"><a class="current reference internal" href="#">1. About API Access (Authentication)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#execution-examples-of-the-registration-edit-apis-and-related-apis">2. Execution Examples of the Registration/Edit APIs and Related APIs</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#getting-a-list-menu-filter-getting-records">2.1. Getting a List (Menu Filter: Getting Records)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#registration-and-editing-menu-maintenanceall-bulk-operation-of-records">2.2. Registration and Editing (Menu MaintenanceAll: Bulk Operation of Records)</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#differences-in-parameter-structure-by-content-type">2.2.1. Differences in Parameter Structure by Content-Type</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#ansible-common-device-list">2.2.2. Ansible Common - Device List</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#ansible-legacy-playbook-files">2.2.3. Ansible-Legacy - Playbook Files</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#api-parameter-related-information-menu-info-getting-menu-information">2.3. API Parameter-Related Information (Menu Info: Getting Menu Information)</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#menu-information">2.3.1. Menu Information</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#parameter-item-information">2.3.2. Parameter Item Information</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#lists-usable-for-pull-down-items">2.3.3. Lists Usable for Pull-Down Items</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#parameter-application-api">3. Parameter Application (API)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#request-format">3.1. Request Format</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#request-body">3.2. Request body</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#specific-examples-of-the-request-body">3.3. Specific Examples of the Request Body</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#executing-a-conductor-using-registered-parameters-with-an-existing-operation">3.3.1. Executing a Conductor Using Registered Parameters with an Existing Operation</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#scheduled-execution-of-a-conductor-using-registered-parameters-with-an-existing-operation">3.3.2. Scheduled Execution of a Conductor Using Registered Parameters with an Existing Operation</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#executing-a-conductor-with-parameters-applied-to-an-existing-operation">3.3.3. Executing a Conductor with Parameters Applied to an Existing Operation</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#executing-a-conductor-with-parameters-applied-to-a-new-operation">3.3.4. Executing a Conductor with Parameters Applied to a New Operation</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#scheduled-execution-of-a-conductor-with-parameters-applied-using-automatic-operation-numbering">3.3.5. Scheduled Execution of a Conductor with Parameters Applied Using Automatic Operation Numbering</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#executing-a-conductor-with-parameters-applied-to-multiple-records-of-multiple-menus">3.3.6. Executing a Conductor with Parameters Applied to Multiple Records of Multiple Menus</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#executing-a-conductor-with-parameters-applied-by-explicitly-specifying-individual-operations-of-a-sub-conductor">3.3.7. Executing a Conductor with Parameters Applied by Explicitly Specifying Individual Operations of a Sub-Conductor</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#response-body">3.4. response body</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#notes">3.5. Notes</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#applying-parameters-to-host-groups">3.5.1. Applying Parameters to Host Groups</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#applying-parameters-to-menus-subject-to-variable-extraction">3.5.2. Applying Parameters to Menus Subject to Variable Extraction</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#rollback-on-error">3.5.3. Rollback on Error</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../maintenance/index.html">Maintenance</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../templates/index.html">Templates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../kb/index.html">Knowledge Base</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../glossary/index.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../release_notes/index.html">Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../contribute/index.html">Contribute</a></li>
+</ul>
+
+   <!-- <ul>
+      <li class="toctree-l1"><a class="reference internal" href="../../../../genindex.html">索引</a></li>
+    </ul> -->
+    
+  </aside>
+</div><!-- End #sideMenu -->
+
+
+<div id="tableOfContents">
+  <div id="tocButton"></div>
+  <ul>
+<li><a class="reference internal" href="#">1. About API Access (Authentication)</a></li>
+<li><a class="reference internal" href="#execution-examples-of-the-registration-edit-apis-and-related-apis">2. Execution Examples of the Registration/Edit APIs and Related APIs</a><ul>
+<li><a class="reference internal" href="#getting-a-list-menu-filter-getting-records">2.1. Getting a List (Menu Filter: Getting Records)</a></li>
+<li><a class="reference internal" href="#registration-and-editing-menu-maintenanceall-bulk-operation-of-records">2.2. Registration and Editing (Menu MaintenanceAll: Bulk Operation of Records)</a><ul>
+<li><a class="reference internal" href="#differences-in-parameter-structure-by-content-type">2.2.1. Differences in Parameter Structure by Content-Type</a></li>
+<li><a class="reference internal" href="#ansible-common-device-list">2.2.2. Ansible Common - Device List</a></li>
+<li><a class="reference internal" href="#ansible-legacy-playbook-files">2.2.3. Ansible-Legacy - Playbook Files</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#api-parameter-related-information-menu-info-getting-menu-information">2.3. API Parameter-Related Information (Menu Info: Getting Menu Information)</a><ul>
+<li><a class="reference internal" href="#menu-information">2.3.1. Menu Information</a></li>
+<li><a class="reference internal" href="#parameter-item-information">2.3.2. Parameter Item Information</a></li>
+<li><a class="reference internal" href="#lists-usable-for-pull-down-items">2.3.3. Lists Usable for Pull-Down Items</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#parameter-application-api">3. Parameter Application (API)</a><ul>
+<li><a class="reference internal" href="#request-format">3.1. Request Format</a></li>
+<li><a class="reference internal" href="#request-body">3.2. Request body</a></li>
+<li><a class="reference internal" href="#specific-examples-of-the-request-body">3.3. Specific Examples of the Request Body</a><ul>
+<li><a class="reference internal" href="#executing-a-conductor-using-registered-parameters-with-an-existing-operation">3.3.1. Executing a Conductor Using Registered Parameters with an Existing Operation</a></li>
+<li><a class="reference internal" href="#scheduled-execution-of-a-conductor-using-registered-parameters-with-an-existing-operation">3.3.2. Scheduled Execution of a Conductor Using Registered Parameters with an Existing Operation</a></li>
+<li><a class="reference internal" href="#executing-a-conductor-with-parameters-applied-to-an-existing-operation">3.3.3. Executing a Conductor with Parameters Applied to an Existing Operation</a></li>
+<li><a class="reference internal" href="#executing-a-conductor-with-parameters-applied-to-a-new-operation">3.3.4. Executing a Conductor with Parameters Applied to a New Operation</a></li>
+<li><a class="reference internal" href="#scheduled-execution-of-a-conductor-with-parameters-applied-using-automatic-operation-numbering">3.3.5. Scheduled Execution of a Conductor with Parameters Applied Using Automatic Operation Numbering</a></li>
+<li><a class="reference internal" href="#executing-a-conductor-with-parameters-applied-to-multiple-records-of-multiple-menus">3.3.6. Executing a Conductor with Parameters Applied to Multiple Records of Multiple Menus</a></li>
+<li><a class="reference internal" href="#executing-a-conductor-with-parameters-applied-by-explicitly-specifying-individual-operations-of-a-sub-conductor">3.3.7. Executing a Conductor with Parameters Applied by Explicitly Specifying Individual Operations of a Sub-Conductor</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#response-body">3.4. response body</a></li>
+<li><a class="reference internal" href="#notes">3.5. Notes</a><ul>
+<li><a class="reference internal" href="#applying-parameters-to-host-groups">3.5.1. Applying Parameters to Host Groups</a></li>
+<li><a class="reference internal" href="#applying-parameters-to-menus-subject-to-variable-extraction">3.5.2. Applying Parameters to Menus Subject to Variable Extraction</a></li>
+<li><a class="reference internal" href="#rollback-on-error">3.5.3. Rollback on Error</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</div>
+
+
+<div id="contents">
+<main class="divInner">
+
+ <div id="breadcrumbs">
+  <ul>
+    <li><a href="../../index.html">HOME</a></li>
+    <li><a href="../index.html">Manuals</a></li>
+    <li><a href="index.html">API</a></li>
+    
+    <li><span class="section-number">1. </span>About API Access (Authentication)</li>
+  </ul>
+</div>
+
+<div id="article">
+<article class="divInner">
+<div class="body" role="main">
+
+  <section id="about-api-access-authentication">
+<span id="api-authentication"></span><h1><span class="section-number">1. </span>About API Access (Authentication)<a class="headerlink" href="#about-api-access-authentication" title="Link to this heading">¶</a></h1>
+<div class="line-block">
+<div class="line">For the API endpoints, parameters, and details you want to use, see “<a class="reference internal" href="../../reference/api/operator/index.html#api-operator"><span class="std std-ref">For Users</span></a>” and “<a class="reference internal" href="../../reference/api/system_manager/index.html#api-system-manager"><span class="std std-ref">For System Managers</span></a>” for each type of user.</div>
+<div class="line">When executing the API using Bearer authentication, see “About API Access (Authentication) - Bearer Authentication” for each user and change the authentication method.</div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<div class="line-block">
+<div class="line">About the language used when executing the API</div>
+</div>
+<ul class="simple">
+<li><p>The language information from the last login is referenced.</p></li>
+</ul>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<div class="line-block">
+<div class="line">About executing the API with Basic authentication for a newly created user</div>
+</div>
+<ul class="simple">
+<li><p>Because the settings after the first login have not been performed, an authentication error occurs.
+See “<a class="reference internal" href="../it_automation_base/general.html#first-login"><span class="std std-ref">First Login</span></a>” and take the necessary action.</p></li>
+</ul>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="o">{</span>
+<span class="w">    </span><span class="s2">"data"</span>:<span class="w"> </span>null,
+<span class="w">    </span><span class="s2">"message"</span>:<span class="w"> </span><span class="s2">"Authentication failed."</span>,
+<span class="w">    </span><span class="s2">"result"</span>:<span class="w"> </span><span class="s2">"401-00002"</span>,
+<span class="w">    </span><span class="s2">"ts"</span>:<span class="w"> </span><span class="s2">"2023-10-13T08:19:22.913Z"</span>
+<span class="o">}</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="execution-examples-of-the-registration-edit-apis-and-related-apis">
+<span id="api-execution-example"></span><h1><span class="section-number">2. </span>Execution Examples of the Registration/Edit APIs and Related APIs<a class="headerlink" href="#execution-examples-of-the-registration-edit-apis-and-related-apis" title="Link to this heading">¶</a></h1>
+<div class="line-block">
+<div class="line">The following describes execution examples of the registration/edit APIs and related APIs.</div>
+</div>
+<ul class="simple">
+<li><p><a class="reference internal" href="#api-execution-example-filter"><span class="std std-ref">Getting a List (Menu Filter: Getting Records)</span></a></p></li>
+<li><p><a class="reference internal" href="#api-execution-example-maintenance"><span class="std std-ref">Registration and Editing (Menu MaintenanceAll: Bulk Operation of Records)</span></a></p></li>
+<li><p><a class="reference internal" href="#parameter-information"><span class="std std-ref">API Parameter-Related Information (Menu Info: Getting Menu Information)</span></a></p></li>
+</ul>
+<div class="line-block">
+<div class="line">In the following API execution descriptions, Basic authentication is used as the authentication method.</div>
+<div class="line">To execute the API using Bearer authentication, see “<a class="reference internal" href="../../reference/api/operator/certification.html#operator-certification-bearer"><span class="std std-ref">Bearer authentication</span></a>”.</div>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<div class="line-block">
+<div class="line">How to check the menu name used in the API endpoint</div>
+</div>
+<ul class="simple">
+<li><p>Check the record of the relevant menu in “<span class="menuselection">Management Console ▶ Menu list</span>” and use the value of “<span class="menuselection">Menu name rest</span>”.</p></li>
+</ul>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<div class="line-block">
+<div class="line">Supplementary information on JSON data and FORM data used in parameters</div>
+<div class="line">About the format and method of specifying parameters</div>
+<div class="line">Use the appropriate method depending on the content type, the method of specifying parameters, the curl execution environment, and so on.</div>
+</div>
+<ul class="simple">
+<li><p>Save the JSON data in a JSON file and specify the JSON file as the parameter</p></li>
+<li><p>If the single quotation mark “’” of the JSON data cannot be used, use double quotation marks “ and escape the double quotation marks used inside</p></li>
+<li><p>Change the trailing “\” and “^” to the ones appropriate for your environment</p></li>
+</ul>
+<div class="line-block">
+<div class="line">For details on how to specify parameters by content type, see “<a class="reference internal" href="#maintenance-parameters-by-content-type"><span class="std std-ref">Differences in Parameter Structure by Content-Type</span></a>”.</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id1">
+<div class="code-block-caption"><span class="caption-number">Listing 2.58 </span><span class="caption-text">When using JSON data</span><a class="headerlink" href="#id1" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="se">\</span>
+<span class="s2">"http://servername/api/organization_1/workspaces/workspace_1/ita/menu/playbook_files/maintenance/all/"</span><span class="w"> </span><span class="se">\</span>
+-H<span class="w"> </span><span class="s2">"Authorization: Basic dXNlcl9pZDpwYXNzd29yZA=="</span><span class="w"> </span><span class="se">\</span>
+-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
+--data-raw<span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="se">\"</span>file<span class="se">\"</span>:<span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="se">\"</span>playbook_file<span class="se">\"</span>:<span class="w"> </span><span class="se">\"</span><span class="nv">LSBuYW1lOiBydW4gImVjaG8iCiAgY29tbWFuZDogZWNobyB7eyBWQVJfU1RSXzEgfX0</span><span class="o">=</span><span class="se">\"</span><span class="w"> </span><span class="o">}</span>,<span class="w"> </span><span class="se">\"</span>parameter<span class="se">\"</span>:<span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="se">\"</span>discard<span class="se">\"</span>:<span class="w"> </span><span class="se">\"</span><span class="m">0</span><span class="se">\"</span>,<span class="w"> </span><span class="se">\"</span>item_no<span class="se">\"</span>:<span class="w"> </span>null,<span class="w"> </span><span class="se">\"</span>playbook_name<span class="se">\"</span>:<span class="w"> </span><span class="se">\"</span>echo<span class="se">\"</span>,<span class="w"> </span><span class="se">\"</span>playbook_file<span class="se">\"</span>:<span class="w"> </span><span class="se">\"</span>echo.yml<span class="se">\"</span>,<span class="w"> </span><span class="se">\"</span>remarks<span class="se">\"</span>:<span class="w"> </span>null,<span class="w"> </span><span class="se">\"</span>last_update_date_time<span class="se">\"</span>:<span class="w"> </span>null,<span class="w"> </span><span class="se">\"</span>last_updated_user<span class="se">\"</span>:<span class="w"> </span>null<span class="w"> </span><span class="o">}</span>,<span class="w"> </span><span class="se">\"</span>type<span class="se">\"</span>:<span class="w"> </span><span class="se">\"</span>Register<span class="se">\"</span><span class="w"> </span><span class="o">}</span><span class="w"> </span><span class="o">]</span>
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id2">
+<div class="code-block-caption"><span class="caption-number">Listing 2.59 </span><span class="caption-text">When using a JSON file</span><a class="headerlink" href="#id2" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="se">\</span>
+<span class="s2">"http://servername/api/organization_1/workspaces/workspace_1/ita/menu/playbook_files/maintenance/all/"</span><span class="w"> </span><span class="se">\</span>
+-H<span class="w"> </span><span class="s2">"Authorization: Basic dXNlcl9pZDpwYXNzd29yZA=="</span><span class="w"> </span><span class="se">\</span>
+-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
+-d<span class="w"> </span>@playbook_files_sample.json
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id3">
+<div class="code-block-caption"><span class="caption-number">Listing 2.60 </span><span class="caption-text">Contents of playbook_files_sample</span><a class="headerlink" href="#id3" title="Link to this code">¶</a></div>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"file"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"playbook_file"</span><span class="p">:</span><span class="w"> </span><span class="s2">"LSBuYW1lOiBydW4gImVjaG8iCiAgY29tbWFuZDogZWNobyB7eyBWQVJfU1RSXzEgfX0="</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="nt">"parameter"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"discard"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"item_no"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"playbook_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"echo"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"playbook_file"</span><span class="p">:</span><span class="w"> </span><span class="s2">"echo.yml"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"remarks"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"last_update_date_time"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"last_updated_user"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Register"</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">]</span>
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id4">
+<div class="code-block-caption"><span class="caption-number">Listing 2.61 </span><span class="caption-text">When not using single quotation marks</span><a class="headerlink" href="#id4" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="se">\</span>
+<span class="s2">"http://servername/api/organization_1/workspaces/workspace_1/ita/menu/playbook_files/maintenance/all/"</span><span class="w"> </span><span class="se">\</span>
+-H<span class="w"> </span><span class="s2">"Authorization: Basic dXNlcl9pZDpwYXNzd29yZA=="</span><span class="w"> </span><span class="se">\</span>
+-F<span class="w"> </span><span class="s2">"json_parameters=[{\"parameter\":{\"discard\":\"0\",\"item_no\":null,\"playbook_name\":\"echo\",\"playbook_file\":\"echo.yml\",\"remarks\":null,\"last_update_date_time\":null,\"last_updated_user\":null},\"type\":\"Register\"}] "</span><span class="w"> </span><span class="se">\</span>
+-F<span class="w"> </span><span class="s2">"0.playbook_file=@echo.yml"</span>
+</pre></div>
+</div>
+</div>
+</div>
+<section id="getting-a-list-menu-filter-getting-records">
+<span id="api-execution-example-filter"></span><h2><span class="section-number">2.1. </span>Getting a List (Menu Filter: Getting Records)<a class="headerlink" href="#getting-a-list-menu-filter-getting-records" title="Link to this heading">¶</a></h2>
+<div class="line-block">
+<div class="line">The following sample uses Basic authentication to call the record acquisition API for “<span class="menuselection">Device List</span>”.</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id5">
+<div class="code-block-caption"><span class="caption-number">Listing 2.62 </span><span class="caption-text">Calling the record acquisition API for the Device List</span><a class="headerlink" href="#id5" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="w"> </span><span class="nv">BASEURL</span><span class="o">=</span><span class="s2">"https://servername"</span>
+<span class="w"> </span><span class="nv">ORGANIZATION_ID</span><span class="o">=</span><span class="s2">"Organization ID"</span>
+<span class="w"> </span><span class="nv">WORKSPACE_ID</span><span class="o">=</span><span class="s2">"Workspace ID"</span>
+<span class="w"> </span><span class="nv">MENU</span><span class="o">=</span><span class="s2">"device_list"</span>
+<span class="w"> </span><span class="nv">USERNAME</span><span class="o">=</span><span class="s2">"User name"</span>
+<span class="w"> </span><span class="nv">PASSWORD</span><span class="o">=</span><span class="s2">"Password"</span>
+<span class="w"> </span><span class="nv">BASE64_BASIC</span><span class="o">=</span><span class="k">$(</span><span class="nb">echo</span><span class="w"> </span>-n<span class="w"> </span><span class="s2">"Set the user name:Set the password"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="k">)</span>
+
+<span class="w"> </span><span class="c1"># Get all records of the Device List</span>
+<span class="w"> </span>curl<span class="w"> </span>-X<span class="w"> </span>GET<span class="w"> </span>-u<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">USERNAME</span><span class="si">}</span><span class="s2">:</span><span class="si">${</span><span class="nv">PASSWORD</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">BASEURL</span><span class="si">}</span><span class="s2">/api/</span><span class="si">${</span><span class="nv">ORGANIZATION_ID</span><span class="si">}</span><span class="s2">/workspaces/</span><span class="si">${</span><span class="nv">WORKSPACE_ID</span><span class="si">}</span><span class="s2">/ita/menu/</span><span class="si">${</span><span class="nv">MENU</span><span class="si">}</span><span class="s2">/filter/"</span>
+
+<span class="w"> </span><span class="c1"># Get all records of the Device List</span>
+<span class="w"> </span>curl<span class="w"> </span>-X<span class="w"> </span>GET<span class="w"> </span><span class="se">\</span>
+<span class="w">   </span><span class="s2">"</span><span class="si">${</span><span class="nv">BASEURL</span><span class="si">}</span><span class="s2">/api/</span><span class="si">${</span><span class="nv">ORGANIZATION_ID</span><span class="si">}</span><span class="s2">/workspaces/</span><span class="si">${</span><span class="nv">WORKSPACE_ID</span><span class="si">}</span><span class="s2">/ita/menu/</span><span class="si">${</span><span class="nv">MENU</span><span class="si">}</span><span class="s2">/filter/"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">   </span>-H<span class="w"> </span><span class="s2">"Authorization: Basic </span><span class="si">${</span><span class="nv">BASE64_BASIC</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+
+<span class="w"> </span><span class="c1"># Get records of the Device List with a condition (condition: excluding discarded records)</span>
+<span class="w"> </span>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="se">\</span>
+<span class="w">   </span><span class="s2">"</span><span class="si">${</span><span class="nv">BASEURL</span><span class="si">}</span><span class="s2">/api/</span><span class="si">${</span><span class="nv">ORGANIZATION_ID</span><span class="si">}</span><span class="s2">/workspaces/</span><span class="si">${</span><span class="nv">WORKSPACE_ID</span><span class="si">}</span><span class="s2">/ita/menu/</span><span class="si">${</span><span class="nv">MENU</span><span class="si">}</span><span class="s2">/filter/"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">   </span>-H<span class="w"> </span><span class="s2">"Authorization: Basic </span><span class="si">${</span><span class="nv">BASE64_BASIC</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">   </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">   </span>--data-raw<span class="w"> </span><span class="s2">"{\"discard\":{\"LIST\":[\"0\"]}}"</span>
+</pre></div>
+</div>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<div class="line-block">
+<div class="line">About specifying conditions when getting a list</div>
+<div class="line">The search methods available for specifying conditions are described below.</div>
+</div>
+<table class="docutils align-left" id="id6">
+<caption><span class="caption-number">Table 2.104 </span><span class="caption-text">Search options that can be specified when getting a list</span><a class="headerlink" href="#id6" title="Link to this table">¶</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Option</strong></p></th>
+<th class="head"><p><strong>Description</strong></p></th>
+<th class="head"><p><strong>Setting example</strong></p></th>
+<th class="head"><p><strong>Constraints</strong></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>NORMAL</p></td>
+<td><div class="line-block">
+<div class="line">Performs a partial-match search.</div>
+<div class="line">Searches for records containing the specified word or phrase.</div>
+</div>
+</td>
+<td><p>{“Target key”:{“NORMAL”:”Search condition”}}</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>LIST</p></td>
+<td><div class="line-block">
+<div class="line">Performs an exact-match search.</div>
+<div class="line">Searches for records that match the specified word or phrase.</div>
+</div>
+</td>
+<td><p>{“Target key”:{“LIST”:[“Search condition”]}}</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>RANGE</p></td>
+<td><div class="line-block">
+<div class="line">Performs a search by specifying a range.</div>
+<div class="line">Searches for records that fall within the specified range.</div>
+<div class="line">When only START is specified, records greater than or equal to the specified condition are searched.</div>
+<div class="line">When only END is specified, records less than or equal to the specified condition are searched.</div>
+</div>
+</td>
+<td><p>{“Target key”:{“RANGE”:{“START”:”Search condition”,”END”:”Search condition”}}}</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<div class="literal-block-wrapper docutils container" id="id7">
+<div class="code-block-caption"><span class="caption-number">Listing 2.63 </span><span class="caption-text">Parameter structure of conditions when getting a list</span><a class="headerlink" href="#id7" title="Link to this code">¶</a></div>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="w"> </span><span class="p">{</span>
+<span class="w">     </span><span class="nt">"Target key"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">         </span><span class="nt">"NORMAL"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Specify the search condition"</span>
+<span class="w">     </span><span class="p">},</span>
+<span class="w">     </span><span class="nt">"Target key"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">         </span><span class="nt">"LIST"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">             </span><span class="s2">"Specify the search condition"</span><span class="p">,</span>
+<span class="w">             </span><span class="s2">"Specify the search condition"</span>
+<span class="w">         </span><span class="p">]</span>
+<span class="w">     </span><span class="p">},</span>
+<span class="w">     </span><span class="nt">"Target key"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">         </span><span class="nt">"RANGE"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">             </span><span class="nt">"START"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Specify the search condition"</span><span class="p">,</span>
+<span class="w">             </span><span class="nt">"END"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Specify the search condition"</span>
+<span class="w">         </span><span class="p">}</span>
+<span class="w">     </span><span class="p">}</span>
+<span class="w"> </span><span class="p">}</span>
+</pre></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line">Parameters for a search of the Device List with specified conditions:</div>
+</div>
+<ul class="simple">
+<li><p>Excluding discarded records</p></li>
+<li><p>Host name contains “host”</p></li>
+<li><p>Last updated date/time is between “2023/01/01 00:00:00” and “2023/12/31 00:00:00”</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id8">
+<div class="code-block-caption"><span class="caption-number">Listing 2.64 </span><span class="caption-text">Example of a Device List search with specified conditions</span><a class="headerlink" href="#id8" title="Link to this code">¶</a></div>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="w"> </span><span class="p">{</span>
+<span class="w">     </span><span class="nt">"host_name"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">         </span><span class="nt">"NORMAL"</span><span class="p">:</span><span class="w"> </span><span class="s2">"host"</span>
+<span class="w">     </span><span class="p">},</span>
+<span class="w">     </span><span class="nt">"discard"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">         </span><span class="nt">"LIST"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">             </span><span class="s2">"0"</span>
+<span class="w">         </span><span class="p">]</span>
+<span class="w">     </span><span class="p">},</span>
+<span class="w">     </span><span class="nt">"last_update_date_time"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">         </span><span class="nt">"RANGE"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">             </span><span class="nt">"START"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2023/01/01 00:00:00"</span><span class="p">,</span>
+<span class="w">             </span><span class="nt">"END"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2023/12/31 00:00:00"</span>
+<span class="w">         </span><span class="p">}</span>
+<span class="w">     </span><span class="p">}</span>
+<span class="w"> </span><span class="p">}</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<div class="line-block">
+<div class="line">About discarding records (logical deletion)</div>
+</div>
+<ul>
+<li><div class="line-block">
+<div class="line">This refers to records in a logically deleted state.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line">The discard value of each record indicates the logical deletion state of the record.</div>
+<div class="line">- “0”: Valid record</div>
+<div class="line">- “1”: Discarded record</div>
+</div>
+</li>
+<li><p>Discarded records are not subject to validation.</p></li>
+</ul>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<div class="line-block">
+<div class="line">About file output</div>
+</div>
+<ul class="simple">
+<li><p>File data is output as a base64-encoded string. Decode it with base64 as necessary before use.</p></li>
+</ul>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<div class="line-block">
+<div class="line">About some encrypted items</div>
+</div>
+<ul class="simple">
+<li><p>Some items, such as passwords, are stored in encrypted form.</p></li>
+<li><p>The values output by the list acquisition API are null, and the registered values are not output.</p></li>
+</ul>
+<div class="line-block">
+<div class="line">※ For items stored in encrypted form, see the manual of each menu.</div>
+</div>
+</div>
+</section>
+<section id="registration-and-editing-menu-maintenanceall-bulk-operation-of-records">
+<span id="api-execution-example-maintenance"></span><h2><span class="section-number">2.2. </span>Registration and Editing (Menu MaintenanceAll: Bulk Operation of Records)<a class="headerlink" href="#registration-and-editing-menu-maintenanceall-bulk-operation-of-records" title="Link to this heading">¶</a></h2>
+<div class="line-block">
+<div class="line">The following Content-Types can be selected as the method of specifying parameters for the registration/edit API.</div>
+</div>
+<ul class="simple">
+<li><p>application/json format</p>
+<ul>
+<li><p>Parameters are sent as JSON data.</p></li>
+<li><p>File data is written in the parameters as a base64 string and sent.</p></li>
+</ul>
+</li>
+<li><p>multipart/form-data format</p>
+<ul>
+<li><p>Parameters and files are sent as form data.</p></li>
+<li><p>The key of the file form data is the index of the parameter JSON data and the target key joined with “.”.</p></li>
+</ul>
+</li>
+</ul>
+<div class="line-block">
+<div class="line">The following samples use Basic authentication to call the record operation APIs for “<span class="menuselection">Ansible Common ▶ Device List</span>” and “<span class="menuselection">Ansible-Legacy ▶ Playbook Files</span>”.</div>
+</div>
+<ul class="simple">
+<li><p><a class="reference internal" href="#api-execution-example-maintenance-device-list"><span class="std std-ref">Ansible Common - Device List</span></a></p></li>
+<li><p><a class="reference internal" href="#api-execution-example-maintenance-playbook-files"><span class="std std-ref">Ansible-Legacy - Playbook Files</span></a></p></li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<div class="line-block">
+<div class="line">About validation during registration and editing</div>
+</div>
+<ul class="simple">
+<li><p>The same validation as when registering or editing from the screen is applied to registration and editing through the API.</p></li>
+<li><p>For validation of each item, see the manual of each menu.</p></li>
+</ul>
+</div>
+<section id="differences-in-parameter-structure-by-content-type">
+<span id="maintenance-parameters-by-content-type"></span><h3><span class="section-number">2.2.1. </span>Differences in Parameter Structure by Content-Type<a class="headerlink" href="#differences-in-parameter-structure-by-content-type" title="Link to this heading">¶</a></h3>
+<div class="line-block">
+<div class="line">The following explains the parameter structure for each Content-Type.</div>
+<div class="line">For how to obtain and check the target keys used in parameters, see “<a class="reference internal" href="#parameter-information"><span class="std std-ref">API Parameter-Related Information (Menu Info: Getting Menu Information)</span></a>”.</div>
+</div>
+<ul class="simple">
+<li><p>Content-Type: application/json</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id9">
+<div class="code-block-caption"><span class="caption-number">Listing 2.65 </span><span class="caption-text">Parameter structure (application/json)</span><a class="headerlink" href="#id9" title="Link to this code">¶</a></div>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="w"> </span><span class="p">[</span>
+<span class="w">     </span><span class="p">{</span>
+<span class="w">         </span><span class="nt">"file"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">             </span><span class="nt">"Target key"</span><span class="p">:</span><span class="w"> </span><span class="s2">"String obtained by base64-encoding the file data"</span>
+<span class="w">         </span><span class="p">},</span>
+<span class="w">         </span><span class="nt">"parameter"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">             </span><span class="nt">"Target key"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Value"</span>
+<span class="w">         </span><span class="p">},</span>
+<span class="w">         </span><span class="nt">"type"</span><span class="p">:</span><span class="s2">"Register"</span>
+<span class="w">     </span><span class="p">}</span>
+<span class="w"> </span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+<ul class="simple">
+<li><p>Content-Type: multipart/form-data</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id10">
+<div class="code-block-caption"><span class="caption-number">Listing 2.66 </span><span class="caption-text">Parameter structure (multipart/form-data)</span><a class="headerlink" href="#id10" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="w"> </span><span class="nv">json_parameters</span><span class="o">=</span><span class="s1">'</span>
+<span class="s1">     [</span>
+<span class="s1">         {</span>
+<span class="s1">             "parameter": {</span>
+<span class="s1">                 "Target key": "Value",</span>
+<span class="s1">             },</span>
+<span class="s1">             "type":"Register"</span>
+<span class="s1">         }</span>
+<span class="s1">     ]'</span>
+<span class="w"> </span>X.&lt;Target<span class="w"> </span>key&gt;<span class="o">=</span>@echo.yml
+
+<span class="w"> </span><span class="c1"># For X, specify the number corresponding to the index of json_parameters.</span>
+</pre></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line">The following describes parameter examples for registration and update.</div>
+</div>
+<ul class="simple">
+<li><p>Sample registration of “<span class="menuselection">Ansible-Legacy ▶ Playbook Files</span>”</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id11">
+<div class="code-block-caption"><span class="caption-number">Listing 2.67 </span><span class="caption-text">Parameters for curl –data-raw when Content-Type is application/json</span><a class="headerlink" href="#id11" title="Link to this code">¶</a></div>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="w"> </span><span class="p">[</span>
+<span class="w">     </span><span class="p">{</span>
+<span class="w">         </span><span class="nt">"file"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">             </span><span class="nt">"playbook_file"</span><span class="p">:</span><span class="w"> </span><span class="s2">"LSBuYW1lOiBydW4gImVjaG8iCiAgY29tbWFuZDogZWNobyB7eyBWQVJfU1RSXzEgfX0="</span>
+<span class="w">         </span><span class="p">},</span>
+<span class="w">         </span><span class="nt">"parameter"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">             </span><span class="nt">"discard"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0"</span><span class="p">,</span>
+<span class="w">             </span><span class="nt">"item_no"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">             </span><span class="nt">"playbook_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"echo"</span><span class="p">,</span>
+<span class="w">             </span><span class="nt">"playbook_file"</span><span class="p">:</span><span class="w"> </span><span class="s2">"echo.yml"</span><span class="p">,</span>
+<span class="w">             </span><span class="nt">"remarks"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">             </span><span class="nt">"last_update_date_time"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">             </span><span class="nt">"last_updated_user"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span>
+<span class="w">         </span><span class="p">},</span>
+<span class="w">         </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Register"</span>
+<span class="w">     </span><span class="p">}</span>
+<span class="w"> </span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id12">
+<div class="code-block-caption"><span class="caption-number">Listing 2.68 </span><span class="caption-text">Parameters for curl -F when Content-Type is multipart/form-data</span><a class="headerlink" href="#id12" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">json_parameters</span><span class="o">=</span><span class="s1">'[</span>
+<span class="s1">    {</span>
+<span class="s1">        "parameter": {</span>
+<span class="s1">            "discard": "0",</span>
+<span class="s1">            "item_no": null,</span>
+<span class="s1">            "playbook_name": "echo",</span>
+<span class="s1">            "playbook_file": "echo.yml",</span>
+<span class="s1">            "remarks": null,</span>
+<span class="s1">            "last_update_date_time": null,</span>
+<span class="s1">            "last_updated_user": null</span>
+<span class="s1">        },</span>
+<span class="s1">        "type": "Register"</span>
+<span class="s1">    }</span>
+<span class="s1">]'</span>
+<span class="c1"># File data</span>
+<span class="m">0</span>.playbook_file<span class="o">=</span>@echo.yml
+
+<span class="w"> </span>※<span class="w"> </span>Line<span class="w"> </span>breaks<span class="w"> </span>and<span class="w"> </span>indentation<span class="w"> </span>are<span class="w"> </span>included<span class="w"> </span><span class="k">for</span><span class="w"> </span>readability.
+</pre></div>
+</div>
+</div>
+<ul class="simple">
+<li><p>Sample update of “<span class="menuselection">Ansible-Legacy ▶ Playbook Files</span>”</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id13">
+<div class="code-block-caption"><span class="caption-number">Listing 2.69 </span><span class="caption-text">Parameters for curl –data-raw when Content-Type is application/json</span><a class="headerlink" href="#id13" title="Link to this code">¶</a></div>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"file"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"playbook_file"</span><span class="p">:</span><span class="w"> </span><span class="s2">"LSBuYW1lOiBydW4gImVjaG8iDQogIGNvbW1hbmQ6IGVjaG8ge3sgVkFSX1NUUl8xIH19DQoNCi0gbmFtZTogcGF1c2UNCiAgcGF1c2U6DQogICAgc2Vjb25kczogMTAw"</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="nt">"parameter"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"discard"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"item_no"</span><span class="p">:</span><span class="w"> </span><span class="s2">"00000000-0000-0000-0000-000000000000"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"playbook_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"echo_pause100"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"playbook_file"</span><span class="p">:</span><span class="w"> </span><span class="s2">"echo_pause100.yml"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"remarks"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"last_update_date_time"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2023/10/11 09:24:09.928044"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"last_updated_user"</span><span class="p">:</span><span class="w"> </span><span class="s2">"User name"</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Update"</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">]</span>
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id14">
+<div class="code-block-caption"><span class="caption-number">Listing 2.70 </span><span class="caption-text">Parameters for curl -F when Content-Type is multipart/form-data</span><a class="headerlink" href="#id14" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">json_parameters</span><span class="o">=</span><span class="s1">'[</span>
+<span class="s1">    {</span>
+<span class="s1">        "parameter": {</span>
+<span class="s1">            "discard": "0",</span>
+<span class="s1">            "item_no": "00000000-0000-0000-0000-000000000000",</span>
+<span class="s1">            "playbook_name": "echo_pause100",</span>
+<span class="s1">            "playbook_file": "echo_pause100.yml",</span>
+<span class="s1">            "remarks": null,</span>
+<span class="s1">            "last_update_date_time": "2023/10/11 09:24:09.928044",</span>
+<span class="s1">            "last_updated_user": "User name"</span>
+<span class="s1">        },</span>
+<span class="s1">        "type": "Register"</span>
+<span class="s1">    }</span>
+<span class="s1">]'</span>
+<span class="c1"># File data</span>
+<span class="m">0</span>.playbook_file<span class="o">=</span>@echo_pause100.yml
+
+※<span class="w"> </span>Line<span class="w"> </span>breaks<span class="w"> </span>and<span class="w"> </span>indentation<span class="w"> </span>are<span class="w"> </span>included<span class="w"> </span><span class="k">for</span><span class="w"> </span>readability.
+</pre></div>
+</div>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<div class="line-block">
+<div class="line">About the value of last_update_date_time when updating records</div>
+</div>
+<ul class="simple">
+<li><p>For last_update_date_time, use the value of the latest relevant record obtained with FILTER.</p></li>
+<li><p>If it does not match the latest value, the record is not updated.</p></li>
+</ul>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<div class="line-block">
+<div class="line">About file operations using application/json</div>
+</div>
+<ul>
+<li><div class="line-block">
+<div class="line">How to register and update files</div>
+<div class="line">Specify the values to register or update in the specified keys under parameter and file.</div>
+<div class="line">Specify the file name in the target key under parameter, and specify the base64-encoded string of the file in the target key under file.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line">How to change a file name</div>
+<div class="line">To change only the file name, change the value of the target key under parameter, and specify the base64-encoded string of the file in the target key under file.</div>
+<div class="line">Even if the file data is not changed, specify it in the target key under file.</div>
+<div class="line">If only the value of the target key under parameter is changed and the target key under file does not exist, the record is excluded from the update.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line">How to delete a file</div>
+<div class="line">Specify the target key under parameter as “” or null. If “null” is specified, it is recognized as a file name.</div>
+</div>
+</li>
+</ul>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<div class="line-block">
+<div class="line">About file operations using multipart/form-data</div>
+</div>
+<ul>
+<li><div class="line-block">
+<div class="line">How to register and update files</div>
+<div class="line">Specify the values to register or update in the specified keys under parameter.</div>
+<div class="line">Specify the file name in the target key under parameter.</div>
+<div class="line">For the file data, use the JSON data index and the target key joined with “.” as the -F key, and specify the file path.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line">How to change a file name</div>
+<div class="line">To change only the file name, change the value of the target key under parameter, and use the JSON data index of json_parameters and the target key joined with “.” as the -F key, and specify the file path.</div>
+<div class="line">Even if the file data is not changed, use the JSON data index and the target key joined with “.” as the -F key, and specify the file path.</div>
+<div class="line">If only the value of the target key under parameter is changed and the file data is not specified, the record is excluded from the update.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line">How to delete a file</div>
+<div class="line">Specify the target key under parameter as “” or null. If “null” is specified, it is recognized as a file name.</div>
+</div>
+</li>
+</ul>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<div class="line-block">
+<div class="line">About updating only the values of other items without changing the file data or file name</div>
+</div>
+<ul class="simple">
+<li><p>Change only the value of the target item under parameter, and update without specifying the file under file or with -F and without including the key of the target item.</p></li>
+</ul>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<div class="line-block">
+<div class="line">About the values of pull-down items</div>
+</div>
+<ul class="simple">
+<li><p>For the targets and usable values of pull-down items, see the information obtained with “<a class="reference internal" href="#parameter-information-pulldown-info"><span class="std std-ref">Lists Usable for Pull-Down Items</span></a>”.</p></li>
+</ul>
+</div>
+</section>
+<section id="ansible-common-device-list">
+<span id="api-execution-example-maintenance-device-list"></span><h3><span class="section-number">2.2.2. </span>Ansible Common - Device List<a class="headerlink" href="#ansible-common-device-list" title="Link to this heading">¶</a></h3>
+<div class="literal-block-wrapper docutils container" id="id15">
+<div class="code-block-caption"><span class="caption-number">Listing 2.71 </span><span class="caption-text">Execution procedure (sample): Device List</span><a class="headerlink" href="#id15" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">BASEURL</span><span class="o">=</span><span class="s2">"https://servername"</span>
+<span class="nv">ORGANIZATION_ID</span><span class="o">=</span><span class="s2">"Organization ID"</span>
+<span class="nv">WORKSPACE_ID</span><span class="o">=</span><span class="s2">"Workspace ID"</span>
+<span class="nv">MENU</span><span class="o">=</span><span class="s2">"device_list"</span>
+<span class="nv">USERNAME</span><span class="o">=</span><span class="s2">"User name"</span>
+<span class="nv">PASSWORD</span><span class="o">=</span><span class="s2">"Password"</span>
+<span class="nv">BASE64_BASIC</span><span class="o">=</span><span class="k">$(</span><span class="nb">echo</span><span class="w"> </span>-n<span class="w"> </span><span class="s2">"Set the user name:Set the password"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="k">)</span>
+
+<span class="c1"># Content-Type: application/json</span>
+curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s2">"</span><span class="si">${</span><span class="nv">BASEURL</span><span class="si">}</span><span class="s2">/api/</span><span class="si">${</span><span class="nv">ORGANIZATION_ID</span><span class="si">}</span><span class="s2">/workspaces/</span><span class="si">${</span><span class="nv">WORKSPACE_ID</span><span class="si">}</span><span class="s2">/ita/menu/</span><span class="si">${</span><span class="nv">MENU</span><span class="si">}</span><span class="s2">/maintenance/all/"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Authorization: Basic </span><span class="si">${</span><span class="nv">BASE64_BASIC</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--data-raw<span class="w"> </span><span class="s2">"[{ \"file\": {\"ssh_private_key_file\": \"\", \"server_certificate\": \"\"}, \"parameter\": { \"authentication_method\": \"Password authentication\", \"connection_options\": null, \"connection_type\": \"machine\", \"discard\": \"0\", \"host_dns_name\": null, \"host_name\": \"exastro-test\", \"hw_device_type\": null, \"instance_group_name\": null, \"inventory_file_additional_option\": null, \"ip_address\": \"127.0.0.1\", \"lang\": \"utf-8\", \"login_password\": \"password\", \"login_user\": \"root\", \"os_type\": null, \"passphrase\": null, \"port_no\": null, \"protocol\": \"ssh\", \"remarks\": null, \"server_certificate\": null, \"ssh_private_key_file\": null }} ]"</span>
+
+※<span class="w"> </span>For<span class="w"> </span>ssh_private_key_file<span class="w"> </span>and<span class="w"> </span>server_certificate<span class="w"> </span>under<span class="w"> </span>file,<span class="w"> </span>specify<span class="w"> </span>the<span class="w"> </span>base64-encoded<span class="w"> </span>files.
+
+<span class="c1"># Content-Type: Multipart/form-data</span>
+curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s2">"</span><span class="si">${</span><span class="nv">BASEURL</span><span class="si">}</span><span class="s2">/api/</span><span class="si">${</span><span class="nv">ORGANIZATION_ID</span><span class="si">}</span><span class="s2">/workspaces/</span><span class="si">${</span><span class="nv">WORKSPACE_ID</span><span class="si">}</span><span class="s2">/ita/menu/</span><span class="si">${</span><span class="nv">MENU</span><span class="si">}</span><span class="s2">/maintenance/all/"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Authorization: Basic </span><span class="si">${</span><span class="nv">BASE64_BASIC</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-F<span class="w"> </span><span class="s1">'json_parameters="[ { "parameter": { "discard": "0", "managed_system_item_number": null, "hw_device_type": null, "host_name": "exastro-test", "host_dns_name": null, "ip_address": "127.0.0.1", "login_user": "root", "login_password": "asdfghjkl", "ssh_private_key_file": "ssh_key_file.pem", "authentication_method": "Password authentication","port_no": null, "server_certificate": "certificate_file.crt", "protocol": "ssh", "os_type": null, "lang": "utf-8", "connection_options": null, "inventory_file_additional_option": null, "instance_group_name": null,"connection_type": "machine", "remarks": null,"last_update_date_time": null, "last_updated_user": null}, "type": "Register" }]"'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-F<span class="w"> </span><span class="s1">'0.ssh_private_key_file=@/ssh_key_file.pem'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-F<span class="w"> </span><span class="s1">'0.server_certificate=@/certificate_file.crt'</span><span class="w"> </span><span class="se">\</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="ansible-legacy-playbook-files">
+<span id="api-execution-example-maintenance-playbook-files"></span><h3><span class="section-number">2.2.3. </span>Ansible-Legacy - Playbook Files<a class="headerlink" href="#ansible-legacy-playbook-files" title="Link to this heading">¶</a></h3>
+<div class="literal-block-wrapper docutils container" id="id16">
+<div class="code-block-caption"><span class="caption-number">Listing 2.72 </span><span class="caption-text">Execution procedure (sample): Playbook Files</span><a class="headerlink" href="#id16" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">BASEURL</span><span class="o">=</span><span class="s2">"https://servername"</span>
+<span class="nv">ORGANIZATION_ID</span><span class="o">=</span><span class="s2">"Organization ID"</span>
+<span class="nv">WORKSPACE_ID</span><span class="o">=</span><span class="s2">"Workspace ID"</span>
+<span class="nv">MENU</span><span class="o">=</span><span class="s2">"playbook_files"</span>
+<span class="nv">USERNAME</span><span class="o">=</span><span class="s2">"User name"</span>
+<span class="nv">PASSWORD</span><span class="o">=</span><span class="s2">"Password"</span>
+<span class="nv">BASE64_BASIC</span><span class="o">=</span><span class="k">$(</span><span class="nb">echo</span><span class="w"> </span>-n<span class="w"> </span><span class="s2">"Set the user name:Set the password"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="k">)</span>
+
+<span class="c1"># Content-Type: application/json</span>
+curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s2">"</span><span class="si">${</span><span class="nv">BASEURL</span><span class="si">}</span><span class="s2">/api/</span><span class="si">${</span><span class="nv">ORGANIZATION_ID</span><span class="si">}</span><span class="s2">/workspaces/</span><span class="si">${</span><span class="nv">WORKSPACE_ID</span><span class="si">}</span><span class="s2">/ita/menu/</span><span class="si">${</span><span class="nv">MENU</span><span class="si">}</span><span class="s2">/maintenance/all/"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Authorization: Basic </span><span class="si">${</span><span class="nv">BASE64_BASIC</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--data-raw<span class="w"> </span><span class="s2">"[{\"file\":{\"playbook_file\":\"LSBuYW1lOiBydW4gImVjaG8iCiAgY29tbWFuZDogZWNobyB7eyBWQVJfU1RSXzEgfX0=\"},\"parameter\":{\"discard\":\"0\",\"item_no\":null,\"playbook_name\":\"echo\",\"playbook_file\":\"echo.yml\",\"remarks\":null,\"last_update_date_time\":null,\"last_updated_user\":null},\"type\":\"Register\"}]"</span>
+
+<span class="c1"># Content-Type: Multipart/form-data</span>
+curl<span class="w"> </span>-X<span class="w"> </span>POST
+<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">BASEURL</span><span class="si">}</span><span class="s2">/api/</span><span class="si">${</span><span class="nv">ORGANIZATION_ID</span><span class="si">}</span><span class="s2">/workspaces/</span><span class="si">${</span><span class="nv">WORKSPACE_ID</span><span class="si">}</span><span class="s2">/ita/menu/</span><span class="si">${</span><span class="nv">MENU</span><span class="si">}</span><span class="s2">/maintenance/all/"</span><span class="w"> </span><span class="se">\</span>
+<span class="w"> </span>-H<span class="w"> </span><span class="s2">"Authorization: Basic </span><span class="si">${</span><span class="nv">BASE64_BASIC</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w"> </span>-F<span class="w"> </span><span class="s2">"json_parameters=[{\"parameter\":{\"discard\":\"0\",\"item_no\":null,\"playbook_name\":\"echo\",\"playbook_file\":\"echo.yml\",\"remarks\":null,\"last_update_date_time\":null,\"last_updated_user\":null},\"type\":\"Register\"}] "</span><span class="w"> </span><span class="se">\</span>
+<span class="w"> </span>-F<span class="w"> </span><span class="s2">"0.playbook_file=@echo.yml"</span>
+</pre></div>
+</div>
+</div>
+</section>
+</section>
+<section id="api-parameter-related-information-menu-info-getting-menu-information">
+<span id="parameter-information"></span><h2><span class="section-number">2.3. </span>API Parameter-Related Information (Menu Info: Getting Menu Information)<a class="headerlink" href="#api-parameter-related-information-menu-info-getting-menu-information" title="Link to this heading">¶</a></h2>
+<div class="line-block">
+<div class="line">About creating parameters for bulk operation of records</div>
+<div class="line">For the structure of the parameters and items for bulk operation of records, see the following.</div>
+</div>
+<ul class="simple">
+<li><p><a class="reference internal" href="#parameter-information-menu-info"><span class="std std-ref">Menu Information</span></a></p></li>
+<li><p><a class="reference internal" href="#parameter-information-column-info"><span class="std std-ref">Parameter Item Information</span></a></p></li>
+<li><p><a class="reference internal" href="#parameter-information-pulldown-info"><span class="std std-ref">Lists Usable for Pull-Down Items</span></a></p></li>
+</ul>
+<section id="menu-information">
+<span id="parameter-information-menu-info"></span><h3><span class="section-number">2.3.1. </span>Menu Information<a class="headerlink" href="#menu-information" title="Link to this heading">¶</a></h3>
+<div class="line-block">
+<div class="line">You can obtain the menu configuration information and the setting values for column groups and columns used in <a class="reference internal" href="#api-execution-example-maintenance"><span class="std std-ref">Registration and Editing (Menu MaintenanceAll: Bulk Operation of Records)</span></a>.</div>
+</div>
+<ul>
+<li><div class="line-block">
+<div class="line">/api/{organization_id}/workspaces/{workspace_id}/ita/menu/{menu}/info/</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id17">
+<div class="code-block-caption"><span class="caption-number">Listing 2.73 </span><span class="caption-text">API for getting menu configuration information</span><a class="headerlink" href="#id17" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">BASEURL</span><span class="o">=</span><span class="s2">"https://servername"</span>
+<span class="nv">ORGANIZATION_ID</span><span class="o">=</span><span class="s2">"Organization ID"</span>
+<span class="nv">WORKSPACE_ID</span><span class="o">=</span><span class="s2">"Workspace ID"</span>
+<span class="nv">MENU</span><span class="o">=</span><span class="s2">"Target menu"</span>
+<span class="nv">USERNAME</span><span class="o">=</span><span class="s2">"User name"</span>
+<span class="nv">PASSWORD</span><span class="o">=</span><span class="s2">"Password"</span>
+<span class="nv">BASE64_BASIC</span><span class="o">=</span><span class="k">$(</span><span class="nb">echo</span><span class="w"> </span>-n<span class="w"> </span><span class="s2">"Set the user name:Set the password"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="k">)</span>
+
+curl<span class="w"> </span>-X<span class="w"> </span>GET<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s2">"</span><span class="si">${</span><span class="nv">BASEURL</span><span class="si">}</span><span class="s2">/api/</span><span class="si">${</span><span class="nv">ORGANIZATION_ID</span><span class="si">}</span><span class="s2">/workspaces/</span><span class="si">${</span><span class="nv">WORKSPACE_ID</span><span class="si">}</span><span class="s2">/ita/menu/</span><span class="si">${</span><span class="nv">MENU</span><span class="si">}</span><span class="s2">/info/"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Authorization: Basic </span><span class="si">${</span><span class="nv">BASE64_BASIC</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id18">
+<div class="code-block-caption"><span class="caption-number">Listing 2.74 </span><span class="caption-text">About menu configuration information</span><a class="headerlink" href="#id18" title="Link to this code">¶</a></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>{
+    "data": {
+        "column_group_info": {},
+        "column_info": {
+            "cX": {
+                "column_name": "",     # Item name displayed on the screen
+                "column_name_rest": "", # Item name specified in the API parameters
+                "auto_input": "",      # Auto-input flag
+                "input_item": "",      # Input target flag
+                "view_item": "",       # Output target flag
+                "required_item": "",   # Required input flag
+                "unique_item": "",     # Unique constraint flag
+                "...omitted...": ""      #
+            },
+        },
+        "custom_menu": {
+            "...omitted...": "",
+        },
+        "menu_info": {
+            "...omitted...": "",
+        }
+    },
+    "message": "SUCCESS",
+    "result": "000-00000",
+    "ts": "2023-10-11T05:41:27.678Z"
+}
+</pre></div>
+</div>
+</div>
+</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<div class="line-block">
+<div class="line">Menu item information and setting values for the parameters of bulk record operation</div>
+<div class="line">About the keys and setting values of the item information (column_info) of the menu information acquisition API</div>
+</div>
+<table class="docutils align-left" id="id19">
+<caption><span class="caption-number">Table 2.105 </span><span class="caption-text">Keys and setting values of menu item information</span><a class="headerlink" href="#id19" title="Link to this table">¶</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Key</strong></p></th>
+<th class="head"><p><strong>Description</strong></p></th>
+<th class="head"><p><strong>Setting value</strong></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>column_name</p></td>
+<td><p>Item name displayed on the screen</p></td>
+<td><p>String</p></td>
+</tr>
+<tr class="row-odd"><td><p>column_name_rest</p></td>
+<td><p>Item name specified in the API parameters</p></td>
+<td><p>String</p></td>
+</tr>
+<tr class="row-even"><td><p>auto_input</p></td>
+<td><div class="line-block">
+<div class="line">Auto-input flag</div>
+<div class="line">Items automatically entered by the system</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">“0”: Not a target</div>
+<div class="line">“1”: Target</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>input_item</p></td>
+<td><div class="line-block">
+<div class="line">Input target flag</div>
+<div class="line">Input target items when executing the registration/edit API</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">“0”: Not a target</div>
+<div class="line">“1”: Target</div>
+<div class="line">“2”: Hidden</div>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td><p>view_item</p></td>
+<td><div class="line-block">
+<div class="line">Output target flag</div>
+<div class="line">Output target items when executing the filter API</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">“0”: Not a target</div>
+<div class="line">“1”: Target</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>required_item</p></td>
+<td><div class="line-block">
+<div class="line">Required input flag</div>
+<div class="line">Required items when executing the registration/edit API</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">“0”: Not a target</div>
+<div class="line">“1”: Target</div>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td><p>unique_item</p></td>
+<td><div class="line-block">
+<div class="line">Unique constraint flag</div>
+<div class="line">Items subject to the unique constraint when executing the registration/edit API</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">“0”: Not a target</div>
+<div class="line">“1”: Target</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="line-block">
+<div class="line">※ For validation, see the manual of each menu.</div>
+</div>
+</div>
+</section>
+<section id="parameter-item-information">
+<span id="parameter-information-column-info"></span><h3><span class="section-number">2.3.2. </span>Parameter Item Information<a class="headerlink" href="#parameter-item-information" title="Link to this heading">¶</a></h3>
+<div class="line-block">
+<div class="line">You can obtain the parameter information used in <a class="reference internal" href="#api-execution-example-maintenance"><span class="std std-ref">Registration and Editing (Menu MaintenanceAll: Bulk Operation of Records)</span></a>.</div>
+<div class="line">To check more detailed settings, also see <a class="reference internal" href="#parameter-information-menu-info"><span class="std std-ref">Menu Information</span></a>.</div>
+</div>
+<ul>
+<li><div class="line-block">
+<div class="line">/api/{organization_id}/workspaces/{workspace_id}/ita/menu/{menu}/info/column/</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id20">
+<div class="code-block-caption"><span class="caption-number">Listing 2.75 </span><span class="caption-text">API for getting parameter items</span><a class="headerlink" href="#id20" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">BASEURL</span><span class="o">=</span><span class="s2">"https://servername"</span>
+<span class="nv">ORGANIZATION_ID</span><span class="o">=</span><span class="s2">"Organization ID"</span>
+<span class="nv">WORKSPACE_ID</span><span class="o">=</span><span class="s2">"Workspace ID"</span>
+<span class="nv">MENU</span><span class="o">=</span><span class="s2">"Target menu"</span>
+<span class="nv">USERNAME</span><span class="o">=</span><span class="s2">"User name"</span>
+<span class="nv">PASSWORD</span><span class="o">=</span><span class="s2">"Password"</span>
+<span class="nv">BASE64_BASIC</span><span class="o">=</span><span class="k">$(</span><span class="nb">echo</span><span class="w"> </span>-n<span class="w"> </span><span class="s2">"Set the user name:Set the password"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="k">)</span>
+
+curl<span class="w"> </span>-X<span class="w"> </span>GET<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s2">"</span><span class="si">${</span><span class="nv">BASEURL</span><span class="si">}</span><span class="s2">/api/</span><span class="si">${</span><span class="nv">ORGANIZATION_ID</span><span class="si">}</span><span class="s2">/workspaces/</span><span class="si">${</span><span class="nv">WORKSPACE_ID</span><span class="si">}</span><span class="s2">/ita/menu/</span><span class="si">${</span><span class="nv">MENU</span><span class="si">}</span><span class="s2">/column/"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Authorization: Basic </span><span class="si">${</span><span class="nv">BASE64_BASIC</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+</pre></div>
+</div>
+</div>
+<ul>
+<li><div class="line-block">
+<div class="line">Example: Response for “<span class="menuselection">Playbook Files</span>”</div>
+</div>
+</li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id21">
+<div class="code-block-caption"><span class="caption-number">Listing 2.76 </span><span class="caption-text">About the menu column information: Playbook Files</span><a class="headerlink" href="#id21" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="o">{</span>
+<span class="w">    </span><span class="s2">"data"</span>:<span class="w"> </span><span class="o">{</span>
+<span class="w">        </span><span class="s2">"discard"</span>:<span class="w"> </span><span class="s2">"Discard flag"</span>,
+<span class="w">        </span><span class="s2">"item_no"</span>:<span class="w"> </span><span class="s2">"Item No."</span>,
+<span class="w">        </span><span class="s2">"last_update_date_time"</span>:<span class="w"> </span><span class="s2">"Last updated date/time"</span>,
+<span class="w">        </span><span class="s2">"last_updated_user"</span>:<span class="w"> </span><span class="s2">"Last updated by"</span>,
+<span class="w">        </span><span class="s2">"playbook_file"</span>:<span class="w"> </span><span class="s2">"Playbook file"</span>,
+<span class="w">        </span><span class="s2">"playbook_name"</span>:<span class="w"> </span><span class="s2">"Playbook file name"</span>,
+<span class="w">        </span><span class="s2">"remarks"</span>:<span class="w"> </span><span class="s2">"Remarks"</span>
+<span class="w">    </span><span class="o">}</span>,
+<span class="w">    </span><span class="s2">"message"</span>:<span class="w"> </span><span class="s2">"SUCCESS"</span>,
+<span class="w">    </span><span class="s2">"result"</span>:<span class="w"> </span><span class="s2">"000-00000"</span>,
+<span class="w">    </span><span class="s2">"ts"</span>:<span class="w"> </span><span class="s2">"2023-10-11T06:48:10.697Z"</span>
+<span class="o">}</span>
+</pre></div>
+</div>
+</div>
+</li>
+</ul>
+</section>
+<section id="lists-usable-for-pull-down-items">
+<span id="parameter-information-pulldown-info"></span><h3><span class="section-number">2.3.3. </span>Lists Usable for Pull-Down Items<a class="headerlink" href="#lists-usable-for-pull-down-items" title="Link to this heading">¶</a></h3>
+<div class="line-block">
+<div class="line">You can obtain a list of the pull-down items usable in <a class="reference internal" href="#api-execution-example-maintenance"><span class="std std-ref">Registration and Editing (Menu MaintenanceAll: Bulk Operation of Records)</span></a>.</div>
+</div>
+<ul>
+<li><div class="line-block">
+<div class="line">/api/{organization_id}/workspaces/{workspace_id}/ita/menu/{menu}/info/pulldown/</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id22">
+<div class="code-block-caption"><span class="caption-number">Listing 2.77 </span><span class="caption-text">API for getting pull-down item information</span><a class="headerlink" href="#id22" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">BASEURL</span><span class="o">=</span><span class="s2">"https://servername"</span>
+<span class="nv">ORGANIZATION_ID</span><span class="o">=</span><span class="s2">"Organization ID"</span>
+<span class="nv">WORKSPACE_ID</span><span class="o">=</span><span class="s2">"Workspace ID"</span>
+<span class="nv">MENU</span><span class="o">=</span><span class="s2">"Target menu"</span>
+<span class="nv">USERNAME</span><span class="o">=</span><span class="s2">"User name"</span>
+<span class="nv">PASSWORD</span><span class="o">=</span><span class="s2">"Password"</span>
+<span class="nv">BASE64_BASIC</span><span class="o">=</span><span class="k">$(</span><span class="nb">echo</span><span class="w"> </span>-n<span class="w"> </span><span class="s2">"Set the user name:Set the password"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="k">)</span>
+
+curl<span class="w"> </span>-X<span class="w"> </span>GET<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s2">"</span><span class="si">${</span><span class="nv">BASEURL</span><span class="si">}</span><span class="s2">/api/</span><span class="si">${</span><span class="nv">ORGANIZATION_ID</span><span class="si">}</span><span class="s2">/workspaces/</span><span class="si">${</span><span class="nv">WORKSPACE_ID</span><span class="si">}</span><span class="s2">/ita/menu/</span><span class="si">${</span><span class="nv">MENU</span><span class="si">}</span><span class="s2">/info/pulldown/"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Authorization: Basic </span><span class="si">${</span><span class="nv">BASE64_BASIC</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+</pre></div>
+</div>
+</div>
+<ul>
+<li><div class="line-block">
+<div class="line">Example: Response for “<span class="menuselection">Device List</span>”</div>
+</div>
+</li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id23">
+<div class="code-block-caption"><span class="caption-number">Listing 2.78 </span><span class="caption-text">About the list of pull-down items: Device List</span><a class="headerlink" href="#id23" title="Link to this code">¶</a></div>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"data"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"authentication_method"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"1"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Key authentication (no passphrase)"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"2"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Password authentication"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"4"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Key authentication (with passphrase)"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"5"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Password authentication (winrm)"</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="nt">"connection_type"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"1"</span><span class="p">:</span><span class="w"> </span><span class="s2">"machine"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"4"</span><span class="p">:</span><span class="w"> </span><span class="s2">"network"</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="nt">"hw_device_type"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"1"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SV"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"2"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ST"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"3"</span><span class="p">:</span><span class="w"> </span><span class="s2">"NW"</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="nt">"instance_group_name"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="nt">"lang"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"1"</span><span class="p">:</span><span class="w"> </span><span class="s2">"utf-8"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"2"</span><span class="p">:</span><span class="w"> </span><span class="s2">"shift_jis"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"3"</span><span class="p">:</span><span class="w"> </span><span class="s2">"euc"</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="nt">"os_type"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="nt">"protocol"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"1"</span><span class="p">:</span><span class="w"> </span><span class="s2">"telnet"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"2"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ssh"</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SUCCESS"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"result"</span><span class="p">:</span><span class="w"> </span><span class="s2">"000-00000"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"ts"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2023-10-13T09:07:04.036Z"</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div>
+</li>
+</ul>
+</section>
+</section>
+</section>
+<section id="parameter-application-api">
+<span id="api-apply"></span><h1><span class="section-number">3. </span>Parameter Application (API)<a class="headerlink" href="#parameter-application-api" title="Link to this heading">¶</a></h1>
+<div class="line-block">
+<div class="line">This API performs everything from operation generation to parameter application, and then executes Conductor work.</div>
+<div class="line">Note that it does not check whether the Conductor work execution has completed. To check completion, use <span class="menuselection">Conductor  ▶  Conductor history</span>.</div>
+</div>
+<section id="request-format">
+<span id="api-apply-request-format-description"></span><h2><span class="section-number">3.1. </span>Request Format<a class="headerlink" href="#request-format" title="Link to this heading">¶</a></h2>
+<div class="line-block">
+<div class="line">This section describes the request format of this API.</div>
+</div>
+<table class="docutils align-left" id="id24">
+<caption><span class="caption-number">Table 3.119 </span><span class="caption-text">Description of the request format</span><a class="headerlink" href="#id24" title="Link to this table">¶</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>Item</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>API category</p></td>
+<td><p>Apply</p></td>
+</tr>
+<tr class="row-odd"><td><p>API name</p></td>
+<td><p>Parameter application</p></td>
+</tr>
+<tr class="row-even"><td><p>URL</p></td>
+<td><p>/api/{organizaiton_id}/workspaces/{workspace_id}/ita/apply/</p></td>
+</tr>
+<tr class="row-odd"><td><p>method</p></td>
+<td><p>POST</p></td>
+</tr>
+<tr class="row-even"><td><p>headers</p></td>
+<td><div class="line-block">
+<div class="line">content-type: application/json</div>
+<div class="line">Authorization: Basic authentication or Bearer authentication</div>
+<div class="line">To execute the API using Bearer authentication, see “<a class="reference internal" href="../../reference/api/operator/certification.html#operator-certification-bearer"><span class="std std-ref">Bearer authentication</span></a>”.</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>Request body</p></td>
+<td><div class="line-block">
+<div class="line">See Request body.</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="request-body">
+<span id="api-apply-request-body-description"></span><h2><span class="section-number">3.2. </span>Request body<a class="headerlink" href="#request-body" title="Link to this heading">¶</a></h2>
+<div class="line-block">
+<div class="line">This section describes the Request body.</div>
+</div>
+<table class="docutils align-left" id="id25">
+<caption><span class="caption-number">Table 3.120 </span><span class="caption-text">Description of the Request body</span><a class="headerlink" href="#id25" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 5.0%" />
+<col style="width: 5.0%" />
+<col style="width: 10.0%" />
+<col style="width: 15.0%" />
+<col style="width: 7.5%" />
+<col style="width: 7.5%" />
+<col style="width: 50.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head" colspan="3"><p>Key</p></th>
+<th class="head"><p>Item</p></th>
+<th class="head"><p>Req.</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td colspan="3"><p>conductor_class_name</p></td>
+<td><p>Conductor name</p></td>
+<td><p>○</p></td>
+<td><p>String</p></td>
+<td><div class="line-block">
+<div class="line">Specify the name of the Conductor for which work execution is requested.</div>
+<div class="line">Specify the <span class="menuselection">Conductor Name</span> registered in <span class="menuselection">Conductor ▶ Conductor class list</span>.</div>
+<div class="line">Specifying a Conductor name not registered in <span class="menuselection">Conductor ▶ Conductor class list</span> results in an error.</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td colspan="3"><p>operation_name</p></td>
+<td><p>Operation name</p></td>
+<td></td>
+<td><p>String</p></td>
+<td><div class="line-block">
+<div class="line">Specify the name of the operation for which work execution is performed.</div>
+</div>
+<ul>
+<li><div class="line-block">
+<div class="line">Existing operation</div>
+<div class="line">Specify an <span class="menuselection">Operation Name</span> registered in <span class="menuselection">Basic Console ▶ Operation List</span>.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line">New operation</div>
+<div class="line">Specify an <span class="menuselection">Operation Name</span> that is not registered in <span class="menuselection">Basic Console ▶ Operation List</span>.</div>
+<div class="line">The specified operation_name is registered in <span class="menuselection">Basic Console ▶ Operation List</span>.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line">Automatic operation numbering</div>
+<div class="line">If operation_name is not specified or is omitted, an <span class="menuselection">Operation Name</span> is numbered with the following rule and registered in <span class="menuselection">Basic Console ▶ Operation List</span>.</div>
+<div class="line-block">
+<div class="line">Numbering rule: “yyyymmddhhmissffffffN”</div>
+<div class="line">y: year m: month d: day h: hour mi: minute s: second f: microsecond N: sequential number 0-9</div>
+</div>
+</div>
+</li>
+</ul>
+</td>
+</tr>
+<tr class="row-even"><td colspan="3"><p>schedule_date</p></td>
+<td><p>Scheduled date/time</p></td>
+<td></td>
+<td><p>String</p></td>
+<td><div class="line-block">
+<div class="line">Specify the scheduled date/time of the Conductor work execution as yyyy/mm/dd hh:mi:ss.</div>
+<div class="line">If not specified or omitted, the Conductor is executed immediately.</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td colspan="3"><p>parameter_info</p></td>
+<td><p>Parameter information</p></td>
+<td></td>
+<td><p>Array</p></td>
+<td><div class="line-block">
+<div class="line">Specify the parameter information for register/update/discard/restore operations.</div>
+<div class="line">If multiple menus are targeted and the order matters, adjust it by the order of the array.</div>
+<div class="line">Omit this when only executing the Conductor work.</div>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td rowspan="4"><p>※1</p></td>
+<td colspan="2"><p>(menu_name_rest)</p></td>
+<td><p>Menu name (REST)</p></td>
+<td></td>
+<td><p>Array</p></td>
+<td><div class="line-block">
+<div class="line">Specify the <span class="menuselection">Menu name(rest)</span> of <span class="menuselection">Management Console ▶ Menu list</span>.</div>
+<div class="line">If multiple records are targeted and the order matters, adjust it by the order of the array.</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td rowspan="3"></td>
+<td><p>type</p></td>
+<td><p>Record operation type</p></td>
+<td></td>
+<td><p>String</p></td>
+<td><div class="line-block">
+<div class="line">Specify one of the following.</div>
+<div class="line">For registration: Register</div>
+<div class="line">For update: Update</div>
+<div class="line">For discard: Discard</div>
+<div class="line">For restore: Restore</div>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td><p>file</p></td>
+<td><p>Upload file</p></td>
+<td></td>
+<td><p>Dictionary</p></td>
+<td><div class="line-block">
+<div class="line">If there is a file upload column, specify combinations of column keys and values.</div>
+<div class="line">For the value, specify the string obtained by base64-encoding the file data.</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>parameter</p></td>
+<td><p>Parameter</p></td>
+<td></td>
+<td><p>Dictionary</p></td>
+<td><div class="line-block">
+<div class="line">Specify combinations of the column keys and values of the target menu.</div>
+<div class="line">If “new operation” or “automatic operation numbering” is specified in operation_name, the column key and value corresponding to the operation name need not be specified.</div>
+<div class="line">Also, if conductor_class_name specifies a Conductor containing a Conductor call function (sub-Conductor) and you need to explicitly specify an individual operation of the sub-Conductor, specify the relevant operation name.</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<div class="line-block">
+<div class="line">※1  The Request body from (menu_name_rest) to parameter has the same specification as the following record operation API.</div>
+<div class="line">- “Menu MaintenanceAll”</div>
+</div>
+</div>
+</section>
+<section id="specific-examples-of-the-request-body">
+<span id="api-apply-request-body-example"></span><h2><span class="section-number">3.3. </span>Specific Examples of the Request Body<a class="headerlink" href="#specific-examples-of-the-request-body" title="Link to this heading">¶</a></h2>
+<div class="line-block">
+<div class="line">Specific examples of the Request body are described below.</div>
+</div>
+<section id="executing-a-conductor-using-registered-parameters-with-an-existing-operation">
+<h3><span class="section-number">3.3.1. </span>Executing a Conductor Using Registered Parameters with an Existing Operation<a class="headerlink" href="#executing-a-conductor-using-registered-parameters-with-an-existing-operation" title="Link to this heading">¶</a></h3>
+<blockquote>
+<div><div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"conductor_class_name"</span><span class="w">  </span><span class="p">:</span><span class="w"> </span><span class="s2">"sample_conductor"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"operation_name"</span><span class="w">        </span><span class="p">:</span><span class="w"> </span><span class="s2">"sample_operation"</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="scheduled-execution-of-a-conductor-using-registered-parameters-with-an-existing-operation">
+<h3><span class="section-number">3.3.2. </span>Scheduled Execution of a Conductor Using Registered Parameters with an Existing Operation<a class="headerlink" href="#scheduled-execution-of-a-conductor-using-registered-parameters-with-an-existing-operation" title="Link to this heading">¶</a></h3>
+<blockquote>
+<div><div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"conductor_class_name"</span><span class="w">  </span><span class="p">:</span><span class="w"> </span><span class="s2">"sample_conductor"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"operation_name"</span><span class="w">        </span><span class="p">:</span><span class="w"> </span><span class="s2">"sample_operation"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"schedule_date"</span><span class="w">         </span><span class="p">:</span><span class="w"> </span><span class="s2">"2024/12/31 23:59"</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="executing-a-conductor-with-parameters-applied-to-an-existing-operation">
+<h3><span class="section-number">3.3.3. </span>Executing a Conductor with Parameters Applied to an Existing Operation<a class="headerlink" href="#executing-a-conductor-with-parameters-applied-to-an-existing-operation" title="Link to this heading">¶</a></h3>
+<blockquote>
+<div><figure class="align-left">
+<img alt="../../_images/Apply_API_request_body_exp3.png" src="../../_images/Apply_API_request_body_exp3.png" />
+</figure>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"conductor_class_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sample_conductor"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"operation_name"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"sample_operation"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"schedule_date"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"parameter_info"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"sample_menu_001"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                </span><span class="p">{</span>
+<span class="w">                    </span><span class="nt">"type"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"Register"</span><span class="p">,</span>
+<span class="w">                    </span><span class="nt">"parameter"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="nt">"host_name"</span><span class="w">             </span><span class="p">:</span><span class="w"> </span><span class="s2">"sample_host1"</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"operation_name_select"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"2024/01/01 00:00_sample_operation"</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"column_1"</span><span class="w">              </span><span class="p">:</span><span class="w"> </span><span class="s2">"value"</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"column_2"</span><span class="w">              </span><span class="p">:</span><span class="w"> </span><span class="s2">"value.txt"</span>
+<span class="w">                    </span><span class="p">},</span>
+<span class="w">                    </span><span class="nt">"file"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="nt">"column_2"</span><span class="w">              </span><span class="p">:</span><span class="w"> </span><span class="s2">"c2FtcGxlIGZpbGU="</span>
+<span class="w">                    </span><span class="p">}</span>
+<span class="w">                 </span><span class="p">}</span>
+<span class="w">             </span><span class="p">]</span>
+<span class="w">         </span><span class="p">}</span>
+<span class="w">    </span><span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<div class="line-block">
+<div class="line">About specifying the operation “operation_name_select”</div>
+<div class="line">For an existing operation, specify the value to set in the operation “operation_name_select” as “scheduled execution date” (YYYY/MM/DD hh:mm)_”operation name” of the relevant operation.</div>
+</div>
+</div>
+</div></blockquote>
+</section>
+<section id="executing-a-conductor-with-parameters-applied-to-a-new-operation">
+<h3><span class="section-number">3.3.4. </span>Executing a Conductor with Parameters Applied to a New Operation<a class="headerlink" href="#executing-a-conductor-with-parameters-applied-to-a-new-operation" title="Link to this heading">¶</a></h3>
+<blockquote>
+<div><figure class="align-left">
+<img alt="../../_images/Apply_API_request_body_exp4.png" src="../../_images/Apply_API_request_body_exp4.png" />
+</figure>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"conductor_class_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sample_conductor"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"operation_name"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"new_operation"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"schedule_date"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"parameter_info"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"sample_menu_001"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                </span><span class="p">{</span>
+<span class="w">                    </span><span class="nt">"type"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"Register"</span><span class="p">,</span>
+<span class="w">                    </span><span class="nt">"parameter"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="nt">"host_name"</span><span class="w">             </span><span class="p">:</span><span class="w"> </span><span class="s2">"sample_host1"</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"column_1"</span><span class="w">              </span><span class="p">:</span><span class="w"> </span><span class="s2">"value"</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"column_2"</span><span class="w">              </span><span class="p">:</span><span class="w"> </span><span class="s2">"value.txt"</span>
+<span class="w">                    </span><span class="p">},</span>
+<span class="w">                    </span><span class="nt">"file"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="nt">"column_2"</span><span class="w">              </span><span class="p">:</span><span class="w"> </span><span class="s2">"c2FtcGxlIGZpbGU="</span>
+<span class="w">                    </span><span class="p">}</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">]</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<div class="line-block">
+<div class="line">About specifying the operation “operation_name_select”</div>
+<div class="line">For a new operation, specifying the operation “operation_name_select” is not required.</div>
+</div>
+</div>
+</div></blockquote>
+</section>
+<section id="scheduled-execution-of-a-conductor-with-parameters-applied-using-automatic-operation-numbering">
+<h3><span class="section-number">3.3.5. </span>Scheduled Execution of a Conductor with Parameters Applied Using Automatic Operation Numbering<a class="headerlink" href="#scheduled-execution-of-a-conductor-with-parameters-applied-using-automatic-operation-numbering" title="Link to this heading">¶</a></h3>
+<blockquote>
+<div><figure class="align-left">
+<img alt="../../_images/Apply_API_request_body_exp5.png" src="../../_images/Apply_API_request_body_exp5.png" />
+</figure>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"conductor_class_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sample_conductor"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"schedule_date"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"parameter_info"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"sample_menu_001"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                </span><span class="p">{</span>
+<span class="w">                    </span><span class="nt">"type"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"Register"</span><span class="p">,</span>
+<span class="w">                    </span><span class="nt">"parameter"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="nt">"host_name"</span><span class="w">             </span><span class="p">:</span><span class="w"> </span><span class="s2">"sample_host1"</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"column_1"</span><span class="w">              </span><span class="p">:</span><span class="w"> </span><span class="s2">"value"</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"column_2"</span><span class="w">              </span><span class="p">:</span><span class="w"> </span><span class="s2">"value.txt"</span>
+<span class="w">                    </span><span class="p">},</span>
+<span class="w">                    </span><span class="nt">"file"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="nt">"column_2"</span><span class="w">              </span><span class="p">:</span><span class="w"> </span><span class="s2">"c2FtcGxlIGZpbGU="</span>
+<span class="w">                    </span><span class="p">}</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">]</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<div class="line-block">
+<div class="line">About specifying the operation “operation_name_select”</div>
+<div class="line">For automatic operation numbering, specifying the operation “operation_name_select” is not required.</div>
+</div>
+</div>
+</div></blockquote>
+</section>
+<section id="executing-a-conductor-with-parameters-applied-to-multiple-records-of-multiple-menus">
+<h3><span class="section-number">3.3.6. </span>Executing a Conductor with Parameters Applied to Multiple Records of Multiple Menus<a class="headerlink" href="#executing-a-conductor-with-parameters-applied-to-multiple-records-of-multiple-menus" title="Link to this heading">¶</a></h3>
+<blockquote>
+<div><figure class="align-left">
+<img alt="../../_images/Apply_API_request_body_exp6.png" src="../../_images/Apply_API_request_body_exp6.png" />
+</figure>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"conductor_class_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sample_conductor"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"operation_name"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"schedule_date"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"parameter_info"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"sample_menu_001"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                </span><span class="p">{</span>
+<span class="w">                    </span><span class="nt">"type"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"Register"</span><span class="p">,</span>
+<span class="w">                    </span><span class="nt">"parameter"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="nt">"host_name"</span><span class="w">             </span><span class="p">:</span><span class="w"> </span><span class="s2">"sample_host1"</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"column_1"</span><span class="w">              </span><span class="p">:</span><span class="w"> </span><span class="s2">"value11"</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"column_2"</span><span class="w">              </span><span class="p">:</span><span class="w"> </span><span class="s2">"value.txt"</span>
+<span class="w">                    </span><span class="p">},</span>
+<span class="w">                    </span><span class="nt">"file"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="nt">"column_2"</span><span class="w">              </span><span class="p">:</span><span class="w"> </span><span class="s2">"c2FtcGxlIGZpbGU="</span>
+<span class="w">                    </span><span class="p">}</span>
+<span class="w">                </span><span class="p">},{</span>
+<span class="w">                    </span><span class="nt">"type"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"Register"</span><span class="p">,</span>
+<span class="w">                    </span><span class="nt">"parameter"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="nt">"host_name"</span><span class="w">             </span><span class="p">:</span><span class="w"> </span><span class="s2">"sample_host2"</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"column_1"</span><span class="w">              </span><span class="p">:</span><span class="w"> </span><span class="s2">"value11"</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"column_2"</span><span class="w">              </span><span class="p">:</span><span class="w"> </span><span class="s2">"value.txt"</span>
+<span class="w">                    </span><span class="p">},</span>
+<span class="w">                    </span><span class="nt">"file"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="nt">"column_2"</span><span class="w">              </span><span class="p">:</span><span class="w"> </span><span class="s2">"c2FtcGxlIGZpbGU="</span>
+<span class="w">                    </span><span class="p">}</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">]</span>
+<span class="w">        </span><span class="p">},{</span>
+<span class="w">            </span><span class="nt">"sample_menu_002"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                </span><span class="p">{</span>
+<span class="w">                    </span><span class="nt">"type"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"Register"</span><span class="p">,</span>
+<span class="w">                    </span><span class="nt">"parameter"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="nt">"host_name"</span><span class="w">             </span><span class="p">:</span><span class="w"> </span><span class="s2">"sample_host1"</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"column_1"</span><span class="w">              </span><span class="p">:</span><span class="w"> </span><span class="s2">"value"</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"column_2"</span><span class="w">              </span><span class="p">:</span><span class="w"> </span><span class="s2">"value.txt"</span>
+<span class="w">                    </span><span class="p">},</span>
+<span class="w">                    </span><span class="nt">"file"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="nt">"column_2"</span><span class="w">              </span><span class="p">:</span><span class="w"> </span><span class="s2">"c2FtcGxlIGZpbGU="</span>
+<span class="w">                    </span><span class="p">}</span>
+<span class="w">                </span><span class="p">},{</span>
+<span class="w">                    </span><span class="nt">"type"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"Register"</span><span class="p">,</span>
+<span class="w">                    </span><span class="nt">"parameter"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="nt">"host_name"</span><span class="w">             </span><span class="p">:</span><span class="w"> </span><span class="s2">"sample_host2"</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"column_1"</span><span class="w">              </span><span class="p">:</span><span class="w"> </span><span class="s2">"value"</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"column_2"</span><span class="w">              </span><span class="p">:</span><span class="w"> </span><span class="s2">"value.txt"</span>
+<span class="w">                    </span><span class="p">},</span>
+<span class="w">                    </span><span class="nt">"file"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="nt">"column_2"</span><span class="w">              </span><span class="p">:</span><span class="w"> </span><span class="s2">"c2FtcGxlIGZpbGU="</span>
+<span class="w">                    </span><span class="p">}</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">]</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="executing-a-conductor-with-parameters-applied-by-explicitly-specifying-individual-operations-of-a-sub-conductor">
+<h3><span class="section-number">3.3.7. </span>Executing a Conductor with Parameters Applied by Explicitly Specifying Individual Operations of a Sub-Conductor<a class="headerlink" href="#executing-a-conductor-with-parameters-applied-by-explicitly-specifying-individual-operations-of-a-sub-conductor" title="Link to this heading">¶</a></h3>
+<blockquote>
+<div><figure class="align-left">
+<img alt="../../_images/Apply_API_request_body_exp7.png" src="../../_images/Apply_API_request_body_exp7.png" />
+</figure>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"conductor_class_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sample_main_conductor"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"operation_name"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"schedule_date"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"parameter_info"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"sample_menu_001"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                </span><span class="p">{</span>
+<span class="w">                    </span><span class="nt">"type"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"Register"</span><span class="p">,</span>
+<span class="w">                    </span><span class="nt">"parameter"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="nt">"host_name"</span><span class="w">             </span><span class="p">:</span><span class="w"> </span><span class="s2">"sample_host1"</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"column_1"</span><span class="w">              </span><span class="p">:</span><span class="w"> </span><span class="s2">"value11"</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"column_2"</span><span class="w">              </span><span class="p">:</span><span class="w"> </span><span class="s2">"value.txt"</span>
+<span class="w">                    </span><span class="p">},</span>
+<span class="w">                    </span><span class="nt">"file"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="nt">"column_2"</span><span class="w">              </span><span class="p">:</span><span class="w"> </span><span class="s2">"c2FtcGxlIGZpbGU="</span>
+<span class="w">                    </span><span class="p">}</span>
+<span class="w">                </span><span class="p">},{</span>
+<span class="w">                    </span><span class="nt">"type"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"Register"</span><span class="p">,</span>
+<span class="w">                    </span><span class="nt">"parameter"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="nt">"host_name"</span><span class="w">             </span><span class="p">:</span><span class="w"> </span><span class="s2">"sample_host2"</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"column_1"</span><span class="w">              </span><span class="p">:</span><span class="w"> </span><span class="s2">"value11"</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"column_2"</span><span class="w">              </span><span class="p">:</span><span class="w"> </span><span class="s2">"value.txt"</span>
+<span class="w">                    </span><span class="p">},</span>
+<span class="w">                    </span><span class="nt">"file"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="nt">"column_2"</span><span class="w">              </span><span class="p">:</span><span class="w"> </span><span class="s2">"c2FtcGxlIGZpbGU="</span>
+<span class="w">                    </span><span class="p">}</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">]</span>
+<span class="w">        </span><span class="p">},{</span>
+<span class="w">            </span><span class="nt">"sample_menu_002"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                </span><span class="p">{</span>
+<span class="w">                    </span><span class="nt">"type"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"Register"</span><span class="p">,</span>
+<span class="w">                    </span><span class="nt">"parameter"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="nt">"host_name"</span><span class="w">             </span><span class="p">:</span><span class="w"> </span><span class="s2">"sample_host1"</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"operation_name_select"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"2024/01/01 00:00_sample_operation"</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"column_1"</span><span class="w">              </span><span class="p">:</span><span class="w"> </span><span class="s2">"value"</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"column_2"</span><span class="w">              </span><span class="p">:</span><span class="w"> </span><span class="s2">"value.txt"</span>
+<span class="w">                    </span><span class="p">},</span>
+<span class="w">                    </span><span class="nt">"file"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="nt">"column_2"</span><span class="w">              </span><span class="p">:</span><span class="w"> </span><span class="s2">"c2FtcGxlIGZpbGU="</span>
+<span class="w">                    </span><span class="p">}</span>
+<span class="w">                </span><span class="p">},{</span>
+<span class="w">                    </span><span class="nt">"type"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"Register"</span><span class="p">,</span>
+<span class="w">                    </span><span class="nt">"parameter"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="nt">"host_name"</span><span class="w">             </span><span class="p">:</span><span class="w"> </span><span class="s2">"sample_host2"</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"operation_name_select"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"2024/01/01 00:00_sample_operation"</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"column_1"</span><span class="w">              </span><span class="p">:</span><span class="w"> </span><span class="s2">"value"</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"column_2"</span><span class="w">              </span><span class="p">:</span><span class="w"> </span><span class="s2">"value.txt"</span>
+<span class="w">                    </span><span class="p">},</span>
+<span class="w">                    </span><span class="nt">"file"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="nt">"column_2"</span><span class="w">              </span><span class="p">:</span><span class="w"> </span><span class="s2">"c2FtcGxlIGZpbGU="</span>
+<span class="w">                    </span><span class="p">}</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">]</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+</section>
+<section id="response-body">
+<span id="api-apply-response-format-description"></span><h2><span class="section-number">3.4. </span>response body<a class="headerlink" href="#response-body" title="Link to this heading">¶</a></h2>
+<div class="line-block">
+<div class="line">This section describes the response body of this API.</div>
+</div>
+<blockquote>
+<div><div class="literal-block-wrapper docutils container" id="id26">
+<div class="code-block-caption"><span class="caption-number">Listing 3.17 </span><span class="caption-text">On success</span><a class="headerlink" href="#id26" title="Link to this code">¶</a></div>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"data"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"conductor_instance_id"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"ID assigned when the Conductor work was executed"</span>
+<span class="w">    </span><span class="p">}</span><span class="w">      </span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"message"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"SUCCESS"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"result"</span><span class="w">  </span><span class="p">:</span><span class="w"> </span><span class="s2">"000-00000"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"ts"</span><span class="w">      </span><span class="p">:</span><span class="w"> </span><span class="s2">"Processing date/time"</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id27">
+<div class="code-block-caption"><span class="caption-number">Listing 3.18 </span><span class="caption-text">On error</span><a class="headerlink" href="#id27" title="Link to this code">¶</a></div>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"message"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"Error message"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"result"</span><span class="w">  </span><span class="p">:</span><span class="w"> </span><span class="s2">"Error code"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"ts"</span><span class="w">      </span><span class="p">:</span><span class="w"> </span><span class="s2">"Processing date/time"</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id28">
+<div class="code-block-caption"><span class="caption-number">Listing 3.19 </span><span class="caption-text">Example of an error message</span><a class="headerlink" href="#id28" title="Link to this code">¶</a></div>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>Example of an error caused by an invalid number of characters in the value specified for key: column_1 of the 1st record (0-origin) of menu name (REST): sample_menu_001 specified in the Request body
+{
+    "message": {
+        "1": {                                                                                    The record number of the menu name (REST) is displayed 0-origin.
+           "column_1": [ "Character length error (threshold: value&lt;=8byte, value: 30byte), menu : sample_menu_001"]  Key: REST name of the item in error, Value: error content, menu: menu name (REST) in error
+             }
+    },
+    "result": "499-00201",
+    "ts": "Execution date/time"
+}
+</pre></div>
+</div>
+</div>
+</div></blockquote>
+</section>
+<section id="notes">
+<span id="api-apply-important-notice"></span><h2><span class="section-number">3.5. </span>Notes<a class="headerlink" href="#notes" title="Link to this heading">¶</a></h2>
+<div class="line-block">
+<div class="line">This API can apply parameters to menus that can be updated in ITA.</div>
+<div class="line">However, due to the effect of transaction processing, the following notes apply.</div>
+</div>
+<section id="applying-parameters-to-host-groups">
+<h3><span class="section-number">3.5.1. </span>Applying Parameters to Host Groups<a class="headerlink" href="#applying-parameters-to-host-groups" title="Link to this heading">¶</a></h3>
+<blockquote>
+<div><div class="line-block">
+<div class="line">If parameters are applied to “<span class="menuselection">HostGroup management</span>”, Conductor work execution is performed without the analysis of hosts belonging to the specified host group being processed.</div>
+<div class="line">Register parameters for “<span class="menuselection">HostGroup management</span>” in advance with the following record operation APIs.</div>
+<div class="line-block">
+<div class="line">- “Menu MaintenanceAll”</div>
+<div class="line">- “Menu Maintenance”</div>
+</div>
+</div>
+</div></blockquote>
+</section>
+<section id="applying-parameters-to-menus-subject-to-variable-extraction">
+<h3><span class="section-number">3.5.2. </span>Applying Parameters to Menus Subject to Variable Extraction<a class="headerlink" href="#applying-parameters-to-menus-subject-to-variable-extraction" title="Link to this heading">¶</a></h3>
+<blockquote>
+<div><div class="line-block">
+<div class="line">If parameters are applied to a menu subject to variable extraction, Conductor work execution is performed without the harvesting of variables used in the specified parameters being processed.</div>
+<div class="line">Register parameters for menus subject to variable extraction in advance with the following record operation APIs.</div>
+<div class="line-block">
+<div class="line">- “Menu MaintenanceAll”</div>
+<div class="line">- “Menu Maintenance”</div>
+</div>
+<div class="line">For menus subject to variable extraction, see “<a class="reference internal" href="../terraform_driver/terraform_common.html"><span class="doc">Terraform driver Common</span></a> -&gt; <a class="reference internal" href="../terraform_driver/terraform_common.html#terraform-common-variable-handling"><span class="std std-ref">Handling of variables</span></a>” “<a class="reference internal" href="../ansible-driver/ansible_common.html"><span class="doc">Ansible Common</span></a> -&gt; <a class="reference internal" href="../ansible-driver/ansible_common.html#ansible-common-var-listup"><span class="std std-ref">Materials Subject to Variable Extraction</span></a>”.</div>
+</div>
+</div></blockquote>
+</section>
+<section id="rollback-on-error">
+<h3><span class="section-number">3.5.3. </span>Rollback on Error<a class="headerlink" href="#rollback-on-error" title="Link to this heading">¶</a></h3>
+<blockquote>
+<div><div class="line-block">
+<div class="line">This API updates the database with transaction processing.</div>
+<div class="line">If updating the database fails due to an invalid Request body or the like, the information updated within the transaction processing is rolled back.</div>
+</div>
+</div></blockquote>
+</section>
+</section>
+</section>
+
+
+</div>
+
+
+<div id="articleNavigation">
+  <ul>
+    <li class="prev"><a href="index.html" title="Previous topic"><span>Previous topic</span>API</a></li>
+    <li class="next"><a href="../maintenance/index.html" title="Next topic"><span>Next topic</span>Maintenance</a></li>
+  </ul>
+</div>
+
+
+<div id="pageTopLink">
+  <a href="#container"><i>↑</i> Page Top</a>
+</div>
+
+</article>
+</div>
+</main>
+</div><!-- End #contents -->
+<div id="footer">
+  <footer class="divInner">
+    <small>Copyright © 2019-2026 NEC Corporation</small>
+    <small><a href="/en/2.10/terms/en.html">サイト規約</a></small>
+  </footer>
+</div><!-- End #footer -->
+
+<div id="overlay"></div>
+<div id="grayBack"></div>
+
+</div><!-- End #container -->
+  </body>
+</html>

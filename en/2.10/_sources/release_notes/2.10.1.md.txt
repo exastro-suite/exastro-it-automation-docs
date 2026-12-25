@@ -1,0 +1,75 @@
+# Exastro IT Automation 2.10.1
+
+## New Features
+
+### Conductor operations and saving search conditions of parameter collections in the AI assistant ([#3116](https://github.com/exastro-suite/exastro-it-automation/issues/3116), [#3117](https://github.com/exastro-suite/exastro-it-automation/issues/3117))
+
+In the AI assistant, you can now create and execute Conductors, configure scheduled execution, and save search conditions of parameter collections (preset registration).\
+This allows even staff with little knowledge of Exastro IT Automation to handle jobs with complex flows, scheduled execution settings, and parameter collections that can display configurations in time series, using natural language instructions.
+
+
+## Improvements
+
+### Review of vulnerabilities ([#3113](https://github.com/exastro-suite/exastro-it-automation/issues/3113))
+
+From the viewpoint of vulnerabilities, modules were reviewed for updates and the application logic was reviewed.
+
+The following specification changes are included as countermeasures for these vulnerabilities.
+- In Webhook notifications, specifying a host in a private IP address range that is not allowed in the notification destination URL settings is now prohibited. The same applies to Webhook settings already registered, which will result in an error at notification time. (The same check is also performed for notification destination URLs of Teams and ServiceNow.)
+- Execution of JavaScript code is prohibited in the "Link" column of created menus (parameter sheets).
+- The following security headers have been added to HTTP responses.
+  - **Strict-Transport-Security (HSTS, 1 year)**: Added only when accessed over HTTPS. The browser connects to that host only over HTTPS for one year. If the server certificate is expired or defective, you will not be able to bypass the warning and access the site, so pay attention to the certificate's expiration date.
+  - **X-Frame-Options / Content-Security-Policy (frame-ancestors)**: Embedding in an iframe from a page of a different origin is no longer possible. Display within the same origin is not affected.
+  - **X-Content-Type-Options / Referrer-Policy**: These settings assume that Content-Type is returned correctly. When navigating to a different origin, only the origin is sent in the Referer.
+  - **Content-Security-Policy-Report-Only**: For verification. It does not affect screen behavior, but warnings may appear in the browser console.
+- The default connection method of exastro-docker-compose has been changed from HTTP to HTTPS. Connections over HTTP can still be used.
+  - **To keep using an existing HTTP environment over HTTP**: Perform one of the following before upgrading. If you do not, it will try to start with HTTPS after the upgrade, and platform-auth will fail to start without a server certificate.
+    - Add `EXASTRO_HTTPS=false` to `.env`
+    - Recreate `.env` with `setup.sh` and enter a value starting with `http://` for the URL at the prompt (`EXASTRO_HTTPS=false` will be added)
+- Permission checks are now performed for the following APIs.
+
+    | API | Method | Users who can use it |
+    |---|---|---|
+    | `/api/{organization_id}/platform/setting` | GET, PATCH | Users with permission to update organization settings |
+    | `/api/{organization_id}/platform/workspaces/{workspace_id}/settings/notifications` | GET | Workspace members |
+    | `/api/{organization_id}/platform/workspaces/{workspace_id}/notifications` | POST | Workspace members |
+    | `/api/{organization_id}/platform/workspaces/{workspace_id}/conversations`<br>`/api/{organization_id}/platform/workspaces/{workspace_id}/lessons` | All | Workspace members |
+
+    ```{warning}
+    APIs that could be executed until now even by users without permission can no longer be executed because of insufficient permissions.\
+    If you call the APIs directly, review the roles of the users who use them.
+    ```
+
+
+
+
+
+### Support for the latest GitLab versions ([#3115](https://github.com/exastro-suite/exastro-it-automation/issues/3115))
+
+GitLab up to v19.5 is now supported. In particular, the "scheduled/permanent" deletion option of the project deletion API in v18 and later is supported.\
+Even when a GitLab user or token does not exist or is invalid, it can now be created or reissued automatically at work execution so that processing continues, which reduces the effort of switching GitLab.
+
+
+### Review of communication security ([#3109](https://github.com/exastro-suite/exastro-it-automation/issues/3109))
+
+Security related to external communication from Exastro itself was reviewed.
+ - Addressed the problem that a private key could be recovered from certificates issued under the intermediate CA certificate of the certificate authority eMudhra.
+ - Enabling and disabling of certificate verification can now be switched in each function that performs external communication.
+
+
+### Improved OASE event reception ([#3132](https://github.com/exastro-suite/exastro-it-automation/issues/3132))
+
+Events with the same fetch time (fetched_time) can now be received simultaneously in multiple requests.\
+Even when multiple requests are made with the same fetch time, for example when events are sent from the API in an event-driven manner, the events can be ingested.
+
+
+## Bug Fixes
+
+### Fixed the "Thinking" indicator remaining in the AI assistant ([#3123](https://github.com/exastro-suite/exastro-it-automation/issues/3123))
+
+Fixed a problem where, during a conversation with the AI assistant, if the AI response had nothing to display on the screen, the "Thinking" indicator remained and processing appeared to be stopped.
+
+### Fixed operation names being treated as octal numbers ([#3131](https://github.com/exastro-suite/exastro-it-automation/issues/3131))
+
+Fixed a problem where, if a number starting with 0 was set as the operation name and the reserved variable \_\_operation_name\_\_ was used in a Playbook, it was treated as an octal number and Ansible was executed with a value different from the one set.\
+The value set by the user is now passed to Ansible as is.

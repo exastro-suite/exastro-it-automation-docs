@@ -1,0 +1,2769 @@
+<!DOCTYPE html>
+
+<html lang="ja" data-content_root="../../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-144561796-1"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'UA-144561796-1');
+    </script>
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    
+    <title>6. 認可マトリクス &#8212; Documentation  ドキュメント</title>
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=fe63c2af" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/option.css?v=49ab891d" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/exastro_documents.css?v=826bbf11" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/swagger/swagger-ui.css?v=ab82c586" />
+    
+    <script src="../../../_static/documentation_options.js?v=c033477b"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=3e58b9f8"></script>
+    <script src="../../../_static/translations.js?v=4755f45a"></script>
+    <script src="../../../_static/jquery-3.6.3.min.js?v=25455f10"></script>
+    <script src="../../../_static/exastro_documents.js?v=ff50fb31"></script>
+    <script src="../../../_static/swagger/swagger-ui-bundle.js?v=ec73a32a"></script>
+    <script src="../../../_static/swagger/swagger-ui-standalone-preset.js?v=88d26966"></script>
+    <link rel="icon" href="../../../_static/favicon.ico"/>
+    <link rel="index" title="索引" href="../../../genindex.html" />
+    <link rel="search" title="検索" href="../../../search.html" />
+    <link rel="next" title="システム管理者向け" href="../system_manager/index.html" />
+    <link rel="prev" title="5. Exastro ITA Ansible Execution Receiver API" href="ita-api-ansible-execution-receiver.html" /> 
+  </head>
+<body id="page" class="ja">
+
+
+<div id="container">
+
+<div id="header">
+  <header class="divInner">
+    <!-- Exastro logo -->
+    <div id="logo"><a href="https://ita.exastro.org/"><img src="../../../_static/img/exastro.svg" alt="Exastro"></a></div>
+    <!-- Project name -->
+    <div id="projectName"><a href="../../../index.html">Documentation</a></div>
+    <!-- Heaedr navigation -->
+    <div id="headerSearch">
+      <form class="search" action="../../../search.html" method="get">
+        <input type="text" name="q" aria-labelledby="searchlabel">
+        <button type="submit" value="検索"><img src="../../../_static/img/search.png" alt="検索"></button>
+      </form>
+    </div>
+  </header>
+</div><!-- End #header -->
+
+
+<div id="toolbar">
+  <div class="divInner">
+    
+    <div id="documentVersion">
+      <dl>
+        <dt>Document version</dt>
+        <dd>
+          <div>
+            <select name="version" style="height: 20px;" onchange="location.href=value;">
+              <option value="../../../../../ja/2.10/reference/api/operator/authorization-matrix.html">current</option>
+              <option value="../../../../../ja/2.10/reference/api/operator/authorization-matrix.html">2.10(current)</option>
+              <option value="../../../../../ja/2.9/reference/api/operator/authorization-matrix.html">2.9</option>
+              <option value="../../../../../ja/2.8/reference/api/operator/authorization-matrix.html" selected>2.8</option>
+              <option value="../../../../../ja/2.7/reference/api/operator/authorization-matrix.html">2.7</option>
+              <option value="../../../../../ja/2.6/reference/api/operator/authorization-matrix.html">2.6</option>
+              <option value="../../../../../ja/2.5/reference/api/operator/authorization-matrix.html">2.5</option>
+              <option value="../../../../../ja/2.4/reference/api/operator/authorization-matrix.html">2.4</option>
+              <option value="../../../../../ja/2.3/reference/api/operator/authorization-matrix.html">2.3</option>
+              <option value="../../../../../ja/2.2/reference/api/operator/authorization-matrix.html">2.2</option>
+              <option value="../../../../../ja/2.1/reference/api/operator/authorization-matrix.html">2.1</option>
+              <option value="../../../../../ja/2.0/reference/api/operator/authorization-matrix.html">2.0</option>
+            </select>
+          </div>
+        </dd>
+      </dl>
+    </div>
+
+    <div id="documentLanguage">
+      <dl>
+        <dt>Language</dt>
+        <dd>
+          <div>
+            <select name="lang" style="height: 20px;" onchange="location.href=value;">
+              <option value="../../../../../ja/2.8/reference/api/operator/authorization-matrix.html" selected>日本語</option>
+              <option value="../../../../../en/2.8/reference/api/operator/authorization-matrix.html">English</option>
+            </select>
+          </div>
+        </dd>
+      </dl>
+    </div>
+    <div id="toolbarNavigation">
+      <ul>
+        <li class="prev"><a href="ita-api-ansible-execution-receiver.html" title="前のトピックへ"><span class="section-number">5. </span>Exastro ITA Ansible Execution Receiver API</a></li>
+        <li class="next"><a href="../system_manager/index.html" title="次のトピックへ">システム管理者向け</a></li>
+      </ul>
+    </div>
+  </div>
+</div><!-- End #toolbar -->
+
+<div id="sideMenu">
+
+  <div id="menuButton"></div>
+  
+  <aside class="divInner">
+   <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../overview/index.html">概要</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../configuration/index.html">構成・構築ガイド</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../installation/index.html">インストール／アップグレード</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../learn/index.html">Learn</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../manuals/index.html">マニュアル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../templates/index.html">テンプレート</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">リファレンス</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">API</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="index.html">ユーザー向け</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="certification.html">1. 認証</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform-api.html">2. Exastro Platform API</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ita-api-organization.html">3. Exastro IT Automation Organization API</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ita-api-oase-reciever.html">4. Exastro ITA OASE Receiver API</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ita-api-ansible-execution-receiver.html">5. Exastro ITA Ansible Execution Receiver API</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">6. 認可マトリクス</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#id2">6.1. 凡例</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id3">6.2. ロールの説明</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#api">6.3. APIごとのアクセス可否</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../system_manager/index.html">システム管理者向け</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../developer/index.html">開発者向け</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../helm/values.html">Helm オプションパラメータ</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../kb/index.html">ナレッジベース</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../glossary/index.html">用語集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../release_notes/index.html">リリースノート</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../contribute/index.html">貢献</a></li>
+</ul>
+
+   <!-- <ul>
+      <li class="toctree-l1"><a class="reference internal" href="../../../../genindex.html">索引</a></li>
+    </ul> -->
+    
+  </aside>
+</div><!-- End #sideMenu -->
+
+
+<div id="tableOfContents">
+  <div id="tocButton"></div>
+  <ul>
+<li><a class="reference internal" href="#">6. 認可マトリクス</a><ul>
+<li><a class="reference internal" href="#id2">6.1. 凡例</a></li>
+<li><a class="reference internal" href="#id3">6.2. ロールの説明</a></li>
+<li><a class="reference internal" href="#api">6.3. APIごとのアクセス可否</a><ul>
+<li><a class="reference internal" href="#exastro-platform-api">6.3.1. Exastro Platform API</a></li>
+<li><a class="reference internal" href="#exastro-it-automation-organization-api">6.3.2. Exastro IT Automation Organization API</a></li>
+<li><a class="reference internal" href="#exastro-ita-oase-receiver-api">6.3.3. Exastro ITA OASE Receiver API</a></li>
+<li><a class="reference internal" href="#exastro-ita-ansible-execution-receiver-api">6.3.4. Exastro ITA Ansible Execution Receiver API</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</div>
+
+
+<div id="contents">
+<main class="divInner">
+
+ <div id="breadcrumbs">
+  <ul>
+    <li><a href="../../../index.html">HOME</a></li>
+    <li><a href="../../index.html">リファレンス</a></li>
+    <li><a href="../index.html">API</a></li>
+    <li><a href="index.html">ユーザー向け</a></li>
+    
+    <li><span class="section-number">6. </span>認可マトリクス</li>
+  </ul>
+</div>
+
+<div id="article">
+<article class="divInner">
+<div class="body" role="main">
+
+  <section id="api-operator-authorization-matrix">
+<span id="id1"></span><h1><span class="section-number">6. </span>認可マトリクス<a class="headerlink" href="#api-operator-authorization-matrix" title="Link to this heading">¶</a></h1>
+<div class="line-block">
+<div class="line">ユーザー向けAPIについて、ロールごとのアクセス可否をまとめます。</div>
+<div class="line">APIのアクセス方法は <a class="reference internal" href="index.html#api-operator"><span class="std std-ref">ユーザー向け</span></a> を参照してください。</div>
+</div>
+<section id="id2">
+<h2><span class="section-number">6.1. </span>凡例<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<div class="line-block">
+<div class="line">○：そのロールでアクセスできる</div>
+</div>
+<div class="line-block">
+<div class="line">✕：そのロールではアクセスできない（403または401）</div>
+</div>
+</section>
+<section id="id3">
+<h2><span class="section-number">6.2. </span>ロールの説明<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>ロール</p></th>
+<th class="head"><p>説明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>システム管理者</p></td>
+<td><p>システム管理者です。管理用ポートからアクセスします。</p></td>
+</tr>
+<tr class="row-odd"><td><p>オーガナイゼーション管理者</p></td>
+<td><p>オーガナイゼーションのすべての操作ができます。</p></td>
+</tr>
+<tr class="row-even"><td><p>ユーザー・ロール管理者</p></td>
+<td><p>ユーザーとロールを管理できます。</p></td>
+</tr>
+<tr class="row-odd"><td><p>ユーザー管理者</p></td>
+<td><p>ユーザーを管理できます。</p></td>
+</tr>
+<tr class="row-even"><td><p>当該ワークスペースメンバー</p></td>
+<td><p>APIの対象のワークスペースに所属するユーザーです。</p></td>
+</tr>
+<tr class="row-odd"><td><p>当該ワークスペース管理者</p></td>
+<td><p>APIの対象のワークスペースの管理者です。</p></td>
+</tr>
+<tr class="row-even"><td><p>他ワークスペースメンバー</p></td>
+<td><p>同じオーガナイゼーションの、対象ではない別のワークスペースに所属するユーザーです。</p></td>
+</tr>
+<tr class="row-odd"><td><p>他オーガナイゼーション</p></td>
+<td><p>別のオーガナイゼーションのユーザーです。</p></td>
+</tr>
+<tr class="row-even"><td><p>OASEエージェント</p></td>
+<td><p>OASEエージェントが使用するサービスアカウントです。</p></td>
+</tr>
+<tr class="row-odd"><td><p>Ansible実行エージェント</p></td>
+<td><p>Ansible実行エージェントが使用するサービスアカウントです。</p></td>
+</tr>
+</tbody>
+</table>
+<ul class="simple">
+<li><p>OASEエージェントとAnsible実行エージェントは、Exastro Platform APIでワークスペースメンバーと同じ操作ができます。</p></li>
+<li><p>他のワークスペースのメンバーは、そのワークスペースのAPIを利用できません。</p></li>
+<li><p>他のオーガナイゼーションのユーザーは、どのAPIも利用できません。</p></li>
+</ul>
+</section>
+<section id="api">
+<h2><span class="section-number">6.3. </span>APIごとのアクセス可否<a class="headerlink" href="#api" title="Link to this heading">¶</a></h2>
+<section id="exastro-platform-api">
+<h3><span class="section-number">6.3.1. </span>Exastro Platform API<a class="headerlink" href="#exastro-platform-api" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>トークン取得APIは、認証なしで利用できます。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/api/{organization_id}/platform/settings/common/{config_key}</span></code> は、取得する設定によって利用できるロールが異なります。表には、ユーザーの一括登録・エクスポート関連の設定の場合を示しています。監査ログ関連の設定は、オーガナイゼーション管理者のみ利用できます。</p></li>
+</ul>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 5.3%" />
+<col style="width: 20.0%" />
+<col style="width: 14.7%" />
+<col style="width: 6.0%" />
+<col style="width: 6.0%" />
+<col style="width: 6.0%" />
+<col style="width: 6.0%" />
+<col style="width: 6.0%" />
+<col style="width: 6.0%" />
+<col style="width: 6.0%" />
+<col style="width: 6.0%" />
+<col style="width: 6.0%" />
+<col style="width: 6.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>メソッド</p></th>
+<th class="head"><p>パス</p></th>
+<th class="head"><p>概要</p></th>
+<th class="head"><p>システム管理者</p></th>
+<th class="head"><p>オーガナイゼーション管理者</p></th>
+<th class="head"><p>ユーザー・ロール管理者</p></th>
+<th class="head"><p>ユーザー管理者</p></th>
+<th class="head"><p>当該ワークスペースメンバー</p></th>
+<th class="head"><p>当該ワークスペース管理者</p></th>
+<th class="head"><p>他ワークスペースメンバー</p></th>
+<th class="head"><p>他オーガナイゼーション</p></th>
+<th class="head"><p>OASEエージェント</p></th>
+<th class="head"><p>Ansible実行エージェント</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/platform/setting</span></code></p></td>
+<td><p>get an organization settings</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PATCH</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/platform/setting</span></code></p></td>
+<td><p>Update an organization settings</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/platform/users/_current/refresh_tokens</span></code></p></td>
+<td><p>List returns refresh token</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DELETE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/platform/users/_current/refresh_tokens</span></code></p></td>
+<td><p>delete refresh token</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/platform/limits</span></code></p></td>
+<td><p>Returns the current limits value</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/platform/usages</span></code></p></td>
+<td><p>Returns the current value of resource</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/platform/settings/common/{config_key}</span></code></p></td>
+<td><p>Returns the current system config value</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/platform/workspaces</span></code></p></td>
+<td><p>List returns list of workspaces</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/platform/workspaces</span></code></p></td>
+<td><p>Create creates an workspace</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/platform/workspaces/{workspace_id}</span></code></p></td>
+<td><p>workspace info returns infmation of workspaces</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PUT</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/platform/workspaces/{workspace_id}</span></code></p></td>
+<td><p>Update updates an workspace</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DELETE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/platform/workspaces/{workspace_id}</span></code></p></td>
+<td><p>Delete deletes an workspace</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/platform/workspaces/{workspace_id}/members</span></code></p></td>
+<td><p>Get all members for the workspace</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/platform/workspaces/{workspace_id}/notifications</span></code></p></td>
+<td><p>Returns a list of message notifications</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/platform/workspaces/{workspace_id}/notifications</span></code></p></td>
+<td><p>Register for message notifications</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/platform/users</span></code></p></td>
+<td><p>List returns list of users</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/platform/users</span></code></p></td>
+<td><p>Create creates user</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/platform/users/{user_id}</span></code></p></td>
+<td><p>Get a user</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PUT</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/platform/users/{user_id}</span></code></p></td>
+<td><p>Update a user</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DELETE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/platform/users/{user_id}</span></code></p></td>
+<td><p>Delete a user</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/platform/roles</span></code></p></td>
+<td><p>List returns list of roles</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/platform/roles</span></code></p></td>
+<td><p>Create creates an role</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PUT</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/platform/roles/{role_name}</span></code></p></td>
+<td><p>Update a role</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DELETE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/platform/roles/{role_name}</span></code></p></td>
+<td><p>Delete a role</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/platform/roles/{role_name}/users</span></code></p></td>
+<td><p>Get user-role mapping for a role</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/platform/roles/{role_name}/users</span></code></p></td>
+<td><p>Add roles to the user role mapping</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PATCH</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/platform/roles/{role_name}/users</span></code></p></td>
+<td><p>Delete roles from user role mapping</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/platform/jobs/users/bulk/format</span></code></p></td>
+<td><p>Download file for bulk import/delete user</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/platform/jobs/users/bulk/import</span></code></p></td>
+<td><p>Bulk import user job call</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/platform/jobs/users/bulk/delete</span></code></p></td>
+<td><p>Bulk delete user job call</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/platform/jobs/users/bulk/status</span></code></p></td>
+<td><p>Get all bulk-import and bulk-delete status</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/platform/jobs/users/bulk/status/{job_id}/download</span></code></p></td>
+<td><p>Download import status</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/platform/jobs/users/export</span></code></p></td>
+<td><p>Export user list</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/platform/jobs/users/export/status</span></code></p></td>
+<td><p>Get all export status</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/platform/jobs/users/export/status/{job_id}/download</span></code></p></td>
+<td><p>Download user export file</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/platform/maintenance-mode-setting</span></code></p></td>
+<td><p>メンテナンスモードの設定を取得する</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/platform/auditlog/download</span></code></p></td>
+<td><p>Get audit log download list</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/platform/auditlog/download</span></code></p></td>
+<td><p>Reserve audit log download</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/platform/auditlog/download/{download_id}</span></code></p></td>
+<td><p>Audit log download</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/platform/workspaces/{workspace_id}/service-account-users</span></code></p></td>
+<td><p>List returns list of service account users</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/platform/workspaces/{workspace_id}/service-account-users</span></code></p></td>
+<td><p>Create an service account user</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/platform/workspaces/{workspace_id}/service-account-users/{user_id}</span></code></p></td>
+<td><p>returns an service account user</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PUT</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/platform/workspaces/{workspace_id}/service-account-users/{user_id}</span></code></p></td>
+<td><p>Update an service account user</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DELETE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/platform/workspaces/{workspace_id}/service-account-users/{user_id}</span></code></p></td>
+<td><p>Delete an service account user</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/platform/workspaces/{workspace_id}/service-account-users/{user_id}/refresh_tokens</span></code></p></td>
+<td><p>List returns list of service account user tokens</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/platform/workspaces/{workspace_id}/service-account-users/{user_id}/refresh_tokens</span></code></p></td>
+<td><p>Create an service account user token</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DELETE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/platform/workspaces/{workspace_id}/service-account-users/{user_id}/refresh_tokens</span></code></p></td>
+<td><p>Delete service account user tokens</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/auth/realms/{organization_id}/protocol/openid-connect/token</span></code></p></td>
+<td><p>トークン取得</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="exastro-it-automation-organization-api">
+<h3><span class="section-number">6.3.2. </span>Exastro IT Automation Organization API<a class="headerlink" href="#exastro-it-automation-organization-api" title="Link to this heading">¶</a></h3>
+<div class="line-block">
+<div class="line">ロール・メニュー紐付管理（<a class="reference internal" href="../../../manuals/it_automation_base/management_console.html#role-menu-link"><span class="std std-ref">ロール・メニュー紐付管理</span></a>）の設定によって、メニューごとに実行できる操作が変わります。紐付がない場合は実行できません。権限は、閲覧のみ、メンテナンス可、メンテナンス可＋削除可の3種類があります。</div>
+</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">/internal-api/...</span></code> で始まるAPIは、Exastroの内部で使用するため、どのロールからも利用できません。</div>
+</div>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 5.3%" />
+<col style="width: 20.0%" />
+<col style="width: 14.7%" />
+<col style="width: 6.0%" />
+<col style="width: 6.0%" />
+<col style="width: 6.0%" />
+<col style="width: 6.0%" />
+<col style="width: 6.0%" />
+<col style="width: 6.0%" />
+<col style="width: 6.0%" />
+<col style="width: 6.0%" />
+<col style="width: 6.0%" />
+<col style="width: 6.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>メソッド</p></th>
+<th class="head"><p>パス</p></th>
+<th class="head"><p>概要</p></th>
+<th class="head"><p>システム管理者</p></th>
+<th class="head"><p>オーガナイゼーション管理者</p></th>
+<th class="head"><p>ユーザー・ロール管理者</p></th>
+<th class="head"><p>ユーザー管理者</p></th>
+<th class="head"><p>当該ワークスペースメンバー</p></th>
+<th class="head"><p>当該ワークスペース管理者</p></th>
+<th class="head"><p>他ワークスペースメンバー</p></th>
+<th class="head"><p>他オーガナイゼーション</p></th>
+<th class="head"><p>OASEエージェント</p></th>
+<th class="head"><p>Ansible実行エージェント</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/menu/{menu}/info/</span></code></p></td>
+<td><p>メニューの基本情報および項目情報を取得する</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/menu/{menu}/info/column/</span></code></p></td>
+<td><p>メニューの項目一覧(REST用項目名)を取得する</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/menu/{menu}/info/pulldown/</span></code></p></td>
+<td><p>IDColumn項目のプルダウン選択用の一覧を取得する</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/menu/{menu}/info/search/candidates/{column}/</span></code></p></td>
+<td><p>表示フィルタで利用するプルダウン検索の候補一覧を取得する</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/menu/{menu}/filter/count/</span></code></p></td>
+<td><p>レコード全件の件数を取得する</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/menu/{menu}/filter/count/</span></code></p></td>
+<td><p>検索条件を指定し、レコードの件数する</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/menu/{menu}/filter/</span></code></p></td>
+<td><p>レコードを全件取得する</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/menu/{menu}/filter/</span></code></p></td>
+<td><p>検索条件を指定し、レコードを取得する</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/menu/{menu}/filter/journal/{uuid}/</span></code></p></td>
+<td><p>レコードの履歴を取得する</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/menu/{menu}/{uuid}/{column}/file/</span></code></p></td>
+<td><p>アップロードファイルをダウンロードする</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/menu/{menu}/{uuid}/{column}/file/journal/{journal_uuid}/</span></code></p></td>
+<td><p>履歴のアップロードファイルをダウンロードする</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/menu/{menu}/maintenance/</span></code></p></td>
+<td><p>レコードを登録する</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PATCH</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/menu/{menu}/maintenance/{uuid}/</span></code></p></td>
+<td><p>レコードを更新/廃止/復活する</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/menu/{menu}/maintenance/all/</span></code></p></td>
+<td><p>レコードを一括で登録/更新/廃止/復活/物理削除する</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/menu/{menu}/excel/format/</span></code></p></td>
+<td><p>新規登録用Excelを取得する ※ダウンロードするのファイルの形式指定が2種類あります。</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/menu/{menu}/excel/</span></code></p></td>
+<td><p>全件のExcelを取得する ※ダウンロードするのファイルの形式指定が2種類あります。</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/menu/{menu}/excel/</span></code></p></td>
+<td><p>検索条件を指定し、Excelを取得する ※ダウンロードするのファイルの形式指定が2種類あります。</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/menu/{menu}/excel/maintenance/</span></code></p></td>
+<td><p>Excelでレコードを登録/更新/廃止/復活する ※ver2.5.0以降では、multipart/form-dataでのリクエストを推奨</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/menu/{menu}/excel/journal/</span></code></p></td>
+<td><p>変更履歴のExcelを取得する ※ダウンロードするのファイルの形式指定が2種類あります。</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/user/</span></code></p></td>
+<td><p>ユーザの権限情報とWebのテーブル設定を取得する</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/user/menus/</span></code></p></td>
+<td><p>ユーザがアクセス可能なメニューグループ・メニューの一覧を取得する</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/user/menus/panels/</span></code></p></td>
+<td><p>メニューグループの画像を取得する</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/user/table_settings/</span></code></p></td>
+<td><p>Webのテーブル設定を登録する</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/user/dashboard/</span></code></p></td>
+<td><p>Dashboardのwidget設定を取得する</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/user/dashboard/</span></code></p></td>
+<td><p>Dashboardのwidget設定を登録する</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/version/</span></code></p></td>
+<td><p>ITAのバージョン情報を取得する</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/create/define/execute/</span></code></p></td>
+<td><p>パラメータシート定義および作成の実行</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/create/define/</span></code></p></td>
+<td><p>パラメータシート定義・作成(新規)用の情報取得</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/create/define/{menu_create}/</span></code></p></td>
+<td><p>パラメータシート定義・作成(既存)用の情報取得</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/create/define/pulldown/initial/{menu}/{column}/</span></code></p></td>
+<td><p>「プルダウン選択」項目で選択した対象の「初期値」候補一覧取得</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/create/define/reference/item/{menu}/{column}/</span></code></p></td>
+<td><p>「プルダウン選択」項目で選択した対象の「参照項目」候補一覧取得</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/menu/parameter_collection/</span></code></p></td>
+<td><p>パラメータシートの一覧を取得する</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/menu/parameter_collection/filter_data/</span></code></p></td>
+<td><p>パラメータ集の検索条件を取得する</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/menu/parameter_collection/filter_data/</span></code></p></td>
+<td><p>パラメータ集の検索条件を登録・更新する</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DELETE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/menu/parameter_collection/filter_data/{uuid}</span></code></p></td>
+<td><p>パラメータ集の検索条件を削除する</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/menu/{menu}/conductor/class/info/</span></code></p></td>
+<td><p>ConductorClassの基本情報取得</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/menu/{menu}/conductor/class/{conductor_class_id}/</span></code></p></td>
+<td><p>ConductorClassの情報取得</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/menu/{menu}/conductor/class/maintenance/</span></code></p></td>
+<td><p>Conductorの新規登録</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PATCH</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/menu/{menu}/conductor/class/maintenance/{conductor_class_id}/</span></code></p></td>
+<td><p>Conductorの更新</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/menu/{menu}/conductor/execute/info/</span></code></p></td>
+<td><p>Conductor,Operationのメニューの基本情報および項目情報を取得する</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/menu/{menu}/conductor/execute/filter/{target}/</span></code></p></td>
+<td><p>Conductor,Operationを対象に、検索条件を指定し、レコードを取得する</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/menu/{menu}/conductor/execute/filter/{target}/search/candidates/{column}/</span></code></p></td>
+<td><p>表示フィルタで利用するプルダウン検索の候補一覧を取得する</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/menu/{menu}/conductor/execute/class/info/</span></code></p></td>
+<td><p>ConductorClassの基本情報取得</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/menu/{menu}/conductor/execute/class/{conductor_class_id}/</span></code></p></td>
+<td><p>ConductorClassの情報取得</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/menu/{menu}/conductor/execute/</span></code></p></td>
+<td><p>Conductor作業実行</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/menu/{menu}/conductor/info/{conductor_instance_id}/</span></code></p></td>
+<td><p>Conductorの基本情報取得</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/menu/{menu}/conductor/{conductor_instance_id}/</span></code></p></td>
+<td><p>Conductor作業の情報取得</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PATCH</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/menu/{menu}/conductor/{conductor_instance_id}/cancel/</span></code></p></td>
+<td><p>Conductor作業の予約取り消し</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PATCH</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/menu/{menu}/conductor/{conductor_instance_id}/scram/</span></code></p></td>
+<td><p>Conductor作業の緊急停止</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PATCH</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/menu/{menu}/conductor/{conductor_instance_id}/node/{node_instance_id}/relese/</span></code></p></td>
+<td><p>Conductor作業の一時停止解除</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/menu/{menu}/conductor/{conductor_instance_id}/input_data/</span></code></p></td>
+<td><p>Conductor作業の投入データ ※ダウンロードするのファイルの形式指定が2種類あります。</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/menu/{menu}/conductor/{conductor_instance_id}/result_data/</span></code></p></td>
+<td><p>Conductor作業の結果データ ※ダウンロードするのファイルの形式指定が2種類あります。</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/menu/{menu}/driver/execute/</span></code></p></td>
+<td><p>Driver作業実行</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/menu/{menu}/driver/execute_dry_run/</span></code></p></td>
+<td><p>Driver作業実行（ドライラン） AnsibleDriverの場合はDryRun、TerraformDriverの場合はPlanのみの実行</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/menu/{menu}/driver/execute_check_parameter/</span></code></p></td>
+<td><p>Driver作業実行(実行時に使用するパラメータ確認)</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/menu/{menu}/driver/execute_delete_resource/</span></code></p></td>
+<td><p>Driver作業実行(リソース削除)</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/menu/{menu}/driver/{execution_no}/</span></code></p></td>
+<td><p>Driver作業実行の状態取得</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/menu/{menu}/driver/{execution_no}/populated_data</span></code></p></td>
+<td><p>【2.5.0以降非推奨】作業実行の投入データ取得  [Menu Filter](#Menu%20Filter)にある下記ファイルダウンロード</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/menu/{menu}/driver/{execution_no}/result_data</span></code></p></td>
+<td><p>【2.5.0以降非推奨】作業実行の結果データ取得  [Menu Filter](#Menu%20Filter)にある下記ファイルダウンロード</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PATCH</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/menu/{menu}/driver/{execution_no}/cancel/</span></code></p></td>
+<td><p>Driver作業実行の予約取消</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PATCH</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/menu/{menu}/driver/{execution_no}/scram/</span></code></p></td>
+<td><p>Driver作業実行の緊急停止</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/menu/{menu}/driver/execute/info/</span></code></p></td>
+<td><p>Movement,Operationのメニューの基本情報および項目情報を取得する</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/menu/{menu}/driver/execute/filter/{target}/</span></code></p></td>
+<td><p>Movement,Operationを対象に、検索条件を指定し、レコードを取得する</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/menu/{menu}/driver/execute/filter/{target}/search/candidates/{column}/</span></code></p></td>
+<td><p>表示フィルタで利用するプルダウン検索の候補一覧を取得する</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/menu/export/info/</span></code></p></td>
+<td><p>メニューエクスポート対象メニュー一覧取得</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/menu/bulk/export/execute/</span></code></p></td>
+<td><p>メニュー一括エクスポート実行</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/menu/import/upload/</span></code></p></td>
+<td><p>メニューインポートのアップロード ※ver2.5.0以降では、multipart/form-dataでのリクエストを推奨</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/menu/import/execute/</span></code></p></td>
+<td><p>メニューインポート実行</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/excel/bulk/export/info/</span></code></p></td>
+<td><p>Excel一括エクスポート対象メニュー一覧取得</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/excel/bulk/export/execute/</span></code></p></td>
+<td><p>Excel一括エクスポート実行</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/excel/bulk/upload/</span></code></p></td>
+<td><p>Excel一括インポートのアップロード ※ver2.5.0以降では、multipart/form-dataでのリクエストを推奨</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/excel/bulk/import/execute/</span></code></p></td>
+<td><p>Excel一括インポート実行</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/menu/{menu}/compare/info/</span></code></p></td>
+<td><p>比較実行の基本情報取得</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/menu/{menu}/compare/execute/info/</span></code></p></td>
+<td><p>Compare,Deviceのメニューの基本情報および項目情報を取得する</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/menu/{menu}/compare/execute/filter/{target}/</span></code></p></td>
+<td><p>Compare,Deviceを対象に、検索条件を指定し、レコードを取得する</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/menu/{menu}/compare/execute/filter/{target}/search/candidates/{column}/</span></code></p></td>
+<td><p>表示フィルタで利用するプルダウン検索の候補一覧を取得する</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/menu/{menu}/compare/execute/</span></code></p></td>
+<td><p>比較実行</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/menu/{menu}/compare/execute/output/</span></code></p></td>
+<td><p>比較実行ファイル出力 ※ダウンロードするのファイルの形式指定が2種類あります。</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/menu/{menu}/compare/execute/file/</span></code></p></td>
+<td><p>比較実行(ファイル)</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/terraform/organization/</span></code></p></td>
+<td><p>連携しているTerraform Cloud/EnterpriseからOrganizationの一覧を取得する</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/terraform/organization/</span></code></p></td>
+<td><p>連携しているTerraform Cloud/EnterpriseにOrganizationを作成する</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PATCH</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/terraform/organization/{tf_organization_name}/</span></code></p></td>
+<td><p>連携しているTerraform Cloud/Enterpriseに登録されているOrganizationを更新する</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DELETE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/terraform/organization/{tf_organization_name}/</span></code></p></td>
+<td><p>連携しているTerraform Cloud/Enterpriseに登録されているOrganizationを削除する</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/terraform/organization/{tf_organization_name}/check/</span></code></p></td>
+<td><p>対象のOrganizatinoの連携状態を確認する</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/terraform/workspace/</span></code></p></td>
+<td><p>連携しているTerraform Cloud/EnterpriseからWorkspaceの一覧を取得する</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/terraform/workspace/{tf_organization_name}/</span></code></p></td>
+<td><p>連携しているTerraform Cloud/EnterpriseにWorkspaceを作成する</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PATCH</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/terraform/workspace/{tf_organization_name}/{tf_workspace_name}/</span></code></p></td>
+<td><p>連携しているTerraform Cloud/Enterpriseに登録されているWorkspaceを更新する</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DELETE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/terraform/workspace/{tf_organization_name}/{tf_workspace_name}/</span></code></p></td>
+<td><p>連携しているTerraform Cloud/Enterpriseに登録されているWorkspaceを削除する</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/terraform/organization/{tf_organization_name}/{tf_workspace_name}/check/</span></code></p></td>
+<td><p>対象のWorkspaceの連携状態を確認する</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/terraform/policy/</span></code></p></td>
+<td><p>連携しているTerraform Cloud/EnterpriseからPolicyの一覧を取得する</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/terraform/policy/{tf_organization_name}/download/{policy_name}/</span></code></p></td>
+<td><p>連携しているTerraform Cloud/EnterpriseからPolicyコードをダウンロードする ※ダウンロードするのファイルの形式</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DELETE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/terraform/policy/{tf_organization_name}/delete/{policy_name}/</span></code></p></td>
+<td><p>連携しているTerraform Cloud/EnterpriseからPolicyを削除する</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/terraform/policyset/</span></code></p></td>
+<td><p>連携しているTerraform Cloud/EnterpriseからPolicySetの一覧を取得する</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DELETE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/terraform/policyset/{tf_organization_name}/delete/{policy_set_name}/</span></code></p></td>
+<td><p>連携しているTerraform Cloud/EnterpriseからPolicySetを削除する</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DELETE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/terraform/policyset/{tf_organization_name}/relationship/{policy_set_name}/workspace/{tf_workspace_name}/</span></code></p></td>
+<td><p>連携しているTerraform Cloud/EnterpriseからPolicySetとWorkspaceの紐付けを解除する</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DELETE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/terraform/policyset/{tf_organization_name}/relationship/{policy_set_name}/policy/{policy_name}/</span></code></p></td>
+<td><p>連携しているTerraform Cloud/EnterpriseからPolicySetとPolicyの紐付けを解除する</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/cicd_for_iac/resume/repository/{uuid}/</span></code></p></td>
+<td><p>リモートリポジトリの再開</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/cicd_for_iac/resume/file_link/{uuid}/</span></code></p></td>
+<td><p>資材紐付の再開</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/oase/filter/{menu}/</span></code></p></td>
+<td><p>OASEのレコードを全件取得する</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/oase/filter/{menu}/</span></code></p></td>
+<td><p>検索条件を指定し、レコードを取得する</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/oase/event_flow/history/</span></code></p></td>
+<td><p>検索条件を指定し、イベントフローで扱う履歴情報（イベント履歴、アクション履歴）を取得する</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ita/apply/</span></code></p></td>
+<td><p>オペレーションの生成からパラメータの適用までを行いConductor作業実行する</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/internal-api/health-check/liveness</span></code></p></td>
+<td><p>Internal health check liveness</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/internal-api/health-check/readiness</span></code></p></td>
+<td><p>Internal health check readiness</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="exastro-ita-oase-receiver-api">
+<h3><span class="section-number">6.3.3. </span>Exastro ITA OASE Receiver API<a class="headerlink" href="#exastro-ita-oase-receiver-api" title="Link to this heading">¶</a></h3>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">/internal-api/...</span></code> で始まるAPIは、Exastroの内部で使用するため、どのロールからも利用できません。</div>
+</div>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 5.3%" />
+<col style="width: 20.0%" />
+<col style="width: 14.7%" />
+<col style="width: 6.0%" />
+<col style="width: 6.0%" />
+<col style="width: 6.0%" />
+<col style="width: 6.0%" />
+<col style="width: 6.0%" />
+<col style="width: 6.0%" />
+<col style="width: 6.0%" />
+<col style="width: 6.0%" />
+<col style="width: 6.0%" />
+<col style="width: 6.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>メソッド</p></th>
+<th class="head"><p>パス</p></th>
+<th class="head"><p>概要</p></th>
+<th class="head"><p>システム管理者</p></th>
+<th class="head"><p>オーガナイゼーション管理者</p></th>
+<th class="head"><p>ユーザー・ロール管理者</p></th>
+<th class="head"><p>ユーザー管理者</p></th>
+<th class="head"><p>当該ワークスペースメンバー</p></th>
+<th class="head"><p>当該ワークスペース管理者</p></th>
+<th class="head"><p>他ワークスペースメンバー</p></th>
+<th class="head"><p>他オーガナイゼーション</p></th>
+<th class="head"><p>OASEエージェント</p></th>
+<th class="head"><p>Ansible実行エージェント</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/oase_agent/event_collection/settings</span></code></p></td>
+<td><p>対象のイベント収集設定を取得</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/oase_agent/events</span></code></p></td>
+<td><p>イベントを受け取り、ラベリングして保存する</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/internal-api/health-check/liveness</span></code></p></td>
+<td><p>Internal health check liveness</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/internal-api/health-check/readiness</span></code></p></td>
+<td><p>Internal health check readiness</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="exastro-ita-ansible-execution-receiver-api">
+<h3><span class="section-number">6.3.4. </span>Exastro ITA Ansible Execution Receiver API<a class="headerlink" href="#exastro-ita-ansible-execution-receiver-api" title="Link to this heading">¶</a></h3>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">/internal-api/...</span></code> で始まるAPIは、Exastroの内部で使用するため、どのロールからも利用できません。</div>
+</div>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 5.3%" />
+<col style="width: 20.0%" />
+<col style="width: 14.7%" />
+<col style="width: 6.0%" />
+<col style="width: 6.0%" />
+<col style="width: 6.0%" />
+<col style="width: 6.0%" />
+<col style="width: 6.0%" />
+<col style="width: 6.0%" />
+<col style="width: 6.0%" />
+<col style="width: 6.0%" />
+<col style="width: 6.0%" />
+<col style="width: 6.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>メソッド</p></th>
+<th class="head"><p>パス</p></th>
+<th class="head"><p>概要</p></th>
+<th class="head"><p>システム管理者</p></th>
+<th class="head"><p>オーガナイゼーション管理者</p></th>
+<th class="head"><p>ユーザー・ロール管理者</p></th>
+<th class="head"><p>ユーザー管理者</p></th>
+<th class="head"><p>当該ワークスペースメンバー</p></th>
+<th class="head"><p>当該ワークスペース管理者</p></th>
+<th class="head"><p>他ワークスペースメンバー</p></th>
+<th class="head"><p>他オーガナイゼーション</p></th>
+<th class="head"><p>OASEエージェント</p></th>
+<th class="head"><p>Ansible実行エージェント</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ansible_execution_agent/instance/unexecuted</span></code></p></td>
+<td><p>未実行インスタンス取得</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ansible_execution_agent/{execution_no}/notification/status</span></code></p></td>
+<td><p>作業状態通知</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ansible_execution_agent/{execution_no}/populated_data</span></code></p></td>
+<td><p>投入データ取得</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ansible_execution_agent/{execution_no}/result_data</span></code></p></td>
+<td><p>結果データ受け取り・更新</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ansible_execution_agent/version</span></code></p></td>
+<td><p>バージョン通知</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/{organization_id}/workspaces/{workspace_id}/ansible_execution_agent/notification/execution</span></code></p></td>
+<td><p>作業中通知</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>○</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/internal-api/health-check/liveness</span></code></p></td>
+<td><p>Internal health check liveness</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/internal-api/health-check/readiness</span></code></p></td>
+<td><p>Internal health check readiness</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+
+
+</div>
+
+
+<div id="articleNavigation">
+  <ul>
+    <li class="prev"><a href="ita-api-ansible-execution-receiver.html" title="前のトピックへ"><span>前のトピックへ</span><span class="section-number">5. </span>Exastro ITA Ansible Execution Receiver API</a></li>
+    <li class="next"><a href="../system_manager/index.html" title="次のトピックへ"><span>次のトピックへ</span>システム管理者向け</a></li>
+  </ul>
+</div>
+
+
+<div id="pageTopLink">
+  <a href="#container"><i>↑</i> Page Top</a>
+</div>
+
+</article>
+</div>
+</main>
+</div><!-- End #contents -->
+<div id="footer">
+  <footer class="divInner">
+    <small>Copyright © 2019-2026 NEC Corporation</small>
+    <small><a href="/ja/2.8/terms/ja.html">サイト規約</a></small>
+  </footer>
+</div><!-- End #footer -->
+
+<div id="overlay"></div>
+<div id="grayBack"></div>
+
+</div><!-- End #container -->
+  </body>
+</html>

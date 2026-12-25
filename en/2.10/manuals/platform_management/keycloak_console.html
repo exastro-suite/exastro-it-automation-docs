@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-144561796-1"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'UA-144561796-1');
+    </script>
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    
+    <title>6. Keycloak Console &#8212; Documentation  documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=fe63c2af" />
+    <link rel="stylesheet" type="text/css" href="../../_static/option.css?v=49ab891d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/exastro_documents.css?v=826bbf11" />
+    <link rel="stylesheet" type="text/css" href="../../_static/swagger/swagger-ui.css?v=ab82c586" />
+    
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=3e58b9f8"></script>
+    <script src="../../_static/jquery-3.6.3.min.js?v=25455f10"></script>
+    <script src="../../_static/exastro_documents.js?v=ff50fb31"></script>
+    <script src="../../_static/swagger/swagger-ui-bundle.js?v=ec73a32a"></script>
+    <script src="../../_static/swagger/swagger-ui-standalone-preset.js?v=88d26966"></script>
+    <link rel="icon" href="../../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Organization Management" href="../organization_management/index.html" />
+    <link rel="prev" title="5. Ansible Automation Platform Integration" href="aap.html" /> 
+  </head>
+<body id="page" class="en">
+
+
+<div id="container">
+
+<div id="header">
+  <header class="divInner">
+    <!-- Exastro logo -->
+    <div id="logo"><a href="https://ita.exastro.org/"><img src="../../_static/img/exastro.svg" alt="Exastro"></a></div>
+    <!-- Project name -->
+    <div id="projectName"><a href="../../index.html">Documentation</a></div>
+    <!-- Heaedr navigation -->
+    <div id="headerSearch">
+      <form class="search" action="../../search.html" method="get">
+        <input type="text" name="q" aria-labelledby="searchlabel">
+        <button type="submit" value="Go"><img src="../../_static/img/search.png" alt="Go"></button>
+      </form>
+    </div>
+  </header>
+</div><!-- End #header -->
+
+
+<div id="toolbar">
+  <div class="divInner">
+    
+    <div id="documentVersion">
+      <dl>
+        <dt>Document version</dt>
+        <dd>
+          <div>
+            <select name="version" style="height: 20px;" onchange="location.href=value;">
+              <option value="../../../../en/2.10/manuals/platform_management/keycloak_console.html" selected>current</option>
+              <option value="../../../../en/2.10/manuals/platform_management/keycloak_console.html" selected>2.10(current)</option>
+              <option value="../../../../en/2.9/manuals/platform_management/keycloak_console.html">2.9</option>
+              <option value="../../../../en/2.8/manuals/platform_management/keycloak_console.html">2.8</option>
+              <option value="../../../../en/2.7/manuals/platform_management/keycloak_console.html">2.7</option>
+              <option value="../../../../en/2.6/manuals/platform_management/keycloak_console.html">2.6</option>
+              <option value="../../../../en/2.5/manuals/platform_management/keycloak_console.html">2.5</option>
+              <option value="../../../../en/2.4/manuals/platform_management/keycloak_console.html">2.4</option>
+              <option value="../../../../en/2.3/manuals/platform_management/keycloak_console.html">2.3</option>
+              <option value="../../../../en/2.2/manuals/platform_management/keycloak_console.html">2.2</option>
+              <option value="../../../../en/2.1/manuals/platform_management/keycloak_console.html">2.1</option>
+              <option value="../../../../en/2.0/manuals/platform_management/keycloak_console.html">2.0</option>
+            </select>
+          </div>
+        </dd>
+      </dl>
+    </div>
+
+    <div id="documentLanguage">
+      <dl>
+        <dt>Language</dt>
+        <dd>
+          <div>
+            <select name="lang" style="height: 20px;" onchange="location.href=value;">
+              <option value="../../../../ja/2.10/manuals/platform_management/keycloak_console.html">日本語</option>
+              <option value="../../../../en/2.10/manuals/platform_management/keycloak_console.html" selected>English</option>
+            </select>
+          </div>
+        </dd>
+      </dl>
+    </div>
+    <div id="toolbarNavigation">
+      <ul>
+        <li class="prev"><a href="aap.html" title="Previous topic"><span class="section-number">5. </span>Ansible Automation Platform Integration</a></li>
+        <li class="next"><a href="../organization_management/index.html" title="Next topic">Organization Management</a></li>
+      </ul>
+    </div>
+  </div>
+</div><!-- End #toolbar -->
+
+<div id="sideMenu">
+
+  <div id="menuButton"></div>
+  
+  <aside class="divInner">
+   <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../overview/index.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../configuration/index.html">Configuration and Construction guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation/index.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../learn/index.html">Learn</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Manuals</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">System Management</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="general.html">1. How to Log In</a></li>
+<li class="toctree-l3"><a class="reference internal" href="organization.html">2. Organization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="plan.html">3. Resource Plans</a></li>
+<li class="toctree-l3"><a class="reference internal" href="settings_running_state.html">4. System Status Settings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="aap.html">5. Ansible Automation Platform Integration</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">6. Keycloak Console</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#introduction">6.1. Introduction</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#keycloak-console-details">6.2. Keycloak Console Details</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#adding-a-system-administrator">6.2.1. Adding a System Administrator</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#changing-the-access-token-lifespan">6.2.2. Changing the Access Token Lifespan</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#changing-sso-session-idle-sso-session-max">6.2.3. Changing SSO Session Idle / SSO Session Max</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../organization_management/index.html">Organization Management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../it_automation_base/index.html">Basic Operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../create_param/index.html">Parameter Sheet Management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../host_group/index.html">Host Groups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ansible-driver/index.html">Ansible Driver</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../terraform_driver/index.html">Terraform Driver</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../export_import/index.html">Export / Import</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cicd_for_iac/index.html">CI/CD for IaC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ai_assistant/index.html">AI Assistant</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../oase/index.html">OASE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/index.html">API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../maintenance/index.html">Maintenance</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../templates/index.html">Templates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../kb/index.html">Knowledge Base</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../glossary/index.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../release_notes/index.html">Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../contribute/index.html">Contribute</a></li>
+</ul>
+
+   <!-- <ul>
+      <li class="toctree-l1"><a class="reference internal" href="../../../../genindex.html">索引</a></li>
+    </ul> -->
+    
+  </aside>
+</div><!-- End #sideMenu -->
+
+
+<div id="tableOfContents">
+  <div id="tocButton"></div>
+  <ul>
+<li><a class="reference internal" href="#">6. Keycloak Console</a><ul>
+<li><a class="reference internal" href="#introduction">6.1. Introduction</a></li>
+<li><a class="reference internal" href="#keycloak-console-details">6.2. Keycloak Console Details</a><ul>
+<li><a class="reference internal" href="#adding-a-system-administrator">6.2.1. Adding a System Administrator</a></li>
+<li><a class="reference internal" href="#changing-the-access-token-lifespan">6.2.2. Changing the Access Token Lifespan</a></li>
+<li><a class="reference internal" href="#changing-sso-session-idle-sso-session-max">6.2.3. Changing SSO Session Idle / SSO Session Max</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</div>
+
+
+<div id="contents">
+<main class="divInner">
+
+ <div id="breadcrumbs">
+  <ul>
+    <li><a href="../../index.html">HOME</a></li>
+    <li><a href="../index.html">Manuals</a></li>
+    <li><a href="index.html">System Management</a></li>
+    
+    <li><span class="section-number">6. </span>Keycloak Console</li>
+  </ul>
+</div>
+
+<div id="article">
+<article class="divInner">
+<div class="body" role="main">
+
+  <section id="keycloak-console">
+<h1><span class="section-number">6. </span>Keycloak Console<a class="headerlink" href="#keycloak-console" title="Link to this heading">¶</a></h1>
+<section id="introduction">
+<h2><span class="section-number">6.1. </span>Introduction<a class="headerlink" href="#introduction" title="Link to this heading">¶</a></h2>
+<div class="line-block">
+<div class="line">This document explains the Keycloak console for system management in Exastro Suite.</div>
+</div>
+</section>
+<section id="keycloak-console-details">
+<h2><span class="section-number">6.2. </span>Keycloak Console Details<a class="headerlink" href="#keycloak-console-details" title="Link to this heading">¶</a></h2>
+<div class="line-block">
+<div class="line">The system administrator uses this console to add new system administrators, change user passwords for each organization, change password policies and login methods, and so on.</div>
+<div class="line">You can also check the audit logs recorded when users are changed or roles are added.</div>
+</div>
+<ol class="arabic">
+<li><div class="line-block">
+<div class="line">Select the Keycloak console</div>
+</div>
+<div class="line-block">
+<div class="line">Select <span class="menuselection">Keycloak console</span> from the menu to display the Keycloak console screen.</div>
+</div>
+<figure class="align-left">
+<a class="with-border-thin reference internal image-reference" href="../../_images/keycloak_console_menu_v2-4.png"><img alt="../../_images/keycloak_console_menu_v2-4.png" class="with-border-thin" src="../../_images/keycloak_console_menu_v2-4.png" style="width: 200px;" />
+</a>
+</figure>
+</li>
+<li><div class="line-block">
+<div class="line">Select a realm (organization)</div>
+</div>
+<div class="line-block">
+<div class="line">Select the realm (organization) you want to configure and proceed with your work.</div>
+</div>
+<figure class="align-left">
+<a class="with-border-thin reference internal image-reference" href="../../_images/keycloak_console_realm_list_v2-9.png"><img alt="../../_images/keycloak_console_realm_list_v2-9.png" class="with-border-thin" src="../../_images/keycloak_console_realm_list_v2-9.png" style="width: 600px;" />
+</a>
+</figure>
+<div class="admonition danger">
+<p class="admonition-title">Danger</p>
+<div class="line-block">
+<div class="line">In principle, please do not change the settings.</div>
+<div class="line">Depending on the changes, the application may stop working properly.</div>
+</div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<div class="line-block">
+<div class="line">For how to check various policies and logs, see the <a class="reference external" href="https://www.keycloak.org/documentation.html">Keycloak official documentation</a>.</div>
+</div>
+</div>
+</li>
+</ol>
+<section id="adding-a-system-administrator">
+<h3><span class="section-number">6.2.1. </span>Adding a System Administrator<a class="headerlink" href="#adding-a-system-administrator" title="Link to this heading">¶</a></h3>
+<ol class="arabic">
+<li><div class="line-block">
+<div class="line">Add a system administrator</div>
+</div>
+<div class="line-block">
+<div class="line">To add a system administrator, select <cite>master</cite> as the realm described above, select <span class="menuselection">Users</span> from the menu, and then click the <span class="guilabel">Add user</span> button to add a user (enter the information).</div>
+</div>
+<figure class="align-left">
+<a class="with-border-thin reference internal image-reference" href="../../_images/keycloak_console_user_list_v2-9.png"><img alt="../../_images/keycloak_console_user_list_v2-9.png" class="with-border-thin" src="../../_images/keycloak_console_user_list_v2-9.png" style="width: 600px;" />
+</a>
+</figure>
+</li>
+<li><div class="line-block">
+<div class="line">Enter the system administrator’s user information</div>
+</div>
+<div class="line-block">
+<div class="line">Enter the new user’s information in the user information form.</div>
+</div>
+<figure class="align-left">
+<a class="with-border-thin reference internal image-reference" href="../../_images/keycloak_console_user_add_v2-9.png"><img alt="../../_images/keycloak_console_user_add_v2-9.png" class="with-border-thin" src="../../_images/keycloak_console_user_add_v2-9.png" style="width: 600px;" />
+</a>
+</figure>
+<table class="docutils align-left" id="id2">
+<caption><span class="caption-number">Table 6.1 </span><span class="caption-text">Item descriptions</span><a class="headerlink" href="#id2" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 16.7%" />
+<col style="width: 83.3%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Item name</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><div class="line-block">
+<div class="line">Required user actions</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">You can set what information is required at the next login.</div>
+<div class="line">For details on the available values, see the <a class="reference external" href="https://www.keycloak.org/documentation.html">Keycloak official documentation</a>.</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line">Email verified</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">Select OFF.</div>
+<div class="line">*Even if you select ON, it does not work unless the mail server settings are configured.</div>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td><div class="line-block">
+<div class="line">Select locale</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">Select the language.</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line">Username</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">Enter the user name used for logging in.</div>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td><div class="line-block">
+<div class="line">Email</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">Enter the email address of the user to add.</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line">First name</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">Enter the first name of the user to add.</div>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td><div class="line-block">
+<div class="line">Last name</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">Enter the last name of the user to add.</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line">Groups</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">Not supported in the Exastro system, so do not specify it.</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li><div class="line-block">
+<div class="line">Register the system administrator</div>
+</div>
+<div class="line-block">
+<div class="line">After entering the required information, click the <span class="guilabel">Create</span> button to register the user.</div>
+</div>
+<figure class="align-left">
+<a class="with-border-thin reference internal image-reference" href="../../_images/keycloak_console_user_add_ok_v2-9.png"><img alt="../../_images/keycloak_console_user_add_ok_v2-9.png" class="with-border-thin" src="../../_images/keycloak_console_user_add_ok_v2-9.png" style="width: 600px;" />
+</a>
+</figure>
+</li>
+<li><div class="line-block">
+<div class="line">Set the password of the added user</div>
+</div>
+<div class="line-block">
+<div class="line">The password cannot be set when registering the user, so you must set it from the next screen after registration.</div>
+<div class="line">Select <span class="menuselection">Credentials</span> in the user details and set the password.</div>
+<div class="line">Enter the password from the <span class="menuselection">Set password</span> button, and then click the <span class="guilabel">Save</span> button to set the password.</div>
+</div>
+<figure class="align-left">
+<a class="with-border-thin reference internal image-reference" href="../../_images/keycloak_console_user_add_password_v2-9.png"><img alt="../../_images/keycloak_console_user_add_password_v2-9.png" class="with-border-thin" src="../../_images/keycloak_console_user_add_password_v2-9.png" style="width: 600px;" />
+</a>
+</figure>
+<figure class="align-left">
+<a class="with-border-thin reference internal image-reference" href="../../_images/keycloak_console_user_add_password_set_v2-9.png"><img alt="../../_images/keycloak_console_user_add_password_set_v2-9.png" class="with-border-thin" src="../../_images/keycloak_console_user_add_password_set_v2-9.png" style="width: 400px;" />
+</a>
+</figure>
+<table class="docutils align-left" id="id3">
+<caption><span class="caption-number">Table 6.2 </span><span class="caption-text">Item descriptions</span><a class="headerlink" href="#id3" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 16.7%" />
+<col style="width: 83.3%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Item name</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><div class="line-block">
+<div class="line">Password</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">Enter the password used for logging in.</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line">Password confirmation</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">Enter the same content as the password you entered.</div>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td><div class="line-block">
+<div class="line">Temporary</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">When set to On, the password change screen is displayed at the next login.</div>
+<div class="line">Normally, leave this set to On.</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li><div class="line-block">
+<div class="line">Set the role of the added user</div>
+</div>
+<div class="line-block">
+<div class="line">By assigning the required roles to the added user, the user can perform the same settings as a system administrator.</div>
+<div class="line">Select <span class="menuselection">Role mapping</span> in the user details and set the roles.</div>
+<div class="line">Select roles from the <span class="menuselection">Assign role</span> button, and then click the <span class="guilabel">Assign</span> button to assign them.</div>
+</div>
+<figure class="align-left">
+<a class="with-border-thin reference internal image-reference" href="../../_images/keycloak_console_user_add_role_v2-9.png"><img alt="../../_images/keycloak_console_user_add_role_v2-9.png" class="with-border-thin" src="../../_images/keycloak_console_user_add_role_v2-9.png" style="width: 600px;" />
+</a>
+</figure>
+<figure class="align-left">
+<a class="with-border-thin reference internal image-reference" href="../../_images/keycloak_console_user_add_role_set_v2-9.png"><img alt="../../_images/keycloak_console_user_add_role_set_v2-9.png" class="with-border-thin" src="../../_images/keycloak_console_user_add_role_set_v2-9.png" style="width: 400px;" />
+</a>
+</figure>
+<div class="line-block">
+<div class="line">The added user can now work as a system administrator.</div>
+</div>
+</li>
+</ol>
+</section>
+<section id="changing-the-access-token-lifespan">
+<span id="access-token-lifespan-change"></span><h3><span class="section-number">6.2.2. </span>Changing the Access Token Lifespan<a class="headerlink" href="#changing-the-access-token-lifespan" title="Link to this heading">¶</a></h3>
+<div class="line-block">
+<div class="line">If the message “Authentication failed.” frequently appears when performing time-consuming operations such as uploading or downloading large files,</div>
+<div class="line">changing the access token lifespan may resolve the issue.</div>
+</div>
+<ol class="arabic">
+<li><div class="line-block">
+<div class="line">Select the client (the same value as the organization ID)</div>
+</div>
+<div class="line-block">
+<div class="line">Select the target realm in <cite>Select a realm (organization)</cite> described above, and then select <span class="menuselection">Clients</span> from the menu.</div>
+<div class="line">The <span class="menuselection">Clients list</span> screen is displayed. From the Client ID column, select <span class="guilabel">the client with the same value as the organization ID</span>.</div>
+</div>
+<figure class="align-left">
+<a class="with-border-thin reference internal image-reference" href="../../_images/keycloak_console_client_v2-9.png"><img alt="../../_images/keycloak_console_client_v2-9.png" class="with-border-thin" src="../../_images/keycloak_console_client_v2-9.png" style="width: 600px;" />
+</a>
+</figure>
+</li>
+<li><div class="line-block">
+<div class="line">Display the advanced settings (client)</div>
+</div>
+<div class="line-block">
+<div class="line">The <span class="menuselection">Client details</span> screen is displayed. Select <span class="menuselection">Advanced</span>,</div>
+<div class="line">and then, on the right side of the Advanced screen, select Jump to section: Advanced settings.</div>
+</div>
+<figure class="align-left">
+<a class="with-border-thin reference internal image-reference" href="../../_images/keycloak_console_client_advanced_v2-9.png"><img alt="../../_images/keycloak_console_client_advanced_v2-9.png" class="with-border-thin" src="../../_images/keycloak_console_client_advanced_v2-9.png" style="width: 600px;" />
+</a>
+</figure>
+</li>
+<li><div class="line-block">
+<div class="line">Change the access token lifespan</div>
+</div>
+<div class="line-block">
+<div class="line">For the Access Token Lifespan item, change “Inherit from realm settings” to “Expires in” and enter the desired time.</div>
+<div class="line">Scroll down the screen and click the <span class="guilabel">Save</span> button to save the token lifespan change.</div>
+</div>
+<figure class="align-left">
+<a class="with-border-thin reference internal image-reference" href="../../_images/keycloak_console_client_advanced_access_token_lifespan_v2-9.png"><img alt="../../_images/keycloak_console_client_advanced_access_token_lifespan_v2-9.png" class="with-border-thin" src="../../_images/keycloak_console_client_advanced_access_token_lifespan_v2-9.png" style="width: 600px;" />
+</a>
+</figure>
+<figure class="align-left">
+<a class="with-border-thin reference internal image-reference" href="../../_images/keycloak_console_client_advanced_access_token_lifespan_save_v2-9.png"><img alt="../../_images/keycloak_console_client_advanced_access_token_lifespan_save_v2-9.png" class="with-border-thin" src="../../_images/keycloak_console_client_advanced_access_token_lifespan_save_v2-9.png" style="width: 600px;" />
+</a>
+</figure>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<div class="line-block">
+<div class="line">An access token is invalidated once the time specified in SSO Session Idle / SSO Session Max has passed, even if it is still within its lifespan.</div>
+<div class="line">If the access token lifespan needs to be longer than the default SSO session settings, SSO Session Idle (1 day) / SSO Session Max (1 day),</div>
+<div class="line">also change the SSO Session Idle / SSO Session Max time.</div>
+</div>
+</div>
+</li>
+</ol>
+</section>
+<section id="changing-sso-session-idle-sso-session-max">
+<h3><span class="section-number">6.2.3. </span>Changing SSO Session Idle / SSO Session Max<a class="headerlink" href="#changing-sso-session-idle-sso-session-max" title="Link to this heading">¶</a></h3>
+<ol class="arabic">
+<li><div class="line-block">
+<div class="line">Display the Session Settings screen</div>
+</div>
+<div class="line-block">
+<div class="line">Select the target realm in <cite>Select a realm (organization)</cite> described above, and then select <span class="menuselection">Realm settings</span> from the menu.</div>
+<div class="line">The <span class="menuselection">Realm settings</span> screen is displayed. Select <span class="menuselection">Sessions</span> to display the <span class="menuselection">Session Settings</span> screen.</div>
+</div>
+<figure class="align-left">
+<a class="with-border-thin reference internal image-reference" href="../../_images/keycloak_console_realm_sessions_v2-9.png"><img alt="../../_images/keycloak_console_realm_sessions_v2-9.png" class="with-border-thin" src="../../_images/keycloak_console_realm_sessions_v2-9.png" style="width: 600px;" />
+</a>
+</figure>
+</li>
+<li><div class="line-block">
+<div class="line">Change the SSO session settings</div>
+</div>
+<div class="line-block">
+<div class="line">Enter the desired time in the SSO Session Idle / SSO Session Max items.</div>
+<div class="line">Scroll down the screen and click the <span class="guilabel">Save</span> button to save the SSO session change.</div>
+</div>
+<figure class="align-left">
+<a class="with-border-thin reference internal image-reference" href="../../_images/keycloak_console_realm_sessions_edit_v2-9.png"><img alt="../../_images/keycloak_console_realm_sessions_edit_v2-9.png" class="with-border-thin" src="../../_images/keycloak_console_realm_sessions_edit_v2-9.png" style="width: 600px;" />
+</a>
+</figure>
+<figure class="align-left">
+<a class="with-border-thin reference internal image-reference" href="../../_images/keycloak_console_realm_sessions_save_v2-9.png"><img alt="../../_images/keycloak_console_realm_sessions_save_v2-9.png" class="with-border-thin" src="../../_images/keycloak_console_realm_sessions_save_v2-9.png" style="width: 600px;" />
+</a>
+</figure>
+</li>
+</ol>
+</section>
+</section>
+</section>
+
+
+</div>
+
+
+<div id="articleNavigation">
+  <ul>
+    <li class="prev"><a href="aap.html" title="Previous topic"><span>Previous topic</span><span class="section-number">5. </span>Ansible Automation Platform Integration</a></li>
+    <li class="next"><a href="../organization_management/index.html" title="Next topic"><span>Next topic</span>Organization Management</a></li>
+  </ul>
+</div>
+
+
+<div id="pageTopLink">
+  <a href="#container"><i>↑</i> Page Top</a>
+</div>
+
+</article>
+</div>
+</main>
+</div><!-- End #contents -->
+<div id="footer">
+  <footer class="divInner">
+    <small>Copyright © 2019-2026 NEC Corporation</small>
+    <small><a href="/en/2.10/terms/en.html">サイト規約</a></small>
+  </footer>
+</div><!-- End #footer -->
+
+<div id="overlay"></div>
+<div id="grayBack"></div>
+
+</div><!-- End #container -->
+  </body>
+</html>

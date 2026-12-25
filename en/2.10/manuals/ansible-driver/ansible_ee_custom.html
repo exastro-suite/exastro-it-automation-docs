@@ -1,0 +1,2434 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-144561796-1"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'UA-144561796-1');
+    </script>
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    
+    <title>6. Customizing the Ansible Execution Environment &#8212; Documentation  documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=fe63c2af" />
+    <link rel="stylesheet" type="text/css" href="../../_static/option.css?v=49ab891d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/exastro_documents.css?v=826bbf11" />
+    <link rel="stylesheet" type="text/css" href="../../_static/swagger/swagger-ui.css?v=ab82c586" />
+    
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=3e58b9f8"></script>
+    <script src="../../_static/jquery-3.6.3.min.js?v=25455f10"></script>
+    <script src="../../_static/exastro_documents.js?v=ff50fb31"></script>
+    <script src="../../_static/swagger/swagger-ui-bundle.js?v=ec73a32a"></script>
+    <script src="../../_static/swagger/swagger-ui-standalone-preset.js?v=88d26966"></script>
+    <link rel="icon" href="../../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Terraform Driver" href="../terraform_driver/index.html" />
+    <link rel="prev" title="5. Collection Feature" href="collect.html" /> 
+  </head>
+<body id="page" class="en">
+
+
+<div id="container">
+
+<div id="header">
+  <header class="divInner">
+    <!-- Exastro logo -->
+    <div id="logo"><a href="https://ita.exastro.org/"><img src="../../_static/img/exastro.svg" alt="Exastro"></a></div>
+    <!-- Project name -->
+    <div id="projectName"><a href="../../index.html">Documentation</a></div>
+    <!-- Heaedr navigation -->
+    <div id="headerSearch">
+      <form class="search" action="../../search.html" method="get">
+        <input type="text" name="q" aria-labelledby="searchlabel">
+        <button type="submit" value="Go"><img src="../../_static/img/search.png" alt="Go"></button>
+      </form>
+    </div>
+  </header>
+</div><!-- End #header -->
+
+
+<div id="toolbar">
+  <div class="divInner">
+    
+    <div id="documentVersion">
+      <dl>
+        <dt>Document version</dt>
+        <dd>
+          <div>
+            <select name="version" style="height: 20px;" onchange="location.href=value;">
+              <option value="../../../../en/2.10/manuals/ansible-driver/ansible_ee_custom.html" selected>current</option>
+              <option value="../../../../en/2.10/manuals/ansible-driver/ansible_ee_custom.html" selected>2.10(current)</option>
+              <option value="../../../../en/2.9/manuals/ansible-driver/ansible_ee_custom.html">2.9</option>
+              <option value="../../../../en/2.8/manuals/ansible-driver/ansible_ee_custom.html">2.8</option>
+              <option value="../../../../en/2.7/manuals/ansible-driver/ansible_ee_custom.html">2.7</option>
+              <option value="../../../../en/2.6/manuals/ansible-driver/ansible_ee_custom.html">2.6</option>
+              <option value="../../../../en/2.5/manuals/ansible-driver/ansible_ee_custom.html">2.5</option>
+              <option value="../../../../en/2.4/manuals/ansible-driver/ansible_ee_custom.html">2.4</option>
+              <option value="../../../../en/2.3/manuals/ansible-driver/ansible_ee_custom.html">2.3</option>
+              <option value="../../../../en/2.2/manuals/ansible-driver/ansible_ee_custom.html">2.2</option>
+              <option value="../../../../en/2.1/manuals/ansible-driver/ansible_ee_custom.html">2.1</option>
+              <option value="../../../../en/2.0/manuals/ansible-driver/ansible_ee_custom.html">2.0</option>
+            </select>
+          </div>
+        </dd>
+      </dl>
+    </div>
+
+    <div id="documentLanguage">
+      <dl>
+        <dt>Language</dt>
+        <dd>
+          <div>
+            <select name="lang" style="height: 20px;" onchange="location.href=value;">
+              <option value="../../../../ja/2.10/manuals/ansible-driver/ansible_ee_custom.html">日本語</option>
+              <option value="../../../../en/2.10/manuals/ansible-driver/ansible_ee_custom.html" selected>English</option>
+            </select>
+          </div>
+        </dd>
+      </dl>
+    </div>
+    <div id="toolbarNavigation">
+      <ul>
+        <li class="prev"><a href="collect.html" title="Previous topic"><span class="section-number">5. </span>Collection Feature</a></li>
+        <li class="next"><a href="../terraform_driver/index.html" title="Next topic">Terraform Driver</a></li>
+      </ul>
+    </div>
+  </div>
+</div><!-- End #toolbar -->
+
+<div id="sideMenu">
+
+  <div id="menuButton"></div>
+  
+  <aside class="divInner">
+   <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../overview/index.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../configuration/index.html">Configuration and Construction guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation/index.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../learn/index.html">Learn</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Manuals</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../platform_management/index.html">System Management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../organization_management/index.html">Organization Management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../it_automation_base/index.html">Basic Operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../create_param/index.html">Parameter Sheet Management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../host_group/index.html">Host Groups</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Ansible Driver</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="ansible_common.html">1. Ansible Common</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ansible_legacy.html">2. Ansible-Legacy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ansible_pioneer.html">3. Ansible-Pioneer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ansible_legacyrole.html">4. Ansible-LegacyRole</a></li>
+<li class="toctree-l3"><a class="reference internal" href="collect.html">5. Collection Feature</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">6. Customizing the Ansible Execution Environment</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#introduction">6.1. Introduction</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#overview-of-ansible-execution-environment-customization">6.2. Overview of Ansible Execution Environment Customization</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#customization-examples-with-ansible-core">6.3. Customization Examples with Ansible-Core</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#example-of-adding-a-customization-step-to-the-build-performed-during-ansible-work">6.3.1. Example of Adding a Customization Step to the Build Performed During Ansible Work</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#example-of-using-a-customized-image-during-ansible-work">6.3.2. Example of Using a Customized Image During Ansible Work</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#customization-examples-with-ansible-execution-agent">6.4. Customization Examples with Ansible Execution Agent</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#example-using-a-collection-free-base-image">6.4.1. Example Using a Collection (Free Base Image)</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#example-of-customization-using-collections-paid-base-image">6.4.2. Example of Customization Using Collections (Paid Base Image)</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#example-of-customization-using-a-self-made-module">6.4.3. Example of Customization Using a Self-made Module</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#customization-example-with-ansible-automation-platform">6.5. Customization Example with Ansible Automation Platform</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#id4">6.5.1. Example using a collection (free base image)</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#example-using-a-collection-paid-base-image">6.5.2. Example using a collection (paid base image)</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id12">6.5.3. Example using a self-made module</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../terraform_driver/index.html">Terraform Driver</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../export_import/index.html">Export / Import</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cicd_for_iac/index.html">CI/CD for IaC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ai_assistant/index.html">AI Assistant</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../oase/index.html">OASE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/index.html">API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../maintenance/index.html">Maintenance</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../templates/index.html">Templates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../kb/index.html">Knowledge Base</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../glossary/index.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../release_notes/index.html">Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../contribute/index.html">Contribute</a></li>
+</ul>
+
+   <!-- <ul>
+      <li class="toctree-l1"><a class="reference internal" href="../../../../genindex.html">索引</a></li>
+    </ul> -->
+    
+  </aside>
+</div><!-- End #sideMenu -->
+
+
+<div id="tableOfContents">
+  <div id="tocButton"></div>
+  <ul>
+<li><a class="reference internal" href="#">6. Customizing the Ansible Execution Environment</a><ul>
+<li><a class="reference internal" href="#introduction">6.1. Introduction</a></li>
+<li><a class="reference internal" href="#overview-of-ansible-execution-environment-customization">6.2. Overview of Ansible Execution Environment Customization</a></li>
+<li><a class="reference internal" href="#customization-examples-with-ansible-core">6.3. Customization Examples with Ansible-Core</a><ul>
+<li><a class="reference internal" href="#example-of-adding-a-customization-step-to-the-build-performed-during-ansible-work">6.3.1. Example of Adding a Customization Step to the Build Performed During Ansible Work</a><ul>
+<li><a class="reference internal" href="#check-the-existing-environment-variables">Check the existing environment variables</a></li>
+<li><a class="reference internal" href="#delete-the-existing-image">Delete the existing image</a></li>
+<li><a class="reference internal" href="#edit-the-build-files">Edit the build files</a><ul>
+<li><a class="reference internal" href="#example-using-a-collection">Example using a collection</a></li>
+<li><a class="reference internal" href="#example-using-a-self-made-module">Example using a self-made module</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#example-of-using-a-customized-image-during-ansible-work">6.3.2. Example of Using a Customized Image During Ansible Work</a><ul>
+<li><a class="reference internal" href="#export-the-customized-image">Export the customized image</a></li>
+<li><a class="reference internal" href="#import-the-customized-image">Import the customized image</a><ul>
+<li><a class="reference internal" href="#docker-compose-version">docker-compose version</a></li>
+<li><a class="reference internal" href="#kubernetes-version">Kubernetes version</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#customization-examples-with-ansible-execution-agent">6.4. Customization Examples with Ansible Execution Agent</a><ul>
+<li><a class="reference internal" href="#example-using-a-collection-free-base-image">6.4.1. Example Using a Collection (Free Base Image)</a><ul>
+<li><a class="reference internal" href="#register-the-execution-environment-definition-in-ita">Register the execution environment definition in ITA</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#example-of-customization-using-collections-paid-base-image">6.4.2. Example of Customization Using Collections (Paid Base Image)</a><ul>
+<li><a class="reference internal" href="#preparation-on-ansible-execution-agent">Preparation on Ansible Execution Agent</a></li>
+<li><a class="reference internal" href="#registering-the-execution-environment-definition-in-ita">Registering the Execution Environment Definition in ITA</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#example-of-customization-using-a-self-made-module">6.4.3. Example of Customization Using a Self-made Module</a><ul>
+<li><a class="reference internal" href="#placing-the-self-made-module">Placing the Self-made Module</a></li>
+<li><a class="reference internal" href="#id2">Registering the Execution Environment Definition in ITA</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#customization-example-with-ansible-automation-platform">6.5. Customization Example with Ansible Automation Platform</a><ul>
+<li><a class="reference internal" href="#id4">6.5.1. Example using a collection (free base image)</a><ul>
+<li><a class="reference internal" href="#install-ansible-builder">Install ansible-builder</a></li>
+<li><a class="reference internal" href="#prepare-the-required-files">Prepare the required files</a></li>
+<li><a class="reference internal" href="#run-ansible-builder">Run ansible-builder</a></li>
+<li><a class="reference internal" href="#copy-the-custom-image-for-the-awx-user-on-the-controlnode">Copy the custom image for the awx user on the ControlNode</a></li>
+<li><a class="reference internal" href="#copy-the-custom-image-for-the-awx-user-on-the-executionnode">Copy the custom image for the awx user on the ExecutionNode</a></li>
+<li><a class="reference internal" href="#register-the-execution-environment-in-aap">Register the execution environment in AAP</a></li>
+<li><a class="reference internal" href="#register-the-execution-environment-in-ita">Register the execution environment in ITA</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#example-using-a-collection-paid-base-image">6.5.2. Example using a collection (paid base image)</a><ul>
+<li><a class="reference internal" href="#id5">Install ansible-builder</a></li>
+<li><a class="reference internal" href="#id6">Prepare the required files</a></li>
+<li><a class="reference internal" href="#id7">Run ansible-builder</a></li>
+<li><a class="reference internal" href="#id8">Copy the custom image for the awx user on the ControlNode</a></li>
+<li><a class="reference internal" href="#id9">Copy the custom image for the awx user on the ExecutionNode</a></li>
+<li><a class="reference internal" href="#id10">Register the execution environment in AAP</a></li>
+<li><a class="reference internal" href="#id11">Register the execution environment in ITA</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id12">6.5.3. Example using a self-made module</a><ul>
+<li><a class="reference internal" href="#place-the-self-made-module">Place the self-made module</a></li>
+<li><a class="reference internal" href="#id13">Install ansible-builder</a></li>
+<li><a class="reference internal" href="#id14">Prepare the required files</a></li>
+<li><a class="reference internal" href="#id15">Run ansible-builder</a></li>
+<li><a class="reference internal" href="#id16">Copy the custom image for the awx user on the ControlNode</a></li>
+<li><a class="reference internal" href="#id17">Copy the custom image for the awx user on the ExecutionNode</a></li>
+<li><a class="reference internal" href="#id18">Register the execution environment in AAP</a></li>
+<li><a class="reference internal" href="#id19">Register the execution environment in ITA</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</div>
+
+
+<div id="contents">
+<main class="divInner">
+
+ <div id="breadcrumbs">
+  <ul>
+    <li><a href="../../index.html">HOME</a></li>
+    <li><a href="../index.html">Manuals</a></li>
+    <li><a href="index.html">Ansible Driver</a></li>
+    
+    <li><span class="section-number">6. </span>Customizing the Ansible Execution Environment</li>
+  </ul>
+</div>
+
+<div id="article">
+<article class="divInner">
+<div class="body" role="main">
+
+  <section id="customizing-the-ansible-execution-environment">
+<h1><span class="section-number">6. </span>Customizing the Ansible Execution Environment<a class="headerlink" href="#customizing-the-ansible-execution-environment" title="Link to this heading">¶</a></h1>
+<section id="introduction">
+<h2><span class="section-number">6.1. </span>Introduction<a class="headerlink" href="#introduction" title="Link to this heading">¶</a></h2>
+<div class="line-block">
+<div class="line">This document explains how to customize the Ansible execution environment used by ITA.</div>
+</div>
+</section>
+<section id="overview-of-ansible-execution-environment-customization">
+<h2><span class="section-number">6.2. </span>Overview of Ansible Execution Environment Customization<a class="headerlink" href="#overview-of-ansible-execution-environment-customization" title="Link to this heading">¶</a></h2>
+<div class="line-block">
+<div class="line">With Ansible-Core, you can customize the Ansible execution environment by inserting a customization step into the build performed during Ansible work (docker-compose version only), or by using a customized image during Ansible work.</div>
+<div class="line">With Ansible Execution Agent and Ansible Automation Platform, you can customize the Ansible execution environment by using ansible-builder.</div>
+</div>
+<div class="line-block">
+<div class="line">This document mainly describes the following patterns.</div>
+</div>
+<ul>
+<li><div class="line-block">
+<div class="line">Customization examples with Ansible-Core</div>
+</div>
+<ul>
+<li><div class="line-block">
+<div class="line">Example of adding a customization step to the build performed during Ansible work (docker-compose version only)</div>
+</div>
+<ul>
+<li><div class="line-block">
+<div class="line">Example using a collection</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line">Example using a self-made module</div>
+</div>
+</li>
+</ul>
+</li>
+<li><div class="line-block">
+<div class="line">Example of using a customized image during Ansible work</div>
+</div>
+</li>
+</ul>
+</li>
+<li><div class="line-block">
+<div class="line">Customization examples with Ansible Execution Agent and Ansible Automation Platform</div>
+</div>
+<ul>
+<li><div class="line-block">
+<div class="line">Example using a collection (free base image)</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line">Example using a collection (paid base image)</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line">Example using a self-made module</div>
+</div>
+</li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="customization-examples-with-ansible-core">
+<h2><span class="section-number">6.3. </span>Customization Examples with Ansible-Core<a class="headerlink" href="#customization-examples-with-ansible-core" title="Link to this heading">¶</a></h2>
+<section id="example-of-adding-a-customization-step-to-the-build-performed-during-ansible-work">
+<h3><span class="section-number">6.3.1. </span>Example of Adding a Customization Step to the Build Performed During Ansible Work<a class="headerlink" href="#example-of-adding-a-customization-step-to-the-build-performed-during-ansible-work" title="Link to this heading">¶</a></h3>
+<div class="line-block">
+<div class="line">Because this procedure adds a customization step to the build performed during Ansible work, it applies to the “docker-compose version only”.</div>
+</div>
+<section id="check-the-existing-environment-variables">
+<h4>Check the existing environment variables<a class="headerlink" href="#check-the-existing-environment-variables" title="Link to this heading">¶</a></h4>
+<div class="line-block">
+<div class="line">Check the existing environment variables.</div>
+<div class="line">Check the values of “<code class="docutils literal notranslate"><span class="pre">ANSIBLE_AGENT_IMAGE</span></code>”, “<code class="docutils literal notranslate"><span class="pre">ANSIBLE_AGENT_IMAGE_TAG</span></code>”, “<code class="docutils literal notranslate"><span class="pre">ANSIBLE_AGENT_BASE_IMAGE</span></code>” and “<code class="docutils literal notranslate"><span class="pre">ANSIBLE_AGENT_BASE_IMAGE_TAG</span></code>” in “<code class="file docutils literal notranslate"><span class="pre">~/exastro-docker-compose/.env</span></code>”.</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id20">
+<div class="code-block-caption"><span class="caption-number">Listing 6.1 </span><span class="caption-text">Command (check environment variables)</span><a class="headerlink" href="#id20" title="Link to this code">¶</a></div>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">[user01@ita-sv ~]$ </span>cat<span class="w"> </span>~/exastro-docker-compose/.env<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>ANSIBLE
+<span class="go">ANSIBLE_AGENT_IMAGE=exastro-ansible-agent-custom</span>
+<span class="go">ANSIBLE_AGENT_IMAGE_TAG=devel</span>
+<span class="gp"># </span><span class="nv">ANSIBLE_AGENT_BASE_IMAGE</span><span class="o">=</span>exastro/exastro-it-automation-by-ansible-agent
+<span class="gp"># </span><span class="nv">ANSIBLE_AGENT_BASE_IMAGE_TAG</span><span class="o">=</span>
+</pre></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line">If an item is commented out, the following default values are used.</div>
+</div>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">ANSIBLE_AGENT_IMAGE=my-exastro-ansible-agent</span>
+<span class="go">ANSIBLE_AGENT_IMAGE_TAG=[[ ITA version ]]</span>
+<span class="go">ANSIBLE_AGENT_BASE_IMAGE=exastro/exastro-it-automation-by-ansible-agent</span>
+<span class="go">ANSIBLE_AGENT_BASE_IMAGE_TAG=[[ ITA version ]]</span>
+</pre></div>
+</div>
+</section>
+<section id="delete-the-existing-image">
+<h4>Delete the existing image<a class="headerlink" href="#delete-the-existing-image" title="Link to this heading">¶</a></h4>
+<div class="line-block">
+<div class="line">If you have already performed Ansible work with Ansible-Core at least once, an image has already been created, so delete it beforehand with “<strong class="command">docker rmi</strong>”.</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id21">
+<div class="code-block-caption"><span class="caption-number">Listing 6.2 </span><span class="caption-text">Command (delete the existing image)</span><a class="headerlink" href="#id21" title="Link to this code">¶</a></div>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">[user01@ita-sv ~]$ </span>docker<span class="w"> </span>images<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="o">[[</span>Enter<span class="w"> </span>ANSIBLE_AGENT_IMAGE<span class="w"> </span>here<span class="o">]]</span>
+<span class="go">[[ANSIBLE_AGENT_IMAGE]]                      [[ANSIBLE_AGENT_IMAGE_TAG]]    18493d96333g   12 hours ago   953MB</span>
+
+<span class="gp">[user01@ita-sv ~]$ </span>docker<span class="w"> </span>rmi<span class="w"> </span>-f<span class="w"> </span>18493d96333g
+</pre></div>
+</div>
+</div>
+</section>
+<section id="edit-the-build-files">
+<h4>Edit the build files<a class="headerlink" href="#edit-the-build-files" title="Link to this heading">¶</a></h4>
+<div class="line-block">
+<div class="line">Ansible-Core normally builds the Ansible execution environment using “<code class="file docutils literal notranslate"><span class="pre">./docker-compose.yml</span></code>” and “<code class="file docutils literal notranslate"><span class="pre">./work/Dockerfile</span></code>” in “<code class="file docutils literal notranslate"><span class="pre">~/exastro-docker-compose/ita_by_ansible_execute/templates/</span></code>”.</div>
+<div class="line">Therefore, write the customization steps you want to perform in these two files.</div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<div class="line-block">
+<div class="line">Since ITA 2.6.0, the Python installed in the default base image “exastro/exastro-it-automation-by-ansible-agent” has been changed from Python 3.9 to <strong>Python 3.11</strong>.</div>
+<div class="line">Likewise, pip has been changed from pip3.9 to <strong>pip3.11</strong>.</div>
+</div>
+</div>
+<section id="example-using-a-collection">
+<h5>Example using a collection<a class="headerlink" href="#example-using-a-collection" title="Link to this heading">¶</a></h5>
+<div class="line-block">
+<div class="line">Version 2.6.0 of “exastro/exastro-it-automation-by-ansible-agent” includes the following collections as standard.</div>
+<div class="line">The following procedure is for adding collections other than these, and for installing the libraries required by a collection.</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id22">
+<div class="code-block-caption"><span class="caption-number">Listing 6.3 </span><span class="caption-text">Collections confirmed with <strong class="command">ansible-galaxy collection list</strong></span><a class="headerlink" href="#id22" title="Link to this code">¶</a></div>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp"># </span>/usr/local/lib/python3.11/site-packages/ansible_collections
+<span class="go">Collection                               Version</span>
+<span class="go">---------------------------------------- -------</span>
+<span class="go">amazon.aws                               9.5.0  , ansible.netcommon                        7.2.0  , ansible.posix                            1.6.2  , ansible.utils                            5.1.2  , ansible.windows                          2.8.0  , arista.eos                               10.1.1 , awx.awx                                  24.6.1 ,</span>
+<span class="go">azure.azcollection                       3.3.1  , check_point.mgmt                         6.4.0  , chocolatey.chocolatey                    1.5.3  , cisco.aci                                2.11.0 , cisco.asa                                6.1.0  , cisco.dnac                               6.31.3 , cisco.intersight                         2.1.0  ,</span>
+<span class="go">cisco.ios                                9.2.0  , cisco.iosxr                              10.3.1 , cisco.ise                                2.10.0 , cisco.meraki                             2.21.1 , cisco.mso                                2.10.0 , cisco.nxos                               9.4.0  , cisco.ucs                                1.16.0 ,</span>
+<span class="go">cloud.common                             4.1.0  , cloudscale_ch.cloud                      2.4.1  , community.aws                            9.3.0  , community.ciscosmb                       1.0.10 , community.crypto                         2.26.1 , community.digitalocean                   1.27.0 , community.dns                            3.2.4  ,</span>
+<span class="go">community.docker                         4.6.0  , community.general                        10.7.0 , community.grafana                        2.2.0  , community.hashi_vault                    6.2.0  , community.hrobot                         2.3.0  , community.library_inventory_filtering_v1 1.1.1  , community.libvirt                        1.3.1  ,</span>
+<span class="go">community.mongodb                        1.7.9  , community.mysql                          3.13.0 , community.network                        5.1.0  , community.okd                            4.0.1  , community.postgresql                     3.14.1 , community.proxysql                       1.6.0  , community.rabbitmq                       1.4.0  ,</span>
+<span class="go">community.routeros                       3.6.0  , community.sap_libs                       1.4.2  , community.sops                           2.0.5  , community.vmware                         5.6.0  , community.windows                        2.4.0  , community.zabbix                         3.3.0  , containers.podman                        1.16.3 ,</span>
+<span class="go">cyberark.conjur                          1.3.3  , cyberark.pas                             1.0.35 , dellemc.enterprise_sonic                 2.5.1  , dellemc.openmanage                       9.12.0 , dellemc.powerflex                        2.6.0  , dellemc.unity                            2.0.0  , f5networks.f5_modules                    1.35.0 ,</span>
+<span class="go">fortinet.fortimanager                    2.9.1  , fortinet.fortios                         2.4.0  , google.cloud                             1.5.3  , grafana.grafana                          5.7.0  , hetzner.hcloud                           4.3.0  , hitachivantara.vspone_block              3.4.1  , ibm.qradar                               4.0.0  ,</span>
+<span class="go">ibm.spectrum_virtualize                  2.0.0  , ibm.storage_virtualize                   2.7.3  , ieisystem.inmanage                       3.0.0  , infinidat.infinibox                      1.4.5  , infoblox.nios_modules                    1.8.0  , inspur.ispim                             2.2.3  , junipernetworks.junos                    9.1.0  ,</span>
+<span class="go">kaytus.ksmanage                          2.0.0  , kubernetes.core                          5.3.0  , kubevirt.core                            2.2.2  , lowlydba.sqlserver                       2.6.1  , microsoft.ad                             1.9.0  , microsoft.iis                            1.0.2  , netapp.cloudmanager                      21.24.0,</span>
+<span class="go">netapp.ontap                             22.14.0, netapp.storagegrid                       21.14.0, netapp_eseries.santricity                1.4.1  , netbox.netbox                            3.21.0 , ngine_io.cloudstack                      2.5.0  , openstack.cloud                          2.4.1  , ovirt.ovirt                              3.2.0  ,</span>
+<span class="go">purestorage.flasharray                   1.34.1 , purestorage.flashblade                   1.20.0 , sensu.sensu_go                           1.14.0 , splunk.es                                4.0.0  , telekom_mms.icinga_director              2.2.2  , theforeman.foreman                       4.2.0  , vmware.vmware                            1.11.0 ,</span>
+<span class="go">vmware.vmware_rest                       4.7.0  , vultr.cloud                              1.13.0 , vyos.vyos                                5.0.0  , wti.remote                               1.0.10</span>
+</pre></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line">Edit “<code class="file docutils literal notranslate"><span class="pre">~/exastro-docker-compose/ita_by_ansible_execute/templates/work/Dockerfile</span></code>” as follows.</div>
+<div class="line">For <strong class="command">pip3.11 install</strong>, which is run immediately after <strong class="command">ansible-galaxy collection install</strong>, specify the libraries required by the collection.</div>
+<div class="line">(The libraries required by a collection are often described in the documentation for each collection on <a class="reference external" href="https://galaxy.ansible.com/ui/collections/">Ansible Galaxy - Collections</a>.)</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id23">
+<div class="code-block-caption"><span class="caption-number">Listing 6.4 </span><span class="caption-text">~/exastro-docker-compose/ita_by_ansible_execute/templates/work/Dockerfile</span><a class="headerlink" href="#id23" title="Link to this code">¶</a></div>
+<div class="highlight-diff notranslate"><div class="highlight"><pre><span></span>ARG ANSIBLE_AGENT_BASE_IMAGE
+ARG ANSIBLE_AGENT_BASE_IMAGE_TAG
+
+FROM ${ANSIBLE_AGENT_BASE_IMAGE}:${ANSIBLE_AGENT_BASE_IMAGE_TAG}
+
+<span class="gi">+ RUN ansible-galaxy collection install [[Enter the name of the collection to install here]] \</span>
+<span class="gi">+ &amp;&amp; pip3.11 install [[Enter the libraries required by the collection here]]</span>
+
+## Add module command bellow, if you need to use extend ansible module.
+
+# Example:
+# RUN ansible-galaxy collection install amazon.aws \
+#  &amp;&amp;  pip3.11 install --upgrade boto3 botocore
+</pre></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line">If SSL/TLS inspection is performed by a transparent proxy or similar, a certificate error occurs when running <strong class="command">ansible-galaxy</strong>, so you must add “<strong class="command">--ignore-certs</strong>” to its arguments.</div>
+<div class="line">* Alternatively, you can install a custom CA certificate to perform proper certificate verification.</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id24">
+<div class="code-block-caption"><span class="caption-number">Listing 6.5 </span><span class="caption-text">~/exastro-docker-compose/ita_by_ansible_execute/templates/work/Dockerfile</span><a class="headerlink" href="#id24" title="Link to this code">¶</a></div>
+<div class="highlight-diff notranslate"><div class="highlight"><pre><span></span>ARG ANSIBLE_AGENT_BASE_IMAGE
+ARG ANSIBLE_AGENT_BASE_IMAGE_TAG
+
+FROM ${ANSIBLE_AGENT_BASE_IMAGE}:${ANSIBLE_AGENT_BASE_IMAGE_TAG}
+
+<span class="gi">+ RUN ansible-galaxy collection install --ignore-certs [[Enter the name of the collection to install here]] \</span>
+<span class="gi">+ &amp;&amp; pip3.11 install [[Enter the libraries required by the collection here]]</span>
+
+## Add module command bellow, if you need to use extend ansible module.
+
+# Example:
+# RUN ansible-galaxy collection install amazon.aws \
+#  &amp;&amp;  pip3.11 install --upgrade boto3 botocore
+</pre></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line">After editing the Dockerfile, run Ansible work with Ansible-Core.</div>
+</div>
+<div class="line-block">
+<div class="line">If an error such as the following occurs when running Ansible work, the build has failed.</div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Service ita_ansible_agent  Building\nThe command \'/bin/sh -c ansible-galaxy collection install [[Name of the collection to install]]\' returned a non-zero code: 1\n'
+</pre></div>
+</div>
+</section>
+<section id="example-using-a-self-made-module">
+<h5>Example using a self-made module<a class="headerlink" href="#example-using-a-self-made-module" title="Link to this heading">¶</a></h5>
+<div class="line-block">
+<div class="line">Place the self-made module you want to use at “<code class="file docutils literal notranslate"><span class="pre">~/exastro-docker-compose/ita_by_ansible_execute/templates/work/my_module.py</span></code>”.</div>
+<div class="line">Also grant read permission so that the user running Ansible-Core can access it.</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id25">
+<div class="code-block-caption"><span class="caption-number">Listing 6.6 </span><span class="caption-text">Command example (grant read permission)</span><a class="headerlink" href="#id25" title="Link to this code">¶</a></div>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">[user01@ita-sv ~]$ </span>chmod<span class="w"> </span>a+r<span class="w"> </span>~/exastro-docker-compose/ita_by_ansible_execute/templates/work/my_module.py
+<span class="gp">[user01@ita-sv ~]$ </span>ls<span class="w"> </span>-al<span class="w"> </span>~/exastro-docker-compose/ita_by_ansible_execute/templates/work/my_module.py
+<span class="go">-rw-r--r--. 1 user01 user01 1024 Jan 1 00:00 ~/exastro-docker-compose/ita_by_ansible_execute/templates/work/my_module.py</span>
+</pre></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line">Edit “<code class="file docutils literal notranslate"><span class="pre">~/exastro-docker-compose/ita_by_ansible_execute/templates/work/Dockerfile</span></code>” as follows.</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id26">
+<div class="code-block-caption"><span class="caption-number">Listing 6.7 </span><span class="caption-text">~/exastro-docker-compose/ita_by_ansible_execute/templates/work/Dockerfile</span><a class="headerlink" href="#id26" title="Link to this code">¶</a></div>
+<div class="highlight-diff notranslate"><div class="highlight"><pre><span></span>ARG ANSIBLE_AGENT_BASE_IMAGE
+ARG ANSIBLE_AGENT_BASE_IMAGE_TAG
+
+FROM ${ANSIBLE_AGENT_BASE_IMAGE}:${ANSIBLE_AGENT_BASE_IMAGE_TAG}
+
+<span class="gi">+ RUN mkdir -p /home/app_user/.ansible/plugins/modules</span>
+<span class="gi">+ COPY my_module.py /home/app_user/.ansible/plugins/modules/</span>
+
+## Add module command bellow, if you need to use extend ansible module.
+
+# Example:
+# RUN ansible-galaxy collection install amazon.aws \
+#  &amp;&amp;  pip3.11 install --upgrade boto3 botocore
+</pre></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line">After editing the Dockerfile, run Ansible work with Ansible-Core.</div>
+</div>
+</section>
+</section>
+</section>
+<section id="example-of-using-a-customized-image-during-ansible-work">
+<h3><span class="section-number">6.3.2. </span>Example of Using a Customized Image During Ansible Work<a class="headerlink" href="#example-of-using-a-customized-image-during-ansible-work" title="Link to this heading">¶</a></h3>
+<section id="export-the-customized-image">
+<h4>Export the customized image<a class="headerlink" href="#export-the-customized-image" title="Link to this heading">¶</a></h4>
+<div class="line-block">
+<div class="line">Export the image on the server where the customized image exists.</div>
+</div>
+<div class="line-block">
+<div class="line">First, check the target image.</div>
+<div class="line">As an example, “exastro-ansible-agent-custom:devel” is used as the target image.</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id27">
+<div class="code-block-caption"><span class="caption-number">Listing 6.8 </span><span class="caption-text">Command example (check the target image)</span><a class="headerlink" href="#id27" title="Link to this code">¶</a></div>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">[user01@ita-sv ~]$ </span>docker<span class="w"> </span>images<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>exastro-ansible-agent-custom
+<span class="go">exastro-ansible-agent-custom                      devel    18493d96333g   12 hours ago   953MB</span>
+</pre></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line">Note that Kubernetes does not use local images when the tag name is “latest” or “none”,</div>
+<div class="line">so if you use the image with Kubernetes, it is recommended to set a tag name other than “latest” and “none” at this point.</div>
+<div class="line">(Reference: <a class="reference external" href="https://kubernetes.io/docs/concepts/containers/images/#imagepullpolicy-defaulting">https://kubernetes.io/docs/concepts/containers/images/#imagepullpolicy-defaulting</a>)</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id28">
+<div class="code-block-caption"><span class="caption-number">Listing 6.9 </span><span class="caption-text">Command example (change the tag name)</span><a class="headerlink" href="#id28" title="Link to this code">¶</a></div>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">[user01@ita-sv ~]$ </span>docker<span class="w"> </span>images<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>exastro-ansible-agent-custom
+<span class="go">exastro-ansible-agent-custom                     &lt;none&gt;    18493d96333g   12 hours ago   953MB</span>
+
+<span class="gp">[user01@ita-sv ~]$ </span>docker<span class="w"> </span>tag<span class="w"> </span>18493d96333g<span class="w"> </span>exastro-ansible-agent-custom:devel
+
+<span class="gp">[user01@ita-sv ~]$ </span>docker<span class="w"> </span>images<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>exastro-ansible-agent-custom
+<span class="go">exastro-ansible-agent-custom                      devel    18493d96333g   12 hours ago   953MB</span>
+</pre></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line">Run the following command to export the image.</div>
+<div class="line">In the command, use the image name and tag name, such as “exastro-ansible-agent-custom:devel”, instead of an image ID such as “18493d96333g”.</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id29">
+<div class="code-block-caption"><span class="caption-number">Listing 6.10 </span><span class="caption-text">Command example (export the image)</span><a class="headerlink" href="#id29" title="Link to this code">¶</a></div>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">[user01@ita-sv ~]$ </span>docker<span class="w"> </span>save<span class="w"> </span>exastro-ansible-agent-custom:devel<span class="w"> </span><span class="p">|</span><span class="w"> </span>gzip<span class="w"> </span>-c<span class="w"> </span>&gt;<span class="w"> </span>/tmp/custom-docker-image.tar.gz
+</pre></div>
+</div>
+</div>
+</section>
+<section id="import-the-customized-image">
+<h4>Import the customized image<a class="headerlink" href="#import-the-customized-image" title="Link to this heading">¶</a></h4>
+<section id="docker-compose-version">
+<h5>docker-compose version<a class="headerlink" href="#docker-compose-version" title="Link to this heading">¶</a></h5>
+<div class="line-block">
+<div class="line">Transfer <code class="file docutils literal notranslate"><span class="pre">/tmp/custom-docker-image.tar.gz</span></code> in advance to the server into which you want to import the image.</div>
+</div>
+<div class="line-block">
+<div class="line">Run the following command to import the image.</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id30">
+<div class="code-block-caption"><span class="caption-number">Listing 6.11 </span><span class="caption-text">Command example (import the image)</span><a class="headerlink" href="#id30" title="Link to this code">¶</a></div>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">[user01@ita-sv-02 ~]$ </span>docker<span class="w"> </span>load<span class="w"> </span>&lt;<span class="w"> </span>/tmp/custom-docker-image.tar.gz
+</pre></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line">Then, confirm that the image has been imported correctly.</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id31">
+<div class="code-block-caption"><span class="caption-number">Listing 6.12 </span><span class="caption-text">Command example (check the image)</span><a class="headerlink" href="#id31" title="Link to this code">¶</a></div>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">[user01@ita-sv-02 ~]$ </span>docker<span class="w"> </span>images<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>exastro-ansible-agent-custom
+<span class="go">exastro-ansible-agent-custom                      devel    18493d96333g   12 hours ago   953MB</span>
+</pre></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line">After confirming the image, set the environment variables so that the target image is used during Ansible work with Ansible-Core.</div>
+<div class="line">Edit the values of “<code class="docutils literal notranslate"><span class="pre">ANSIBLE_AGENT_IMAGE</span></code>” and “<code class="docutils literal notranslate"><span class="pre">ANSIBLE_AGENT_IMAGE_TAG</span></code>” in “<code class="file docutils literal notranslate"><span class="pre">~/exastro-docker-compose/.env</span></code>”.</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id32">
+<div class="code-block-caption"><span class="caption-number">Listing 6.13 </span><span class="caption-text">/exastro-docker-compose/.env</span><a class="headerlink" href="#id32" title="Link to this code">¶</a></div>
+<div class="highlight-diff notranslate"><div class="highlight"><pre><span></span>...
+#### Local Repository for the Ansible Agent container
+<span class="gd">- # ANSIBLE_AGENT_IMAGE=my-exastro-ansible-agent</span>
+<span class="gi">+ ANSIBLE_AGENT_IMAGE=exastro-ansible-agent-custom</span>
+#### Tag for the Ansible Agent container local image
+<span class="gd">- # ANSIBLE_AGENT_IMAGE_TAG=</span>
+<span class="gi">+ ANSIBLE_AGENT_IMAGE_TAG=devel</span>
+...
+</pre></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line">After editing the environment variables, run “<code class="file docutils literal notranslate"><span class="pre">~/exastro-docker-compose/setup.sh</span></code>” to apply the changes.</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id33">
+<div class="code-block-caption"><span class="caption-number">Listing 6.14 </span><span class="caption-text">Command (apply the changes)</span><a class="headerlink" href="#id33" title="Link to this code">¶</a></div>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">[user01@ita-sv-02 ~]$ </span><span class="nb">cd</span><span class="w"> </span>~/exastro-docker-compose
+<span class="gp">[user01@ita-sv-02 ~]$ </span>sh<span class="w"> </span>setup.sh<span class="w"> </span>install
+
+<span class="go">...</span>
+<span class="go">Regenerate .env file? (y/n) [default: n]: n</span>
+<span class="go">...</span>
+<span class="go">Deploy Exastro containers now? (y/n) [default: n]: y</span>
+<span class="go">...</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="kubernetes-version">
+<h5>Kubernetes version<a class="headerlink" href="#kubernetes-version" title="Link to this heading">¶</a></h5>
+<div class="line-block">
+<div class="line">Transfer <code class="file docutils literal notranslate"><span class="pre">/tmp/custom-docker-image.tar.gz</span></code> in advance to all nodes in the cluster.</div>
+</div>
+<div class="line-block">
+<div class="line">Run the following command on all nodes in the cluster to import the image.</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id34">
+<div class="code-block-caption"><span class="caption-number">Listing 6.15 </span><span class="caption-text">Command example (import the image)</span><a class="headerlink" href="#id34" title="Link to this code">¶</a></div>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">[user01@ita-node01 ~]$ </span>ctr<span class="w"> </span>images<span class="w"> </span>-n<span class="w"> </span>k8s.io<span class="w"> </span>import<span class="w"> </span>/tmp/custom-docker-image.tar.gz
+</pre></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line">After importing the image, set the environment variables so that the target image is used during Ansible work with Ansible-Core.</div>
+<div class="line">Edit the values of “<code class="docutils literal notranslate"><span class="pre">exastro-it-automation.ita-by-ansible-execute.extraEnv.ANSIBLE_AGENT_IMAGE</span></code>” and “<code class="docutils literal notranslate"><span class="pre">exastro-it-automation.ita-by-ansible-execute.extraEnv.ANSIBLE_AGENT_IMAGE_TAG</span></code>” in values.yaml.</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id35">
+<div class="code-block-caption"><span class="caption-number">Listing 6.16 </span><span class="caption-text">values.yaml</span><a class="headerlink" href="#id35" title="Link to this code">¶</a></div>
+<div class="highlight-diff notranslate"><div class="highlight"><pre><span></span>exastro-it-automation:
+...
+<span class="w"> </span> ita-by-ansible-execute:
+<span class="w"> </span>   extraEnv:
+<span class="w"> </span>     ...
+<span class="gd">-     ANSIBLE_AGENT_IMAGE: "docker.io/exastro/exastro-it-automation-by-ansible-agent"</span>
+<span class="gi">+     ANSIBLE_AGENT_IMAGE: "exastro-ansible-agent-custom"</span>
+<span class="gd">-     ANSIBLE_AGENT_IMAGE_TAG: ""</span>
+<span class="gi">+     ANSIBLE_AGENT_IMAGE_TAG: "devel"</span>
+...
+</pre></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line">After editing values.yaml, run “<strong class="command">helm upgrade</strong>” and “<strong class="command">kubectl rollout</strong>” to apply the changes.</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id36">
+<div class="code-block-caption"><span class="caption-number">Listing 6.17 </span><span class="caption-text">Command (apply the changes)</span><a class="headerlink" href="#id36" title="Link to this code">¶</a></div>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>helm<span class="w"> </span>upgrade<span class="w"> </span>exastro<span class="w"> </span>exastro/exastro<span class="w"> </span>--install<span class="w"> </span>--namespace<span class="w"> </span>exastro<span class="w"> </span>--create-namespace<span class="w"> </span>--values<span class="w"> </span>values.yaml
+
+<span class="gp">$ </span>kubectl<span class="w"> </span>rollout<span class="w"> </span>restart<span class="w"> </span>deploy/ita-by-ansible-execute<span class="w"> </span>-n<span class="w"> </span>exastro
+</pre></div>
+</div>
+</div>
+</section>
+</section>
+</section>
+</section>
+<section id="customization-examples-with-ansible-execution-agent">
+<h2><span class="section-number">6.4. </span>Customization Examples with Ansible Execution Agent<a class="headerlink" href="#customization-examples-with-ansible-execution-agent" title="Link to this heading">¶</a></h2>
+<section id="example-using-a-collection-free-base-image">
+<h3><span class="section-number">6.4.1. </span>Example Using a Collection (Free Base Image)<a class="headerlink" href="#example-using-a-collection-free-base-image" title="Link to this heading">¶</a></h3>
+<ul>
+<li><div class="line-block">
+<div class="line">In this case, the following customization is applied.</div>
+</div>
+<ul>
+<li><div class="line-block">
+<div class="line">Use “registry.access.redhat.com/ubi9/ubi-init:latest” as the base image</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line">Use “Azure.AzCollection” as the collection</div>
+</div>
+</li>
+</ul>
+</li>
+</ul>
+<section id="register-the-execution-environment-definition-in-ita">
+<h4>Register the execution environment definition in ITA<a class="headerlink" href="#register-the-execution-environment-definition-in-ita" title="Link to this heading">¶</a></h4>
+<div class="line-block">
+<div class="line">Register the execution environment definition template file in <span class="menuselection">Ansible Common ▶ Execution environment definition template list</span>.</div>
+</div>
+<table class="docutils align-left" id="id37">
+<caption><span class="caption-number">Table 6.6 </span><span class="caption-text">List of parameters to set in <span class="menuselection">Ansible Common ▶ Execution environment definition template list</span></span><a class="headerlink" href="#id37" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 32.6%" />
+<col style="width: 34.8%" />
+<col style="width: 32.6%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Item name</p></th>
+<th class="head"><p>Setting value</p></th>
+<th class="head"><p>Remarks</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Template name</p></td>
+<td><p>azure_ee_template</p></td>
+<td><p>This explanation uses “azure_ee_template”; if you change it, read it accordingly.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Template file</p></td>
+<td><p>Register the following content.</p>
+<div class="highlight-yaml+jinja notranslate"><div class="highlight"><pre><span></span><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3</span>
+
+<span class="nt">build_arg_defaults</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">ANSIBLE_GALAXY_CLI_COLLECTION_OPTS</span><span class="p">:</span><span class="w"> </span><span class="s">'--ignore-certs'</span>
+
+<span class="nt">images</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">base_image</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="cp">{{</span> <span class="nv">image</span> <span class="cp">}}</span>
+
+<span class="nt">dependencies</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">ansible_core</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">package_pip</span><span class="p">:</span><span class="w"> </span><span class="cp">{{</span> <span class="nv">ansible_core</span> <span class="cp">}}</span>
+<span class="w">  </span><span class="nt">ansible_runner</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">package_pip</span><span class="p">:</span><span class="w"> </span><span class="cp">{{</span> <span class="nv">ansible_runner</span> <span class="cp">}}</span>
+<span class="w">  </span><span class="nt">system</span><span class="p">:</span><span class="w"> </span><span class="cp">{{</span> <span class="nv">bindep_file</span> <span class="cp">}}</span>
+<span class="w">  </span><span class="nt">python</span><span class="p">:</span><span class="w"> </span><span class="cp">{{</span> <span class="nv">python_requirements_file</span> <span class="cp">}}</span>
+<span class="cp">{%</span> <span class="k">if</span> <span class="nv">galaxy_requirements_file</span> <span class="o">==</span> <span class="s2">""</span> <span class="cp">%}</span>
+<span class="cp">{%</span> <span class="k">else</span> <span class="cp">%}</span>
+<span class="w">  </span><span class="nt">galaxy</span><span class="p">:</span><span class="w"> </span><span class="cp">{{</span> <span class="nv">galaxy_requirements_file</span> <span class="cp">}}</span>
+<span class="cp">{%</span> <span class="k">endif</span> <span class="cp">%}</span>
+<span class="w">  </span><span class="nt">python_interpreter</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">package_system</span><span class="p">:</span><span class="w"> </span><span class="s">"python3.11"</span>
+<span class="w">    </span><span class="nt">python_path</span><span class="p">:</span><span class="w"> </span><span class="s">"/usr/bin/python3.11"</span>
+
+<span class="nt">additional_build_steps</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">append_base</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RUN /usr/bin/python3.11 -m pip install --upgrade pip</span>
+
+<span class="nt">options</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">package_manager_path</span><span class="p">:</span><span class="w"> </span><span class="cp">{{</span> <span class="nv">package_manager_path</span> <span class="cp">}}</span>
+<span class="w">  </span><span class="nt">user</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">root</span>
+</pre></div>
+</div>
+</td>
+<td><p>The required <cite>ansible_core</cite> version may change in the future.</p>
+<p>As a result, the required <cite>Python</cite> version may change, and the value of <cite>python_interpreter</cite> may change as well.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="line-block">
+<div class="line">In <span class="menuselection">Ansible Common ▶ Execution environment list</span>, register the association between the execution environment definition template file and the setting values to be substituted into the template file.</div>
+</div>
+<table class="docutils align-left" id="id38">
+<caption><span class="caption-number">Table 6.7 </span><span class="caption-text">List of parameters to set in <span class="menuselection">Ansible Common ▶ Execution environment list</span></span><a class="headerlink" href="#id38" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 32.6%" />
+<col style="width: 34.8%" />
+<col style="width: 32.6%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Item name</p></th>
+<th class="head"><p>Setting value</p></th>
+<th class="head"><p>Remarks</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Execution environment name</p></td>
+<td><p>azure_ee_ubi9</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-odd"><td><p>Build method</p></td>
+<td><p>ITA</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-even"><td><p>Tag name</p></td>
+<td><p>azure_ee_image_ubi9</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-odd"><td><p>Execution environment
+definition name</p></td>
+<td><p>Execution Environment Parameter
+Definition/~[Exastro standard]
+default (galaxy collection is azure
+only)</p></td>
+<td><p>Use the one provided as initial data.</p></td>
+</tr>
+<tr class="row-even"><td><p>Template name</p></td>
+<td><p>azure_ee_template</p></td>
+<td><p>Template name in <span class="menuselection">Ansible Common ▶ Execution environment definition template list</span></p></td>
+</tr>
+</tbody>
+</table>
+<div class="line-block">
+<div class="line">Register the execution environment settings in <span class="menuselection">Ansible[Legacy/Pioneer/Legacy-Role] ▶ Movement List</span> (the Movement of the Ansible work you intend to run).</div>
+<div class="line">Parameters unrelated to the execution environment settings are omitted.</div>
+</div>
+<table class="docutils align-left" id="id39">
+<caption><span class="caption-number">Table 6.8 </span><span class="caption-text">List of parameters to set in <span class="menuselection">Ansible[Legacy/Pioneer/Legacy-Role] ▶ Movement List</span></span><a class="headerlink" href="#id39" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 10.9%" />
+<col style="width: 10.9%" />
+<col style="width: 10.9%" />
+<col style="width: 34.8%" />
+<col style="width: 32.6%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head" colspan="3"><p>Item name</p></th>
+<th class="head"><p>Setting value</p></th>
+<th class="head"><p>Remarks</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td colspan="3"><p>MovementID</p></td>
+<td><p>(Omitted)</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-odd"><td colspan="3"><p>Movement name</p></td>
+<td><p>(Omitted)</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-even"><td colspan="3"><p>Delay timer</p></td>
+<td><p>(Omitted)</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-odd"><td rowspan="8"><p>Ansible
+info</p></td>
+<td colspan="2"><p>Host specific format</p></td>
+<td><p>(Omitted)</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-even"><td colspan="2"><p>WinRM connection</p></td>
+<td><p>(Omitted)</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-odd"><td colspan="2"><p>Header section</p></td>
+<td><p>(Omitted)</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-even"><td colspan="2"><p>Option parameters</p></td>
+<td><p>(Omitted)</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-odd"><td colspan="2"><p>ansible.cfg</p></td>
+<td><p>(Omitted)</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-even"><td rowspan="2"><p>Ansible Execution Agent usage info</p></td>
+<td><p>Exec env</p></td>
+<td><p>azure_ee_ubi9</p></td>
+<td><p>Execution environment name in <span class="menuselection">Ansible Common ▶ Execution environment list</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>ansible-builder</p>
+<p>Parameters</p>
+</td>
+<td><p>When building an execution environment with ansible-builder, enter ansible-builder parameters if needed.</p>
+<p>See              <a class="reference external" href="https://ansible.readthedocs.io/projects/builder/en/latest/usage/">ansible-builder</a> manual for details.</p>
+</td>
+<td><p>Normally no setting is required.</p>
+<p>(e.g. specify <code class="docutils literal notranslate"><span class="pre">-v</span> <span class="pre">3</span></code> for build debugging)</p>
+</td>
+</tr>
+<tr class="row-even"><td><p>Ansible Automation Controller info</p></td>
+<td><p>Exec env</p></td>
+<td><p>(Omitted; not used)</p></td>
+<td><p>-</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="example-of-customization-using-collections-paid-base-image">
+<h3><span class="section-number">6.4.2. </span>Example of Customization Using Collections (Paid Base Image)<a class="headerlink" href="#example-of-customization-using-collections-paid-base-image" title="Link to this heading">¶</a></h3>
+<ul>
+<li><div class="line-block">
+<div class="line">In this case, the customization is performed under the following conditions.</div>
+</div>
+<ul>
+<li><div class="line-block">
+<div class="line">Use “registry.redhat.io/ansible-automation-platform-24/ee-minimal-rhel9:latest” as the base image</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line">Use “Azure.AzCollection” as the collection</div>
+</div>
+</li>
+</ul>
+</li>
+</ul>
+<section id="preparation-on-ansible-execution-agent">
+<h4>Preparation on Ansible Execution Agent<a class="headerlink" href="#preparation-on-ansible-execution-agent" title="Link to this heading">¶</a></h4>
+<div class="line-block">
+<div class="line">Run “<strong class="command">podman login</strong>” in advance so that the base image can be pulled.</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id40">
+<div class="code-block-caption"><span class="caption-number">Listing 6.18 </span><span class="caption-text">Command (authentication to registry.redhat.io)</span><a class="headerlink" href="#id40" title="Link to this code">¶</a></div>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">[userA@aea ~]$ </span>podman<span class="w"> </span>login<span class="w"> </span>registry.redhat.io
+
+<span class="go"> Username: [[Red Hat account user name]]</span>
+<span class="go"> Password: [[Red Hat account password]]</span>
+<span class="go"> Login Succeeded!</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="registering-the-execution-environment-definition-in-ita">
+<h4>Registering the Execution Environment Definition in ITA<a class="headerlink" href="#registering-the-execution-environment-definition-in-ita" title="Link to this heading">¶</a></h4>
+<div class="line-block">
+<div class="line">Register the setting values to be substituted into the template file of the execution environment definition in <span class="menuselection">Input ▶ Execution Environment Parameter Definition</span>.</div>
+</div>
+<table class="docutils align-left" id="id41">
+<caption><span class="caption-number">Table 6.9 </span><span class="caption-text">List of parameters to set in <span class="menuselection">Input ▶ Execution Environment Parameter Definition</span></span><a class="headerlink" href="#id41" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 32.6%" />
+<col style="width: 34.8%" />
+<col style="width: 32.6%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Item name</p></th>
+<th class="head"><p>Setting value</p></th>
+<th class="head"><p>Remarks</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>execution_environment_name</p></td>
+<td><p>azure_ee</p></td>
+<td><p>This explanation uses “azure_ee”. If you change it, read it accordingly as needed.</p></td>
+</tr>
+<tr class="row-odd"><td><p>image</p></td>
+<td><p>registry.redhat.io/ansible-automation-platform-24/ee-minimal-rhel9:latest</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-even"><td><p>ansible_core</p></td>
+<td><p>ansible_core==2.16.0</p></td>
+<td><p>The required version of <cite>ansible_core</cite> may change in the future.</p></td>
+</tr>
+<tr class="row-odd"><td><p>ansible_runner</p></td>
+<td><p>ansible_runner</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-even"><td><p>bindep_file</p></td>
+<td><p>Register the following content.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>systemd-devel
+gcc
+python3.11-devel
+</pre></div>
+</div>
+</td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-odd"><td><p>python_requirements_file</p></td>
+<td><p>Register the following content.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>pywinrm
+setuptools
+pexpect
+boto3
+paramiko
+boto
+certifi
+</pre></div>
+</div>
+</td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-even"><td><p>galaxy_requirements_file</p></td>
+<td><p>Register the following content.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">collections</span><span class="p">:</span>
+<span class="w"> </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">azure.azcollection</span>
+</pre></div>
+</div>
+</td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-odd"><td><p>package_manager_path</p></td>
+<td><p>/usr/bin/microdnf</p></td>
+<td><p>-</p></td>
+</tr>
+</tbody>
+</table>
+<div class="line-block">
+<div class="line">Register the template file of the execution environment definition in <span class="menuselection">Ansible Common ▶ Execution environment definition template list</span>.</div>
+</div>
+<table class="docutils align-left" id="id42">
+<caption><span class="caption-number">Table 6.10 </span><span class="caption-text">List of parameters to set in <span class="menuselection">Ansible Common ▶ Execution environment definition template list</span></span><a class="headerlink" href="#id42" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 32.6%" />
+<col style="width: 34.8%" />
+<col style="width: 32.6%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Item name</p></th>
+<th class="head"><p>Setting value</p></th>
+<th class="head"><p>Remarks</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Template name</p></td>
+<td><p>azure_ee_template</p></td>
+<td><p>This explanation uses “azure_ee_template”.
+If you change it, read it accordingly as needed.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Template file</p></td>
+<td><p>Register the following content.</p>
+<div class="highlight-yaml+jinja notranslate"><div class="highlight"><pre><span></span><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3</span>
+
+<span class="nt">build_arg_defaults</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">ANSIBLE_GALAXY_CLI_COLLECTION_OPTS</span><span class="p">:</span><span class="w"> </span><span class="s">'--ignore-certs'</span>
+
+<span class="nt">images</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">base_image</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="cp">{{</span> <span class="nv">image</span> <span class="cp">}}</span>
+
+<span class="nt">dependencies</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">ansible_core</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">package_pip</span><span class="p">:</span><span class="w"> </span><span class="cp">{{</span> <span class="nv">ansible_core</span> <span class="cp">}}</span>
+<span class="w">  </span><span class="nt">ansible_runner</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">package_pip</span><span class="p">:</span><span class="w"> </span><span class="cp">{{</span> <span class="nv">ansible_runner</span> <span class="cp">}}</span>
+<span class="w">  </span><span class="nt">system</span><span class="p">:</span><span class="w"> </span><span class="cp">{{</span> <span class="nv">bindep_file</span> <span class="cp">}}</span>
+<span class="w">  </span><span class="nt">python</span><span class="p">:</span><span class="w"> </span><span class="cp">{{</span> <span class="nv">python_requirements_file</span> <span class="cp">}}</span>
+<span class="cp">{%</span> <span class="k">if</span> <span class="nv">galaxy_requirements_file</span> <span class="o">==</span> <span class="s2">""</span> <span class="cp">%}</span>
+<span class="cp">{%</span> <span class="k">else</span> <span class="cp">%}</span>
+<span class="w">  </span><span class="nt">galaxy</span><span class="p">:</span><span class="w"> </span><span class="cp">{{</span> <span class="nv">galaxy_requirements_file</span> <span class="cp">}}</span>
+<span class="cp">{%</span> <span class="k">endif</span> <span class="cp">%}</span>
+<span class="w">  </span><span class="nt">python_interpreter</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">package_system</span><span class="p">:</span><span class="w"> </span><span class="s">"python3.11"</span>
+<span class="w">    </span><span class="nt">python_path</span><span class="p">:</span><span class="w"> </span><span class="s">"/usr/bin/python3.11"</span>
+
+<span class="nt">additional_build_steps</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">append_base</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RUN /usr/bin/python3.11 -m pip install --upgrade pip</span>
+
+<span class="nt">options</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">package_manager_path</span><span class="p">:</span><span class="w"> </span><span class="cp">{{</span> <span class="nv">package_manager_path</span> <span class="cp">}}</span>
+<span class="w">  </span><span class="nt">user</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">root</span>
+</pre></div>
+</div>
+</td>
+<td><p>The required version of <cite>ansible_core</cite> may change in the future.
+As a result, the required version of <cite>Python</cite> may change,
+and the value of <cite>python_interpreter</cite> may also change.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="line-block">
+<div class="line">Register the association between the template file of the execution environment definition and the setting values to be substituted into the template file in <span class="menuselection">Ansible Common ▶ Execution environment list</span>.</div>
+</div>
+<table class="docutils align-left" id="id43">
+<caption><span class="caption-number">Table 6.11 </span><span class="caption-text">List of parameters to set in <span class="menuselection">Ansible Common ▶ Execution environment list</span></span><a class="headerlink" href="#id43" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 32.6%" />
+<col style="width: 34.8%" />
+<col style="width: 32.6%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Item name</p></th>
+<th class="head"><p>Setting value</p></th>
+<th class="head"><p>Remarks</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Execution environment name</p></td>
+<td><p>azure_ee</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-odd"><td><p>Execution environment build method</p></td>
+<td><p>ITA</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-even"><td><p>Tag name</p></td>
+<td><p>azure_ee_image</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-odd"><td><p>Execution environment definition name</p></td>
+<td><p>Execution Environment Parameter Definition/azure_ee</p></td>
+<td><p>execution_environment_name in <span class="menuselection">Input ▶ Execution Environment Parameter Definition</span></p></td>
+</tr>
+<tr class="row-even"><td><p>Template name</p></td>
+<td><p>azure_ee_template</p></td>
+<td><p>Template name in <span class="menuselection">Ansible Common ▶ Execution environment definition template list</span></p></td>
+</tr>
+</tbody>
+</table>
+<div class="line-block">
+<div class="line">Register the execution environment settings in <span class="menuselection">Ansible [Legacy/Pioneer/Legacy-Role] ▶ Movement List</span> (the Movement of the Ansible job you intend to run).</div>
+<div class="line">Parameters unrelated to the execution environment settings are omitted.</div>
+</div>
+<table class="docutils align-left" id="id44">
+<caption><span class="caption-number">Table 6.12 </span><span class="caption-text">List of parameters to set in <span class="menuselection">Ansible [Legacy/Pioneer/Legacy-Role] ▶ Movement List</span></span><a class="headerlink" href="#id44" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 10.9%" />
+<col style="width: 10.9%" />
+<col style="width: 10.9%" />
+<col style="width: 34.8%" />
+<col style="width: 32.6%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head" colspan="3"><p>Item name</p></th>
+<th class="head"><p>Setting value</p></th>
+<th class="head"><p>Remarks</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td colspan="3"><p>MovementID</p></td>
+<td><p>(Omitted)</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-odd"><td colspan="3"><p>Movement name</p></td>
+<td><p>(Omitted)</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-even"><td colspan="3"><p>Delay timer</p></td>
+<td><p>(Omitted)</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-odd"><td rowspan="8"><p>Ansible</p>
+<p>Usage Info</p>
+</td>
+<td colspan="2"><p>Host specific format</p></td>
+<td><p>(Omitted)</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-even"><td colspan="2"><p>WinRM connection</p></td>
+<td><p>(Omitted)</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-odd"><td colspan="2"><p>Header section</p></td>
+<td><p>(Omitted)</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-even"><td colspan="2"><p>Option parameters</p></td>
+<td><p>(Omitted)</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-odd"><td colspan="2"><p>ansible.cfg</p></td>
+<td><p>(Omitted)</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-even"><td rowspan="2"><p>Ansible
+Execution
+Agent
+Usage Info</p></td>
+<td><p>Execution
+environment</p></td>
+<td><p>azure_ee</p></td>
+<td><p>Execution environment name in
+<span class="menuselection">Ansible Common ▶ Execution environment list</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>ansible-builder
+parameters</p></td>
+<td><p>When building the execution environment with ansible-builder,
+enter ansible-builder parameters here if needed.
+For details, see the manual of
+<a class="reference external" href="https://ansible.readthedocs.io/projects/builder/en/latest/usage/">ansible-builder</a>.</p></td>
+<td><p>Normally no setting is required.
+(Used, for example, to specify <code class="docutils literal notranslate"><span class="pre">-v</span> <span class="pre">3</span></code> for
+for debugging during the build.)</p></td>
+</tr>
+<tr class="row-even"><td><p>Ansible
+Automation
+Controller
+Usage Info</p></td>
+<td><p>Execution
+environment</p></td>
+<td><p>(Omitted; not used)</p></td>
+<td><p>-</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="example-of-customization-using-a-self-made-module">
+<h3><span class="section-number">6.4.3. </span>Example of Customization Using a Self-made Module<a class="headerlink" href="#example-of-customization-using-a-self-made-module" title="Link to this heading">¶</a></h3>
+<ul>
+<li><div class="line-block">
+<div class="line">In this case, the customization is performed under the following conditions.</div>
+</div>
+<ul>
+<li><div class="line-block">
+<div class="line">Use “registry.access.redhat.com/ubi9/ubi-init:latest” as the base image</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line">Use “<code class="file docutils literal notranslate"><span class="pre">/tmp/ansible_module/my_module.py</span></code>” as the self-made module</div>
+</div>
+</li>
+</ul>
+</li>
+</ul>
+<section id="placing-the-self-made-module">
+<h4>Placing the Self-made Module<a class="headerlink" href="#placing-the-self-made-module" title="Link to this heading">¶</a></h4>
+<div class="line-block">
+<div class="line">Place the self-made module you want to use at “<code class="file docutils literal notranslate"><span class="pre">/tmp/ansible_module/my_module.py</span></code>” on the Ansible Execution Agent.</div>
+<div class="line">Also grant read permission so that the user running the Ansible Execution Agent can access it.</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id45">
+<div class="code-block-caption"><span class="caption-number">Listing 6.19 </span><span class="caption-text">Command example (granting read permission)</span><a class="headerlink" href="#id45" title="Link to this code">¶</a></div>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">[userA@aea ~]$ </span>chmod<span class="w"> </span>a+r<span class="w"> </span>/tmp/ansible_module/my_module.py
+<span class="gp">[userA@aea ~]$ </span>ls<span class="w"> </span>-al<span class="w"> </span>/tmp/ansible_module/my_module.py
+<span class="go">-rw-r--r--. 1 userA userA 1024 Jan 1 00:00 /tmp/ansible_module/my_module.py</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="id2">
+<h4>Registering the Execution Environment Definition in ITA<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h4>
+<div class="line-block">
+<div class="line">Register the template file of the execution environment definition in <span class="menuselection">Ansible Common ▶ Execution environment definition template list</span>.</div>
+</div>
+<table class="docutils align-left" id="id46">
+<caption><span class="caption-number">Table 6.13 </span><span class="caption-text">List of parameters to set in <span class="menuselection">Ansible Common ▶ Execution environment definition template list</span></span><a class="headerlink" href="#id46" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 32.6%" />
+<col style="width: 34.8%" />
+<col style="width: 32.6%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Item name</p></th>
+<th class="head"><p>Setting value</p></th>
+<th class="head"><p>Remarks</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Template name</p></td>
+<td><p>my_module_ubi9_template</p></td>
+<td><p>This explanation uses “my_module_ubi9_template”.
+If you change it, read it accordingly as needed.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Template file</p></td>
+<td><p>Register the following content.</p>
+<div class="highlight-yaml+jinja notranslate"><div class="highlight"><pre><span></span><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3</span>
+
+<span class="nt">build_arg_defaults</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">ANSIBLE_GALAXY_CLI_COLLECTION_OPTS</span><span class="p">:</span><span class="w"> </span><span class="s">'--ignore-certs'</span>
+
+<span class="nt">images</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">base_image</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="cp">{{</span> <span class="nv">image</span> <span class="cp">}}</span>
+
+<span class="nt">dependencies</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">ansible_core</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">package_pip</span><span class="p">:</span><span class="w"> </span><span class="cp">{{</span> <span class="nv">ansible_core</span> <span class="cp">}}</span>
+<span class="w">  </span><span class="nt">ansible_runner</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">package_pip</span><span class="p">:</span><span class="w"> </span><span class="cp">{{</span> <span class="nv">ansible_runner</span> <span class="cp">}}</span>
+<span class="w">  </span><span class="nt">system</span><span class="p">:</span><span class="w"> </span><span class="cp">{{</span> <span class="nv">bindep_file</span> <span class="cp">}}</span>
+<span class="w">  </span><span class="nt">python</span><span class="p">:</span><span class="w"> </span><span class="cp">{{</span> <span class="nv">python_requirements_file</span> <span class="cp">}}</span>
+<span class="cp">{%</span> <span class="k">if</span> <span class="nv">galaxy_requirements_file</span> <span class="o">==</span> <span class="s2">""</span> <span class="cp">%}</span>
+<span class="cp">{%</span> <span class="k">else</span> <span class="cp">%}</span>
+<span class="w">  </span><span class="nt">galaxy</span><span class="p">:</span><span class="w"> </span><span class="cp">{{</span> <span class="nv">galaxy_requirements_file</span> <span class="cp">}}</span>
+<span class="cp">{%</span> <span class="k">endif</span> <span class="cp">%}</span>
+<span class="w">  </span><span class="nt">python_interpreter</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">package_system</span><span class="p">:</span><span class="w"> </span><span class="s">"python39"</span>
+<span class="w">    </span><span class="nt">python_path</span><span class="p">:</span><span class="w"> </span><span class="s">"/usr/bin/python3.9"</span>
+
+<span class="hll"><span class="nt">additional_build_files</span><span class="p">:</span>
+</span><span class="hll"><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">src</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/tmp/ansible_module/my_module.py</span>
+</span><span class="hll"><span class="w">    </span><span class="nt">dest</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">configs</span>
+</span>
+<span class="nt">additional_build_steps</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">append_base</span><span class="p">:</span>
+<span class="hll"><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">COPY _build/configs/my_module.py /usr/share/ansible/plugins/modules/</span>
+</span><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RUN /usr/bin/python3.9 -m pip install --upgrade pip</span>
+
+<span class="nt">options</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">package_manager_path</span><span class="p">:</span><span class="w"> </span><span class="cp">{{</span> <span class="nv">package_manager_path</span> <span class="cp">}}</span>
+<span class="w">  </span><span class="nt">user</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">root</span>
+</pre></div>
+</div>
+</td>
+<td><p>If the file path of the self-made module is different,
+change the values of
+<span class="menuselection">additional_build_files ▶ src</span> and
+<span class="menuselection">additional_build_steps ▶ append_base ▶ COPY</span>.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="line-block">
+<div class="line">Register the association between the template file of the execution environment definition and the setting values to be substituted into the template file in <span class="menuselection">Ansible Common ▶ Execution environment list</span>.</div>
+</div>
+<table class="docutils align-left" id="id47">
+<caption><span class="caption-number">Table 6.14 </span><span class="caption-text">List of parameters to set in <span class="menuselection">Ansible Common ▶ Execution environment list</span></span><a class="headerlink" href="#id47" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 32.6%" />
+<col style="width: 34.8%" />
+<col style="width: 32.6%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Item name</p></th>
+<th class="head"><p>Setting value</p></th>
+<th class="head"><p>Remarks</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Execution environment name</p></td>
+<td><p>my_module_ubi9</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-odd"><td><p>Execution environment build method</p></td>
+<td><p>ITA</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-even"><td><p>Tag name</p></td>
+<td><p>my_module_ubi9_image</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-odd"><td><p>Execution environment definition name</p></td>
+<td><p>Execution Environment Parameter Definition/~[Exastro standard] default (no galaxy collection)</p></td>
+<td><p>Use the one provided as initial data.</p></td>
+</tr>
+<tr class="row-even"><td><p>Template name</p></td>
+<td><p>my_module_ubi9_template</p></td>
+<td><p>Template name in <span class="menuselection">Ansible Common ▶ Execution environment definition template list</span></p></td>
+</tr>
+</tbody>
+</table>
+<div class="line-block">
+<div class="line">Register the execution environment settings in <span class="menuselection">Ansible [Legacy/Pioneer/Legacy-Role] ▶ Movement List</span> (the Movement of the Ansible job you intend to run).</div>
+<div class="line">Parameters unrelated to the execution environment settings are omitted.</div>
+</div>
+<table class="docutils align-left" id="id48">
+<caption><span class="caption-number">Table 6.15 </span><span class="caption-text">List of parameters to set in <span class="menuselection">Ansible [Legacy/Pioneer/Legacy-Role] ▶ Movement List</span></span><a class="headerlink" href="#id48" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 10.9%" />
+<col style="width: 10.9%" />
+<col style="width: 10.9%" />
+<col style="width: 34.8%" />
+<col style="width: 32.6%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head" colspan="3"><p>Item name</p></th>
+<th class="head"><p>Setting value</p></th>
+<th class="head"><p>Remarks</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td colspan="3"><p>MovementID</p></td>
+<td><p>(Omitted)</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-odd"><td colspan="3"><p>Movement name</p></td>
+<td><p>(Omitted)</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-even"><td colspan="3"><p>Delay timer</p></td>
+<td><p>(Omitted)</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-odd"><td rowspan="8"><p>Ansible</p>
+<p>Usage Info</p>
+</td>
+<td colspan="2"><p>Host specific format</p></td>
+<td><p>(Omitted)</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-even"><td colspan="2"><p>WinRM connection</p></td>
+<td><p>(Omitted)</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-odd"><td colspan="2"><p>Header section</p></td>
+<td><p>(Omitted)</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-even"><td colspan="2"><p>Option parameters</p></td>
+<td><p>(Omitted)</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-odd"><td colspan="2"><p>ansible.cfg</p></td>
+<td><p>(Omitted)</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-even"><td rowspan="2"><p>Ansible
+Execution
+Agent
+Usage Info</p></td>
+<td><p>Execution
+environment</p></td>
+<td><p>my_module_ubi9</p></td>
+<td><p>Execution environment name in
+<span class="menuselection">Ansible Common ▶ Execution environment list</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>ansible-builder
+parameters</p></td>
+<td><p>When building the execution environment with ansible-builder,
+enter ansible-builder parameters here if needed.
+For details, see the manual of
+<a class="reference external" href="https://ansible.readthedocs.io/projects/builder/en/latest/usage/">ansible-builder</a>.</p></td>
+<td><p>Normally no setting is required.
+(Used, for example, to specify <code class="docutils literal notranslate"><span class="pre">-v</span> <span class="pre">3</span></code> for
+for debugging during the build.)</p></td>
+</tr>
+<tr class="row-even"><td><p>Ansible
+Automation
+Controller
+Usage Info</p></td>
+<td><p>Execution
+environment</p></td>
+<td><p>(Omitted; not used)</p></td>
+<td><p>-</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+<section id="customization-example-with-ansible-automation-platform">
+<h2><span class="section-number">6.5. </span>Customization Example with Ansible Automation Platform<a class="headerlink" href="#customization-example-with-ansible-automation-platform" title="Link to this heading">¶</a></h2>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<div class="line-block">
+<div class="line">This procedure can also be used when “Ansible Automation Platform (Cloud)” is selected as the execution engine, in the same way as when “Ansible Automation Controller” is selected.</div>
+<div class="line">With Ansible Automation Platform (Cloud), placing files in the ITA work directory is not required.</div>
+<div class="line">The execution engine (the difference in the resource linkage method) does not affect how the execution environment is specified.</div>
+</div>
+</div>
+<section id="id4">
+<h3><span class="section-number">6.5.1. </span>Example using a collection (free base image)<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
+<ul>
+<li><div class="line-block">
+<div class="line">In this case, customization is performed under the following conditions.</div>
+</div>
+<ul>
+<li><div class="line-block">
+<div class="line">Use “registry.access.redhat.com/ubi9/ubi-init:latest” as the base image</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line">Use “Azure.AzCollection” as the collection</div>
+</div>
+</li>
+</ul>
+</li>
+</ul>
+<section id="install-ansible-builder">
+<h4>Install ansible-builder<a class="headerlink" href="#install-ansible-builder" title="Link to this heading">¶</a></h4>
+<div class="line-block">
+<div class="line">Install ansible-builder.</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id49">
+<div class="code-block-caption"><span class="caption-number">Listing 6.20 </span><span class="caption-text">Command (run on the ControlNode)</span><a class="headerlink" href="#id49" title="Link to this code">¶</a></div>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">[root@control-node ~]# </span>dnf<span class="w"> </span>install<span class="w"> </span>--enablerepo<span class="o">=</span>ansible-automation-platform-2.4-for-rhel-8-x86_64-rpms<span class="w"> </span>ansible-builder
+</pre></div>
+</div>
+</div>
+</section>
+<section id="prepare-the-required-files">
+<h4>Prepare the required files<a class="headerlink" href="#prepare-the-required-files" title="Link to this heading">¶</a></h4>
+<div class="line-block">
+<div class="line">Create the files required to build the image with ansible-builder.</div>
+<div class="line">This time, the following files are created.</div>
+<div class="line">(It is recommended to store the following 4 files in the same directory.)</div>
+</div>
+<ul>
+<li><div class="line-block">
+<div class="line">execution-environment.yml</div>
+</div>
+<ul class="simple">
+<li><p>Definition file for ansible-builder</p></li>
+</ul>
+</li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id50">
+<div class="code-block-caption"><span class="caption-number">Listing 6.21 </span><span class="caption-text">execution-environment.yml</span><a class="headerlink" href="#id50" title="Link to this code">¶</a></div>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3</span>
+
+<span class="nt">build_arg_defaults</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">ANSIBLE_GALAXY_CLI_COLLECTION_OPTS</span><span class="p">:</span><span class="w"> </span><span class="s">'--ignore-certs'</span>
+
+<span class="nt">images</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">base_image</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">registry.access.redhat.com/ubi9/ubi-init:latest</span>
+
+<span class="nt">dependencies</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">ansible_core</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">package_pip</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ansible_core</span>
+<span class="w">  </span><span class="nt">ansible_runner</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">package_pip</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ansible_runner</span>
+<span class="w">  </span><span class="nt">system</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bindep.txt</span>
+<span class="w">  </span><span class="nt">python</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">python-requirements.txt</span>
+<span class="w">  </span><span class="nt">galaxy</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">galaxy-requirements.yml</span>
+<span class="w">  </span><span class="nt">python_interpreter</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">package_system</span><span class="p">:</span><span class="w"> </span><span class="s">"python3.11"</span>
+<span class="w">    </span><span class="nt">python_path</span><span class="p">:</span><span class="w"> </span><span class="s">"/usr/bin/python3.11"</span>
+
+<span class="nt">additional_build_steps</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">append_base</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RUN /usr/bin/python3.11 -m pip install --upgrade pip</span>
+
+<span class="nt">options</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">package_manager_path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/usr/bin/dnf</span>
+<span class="w">  </span><span class="nt">user</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">root</span>
+</pre></div>
+</div>
+</div>
+<ul>
+<li><div class="line-block">
+<div class="line">galaxy-requirements.yml</div>
+</div>
+<ul class="simple">
+<li><p>File that lists the ansible-galaxy collections to be installed</p></li>
+</ul>
+</li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id51">
+<div class="code-block-caption"><span class="caption-number">Listing 6.22 </span><span class="caption-text">galaxy-requirements.yml</span><a class="headerlink" href="#id51" title="Link to this code">¶</a></div>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">collections</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">azure.azcollection</span>
+</pre></div>
+</div>
+</div>
+<ul>
+<li><div class="line-block">
+<div class="line">python-requirements.txt</div>
+</div>
+<ul class="simple">
+<li><p>File that lists the Python requirements to resolve Python dependencies</p></li>
+</ul>
+</li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id52">
+<div class="code-block-caption"><span class="caption-number">Listing 6.23 </span><span class="caption-text">python-requirements.txt</span><a class="headerlink" href="#id52" title="Link to this code">¶</a></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>pywinrm
+setuptools
+pexpect
+boto3
+paramiko
+boto
+certifi
+</pre></div>
+</div>
+</div>
+<ul>
+<li><div class="line-block">
+<div class="line">bindep.txt</div>
+</div>
+<ul class="simple">
+<li><p>File that lists the package requirements to resolve system-level dependencies</p></li>
+</ul>
+</li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id53">
+<div class="code-block-caption"><span class="caption-number">Listing 6.24 </span><span class="caption-text">bindep.txt</span><a class="headerlink" href="#id53" title="Link to this code">¶</a></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>openssh-clients
+sshpass
+expect
+</pre></div>
+</div>
+</div>
+</section>
+<section id="run-ansible-builder">
+<h4>Run ansible-builder<a class="headerlink" href="#run-ansible-builder" title="Link to this heading">¶</a></h4>
+<div class="line-block">
+<div class="line">Based on the above files, create the image with the ansible-builder command.</div>
+<div class="line">Make a note of the tag name specified here, as it will be used later.</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id54">
+<div class="code-block-caption"><span class="caption-number">Listing 6.25 </span><span class="caption-text">Command (run on the ControlNode)</span><a class="headerlink" href="#id54" title="Link to this code">¶</a></div>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">[root@control-node ~]# </span>ansible-builder<span class="w"> </span>build<span class="w"> </span>-t<span class="w"> </span><span class="o">[[</span>tag<span class="w"> </span>name<span class="o">]]</span>
+</pre></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line">If the following message is displayed after about 10 minutes, the build has completed successfully.</div>
+</div>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">Complete! The build context can be found at: /[[pwd]]/context</span>
+</pre></div>
+</div>
+<div class="line-block">
+<div class="line">To be sure, check the custom image with “podman images”.</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id55">
+<div class="code-block-caption"><span class="caption-number">Listing 6.26 </span><span class="caption-text">Command (run on the ControlNode)</span><a class="headerlink" href="#id55" title="Link to this code">¶</a></div>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">[root@control-node ~]# </span>podman<span class="w"> </span>images
+
+<span class="go">--Example output--</span>
+<span class="go">REPOSITORY                                                          TAG         IMAGE ID      CREATED             SIZE</span>
+<span class="go">localhost/[[tag name]]                                              latest      fb7a51d88886  About a minute ago  1.99 GB</span>
+<span class="go">&lt;none&gt;                                                              &lt;none&gt;      cc220af5af51  5 minutes ago       2 GB</span>
+<span class="go">&lt;none&gt;                                                              &lt;none&gt;      a1bf761c249f  9 minutes ago       464 MB</span>
+<span class="go">registry.access.redhat.com/ubi9/ubi-init                             latest      b3be55cf7793  3 weeks ago         311 MB</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="copy-the-custom-image-for-the-awx-user-on-the-controlnode">
+<h4>Copy the custom image for the awx user on the ControlNode<a class="headerlink" href="#copy-the-custom-image-for-the-awx-user-on-the-controlnode" title="Link to this heading">¶</a></h4>
+<div class="line-block">
+<div class="line">Make the created custom image available to the awx user on the ControlNode.</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id56">
+<div class="code-block-caption"><span class="caption-number">Listing 6.27 </span><span class="caption-text">Command (run on the ControlNode)</span><a class="headerlink" href="#id56" title="Link to this code">¶</a></div>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go"> [root@control-node ~]# podman save -o /tmp/azure_ee.tar localhost/[[tag name]]</span>
+<span class="go"> ...</span>
+<span class="go"> Writing manifest to image destination</span>
+<span class="go"> [root@control-node ~]# chown awx:awx /tmp/azure_ee.tar</span>
+<span class="go"> [root@control-node ~]# su awx -</span>
+<span class="go"> [awx@control-node ~]$ podman load -i /tmp/azure_ee.tar</span>
+<span class="go"> ...</span>
+<span class="go"> Writing manifest to image destination</span>
+<span class="go"> [awx@control-node ~]$ podman images</span>
+
+<span class="go"> --Example output--</span>
+<span class="go"> REPOSITORY                                                          TAG         IMAGE ID      CREATED             SIZE</span>
+<span class="go"> localhost/[[tag name]]                                              latest      fb7a51d88886  About a minute ago  1.99 GB</span>
+<span class="go"> registry.access.redhat.com/ubi9/ubi-init                             latest      b3be55cf7793  3 weeks ago         311 MB</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="copy-the-custom-image-for-the-awx-user-on-the-executionnode">
+<h4>Copy the custom image for the awx user on the ExecutionNode<a class="headerlink" href="#copy-the-custom-image-for-the-awx-user-on-the-executionnode" title="Link to this heading">¶</a></h4>
+<div class="line-block">
+<div class="line">Make the created custom image available to the awx user on the ExecutionNode.</div>
+<div class="line">Transfer the “/tmp/azure_ee.tar” file from the ControlNode in advance.</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id57">
+<div class="code-block-caption"><span class="caption-number">Listing 6.28 </span><span class="caption-text">Command (run on the ExecutionNode)</span><a class="headerlink" href="#id57" title="Link to this code">¶</a></div>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go"> [awx@execution-node ~]$ podman load -i /tmp/azure_ee.tar</span>
+<span class="go"> ...</span>
+<span class="go"> Writing manifest to image destination</span>
+<span class="go"> [awx@execution-node ~]$ podman images</span>
+
+<span class="go"> --Example output--</span>
+<span class="go"> REPOSITORY                                                          TAG         IMAGE ID      CREATED             SIZE</span>
+<span class="go"> localhost/[[tag name]]                                              latest      fb7a51d88886  About a minute ago  1.99 GB</span>
+<span class="go"> registry.access.redhat.com/ubi9/ubi-init                             latest      b3be55cf7793  3 weeks ago         311 MB</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="register-the-execution-environment-in-aap">
+<h4>Register the execution environment in AAP<a class="headerlink" href="#register-the-execution-environment-in-aap" title="Link to this heading">¶</a></h4>
+<div class="line-block">
+<div class="line">Register the execution environment setting that uses the copied custom image in Ansible Automation Platform.</div>
+</div>
+<figure class="align-default" id="id58">
+<a class="reference internal image-reference" href="../../_images/aap-env-3.png"><img alt="Execution Environments / Create new execution environment" src="../../_images/aap-env-3.png" style="width: 800px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 6.3 </span><span class="caption-text">Execution Environments / Create new execution environment</span><a class="headerlink" href="#id58" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="register-the-execution-environment-in-ita">
+<h4>Register the execution environment in ITA<a class="headerlink" href="#register-the-execution-environment-in-ita" title="Link to this heading">¶</a></h4>
+<div class="line-block">
+<div class="line">Register the execution environment setting in ITA.</div>
+<div class="line">The environment name to register is the name registered in AAP (azure_ee_ubi9 in the above example).</div>
+</div>
+<div class="line-block">
+<div class="line">Register the execution environment setting in <span class="menuselection">Ansible[Legacy/Pioneer/Legacy-Role] ▶ Movement List</span> (the Movement of the Ansible job to be run).</div>
+<div class="line">Parameters not related to the execution environment setting are omitted.</div>
+</div>
+<table class="docutils align-left" id="id59">
+<caption><span class="caption-number">Table 6.16 </span><span class="caption-text">List of parameters to set in <span class="menuselection">Ansible[Legacy/Pioneer/Legacy-Role] ▶ Movement List</span></span><a class="headerlink" href="#id59" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 10.9%" />
+<col style="width: 10.9%" />
+<col style="width: 10.9%" />
+<col style="width: 34.8%" />
+<col style="width: 32.6%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head" colspan="3"><p>Item name</p></th>
+<th class="head"><p>Setting value</p></th>
+<th class="head"><p>Remarks</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td colspan="3"><p>Movement ID</p></td>
+<td><p>(omitted)</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-odd"><td colspan="3"><p>Movement name</p></td>
+<td><p>(omitted)</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-even"><td colspan="3"><p>Delay timer</p></td>
+<td><p>(omitted)</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-odd"><td rowspan="8"><p>Ansible
+usage info</p></td>
+<td colspan="2"><p>Host specific format
+format</p></td>
+<td><p>(omitted)</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-even"><td colspan="2"><p>WinRM connection</p></td>
+<td><p>(omitted)</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-odd"><td colspan="2"><p>Header section</p></td>
+<td><p>(omitted)</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-even"><td colspan="2"><p>Option parameters</p></td>
+<td><p>(omitted)</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-odd"><td colspan="2"><p>ansible.cfg</p></td>
+<td><p>(omitted)</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-even"><td rowspan="2"><p>Ansible
+Execution
+Agent usage
+info</p></td>
+<td><p>Execution
+environment</p></td>
+<td><p>(omitted; not used)</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-odd"><td><p>ansible-builderparameters</p></td>
+<td><p>(omitted; not used)</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-even"><td><p>Ansible
+Automation
+Controller usage
+info</p></td>
+<td><p>Execution
+environment</p></td>
+<td><p>e.g.) azure_ee_ubi9</p></td>
+<td><p>Execution environment name registered in
+<span class="menuselection">Register the execution environment in AAP</span></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="example-using-a-collection-paid-base-image">
+<h3><span class="section-number">6.5.2. </span>Example using a collection (paid base image)<a class="headerlink" href="#example-using-a-collection-paid-base-image" title="Link to this heading">¶</a></h3>
+<ul>
+<li><div class="line-block">
+<div class="line">In this case, customization is performed under the following conditions.</div>
+</div>
+<ul>
+<li><div class="line-block">
+<div class="line">Use “registry.redhat.io/ansible-automation-platform-24/ee-minimal-rhel9:latest” as the base image</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line">Use “Azure.AzCollection” as the collection</div>
+</div>
+</li>
+</ul>
+</li>
+</ul>
+<section id="id5">
+<h4>Install ansible-builder<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h4>
+<div class="line-block">
+<div class="line">Install ansible-builder.</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id60">
+<div class="code-block-caption"><span class="caption-number">Listing 6.29 </span><span class="caption-text">Command (run on the ControlNode)</span><a class="headerlink" href="#id60" title="Link to this code">¶</a></div>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">[root@control-node ~]# </span>dnf<span class="w"> </span>install<span class="w"> </span>--enablerepo<span class="o">=</span>ansible-automation-platform-2.4-for-rhel-8-x86_64-rpms<span class="w"> </span>ansible-builder
+</pre></div>
+</div>
+</div>
+</section>
+<section id="id6">
+<h4>Prepare the required files<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h4>
+<div class="line-block">
+<div class="line">Create the files required to build the image with ansible-builder.</div>
+<div class="line">This time, the following files are created.</div>
+<div class="line">(It is recommended to store the following 4 files in the same directory.)</div>
+</div>
+<ul>
+<li><div class="line-block">
+<div class="line">execution-environment.yml</div>
+</div>
+<ul class="simple">
+<li><p>Definition file for ansible-builder</p></li>
+</ul>
+</li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id61">
+<div class="code-block-caption"><span class="caption-number">Listing 6.30 </span><span class="caption-text">execution-environment.yml</span><a class="headerlink" href="#id61" title="Link to this code">¶</a></div>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3</span>
+
+<span class="nt">build_arg_defaults</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">ANSIBLE_GALAXY_CLI_COLLECTION_OPTS</span><span class="p">:</span><span class="w"> </span><span class="s">'--ignore-certs'</span>
+
+<span class="nt">images</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">base_image</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">registry.redhat.io/ansible-automation-platform-24/ee-minimal-rhel9:latest</span>
+
+<span class="nt">dependencies</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">ansible_core</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">package_pip</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ansible_core==2.16.0</span>
+<span class="w">  </span><span class="nt">ansible_runner</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">package_pip</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ansible_runner</span>
+<span class="w">  </span><span class="nt">system</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bindep.txt</span>
+<span class="w">  </span><span class="nt">python</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">python-requirements.txt</span>
+<span class="w">  </span><span class="nt">galaxy</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">galaxy-requirements.yml</span>
+<span class="w">  </span><span class="nt">python_interpreter</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">package_system</span><span class="p">:</span><span class="w"> </span><span class="s">"python3.11"</span>
+<span class="w">    </span><span class="nt">python_path</span><span class="p">:</span><span class="w"> </span><span class="s">"/usr/bin/python3.11"</span>
+
+<span class="nt">additional_build_steps</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">append_base</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RUN /usr/bin/python3.11 -m pip install --upgrade pip</span>
+
+<span class="nt">options</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">package_manager_path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/usr/bin/microdnf</span>
+<span class="w">  </span><span class="nt">user</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">root</span>
+</pre></div>
+</div>
+</div>
+<ul>
+<li><div class="line-block">
+<div class="line">galaxy-requirements.yml</div>
+</div>
+<ul class="simple">
+<li><p>File that lists the ansible-galaxy collections to be installed</p></li>
+</ul>
+</li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id62">
+<div class="code-block-caption"><span class="caption-number">Listing 6.31 </span><span class="caption-text">galaxy-requirements.yml</span><a class="headerlink" href="#id62" title="Link to this code">¶</a></div>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">collections</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">azure.azcollection</span>
+</pre></div>
+</div>
+</div>
+<ul>
+<li><div class="line-block">
+<div class="line">python-requirements.txt</div>
+</div>
+<ul class="simple">
+<li><p>File that lists the Python requirements to resolve Python dependencies</p></li>
+</ul>
+</li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id63">
+<div class="code-block-caption"><span class="caption-number">Listing 6.32 </span><span class="caption-text">python-requirements.txt</span><a class="headerlink" href="#id63" title="Link to this code">¶</a></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>pywinrm
+setuptools
+pexpect
+boto3
+paramiko
+boto
+certifi
+</pre></div>
+</div>
+</div>
+<ul>
+<li><div class="line-block">
+<div class="line">bindep.txt</div>
+</div>
+<ul class="simple">
+<li><p>File that lists the package requirements to resolve system-level dependencies</p></li>
+</ul>
+</li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id64">
+<div class="code-block-caption"><span class="caption-number">Listing 6.33 </span><span class="caption-text">bindep.txt</span><a class="headerlink" href="#id64" title="Link to this code">¶</a></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>systemd-devel
+gcc
+python3.11-devel
+</pre></div>
+</div>
+</div>
+</section>
+<section id="id7">
+<h4>Run ansible-builder<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h4>
+<div class="line-block">
+<div class="line">Before running ansible-builder, run “<strong class="command">podman login</strong>” so that the base image can be pulled.</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id65">
+<div class="code-block-caption"><span class="caption-number">Listing 6.34 </span><span class="caption-text">Command (run on the ControlNode)</span><a class="headerlink" href="#id65" title="Link to this code">¶</a></div>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">[root@control-node ~]# </span>podman<span class="w"> </span>login<span class="w"> </span>registry.redhat.io
+
+<span class="go"> Username: [[Red Hat account user name]]</span>
+<span class="go"> Password: [[Red Hat account password]]</span>
+<span class="go"> Login Succeeded!</span>
+</pre></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line">After authentication, create the image with the ansible-builder command based on the above files.</div>
+<div class="line">Make a note of the tag name specified here, as it will be used later.</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id66">
+<div class="code-block-caption"><span class="caption-number">Listing 6.35 </span><span class="caption-text">Command (run on the ControlNode)</span><a class="headerlink" href="#id66" title="Link to this code">¶</a></div>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">[root@control-node ~]# </span>ansible-builder<span class="w"> </span>build<span class="w"> </span>-t<span class="w"> </span><span class="o">[[</span>tag<span class="w"> </span>name<span class="o">]]</span>
+</pre></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line">If the following message is displayed after about 10 minutes, the build has completed successfully.</div>
+</div>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">Complete! The build context can be found at: /[[pwd]]/context</span>
+</pre></div>
+</div>
+<div class="line-block">
+<div class="line">To be sure, check the custom image with “podman images”.</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id67">
+<div class="code-block-caption"><span class="caption-number">Listing 6.36 </span><span class="caption-text">Command (run on the ControlNode)</span><a class="headerlink" href="#id67" title="Link to this code">¶</a></div>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">[root@control-node ~]# </span>podman<span class="w"> </span>images
+
+<span class="go">--Example output--</span>
+<span class="go">REPOSITORY                                                          TAG         IMAGE ID      CREATED             SIZE</span>
+<span class="go">localhost/[[tag name]]                                              latest      fb7a51d88886  About a minute ago  1.99 GB</span>
+<span class="go">&lt;none&gt;                                                              &lt;none&gt;      cc220af5af51  5 minutes ago       2 GB</span>
+<span class="go">&lt;none&gt;                                                              &lt;none&gt;      a1bf761c249f  9 minutes ago       464 MB</span>
+<span class="go">registry.redhat.io/ansible-automation-platform-24/ee-minimal-rhel9  latest      b3be55cf7793  3 weeks ago         311 MB</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="id8">
+<h4>Copy the custom image for the awx user on the ControlNode<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h4>
+<div class="line-block">
+<div class="line">Make the created custom image available to the awx user on the ControlNode.</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id68">
+<div class="code-block-caption"><span class="caption-number">Listing 6.37 </span><span class="caption-text">Command (run on the ControlNode)</span><a class="headerlink" href="#id68" title="Link to this code">¶</a></div>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go"> [root@control-node ~]# podman save -o /tmp/azure_ee.tar localhost/[[tag name]]</span>
+<span class="go"> ...</span>
+<span class="go"> Writing manifest to image destination</span>
+<span class="go"> [root@control-node ~]# chown awx:awx /tmp/azure_ee.tar</span>
+<span class="go"> [root@control-node ~]# su awx -</span>
+<span class="go"> [awx@control-node ~]$ podman load -i /tmp/azure_ee.tar</span>
+<span class="go"> ...</span>
+<span class="go"> Writing manifest to image destination</span>
+<span class="go"> [awx@control-node ~]$ podman images</span>
+
+<span class="go"> --Example output--</span>
+<span class="go"> REPOSITORY                                                          TAG         IMAGE ID      CREATED             SIZE</span>
+<span class="go"> localhost/[[tag name]]                                              latest      fb7a51d88886  About a minute ago  1.99 GB</span>
+<span class="go"> registry.redhat.io/ansible-automation-platform-24/ee-minimal-rhel9  latest      b3be55cf7793  3 weeks ago         311 MB</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="id9">
+<h4>Copy the custom image for the awx user on the ExecutionNode<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h4>
+<div class="line-block">
+<div class="line">Make the created custom image available to the awx user on the ExecutionNode.</div>
+<div class="line">Transfer the “/tmp/azure_ee.tar” file from the ControlNode in advance.</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id69">
+<div class="code-block-caption"><span class="caption-number">Listing 6.38 </span><span class="caption-text">Command (run on the ExecutionNode)</span><a class="headerlink" href="#id69" title="Link to this code">¶</a></div>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go"> [awx@execution-node ~]$ podman load -i /tmp/azure_ee.tar</span>
+<span class="go"> ...</span>
+<span class="go"> Writing manifest to image destination</span>
+<span class="go"> [awx@execution-node ~]$ podman images</span>
+
+<span class="go"> --Example output--</span>
+<span class="go"> REPOSITORY                                                          TAG         IMAGE ID      CREATED             SIZE</span>
+<span class="go"> localhost/[[tag name]]                                              latest      fb7a51d88886  About a minute ago  1.99 GB</span>
+<span class="go"> registry.redhat.io/ansible-automation-platform-24/ee-minimal-rhel9  latest      b3be55cf7793  3 weeks ago         311 MB</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="id10">
+<h4>Register the execution environment in AAP<a class="headerlink" href="#id10" title="Link to this heading">¶</a></h4>
+<div class="line-block">
+<div class="line">Register the execution environment setting that uses the copied custom image in Ansible Automation Platform.</div>
+</div>
+<figure class="align-default" id="id70">
+<a class="reference internal image-reference" href="../../_images/aap-env.png"><img alt="Execution Environments / Create new execution environment" src="../../_images/aap-env.png" style="width: 800px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 6.4 </span><span class="caption-text">Execution Environments / Create new execution environment</span><a class="headerlink" href="#id70" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="id11">
+<h4>Register the execution environment in ITA<a class="headerlink" href="#id11" title="Link to this heading">¶</a></h4>
+<div class="line-block">
+<div class="line">Register the execution environment setting in ITA.</div>
+<div class="line">The environment name to register is the name registered in AAP (azure_ee in the above example).</div>
+</div>
+<div class="line-block">
+<div class="line">Register the execution environment setting in <span class="menuselection">Ansible[Legacy/Pioneer/Legacy-Role] ▶ Movement List</span> (the Movement of the Ansible job to be run).</div>
+<div class="line">Parameters not related to the execution environment setting are omitted.</div>
+</div>
+<table class="docutils align-left" id="id71">
+<caption><span class="caption-number">Table 6.17 </span><span class="caption-text">List of parameters to set in <span class="menuselection">Ansible[Legacy/Pioneer/Legacy-Role] ▶ Movement List</span></span><a class="headerlink" href="#id71" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 10.9%" />
+<col style="width: 10.9%" />
+<col style="width: 10.9%" />
+<col style="width: 34.8%" />
+<col style="width: 32.6%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head" colspan="3"><p>Item name</p></th>
+<th class="head"><p>Setting value</p></th>
+<th class="head"><p>Remarks</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td colspan="3"><p>Movement ID</p></td>
+<td><p>(omitted)</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-odd"><td colspan="3"><p>Movement name</p></td>
+<td><p>(omitted)</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-even"><td colspan="3"><p>Delay timer</p></td>
+<td><p>(omitted)</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-odd"><td rowspan="8"><p>Ansible
+usage info</p></td>
+<td colspan="2"><p>Host specific format
+format</p></td>
+<td><p>(omitted)</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-even"><td colspan="2"><p>WinRM connection</p></td>
+<td><p>(omitted)</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-odd"><td colspan="2"><p>Header section</p></td>
+<td><p>(omitted)</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-even"><td colspan="2"><p>Option parameters</p></td>
+<td><p>(omitted)</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-odd"><td colspan="2"><p>ansible.cfg</p></td>
+<td><p>(omitted)</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-even"><td rowspan="2"><p>Ansible
+Execution
+Agent usage
+info</p></td>
+<td><p>Execution
+environment</p></td>
+<td><p>(omitted; not used)</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-odd"><td><p>ansible-builderparameters</p></td>
+<td><p>(omitted; not used)</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-even"><td><p>Ansible
+Automation
+Controller usage
+info</p></td>
+<td><p>Execution
+environment</p></td>
+<td><p>e.g.) azure_ee</p></td>
+<td><p>Execution environment name registered in
+<span class="menuselection">Register the execution environment in AAP</span></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="id12">
+<h3><span class="section-number">6.5.3. </span>Example using a self-made module<a class="headerlink" href="#id12" title="Link to this heading">¶</a></h3>
+<ul>
+<li><div class="line-block">
+<div class="line">In this case, customization is performed under the following conditions.</div>
+</div>
+<ul>
+<li><div class="line-block">
+<div class="line">Use “registry.access.redhat.com/ubi9/ubi-init:latest” as the base image</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line">Use “ <code class="file docutils literal notranslate"><span class="pre">/tmp/ansible_module/my_module.py</span></code> “ as the self-made module</div>
+</div>
+</li>
+</ul>
+</li>
+</ul>
+<section id="place-the-self-made-module">
+<h4>Place the self-made module<a class="headerlink" href="#place-the-self-made-module" title="Link to this heading">¶</a></h4>
+<div class="line-block">
+<div class="line">Place the self-made module you want to use at “ <code class="file docutils literal notranslate"><span class="pre">/tmp/ansible_module/my_module.py</span></code> “ on the ControlNode of Ansible Automation Platform.</div>
+<div class="line">Also, grant read permission so that the user running ansible-builder can access it.</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id72">
+<div class="code-block-caption"><span class="caption-number">Listing 6.39 </span><span class="caption-text">Command (run on the ControlNode)</span><a class="headerlink" href="#id72" title="Link to this code">¶</a></div>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">[root@control-node ~]# </span>chmod<span class="w"> </span>a+r<span class="w"> </span>/tmp/ansible_module/my_module.py
+<span class="gp">[root@control-node ~]# </span>ls<span class="w"> </span>-al<span class="w"> </span>/tmp/ansible_module/my_module.py
+<span class="go">-rw-r--r--. 1 root root 1024 Jan 1 00:00 /tmp/ansible_module/my_module.py</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="id13">
+<h4>Install ansible-builder<a class="headerlink" href="#id13" title="Link to this heading">¶</a></h4>
+<div class="line-block">
+<div class="line">Install ansible-builder.</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id73">
+<div class="code-block-caption"><span class="caption-number">Listing 6.40 </span><span class="caption-text">Command (run on the ControlNode)</span><a class="headerlink" href="#id73" title="Link to this code">¶</a></div>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">[root@control-node ~]# </span>dnf<span class="w"> </span>install<span class="w"> </span>--enablerepo<span class="o">=</span>ansible-automation-platform-2.4-for-rhel-8-x86_64-rpms<span class="w"> </span>ansible-builder
+</pre></div>
+</div>
+</div>
+</section>
+<section id="id14">
+<h4>Prepare the required files<a class="headerlink" href="#id14" title="Link to this heading">¶</a></h4>
+<div class="line-block">
+<div class="line">Create the files required to build the image with ansible-builder.</div>
+<div class="line">This time, create the following files.</div>
+<div class="line">(It is recommended to store the following three files in the same directory.)</div>
+</div>
+<div class="line-block">
+<div class="line">To use the self-made module, lines 21 to 23 and line 27 have been added to <code class="file docutils literal notranslate"><span class="pre">execution-environment.yml</span></code>.</div>
+<div class="line">You can apply the same additions to the <code class="file docutils literal notranslate"><span class="pre">execution-environment.yml</span></code> created in <span class="menuselection">Example using a collection</span>.</div>
+</div>
+<ul>
+<li><div class="line-block">
+<div class="line">execution-environment.yml</div>
+</div>
+<ul class="simple">
+<li><p>Definition file for ansible-builder</p></li>
+</ul>
+</li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id74">
+<div class="code-block-caption"><span class="caption-number">Listing 6.41 </span><span class="caption-text">execution-environment.yml</span><a class="headerlink" href="#id74" title="Link to this code">¶</a></div>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3</span>
+
+<span class="nt">build_arg_defaults</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">ANSIBLE_GALAXY_CLI_COLLECTION_OPTS</span><span class="p">:</span><span class="w"> </span><span class="s">'--ignore-certs'</span>
+
+<span class="nt">images</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">base_image</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">registry.access.redhat.com/ubi9/ubi-init:latest</span>
+
+<span class="nt">dependencies</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">ansible_core</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">package_pip</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ansible_core</span>
+<span class="w">  </span><span class="nt">ansible_runner</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">package_pip</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ansible_runner</span>
+<span class="w">  </span><span class="nt">system</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bindep.txt</span>
+<span class="w">  </span><span class="nt">python</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">python-requirements.txt</span>
+<span class="w">  </span><span class="nt">python_interpreter</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">package_system</span><span class="p">:</span><span class="w"> </span><span class="s">"python39"</span>
+<span class="w">    </span><span class="nt">python_path</span><span class="p">:</span><span class="w"> </span><span class="s">"/usr/bin/python3.9"</span>
+
+<span class="hll"><span class="nt">additional_build_files</span><span class="p">:</span>
+</span><span class="hll"><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">src</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/tmp/ansible_module/my_module.py</span>
+</span><span class="hll"><span class="w">    </span><span class="nt">dest</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">configs</span>
+</span>
+<span class="nt">additional_build_steps</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">append_base</span><span class="p">:</span>
+<span class="hll"><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">COPY _build/configs/my_module.py /usr/share/ansible/plugins/modules/</span>
+</span><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RUN /usr/bin/python3.11 -m pip install --upgrade pip</span>
+
+<span class="nt">options</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">package_manager_path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/usr/bin/microdnf</span>
+<span class="w">  </span><span class="nt">user</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">root</span>
+</pre></div>
+</div>
+</div>
+<ul>
+<li><div class="line-block">
+<div class="line">python-requirements.txt</div>
+</div>
+<ul class="simple">
+<li><p>File that lists the Python requirements to resolve Python dependencies</p></li>
+</ul>
+</li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id75">
+<div class="code-block-caption"><span class="caption-number">Listing 6.42 </span><span class="caption-text">python-requirements.txt</span><a class="headerlink" href="#id75" title="Link to this code">¶</a></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>pywinrm
+setuptools
+pexpect
+boto3
+paramiko
+boto
+certifi
+</pre></div>
+</div>
+</div>
+<ul>
+<li><div class="line-block">
+<div class="line">bindep.txt</div>
+</div>
+<ul class="simple">
+<li><p>File that lists the package requirements to resolve system-level dependencies</p></li>
+</ul>
+</li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id76">
+<div class="code-block-caption"><span class="caption-number">Listing 6.43 </span><span class="caption-text">bindep.txt</span><a class="headerlink" href="#id76" title="Link to this code">¶</a></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>openssh-clients
+sshpass
+expect
+</pre></div>
+</div>
+</div>
+</section>
+<section id="id15">
+<h4>Run ansible-builder<a class="headerlink" href="#id15" title="Link to this heading">¶</a></h4>
+<div class="line-block">
+<div class="line">Based on the above files, create the image with the ansible-builder command.</div>
+<div class="line">Make a note of the tag name specified here, as it will be used later.</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id77">
+<div class="code-block-caption"><span class="caption-number">Listing 6.44 </span><span class="caption-text">Command (run on the ControlNode)</span><a class="headerlink" href="#id77" title="Link to this code">¶</a></div>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">[root@control-node ~]# </span>ansible-builder<span class="w"> </span>build<span class="w"> </span>-t<span class="w"> </span><span class="o">[[</span>tag<span class="w"> </span>name<span class="o">]]</span>
+</pre></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line">If the following message is displayed after about 10 minutes, the build has completed successfully.</div>
+</div>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">Complete! The build context can be found at: /[[pwd]]/context</span>
+</pre></div>
+</div>
+<div class="line-block">
+<div class="line">To be sure, check the custom image with “podman images”.</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id78">
+<div class="code-block-caption"><span class="caption-number">Listing 6.45 </span><span class="caption-text">Command (run on the ControlNode)</span><a class="headerlink" href="#id78" title="Link to this code">¶</a></div>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">[root@control-node ~]# </span>podman<span class="w"> </span>images
+
+<span class="go">--Example output--</span>
+<span class="go">REPOSITORY                                                          TAG         IMAGE ID      CREATED             SIZE</span>
+<span class="go">localhost/[[tag name]]                                              latest      fb7a51d88886  About a minute ago  1.99 GB</span>
+<span class="go">&lt;none&gt;                                                              &lt;none&gt;      cc220af5af51  5 minutes ago       2 GB</span>
+<span class="go">&lt;none&gt;                                                              &lt;none&gt;      a1bf761c249f  9 minutes ago       464 MB</span>
+<span class="go">registry.access.redhat.com/ubi9/ubi-init                            latest      b3be55cf7793  3 weeks ago         311 MB</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="id16">
+<h4>Copy the custom image for the awx user on the ControlNode<a class="headerlink" href="#id16" title="Link to this heading">¶</a></h4>
+<div class="line-block">
+<div class="line">Make the created custom image available to the awx user on the ControlNode.</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id79">
+<div class="code-block-caption"><span class="caption-number">Listing 6.46 </span><span class="caption-text">Command (run on the ControlNode)</span><a class="headerlink" href="#id79" title="Link to this code">¶</a></div>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go"> [root@control-node ~]# podman save -o /tmp/my_module_ubi9.tar localhost/[[tag name]]</span>
+<span class="go"> ...</span>
+<span class="go"> Writing manifest to image destination</span>
+<span class="go"> [root@control-node ~]# chown awx:awx /tmp/my_module_ubi9.tar</span>
+<span class="go"> [root@control-node ~]# su awx -</span>
+<span class="go"> [awx@control-node ~]$ podman load -i /tmp/my_module_ubi9.tar</span>
+<span class="go"> ...</span>
+<span class="go"> Writing manifest to image destination</span>
+<span class="go"> [awx@control-node ~]$ podman images</span>
+
+<span class="go"> --Example output--</span>
+<span class="go"> REPOSITORY                                                          TAG         IMAGE ID      CREATED             SIZE</span>
+<span class="go"> localhost/[[tag name]]                                              latest      fb7a51d88886  About a minute ago  1.99 GB</span>
+<span class="go"> registry.access.redhat.com/ubi9/ubi-init                            latest      b3be55cf7793  3 weeks ago         311 MB</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="id17">
+<h4>Copy the custom image for the awx user on the ExecutionNode<a class="headerlink" href="#id17" title="Link to this heading">¶</a></h4>
+<div class="line-block">
+<div class="line">Make the created custom image available to the awx user on the ExecutionNode.</div>
+<div class="line">Transfer the “/tmp/my_module_ubi9.tar” file from the ControlNode in advance.</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id80">
+<div class="code-block-caption"><span class="caption-number">Listing 6.47 </span><span class="caption-text">Command (run on the ExecutionNode)</span><a class="headerlink" href="#id80" title="Link to this code">¶</a></div>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go"> [awx@execution-node ~]$ podman load -i /tmp/my_module_ubi9.tar</span>
+<span class="go"> ...</span>
+<span class="go"> Writing manifest to image destination</span>
+<span class="go"> [awx@execution-node ~]$ podman images</span>
+
+<span class="go"> --Example output--</span>
+<span class="go"> REPOSITORY                                                          TAG         IMAGE ID      CREATED             SIZE</span>
+<span class="go"> localhost/[[tag name]]                                              latest      fb7a51d88886  About a minute ago  1.99 GB</span>
+<span class="go"> registry.access.redhat.com/ubi9/ubi-init                            latest      b3be55cf7793  3 weeks ago         311 MB</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="id18">
+<h4>Register the execution environment in AAP<a class="headerlink" href="#id18" title="Link to this heading">¶</a></h4>
+<div class="line-block">
+<div class="line">Register the execution environment settings that use the copied custom image in Ansible Automation Platform.</div>
+</div>
+<figure class="align-default" id="id81">
+<a class="reference internal image-reference" href="../../_images/aap-env-2.png"><img alt="Execution environments / Create new execution environment" src="../../_images/aap-env-2.png" style="width: 800px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 6.5 </span><span class="caption-text">Execution environments / Create new execution environment</span><a class="headerlink" href="#id81" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="id19">
+<h4>Register the execution environment in ITA<a class="headerlink" href="#id19" title="Link to this heading">¶</a></h4>
+<div class="line-block">
+<div class="line">Register the execution environment settings in ITA.</div>
+<div class="line">The environment name to register is the name registered in AAP (my_module_ubi9_image above).</div>
+</div>
+<div class="line-block">
+<div class="line">Register the execution environment settings in <span class="menuselection">Ansible[Legacy/Pioneer/Legacy-Role] ▶ Movement List</span> (the Movement of the Ansible job you intend to run).</div>
+<div class="line">Parameters unrelated to the execution environment settings are omitted.</div>
+</div>
+<table class="docutils align-left" id="id82">
+<caption><span class="caption-number">Table 6.18 </span><span class="caption-text">List of parameters to set in <span class="menuselection">Ansible[Legacy/Pioneer/Legacy-Role] ▶ Movement List</span></span><a class="headerlink" href="#id82" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 10.9%" />
+<col style="width: 10.9%" />
+<col style="width: 10.9%" />
+<col style="width: 34.8%" />
+<col style="width: 32.6%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head" colspan="3"><p>Item name</p></th>
+<th class="head"><p>Setting value</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td colspan="3"><p>MovementID</p></td>
+<td><p>(Omitted)</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-odd"><td colspan="3"><p>Movement name</p></td>
+<td><p>(Omitted)</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-even"><td colspan="3"><p>Delay timer</p></td>
+<td><p>(Omitted)</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-odd"><td rowspan="8"><p>Ansible
+usage info</p></td>
+<td colspan="2"><p>Host specific format</p></td>
+<td><p>(Omitted)</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-even"><td colspan="2"><p>WinRM connection</p></td>
+<td><p>(Omitted)</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-odd"><td colspan="2"><p>Header section</p></td>
+<td><p>(Omitted)</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-even"><td colspan="2"><p>Option parameters</p></td>
+<td><p>(Omitted)</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-odd"><td colspan="2"><p>ansible.cfg</p></td>
+<td><p>(Omitted)</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-even"><td rowspan="2"><p>Ansible Execution Agent usage info</p></td>
+<td><p>Exec. env.</p></td>
+<td><p>(Omitted; not used)</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-odd"><td><p>ansible-builder</p>
+<p>param eters</p>
+</td>
+<td><p>(Omitted; not used)</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-even"><td><p>Ansible Automation Controller usage
+info</p></td>
+<td><p>Exec. env.</p></td>
+<td><p>e.g.) my_module_ubi9_image</p></td>
+<td><p>Execution environment name registered in
+<span class="menuselection">Register the execution environment in AAP</span></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+</section>
+
+
+</div>
+
+
+<div id="articleNavigation">
+  <ul>
+    <li class="prev"><a href="collect.html" title="Previous topic"><span>Previous topic</span><span class="section-number">5. </span>Collection Feature</a></li>
+    <li class="next"><a href="../terraform_driver/index.html" title="Next topic"><span>Next topic</span>Terraform Driver</a></li>
+  </ul>
+</div>
+
+
+<div id="pageTopLink">
+  <a href="#container"><i>↑</i> Page Top</a>
+</div>
+
+</article>
+</div>
+</main>
+</div><!-- End #contents -->
+<div id="footer">
+  <footer class="divInner">
+    <small>Copyright © 2019-2026 NEC Corporation</small>
+    <small><a href="/en/2.10/terms/en.html">サイト規約</a></small>
+  </footer>
+</div><!-- End #footer -->
+
+<div id="overlay"></div>
+<div id="grayBack"></div>
+
+</div><!-- End #container -->
+  </body>
+</html>

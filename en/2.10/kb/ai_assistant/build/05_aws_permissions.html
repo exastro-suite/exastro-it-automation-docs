@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-144561796-1"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'UA-144561796-1');
+    </script>
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    
+    <title>Handling Insufficient AWS Permissions &#8212; Documentation  documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=fe63c2af" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/option.css?v=49ab891d" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/exastro_documents.css?v=826bbf11" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/swagger/swagger-ui.css?v=ab82c586" />
+    
+    <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=3e58b9f8"></script>
+    <script src="../../../_static/jquery-3.6.3.min.js?v=25455f10"></script>
+    <script src="../../../_static/exastro_documents.js?v=ff50fb31"></script>
+    <script src="../../../_static/swagger/swagger-ui-bundle.js?v=ec73a32a"></script>
+    <script src="../../../_static/swagger/swagger-ui-standalone-preset.js?v=88d26966"></script>
+    <link rel="icon" href="../../../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Building AWS" href="group_aws_build.html" />
+    <link rel="prev" title="Checking the Execution Environment Specifications and Agent Settings" href="04_runtime_agent.html" /> 
+  </head>
+<body id="page" class="en">
+
+
+<div id="container">
+
+<div id="header">
+  <header class="divInner">
+    <!-- Exastro logo -->
+    <div id="logo"><a href="https://ita.exastro.org/"><img src="../../../_static/img/exastro.svg" alt="Exastro"></a></div>
+    <!-- Project name -->
+    <div id="projectName"><a href="../../../index.html">Documentation</a></div>
+    <!-- Heaedr navigation -->
+    <div id="headerSearch">
+      <form class="search" action="../../../search.html" method="get">
+        <input type="text" name="q" aria-labelledby="searchlabel">
+        <button type="submit" value="Go"><img src="../../../_static/img/search.png" alt="Go"></button>
+      </form>
+    </div>
+  </header>
+</div><!-- End #header -->
+
+
+<div id="toolbar">
+  <div class="divInner">
+    
+    <div id="documentVersion">
+      <dl>
+        <dt>Document version</dt>
+        <dd>
+          <div>
+            <select name="version" style="height: 20px;" onchange="location.href=value;">
+              <option value="../../../../../en/2.10/kb/ai_assistant/build/05_aws_permissions.html" selected>current</option>
+              <option value="../../../../../en/2.10/kb/ai_assistant/build/05_aws_permissions.html" selected>2.10(current)</option>
+              <option value="../../../../../en/2.9/kb/ai_assistant/build/05_aws_permissions.html">2.9</option>
+              <option value="../../../../../en/2.8/kb/ai_assistant/build/05_aws_permissions.html">2.8</option>
+              <option value="../../../../../en/2.7/kb/ai_assistant/build/05_aws_permissions.html">2.7</option>
+              <option value="../../../../../en/2.6/kb/ai_assistant/build/05_aws_permissions.html">2.6</option>
+              <option value="../../../../../en/2.5/kb/ai_assistant/build/05_aws_permissions.html">2.5</option>
+              <option value="../../../../../en/2.4/kb/ai_assistant/build/05_aws_permissions.html">2.4</option>
+              <option value="../../../../../en/2.3/kb/ai_assistant/build/05_aws_permissions.html">2.3</option>
+              <option value="../../../../../en/2.2/kb/ai_assistant/build/05_aws_permissions.html">2.2</option>
+              <option value="../../../../../en/2.1/kb/ai_assistant/build/05_aws_permissions.html">2.1</option>
+              <option value="../../../../../en/2.0/kb/ai_assistant/build/05_aws_permissions.html">2.0</option>
+            </select>
+          </div>
+        </dd>
+      </dl>
+    </div>
+
+    <div id="documentLanguage">
+      <dl>
+        <dt>Language</dt>
+        <dd>
+          <div>
+            <select name="lang" style="height: 20px;" onchange="location.href=value;">
+              <option value="../../../../../ja/2.10/kb/ai_assistant/build/05_aws_permissions.html">日本語</option>
+              <option value="../../../../../en/2.10/kb/ai_assistant/build/05_aws_permissions.html" selected>English</option>
+            </select>
+          </div>
+        </dd>
+      </dl>
+    </div>
+    <div id="toolbarNavigation">
+      <ul>
+        <li class="prev"><a href="04_runtime_agent.html" title="Previous topic">Checking the Execution Environment Specifications and Agent Settings</a></li>
+        <li class="next"><a href="group_aws_build.html" title="Next topic">Building AWS</a></li>
+      </ul>
+    </div>
+  </div>
+</div><!-- End #toolbar -->
+
+<div id="sideMenu">
+
+  <div id="menuButton"></div>
+  
+  <aside class="divInner">
+   <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../overview/index.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../configuration/index.html">Configuration and Construction guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../installation/index.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../learn/index.html">Learn</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../manuals/index.html">Manuals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../templates/index.html">Templates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../reference/index.html">Reference</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">Knowledge Base</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../performance/index.html">Performance Improvement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../availability/index.html">Availability and Stable Operation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../resource_design/index.html">Resource Design</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">Automation Using the AI Assistant Feature</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../introduction/index.html">Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../design/index.html">Design</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="index.html">Build</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="group_overview.html">Overview</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="group_preparation.html">Preparation</a><ul class="current">
+<li class="toctree-l5"><a class="reference internal" href="03_register_onprem.html">Registering On-Premises Devices and Checking the AWS Connection</a></li>
+<li class="toctree-l5"><a class="reference internal" href="04_runtime_agent.html">Checking the Execution Environment Specifications and Agent Settings</a></li>
+<li class="toctree-l5 current"><a class="current reference internal" href="#">Handling Insufficient AWS Permissions</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="group_aws_build.html">Building AWS</a></li>
+<li class="toctree-l4"><a class="reference internal" href="group_onprem_build.html">Building On-Premises</a></li>
+<li class="toctree-l4"><a class="reference internal" href="group_aws_app.html">Creating AWS Applications</a></li>
+<li class="toctree-l4"><a class="reference internal" href="group_verification.html">Verifying Operation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="group_tips.html">Tips for Proceeding</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../operation/index.html">Operation</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../glossary/index.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../release_notes/index.html">Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../contribute/index.html">Contribute</a></li>
+</ul>
+
+   <!-- <ul>
+      <li class="toctree-l1"><a class="reference internal" href="../../../../genindex.html">索引</a></li>
+    </ul> -->
+    
+  </aside>
+</div><!-- End #sideMenu -->
+
+
+<div id="tableOfContents">
+  <div id="tocButton"></div>
+  <ul>
+<li><a class="reference internal" href="#">Handling Insufficient AWS Permissions</a><ul>
+<li><a class="reference internal" href="#overview">Overview</a></li>
+<li><a class="reference internal" href="#prerequisites">Prerequisites</a></li>
+<li><a class="reference internal" href="#procedure">Procedure</a></li>
+<li><a class="reference internal" href="#points-to-note">Points to Note</a></li>
+</ul>
+</li>
+</ul>
+
+</div>
+
+
+<div id="contents">
+<main class="divInner">
+
+ <div id="breadcrumbs">
+  <ul>
+    <li><a href="../../../index.html">HOME</a></li>
+    <li><a href="../../index.html">Knowledge Base</a></li>
+    <li><a href="../index.html">Automation Using the AI Assistant Feature</a></li>
+    <li><a href="index.html">Build</a></li>
+    <li><a href="group_preparation.html">Preparation</a></li>
+    
+    <li>Handling Insufficient AWS Permissions</li>
+  </ul>
+</div>
+
+<div id="article">
+<article class="divInner">
+<div class="body" role="main">
+
+  <section id="handling-insufficient-aws-permissions">
+<h1>Handling Insufficient AWS Permissions<a class="headerlink" href="#handling-insufficient-aws-permissions" title="Link to this heading">¶</a></h1>
+<section id="overview">
+<h2>Overview<a class="headerlink" href="#overview" title="Link to this heading">¶</a></h2>
+<p>The environment team’s documents differed from the actual environment, and the shared IAM user’s permissions were insufficient. We asked for permissions to be added, and rebuilt the IAM roles so that a permissions boundary (Permissions boundary) is always attached.
+This part cannot be done automatically. The environment team adds the permissions, and a person makes the request. The AI Assistant creates the list of required permissions, the form of the countermeasure, and a draft of the request.
+This section introduces how to proceed from finding out that permissions are insufficient until the form is decided. The form of the policy is an example from this environment. Do not reuse it as is, but check it against your own environment.</p>
+</section>
+<section id="prerequisites">
+<h2>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>AWS operations are done with the shared IAM user prepared by the environment team</p></li>
+<li><p>The environment team’s documents assumed that the user would be added to a group</p></li>
+</ul>
+</section>
+<section id="procedure">
+<h2>Procedure<a class="headerlink" href="#procedure" title="Link to this heading">¶</a></h2>
+<p>Proceed in the following order. Steps marked (AI Assistant) are done by the AI Assistant, steps marked (environment team) are done by the environment team, and steps without a tag are done by a person.</p>
+<ol class="arabic">
+<li><p>Check the permissions in the actual environment. This time, the shared user was not in any group, and its permissions were only for CloudFormation and EC2 in Tokyo</p></li>
+<li><p>(AI Assistant) Create the list of required permissions and a draft of the request. This time: S3, RDS, load balancer, Lambda, EventBridge, logs, SSM, certificates, and creation of IAM roles</p></li>
+<li><p>Check the list and the request, and make the request to the environment team</p></li>
+<li><p>(environment team) Add the permissions to the shared user’s policy. This time, the user was not added to a group, and the permissions were added to the policy</p></li>
+<li><p>(AI Assistant) Make IAM role creation always attach a permissions boundary (Permissions boundary). Check the official documents (the IAM User Guide, the list of service permissions, and the CloudFormation resource type schema), and create the form of the countermeasure and the request. The example sent first had a gap that could not be closed, so it was replaced. The form is as follows</p>
+<ul>
+<li><p>Create the boundary policy (it is not attached to the user)</p></li>
+<li><div class="line-block">
+<div class="line">Create a delegation policy and attach it to the shared user. Role operations are conditioned on ‘the boundary is attached’ and ‘the role and instance profile are for this system (the name starts with oims-)’</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line">Remove the unconditioned IAM allow from the shared user’s inline policy (if it remains, the countermeasure does not work)</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line">Inline policies have a size limit (2,048 characters), so the IAM part was moved to a managed policy</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line">When rebuilding the IAM part, the shared user’s other permissions (EC2, CloudFormation, RDS, and others, including those added in step 4) are not changed. The conditions on IAM roles apply only to the roles for this system, so they do not affect the roles of other systems</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line">A permissions boundary does not grant permissions. It defines the upper limit of the permissions granted to a role. Even if the role’s policy allows an operation, an operation that the boundary does not allow cannot be performed.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line">Whether you can create roles or set policies also depends on the permissions of the creator (the shared user this time).</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line">With the operations and policies this time, a permission that was not within the boundary did not cause an error when the role was created, and became AccessDenied when it was used. The behavior at creation and at use may change depending on the operation and how the policy is written, and the result is not always the same. This time, we compared the permissions to be used against the boundary before creating the role.</div>
+</div>
+</li>
+</ul>
+</li>
+<li><p>Check the form of the countermeasure and the request, and make the request to the environment team</p></li>
+<li><p>(environment team) Set the policies</p></li>
+<li><p>Check with the policy simulator. This time, 8 items (creating a role without a boundary is denied, creating one with a boundary is allowed, and removing the boundary is explicitly denied, among others) were as expected</p></li>
+<li><p>(AI Assistant) Do not use the environment team’s roles, and create roles for this system. Adding permissions to the environment team’s roles would also affect other things that use those roles, so we tried to affect others as little as possible. The shared user is allowed to pass roles (iam:PassRole) only when passing roles whose names start with oims- to EC2 and Lambda (the iam:PassedToService condition). The roles are created from CloudFormation with the shared user’s own permissions, without specifying a service role</p></li>
+<li><p>(AI Assistant) Check that the operations actually used go through. This time, in the creation of the 4 stacks that followed and in the end-to-end test (see “<a class="reference internal" href="17_end_to_end_test.html"><span class="doc">End-to-End Check of the AWS and On-Premises Integration</span></a>”), EC2 and Lambda using the roles for this system worked</p></li>
+</ol>
+</section>
+<section id="points-to-note">
+<h2>Points to Note<a class="headerlink" href="#points-to-note" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>It took 4 days from finding the permission problem until the form was decided. The earlier you check, the less rework you have later.</p></li>
+<li><p>In the work plan, 32 tasks were set to ‘waiting’. Many of them were waiting for the shared user to be added to the environment team’s group. In practice, the user was not added to a group, and the permissions were added to the policy. Before waiting, check whether the assumption you are waiting on matches the actual environment.</p></li>
+<li><p>The shared user may also be used by other systems. When adding IAM role permissions for another system, we asked the environment team to limit the target to the role names of that system. If the target is ‘*’, the unconditioned allow also applies to the roles of this system, and the boundary countermeasure stops working.</p></li>
+<li><p>The policy conditions (how role names are given, iam:PassedToService, and so on) differ by environment. Do not reuse them as is, but check them against your own environment’s policies and the official documents before use.</p></li>
+<li><p>A Japanese middle dot character in a stack tag value was rejected at creation. Check the strings passed to AWS in advance (see “<a class="reference internal" href="09_aws_parameter_values.html"><span class="doc">Notes on Values Passed to AWS</span></a>”).</p></li>
+</ul>
+</section>
+</section>
+
+
+</div>
+
+
+<div id="articleNavigation">
+  <ul>
+    <li class="prev"><a href="04_runtime_agent.html" title="Previous topic"><span>Previous topic</span>Checking the Execution Environment Specifications and Agent Settings</a></li>
+    <li class="next"><a href="group_aws_build.html" title="Next topic"><span>Next topic</span>Building AWS</a></li>
+  </ul>
+</div>
+
+
+<div id="pageTopLink">
+  <a href="#container"><i>↑</i> Page Top</a>
+</div>
+
+</article>
+</div>
+</main>
+</div><!-- End #contents -->
+<div id="footer">
+  <footer class="divInner">
+    <small>Copyright © 2019-2026 NEC Corporation</small>
+    <small><a href="/en/2.10/terms/en.html">サイト規約</a></small>
+  </footer>
+</div><!-- End #footer -->
+
+<div id="overlay"></div>
+<div id="grayBack"></div>
+
+</div><!-- End #container -->
+  </body>
+</html>

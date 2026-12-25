@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-144561796-1"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'UA-144561796-1');
+    </script>
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    
+    <title>Building the Integration Mechanism with AWS &#8212; Documentation  documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=fe63c2af" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/option.css?v=49ab891d" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/exastro_documents.css?v=826bbf11" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/swagger/swagger-ui.css?v=ab82c586" />
+    
+    <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=3e58b9f8"></script>
+    <script src="../../../_static/jquery-3.6.3.min.js?v=25455f10"></script>
+    <script src="../../../_static/exastro_documents.js?v=ff50fb31"></script>
+    <script src="../../../_static/swagger/swagger-ui-bundle.js?v=ec73a32a"></script>
+    <script src="../../../_static/swagger/swagger-ui-standalone-preset.js?v=88d26966"></script>
+    <link rel="icon" href="../../../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Implementing On-Premises Business Processing" href="13_business_processing.html" />
+    <link rel="prev" title="Loading Test Data" href="11_test_data.html" /> 
+  </head>
+<body id="page" class="en">
+
+
+<div id="container">
+
+<div id="header">
+  <header class="divInner">
+    <!-- Exastro logo -->
+    <div id="logo"><a href="https://ita.exastro.org/"><img src="../../../_static/img/exastro.svg" alt="Exastro"></a></div>
+    <!-- Project name -->
+    <div id="projectName"><a href="../../../index.html">Documentation</a></div>
+    <!-- Heaedr navigation -->
+    <div id="headerSearch">
+      <form class="search" action="../../../search.html" method="get">
+        <input type="text" name="q" aria-labelledby="searchlabel">
+        <button type="submit" value="Go"><img src="../../../_static/img/search.png" alt="Go"></button>
+      </form>
+    </div>
+  </header>
+</div><!-- End #header -->
+
+
+<div id="toolbar">
+  <div class="divInner">
+    
+    <div id="documentVersion">
+      <dl>
+        <dt>Document version</dt>
+        <dd>
+          <div>
+            <select name="version" style="height: 20px;" onchange="location.href=value;">
+              <option value="../../../../../en/2.10/kb/ai_assistant/build/12_aws_integration.html" selected>current</option>
+              <option value="../../../../../en/2.10/kb/ai_assistant/build/12_aws_integration.html" selected>2.10(current)</option>
+              <option value="../../../../../en/2.9/kb/ai_assistant/build/12_aws_integration.html">2.9</option>
+              <option value="../../../../../en/2.8/kb/ai_assistant/build/12_aws_integration.html">2.8</option>
+              <option value="../../../../../en/2.7/kb/ai_assistant/build/12_aws_integration.html">2.7</option>
+              <option value="../../../../../en/2.6/kb/ai_assistant/build/12_aws_integration.html">2.6</option>
+              <option value="../../../../../en/2.5/kb/ai_assistant/build/12_aws_integration.html">2.5</option>
+              <option value="../../../../../en/2.4/kb/ai_assistant/build/12_aws_integration.html">2.4</option>
+              <option value="../../../../../en/2.3/kb/ai_assistant/build/12_aws_integration.html">2.3</option>
+              <option value="../../../../../en/2.2/kb/ai_assistant/build/12_aws_integration.html">2.2</option>
+              <option value="../../../../../en/2.1/kb/ai_assistant/build/12_aws_integration.html">2.1</option>
+              <option value="../../../../../en/2.0/kb/ai_assistant/build/12_aws_integration.html">2.0</option>
+            </select>
+          </div>
+        </dd>
+      </dl>
+    </div>
+
+    <div id="documentLanguage">
+      <dl>
+        <dt>Language</dt>
+        <dd>
+          <div>
+            <select name="lang" style="height: 20px;" onchange="location.href=value;">
+              <option value="../../../../../ja/2.10/kb/ai_assistant/build/12_aws_integration.html">日本語</option>
+              <option value="../../../../../en/2.10/kb/ai_assistant/build/12_aws_integration.html" selected>English</option>
+            </select>
+          </div>
+        </dd>
+      </dl>
+    </div>
+    <div id="toolbarNavigation">
+      <ul>
+        <li class="prev"><a href="11_test_data.html" title="Previous topic">Loading Test Data</a></li>
+        <li class="next"><a href="13_business_processing.html" title="Next topic">Implementing On-Premises Business Processing</a></li>
+      </ul>
+    </div>
+  </div>
+</div><!-- End #toolbar -->
+
+<div id="sideMenu">
+
+  <div id="menuButton"></div>
+  
+  <aside class="divInner">
+   <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../overview/index.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../configuration/index.html">Configuration and Construction guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../installation/index.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../learn/index.html">Learn</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../manuals/index.html">Manuals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../templates/index.html">Templates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../reference/index.html">Reference</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">Knowledge Base</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../performance/index.html">Performance Improvement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../availability/index.html">Availability and Stable Operation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../resource_design/index.html">Resource Design</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">Automation Using the AI Assistant Feature</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../introduction/index.html">Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../design/index.html">Design</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="index.html">Build</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="group_overview.html">Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="group_preparation.html">Preparation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="group_aws_build.html">Building AWS</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="group_onprem_build.html">Building On-Premises</a><ul class="current">
+<li class="toctree-l5"><a class="reference internal" href="10_onprem_db_schema.html">Creating Schemas in the On-Premises Database</a></li>
+<li class="toctree-l5"><a class="reference internal" href="11_test_data.html">Loading Test Data</a></li>
+<li class="toctree-l5 current"><a class="current reference internal" href="#">Building the Integration Mechanism with AWS</a></li>
+<li class="toctree-l5"><a class="reference internal" href="13_business_processing.html">Implementing On-Premises Business Processing</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="group_aws_app.html">Creating AWS Applications</a></li>
+<li class="toctree-l4"><a class="reference internal" href="group_verification.html">Verifying Operation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="group_tips.html">Tips for Proceeding</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../operation/index.html">Operation</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../glossary/index.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../release_notes/index.html">Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../contribute/index.html">Contribute</a></li>
+</ul>
+
+   <!-- <ul>
+      <li class="toctree-l1"><a class="reference internal" href="../../../../genindex.html">索引</a></li>
+    </ul> -->
+    
+  </aside>
+</div><!-- End #sideMenu -->
+
+
+<div id="tableOfContents">
+  <div id="tocButton"></div>
+  <ul>
+<li><a class="reference internal" href="#">Building the Integration Mechanism with AWS</a><ul>
+<li><a class="reference internal" href="#overview">Overview</a></li>
+<li><a class="reference internal" href="#prerequisites">Prerequisites</a></li>
+<li><a class="reference internal" href="#procedure">Procedure</a></li>
+<li><a class="reference internal" href="#points-to-note">Points to Note</a></li>
+</ul>
+</li>
+</ul>
+
+</div>
+
+
+<div id="contents">
+<main class="divInner">
+
+ <div id="breadcrumbs">
+  <ul>
+    <li><a href="../../../index.html">HOME</a></li>
+    <li><a href="../../index.html">Knowledge Base</a></li>
+    <li><a href="../index.html">Automation Using the AI Assistant Feature</a></li>
+    <li><a href="index.html">Build</a></li>
+    <li><a href="group_onprem_build.html">Building On-Premises</a></li>
+    
+    <li>Building the Integration Mechanism with AWS</li>
+  </ul>
+</div>
+
+<div id="article">
+<article class="divInner">
+<div class="body" role="main">
+
+  <section id="building-the-integration-mechanism-with-aws">
+<h1>Building the Integration Mechanism with AWS<a class="headerlink" href="#building-the-integration-mechanism-with-aws" title="Link to this heading">¶</a></h1>
+<section id="overview">
+<h2>Overview<a class="headerlink" href="#overview" title="Link to this heading">¶</a></h2>
+<p>A mechanism that sends inventory and product master files from on-premises 04 to AWS S3 was installed in the order of credentials, scripts, and cron. Communication is one-way, starting from on-premises.
+This section introduces the order of installing the mechanism and the points where problems occurred.</p>
+</section>
+<section id="prerequisites">
+<h2>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>The ITA agent is installed on 04</p></li>
+<li><p>03 has the on-premises data (see “<a class="reference internal" href="11_test_data.html"><span class="doc">Loading Test Data</span></a>”)</p></li>
+<li><p>The S3 bucket is in the data store stack</p></li>
+</ul>
+</section>
+<section id="procedure">
+<h2>Procedure<a class="headerlink" href="#procedure" title="Link to this heading">¶</a></h2>
+<p>Proceed in the following order. Steps marked (AI Assistant) are done by the AI Assistant feature, and steps without a tag are done by a person.</p>
+<ol class="arabic simple">
+<li><p>Instruct the AI Assistant to install the integration mechanism (credentials, scripts, cron)</p></li>
+<li><p>(AI Assistant) Place the credentials. From the access key in the confidential global variable, place the credentials file in /etc/aws/ on 04 (folder 700, file 600, owner root). Use the format of the AWS shared credentials file, and do not write the region. Set no_log on all tasks that handle secrets. ITA’s standard Playbooks (such as Copy file) do not have no_log, so they are not used. This file is not in the standard location of the AWS SDK (.aws/ in the home directory). The integration script puts the value of AWS_CREDENTIALS_FILE in the configuration file (permission 600, owner root) into the environment variable AWS_SHARED_CREDENTIALS_FILE, removes AWS_PROFILE (so that the default profile is used), and then creates the boto3 client. The region is written to the configuration file as AWS_REGION from the sheet value, and the script explicitly passes this value to the boto3 client as region_name. Because cron runs as root, it can read both the credentials file and the configuration file</p></li>
+<li><p>Enter the password of the DB user for the integration into the confidential global variable from the ITA screen</p></li>
+<li><p>(AI Assistant) Create the DB user for the integration on 03. At first, it has read (SELECT) permission only</p></li>
+<li><p>(AI Assistant) Place the integration script on 04. Make it a single Python file. In the execution environment, zip the script and the required libraries (boto3, PyMySQL, and so on), send it to 04, and extract it (the old PyMySQL on 04 is not used). Settings are written in a configuration file with permission 600. Multiple launches are prevented with flock. The log is one line of JSON per run, and the password is not output</p></li>
+<li><p>(AI Assistant) The script is divided into check (up to creating the client, and does not send to S3) and send (sends to S3). First, use check to confirm that inventory and the product master can each be read</p></li>
+<li><p>(AI Assistant) For receiving, add write permission on the core database. The receiver chooses files that have not been imported from the S3 list, and loads each file in one transaction. Before loading, it checks the form of each item (the form of numbers, quantity, unit price, and time), and if any item does not match, that file fails. Order lines are loaded one row at a time with INSERT IGNORE. When a row was not inserted, it looks at SHOW WARNINGS right after that INSERT, and skips it only when all warnings are duplicates (1062). If there are other warnings (such as foreign keys), it fails and ROLLBACKs the whole file</p></li>
+<li><p>(AI Assistant) The copy from 04 to 05 uses rsync over SSH (one-way). The key is created on 04 and is not taken out. The receiving side on 05 is restricted to writing only, and files older than 7 days are deleted by cron</p></li>
+<li><p>(AI Assistant) Place cron. Ansible places one file in /etc/cron.d as a whole. Start and stop are switched by whether # is put at the beginning of the lines in the same file (the file is not deleted). Do not edit crontab by hand. Standard output is discarded, and standard error is appended to a file</p></li>
+<li><p>(AI Assistant) Place cron in the stopped state (off) first. Turn it on only after the AWS side (RDS, application tier, receiving process) has been started. If it is turned on now, the receiving side is stopped and it keeps failing</p></li>
+</ol>
+<img alt="Integration mechanism (sending direction, receiving direction, copy)" src="../../../_images/12_aws_integration_1.svg" />
+</section>
+<section id="points-to-note">
+<h2>Points to Note<a class="headerlink" href="#points-to-note" title="Link to this heading">¶</a></h2>
+<ul>
+<li><p>community.general is not installed in the execution environment (json_query and similar cannot be used). What can be used is ansible.builtin, amazon.aws, and community.aws.</p></li>
+<li><p>When ITA passes variables, on, off, yes, and no in the sheet are converted to booleans (true, false). Use words in the Playbook that are not read as booleans, such as enabled and disabled, send and skip, and found and missing.</p></li>
+<li><p>The result of a skipped task also contains changed: false. In the display, tell them apart by looking at skipped.</p></li>
+<li><p>When a Playbook is registered, ITA checks the YAML format. When there is ‘: ‘ in a list condition, enclose it in double quotes.</p></li>
+<li><p>The sshd on 05 also refuses key authentication for users whose password field is ‘!’. For key-only users, set it to ‘*’.</p></li>
+<li><p>boto3 outputs a warning that support for Python 3.9 will end. With cron, it is output to standard error every time, so run it with the warning suppressed.</p></li>
+<li><p>INSERT IGNORE may pass problems other than duplicates as warnings. In the structure this time, warnings when a row was inserted (such as truncation or conversion) are not checked. They are reduced by checking the form of the items before loading, but not every warning that occurs on the DB side can be prevented (remaining risk). When reusing it, it is safer to check warnings right after each INSERT and to ROLLBACK the whole file if there is any warning other than the expected duplicates.</p></li>
+<li><p>The access key placed on 04 belongs to the same shared IAM user as ITA, and its permissions are equally broad. This is due to a constraint of this environment, where the shared IAM user has only one key pair.</p>
+<ul>
+<li><div class="line-block">
+<div class="line">Measures taken: File permissions (folder 700, file 600, owner root). no_log on the tasks that handle secrets. The inspection checks the key expiration.</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line">Recreating the key: The key expiration is determined by the environment rule (180 days). The key was not recreated during the build period. The inspection warns 30 days before the expiration, and the person who proceeds with the build asks the environment team to recreate it. A person enters the new value into the confidential global variable, and the AI Assistant applies the credentials placement again (a procedure document is available).</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line">What has not been done (remaining risk): A key with narrowed permissions for 04 has not been created. A person who can become root on 04 can operate AWS with the same permissions as ITA.</div>
+</div>
+</li>
+</ul>
+</li>
+</ul>
+</section>
+</section>
+
+
+</div>
+
+
+<div id="articleNavigation">
+  <ul>
+    <li class="prev"><a href="11_test_data.html" title="Previous topic"><span>Previous topic</span>Loading Test Data</a></li>
+    <li class="next"><a href="13_business_processing.html" title="Next topic"><span>Next topic</span>Implementing On-Premises Business Processing</a></li>
+  </ul>
+</div>
+
+
+<div id="pageTopLink">
+  <a href="#container"><i>↑</i> Page Top</a>
+</div>
+
+</article>
+</div>
+</main>
+</div><!-- End #contents -->
+<div id="footer">
+  <footer class="divInner">
+    <small>Copyright © 2019-2026 NEC Corporation</small>
+    <small><a href="/en/2.10/terms/en.html">サイト規約</a></small>
+  </footer>
+</div><!-- End #footer -->
+
+<div id="overlay"></div>
+<div id="grayBack"></div>
+
+</div><!-- End #container -->
+  </body>
+</html>

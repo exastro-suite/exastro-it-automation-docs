@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-144561796-1"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'UA-144561796-1');
+    </script>
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    
+    <title>5. Ansible Automation Platform Integration &#8212; Documentation  documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=fe63c2af" />
+    <link rel="stylesheet" type="text/css" href="../../_static/option.css?v=49ab891d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/tabs.css?v=a5c4661c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/exastro_documents.css?v=826bbf11" />
+    <link rel="stylesheet" type="text/css" href="../../_static/swagger/swagger-ui.css?v=ab82c586" />
+    
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=3e58b9f8"></script>
+    <script src="../../_static/tabs.js?v=3030b3cb"></script>
+    <script src="../../_static/jquery-3.6.3.min.js?v=25455f10"></script>
+    <script src="../../_static/exastro_documents.js?v=ff50fb31"></script>
+    <script src="../../_static/swagger/swagger-ui-bundle.js?v=ec73a32a"></script>
+    <script src="../../_static/swagger/swagger-ui-standalone-preset.js?v=88d26966"></script>
+    <link rel="icon" href="../../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="6. Keycloak Console" href="keycloak_console.html" />
+    <link rel="prev" title="4. System Status Settings" href="settings_running_state.html" /> 
+  </head>
+<body id="page" class="en">
+
+
+<div id="container">
+
+<div id="header">
+  <header class="divInner">
+    <!-- Exastro logo -->
+    <div id="logo"><a href="https://ita.exastro.org/"><img src="../../_static/img/exastro.svg" alt="Exastro"></a></div>
+    <!-- Project name -->
+    <div id="projectName"><a href="../../index.html">Documentation</a></div>
+    <!-- Heaedr navigation -->
+    <div id="headerSearch">
+      <form class="search" action="../../search.html" method="get">
+        <input type="text" name="q" aria-labelledby="searchlabel">
+        <button type="submit" value="Go"><img src="../../_static/img/search.png" alt="Go"></button>
+      </form>
+    </div>
+  </header>
+</div><!-- End #header -->
+
+
+<div id="toolbar">
+  <div class="divInner">
+    
+    <div id="documentVersion">
+      <dl>
+        <dt>Document version</dt>
+        <dd>
+          <div>
+            <select name="version" style="height: 20px;" onchange="location.href=value;">
+              <option value="../../../../en/2.10/manuals/platform_management/aap.html" selected>current</option>
+              <option value="../../../../en/2.10/manuals/platform_management/aap.html" selected>2.10(current)</option>
+              <option value="../../../../en/2.9/manuals/platform_management/aap.html">2.9</option>
+              <option value="../../../../en/2.8/manuals/platform_management/aap.html">2.8</option>
+              <option value="../../../../en/2.7/manuals/platform_management/aap.html">2.7</option>
+              <option value="../../../../en/2.6/manuals/platform_management/aap.html">2.6</option>
+              <option value="../../../../en/2.5/manuals/platform_management/aap.html">2.5</option>
+              <option value="../../../../en/2.4/manuals/platform_management/aap.html">2.4</option>
+              <option value="../../../../en/2.3/manuals/platform_management/aap.html">2.3</option>
+              <option value="../../../../en/2.2/manuals/platform_management/aap.html">2.2</option>
+              <option value="../../../../en/2.1/manuals/platform_management/aap.html">2.1</option>
+              <option value="../../../../en/2.0/manuals/platform_management/aap.html">2.0</option>
+            </select>
+          </div>
+        </dd>
+      </dl>
+    </div>
+
+    <div id="documentLanguage">
+      <dl>
+        <dt>Language</dt>
+        <dd>
+          <div>
+            <select name="lang" style="height: 20px;" onchange="location.href=value;">
+              <option value="../../../../ja/2.10/manuals/platform_management/aap.html">日本語</option>
+              <option value="../../../../en/2.10/manuals/platform_management/aap.html" selected>English</option>
+            </select>
+          </div>
+        </dd>
+      </dl>
+    </div>
+    <div id="toolbarNavigation">
+      <ul>
+        <li class="prev"><a href="settings_running_state.html" title="Previous topic"><span class="section-number">4. </span>System Status Settings</a></li>
+        <li class="next"><a href="keycloak_console.html" title="Next topic"><span class="section-number">6. </span>Keycloak Console</a></li>
+      </ul>
+    </div>
+  </div>
+</div><!-- End #toolbar -->
+
+<div id="sideMenu">
+
+  <div id="menuButton"></div>
+  
+  <aside class="divInner">
+   <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../overview/index.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../configuration/index.html">Configuration and Construction guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation/index.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../learn/index.html">Learn</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Manuals</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">System Management</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="general.html">1. How to Log In</a></li>
+<li class="toctree-l3"><a class="reference internal" href="organization.html">2. Organization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="plan.html">3. Resource Plans</a></li>
+<li class="toctree-l3"><a class="reference internal" href="settings_running_state.html">4. System Status Settings</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">5. Ansible Automation Platform Integration</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#purpose">5.1. Purpose</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#registering-ansible-automation-controller">5.2. Registering Ansible Automation Controller</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#prerequisites">5.2.1. Prerequisites</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#registration-method">5.2.2. Registration Method</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#checking-the-ansible-automation-controller-integration">5.2.3. Checking the Ansible Automation Controller Integration</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#other-restrictions-and-notes">5.2.4. Other Restrictions and Notes</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="keycloak_console.html">6. Keycloak Console</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../organization_management/index.html">Organization Management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../it_automation_base/index.html">Basic Operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../create_param/index.html">Parameter Sheet Management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../host_group/index.html">Host Groups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ansible-driver/index.html">Ansible Driver</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../terraform_driver/index.html">Terraform Driver</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../export_import/index.html">Export / Import</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cicd_for_iac/index.html">CI/CD for IaC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ai_assistant/index.html">AI Assistant</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../oase/index.html">OASE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/index.html">API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../maintenance/index.html">Maintenance</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../templates/index.html">Templates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../kb/index.html">Knowledge Base</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../glossary/index.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../release_notes/index.html">Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../contribute/index.html">Contribute</a></li>
+</ul>
+
+   <!-- <ul>
+      <li class="toctree-l1"><a class="reference internal" href="../../../../genindex.html">索引</a></li>
+    </ul> -->
+    
+  </aside>
+</div><!-- End #sideMenu -->
+
+
+<div id="tableOfContents">
+  <div id="tocButton"></div>
+  <ul>
+<li><a class="reference internal" href="#">5. Ansible Automation Platform Integration</a><ul>
+<li><a class="reference internal" href="#purpose">5.1. Purpose</a></li>
+<li><a class="reference internal" href="#registering-ansible-automation-controller">5.2. Registering Ansible Automation Controller</a><ul>
+<li><a class="reference internal" href="#prerequisites">5.2.1. Prerequisites</a></li>
+<li><a class="reference internal" href="#registration-method">5.2.2. Registration Method</a></li>
+<li><a class="reference internal" href="#checking-the-ansible-automation-controller-integration">5.2.3. Checking the Ansible Automation Controller Integration</a></li>
+<li><a class="reference internal" href="#other-restrictions-and-notes">5.2.4. Other Restrictions and Notes</a><ul>
+<li><a class="reference internal" href="#re-running-ansible-automation-controller-registration">5.2.4.1. Re-running Ansible Automation Controller Registration</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</div>
+
+
+<div id="contents">
+<main class="divInner">
+
+ <div id="breadcrumbs">
+  <ul>
+    <li><a href="../../index.html">HOME</a></li>
+    <li><a href="../index.html">Manuals</a></li>
+    <li><a href="index.html">System Management</a></li>
+    
+    <li><span class="section-number">5. </span>Ansible Automation Platform Integration</li>
+  </ul>
+</div>
+
+<div id="article">
+<article class="divInner">
+<div class="body" role="main">
+
+  <section id="ansible-automation-platform-integration">
+<h1><span class="section-number">5. </span>Ansible Automation Platform Integration<a class="headerlink" href="#ansible-automation-platform-integration" title="Link to this heading">¶</a></h1>
+<section id="purpose">
+<h2><span class="section-number">5.1. </span>Purpose<a class="headerlink" href="#purpose" title="Link to this heading">¶</a></h2>
+<div class="line-block">
+<div class="line">This document introduces how the system administrator controls the use of Ansible Core, Ansible Automation Controller, Ansible Execution Agent, and Ansible Automation Platform (Cloud) for users belonging to an organization.</div>
+</div>
+</section>
+<section id="registering-ansible-automation-controller">
+<h2><span class="section-number">5.2. </span>Registering Ansible Automation Controller<a class="headerlink" href="#registering-ansible-automation-controller" title="Link to this heading">¶</a></h2>
+<div class="line-block">
+<div class="line">By registering Ansible Automation Controller, you can create a “job template” from a combination of a “project”, an “inventory”, and “credentials” and run Ansible.</div>
+<div class="line">By combining multiple “job templates” to create a “workflow job template”, you can express more diverse work flows.</div>
+</div>
+<section id="prerequisites">
+<h3><span class="section-number">5.2.1. </span>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading">¶</a></h3>
+<div class="line-block">
+<div class="line">The following commands are required for this work, so install them in advance.</div>
+</div>
+<ul class="simple">
+<li><p>Applications required on the work client</p>
+<ul>
+<li><p><kbd class="kbd docutils literal notranslate">curl</kbd></p></li>
+<li><p><kbd class="kbd docutils literal notranslate">git</kbd></p></li>
+<li><p><kbd class="kbd docutils literal notranslate">jq</kbd></p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="registration-method">
+<h3><span class="section-number">5.2.2. </span>Registration Method<a class="headerlink" href="#registration-method" title="Link to this heading">¶</a></h3>
+<div class="line-block">
+<div class="line">There are the following two ways to register Ansible Automation Controller in Exastro IT Automation.</div>
+</div>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-0-VXNpbmcgY29uZmlndXJhdGlvbiBmaWxlcyBhbmQgc2NyaXB0cw==" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-0-VXNpbmcgY29uZmlndXJhdGlvbiBmaWxlcyBhbmQgc2NyaXB0cw==" name="VXNpbmcgY29uZmlndXJhdGlvbiBmaWxlcyBhbmQgc2NyaXB0cw==" role="tab" tabindex="0">Using configuration files and scripts</button><button aria-controls="panel-0-VXNpbmcgdGhlIFJFU1QgQVBJ" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-VXNpbmcgdGhlIFJFU1QgQVBJ" name="VXNpbmcgdGhlIFJFU1QgQVBJ" role="tab" tabindex="-1">Using the REST API</button></div><div aria-labelledby="tab-0-VXNpbmcgY29uZmlndXJhdGlvbiBmaWxlcyBhbmQgc2NyaXB0cw==" class="sphinx-tabs-panel group-tab" id="panel-0-VXNpbmcgY29uZmlndXJhdGlvbiBmaWxlcyBhbmQgc2NyaXB0cw==" name="VXNpbmcgY29uZmlndXJhdGlvbiBmaWxlcyBhbmQgc2NyaXB0cw==" role="tabpanel" tabindex="0"><ul class="simple">
+<li><p>Features</p></li>
+</ul>
+<div class="line-block">
+<div class="line">Compared with registration using the REST API, this method does not require advance preparation of the parameter information to use, so it is suited to user operation.</div>
+</div>
+<ul class="simple">
+<li><p>Registration method</p></li>
+</ul>
+<div class="line-block">
+<div class="line">Run the shell script included in the materials obtained from the GitHub repository to register Ansible Automation Controller.</div>
+</div>
+<ol class="arabic">
+<li><p>Obtain the shell script for registering Ansible Automation Controller from the repository using <kbd class="kbd docutils literal notranslate">git</kbd> <kbd class="kbd docutils literal notranslate">clone</kbd>.</p>
+<div class="literal-block-wrapper docutils container" id="id1">
+<div class="code-block-caption"><span class="caption-number">Listing 5.12 </span><span class="caption-text">Command</span><a class="headerlink" href="#id1" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Obtain the Exastro Platform materials</span>
+git<span class="w"> </span>clone<span class="w"> </span>https://github.com/exastro-suite/exastro-platform.git
+</pre></div>
+</div>
+</div>
+</li>
+<li><p>Set the management endpoint URL of the Exastro system in <kbd class="kbd docutils literal notranslate">CONF_BASE_URL</kbd> of the configuration file.</p>
+<div class="literal-block-wrapper docutils container" id="id2">
+<div class="code-block-caption"><span class="caption-number">Listing 5.13 </span><span class="caption-text">Command</span><a class="headerlink" href="#id2" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Register the configuration information for connecting to Exastro Platform</span>
+vi<span class="w"> </span>./exastro-platform/tools/api-auth.conf
+</pre></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line">For example, if you have performed <a class="reference internal" href="../../installation/online/exastro/kubernetes.html#ingress-setting"><span class="std std-ref">service publication settings (Ingress settings)</span></a>, it looks like the following.</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id3">
+<div class="code-block-caption"><span class="caption-number">Listing 5.14 </span><span class="caption-text">api-auth.conf</span><a class="headerlink" href="#id3" title="Link to this code">¶</a></div>
+<div class="highlight-diff notranslate"><div class="highlight"><pre><span></span><span class="gd">- CONF_BASE_URL=http://platform-auth:8001</span>
+<span class="gi">+ CONF_BASE_URL=http://exastro-suite-mng.example.local</span>
+<span class="w"> </span> CURL_OPT=-sv
+</pre></div>
+</div>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<div class="line-block">
+<div class="line">If you use a self-signed certificate, a certificate error occurs.</div>
+<div class="line">You can avoid the certificate error by changing <kbd class="kbd docutils literal notranslate">CURL_OPT=</kbd>-<kbd class="kbd docutils literal notranslate">sv</kbd> in the configuration file to <kbd class="kbd docutils literal notranslate">CURL_OPT=</kbd>-<kbd class="kbd docutils literal notranslate">svk</kbd>, but it is recommended to install a valid certificate issued by a certificate authority.</div>
+</div>
+</div>
+</li>
+<li><p>Configure the Ansible Automation Controller information</p>
+<div class="line-block">
+<div class="line">Create the configuration file based on <code class="file docutils literal notranslate"><span class="pre">./exastro-platform/tools/initial-settings-ansible.sample.json</span></code>, as a JSON file that specifies the information of the Ansible Automation Controller to create.</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id4">
+<div class="code-block-caption"><span class="caption-number">Listing 5.15 </span><span class="caption-text">Command</span><a class="headerlink" href="#id4" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cp<span class="w"> </span>-pi<span class="w"> </span>./exastro-platform/tools/initial-settings-ansible<span class="o">{</span>.sample,<span class="o">}</span>.json
+
+vi<span class="w"> </span>./exastro-platform/tools/initial-settings-ansible.json
+</pre></div>
+</div>
+</div>
+<details>
+  <summary>initial-settings-ansible.sample.json</summary><div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"input_limit_setting"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"execution_engine_list"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="s2">"Ansible Automation Controller"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Ansible Execution Agent"</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"initial_data"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"ansible_automation_controller_host_list"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">      </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"file"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">          </span><span class="nt">"ssh_private_key_file"</span><span class="p">:</span><span class="w"> </span><span class="s2">"LS0tLS1CRUdJTiBPUEVOU1NIIFBSSVZBVEUgS0VZLS0tLS0KYjNCbGJuTnphQzFyWlhrdGRqRUFBQUFBQkc1dmJtVUFBQUFFYm05dVpRQUFBQUFBQUFBQkFBQUJsd0FBQUFkemMyZ3RjbgpOaEFBQUFBd0VBQVFBQUFZRUF0V0ZvVVA5ZkZSRlhUTTV0U2s4cmU1dTVEVjNqclF3VVd5d2swMkwrZ0tkNElsOFQ4TnBkCk40Z3ZGVkMxM1VueGNxc1pxVWdEWk41NnphSnMrdThQcTBlVjl2R0dkWmZDcU11OHRrbzh5WUw2MGQ2VUVoVXFOVVJkb1UKSEJ3bngzbjZidlNWMVE0em56V0JBNVBqOFl3SENiL0swVGFEMndvMkRkbFhqTXhhTlpXTXlpRFVMbE1pSk02VFdCU0lYMwo2emE5ZnI2cGFmak5Vc0hBTk9YSTdGbUFQcC9Jcy80TmtJVkhZN2M1UkJkUTUvNWgrTCtxRmlVazhKbE9vcFdnMjJOWWlXCkpKUGM0U09iTWxtRUY1OEdMdloxZTlCS0FvaXEvdWIvVmlhZG9hRFlyTzlEM0U3UW1NTldWMjNNMnMyN2tnS0ZKcFJJSUMKbmllZlJyaTdkOVhEYldoclBFY1FlRUMyZnNrRzVyY3Q0RFhrQUtVVCtSTkdwMll6bWZqSHlHNkRPWkJIa1RCNnJ5OVF3SgpRaFpFTjEvM3k2K0Q1V1BpbWlxeVFBNmtXdnZYZUtHWkhzZEhLdG5QaGZra1EyUWlteFgyWFRHaGZwdjRSUkUzZWNGUmxRClQvenRLeWg5enIzWmd4UU1nWHgwdEJ5V2dZSUJwZVZHa1dFTTVkeTNBQUFGa1BlMkRlYjN0ZzNtQUFBQUIzTnphQzF5YzIKRUFBQUdCQUxWaGFGRC9YeFVSVjB6T2JVcFBLM3VidVExZDQ2ME1GRnNzSk5OaS9vQ25lQ0pmRS9EYVhUZUlMeFZRdGQxSgo4WEtyR2FsSUEyVGVlczJpYlBydkQ2dEhsZmJ4aG5XWHdxakx2TFpLUE1tQyt0SGVsQklWS2pWRVhhRkJ3Y0o4ZDUrbTcwCmxkVU9NNTgxZ1FPVDQvR01Cd20veXRFMmc5c0tOZzNaVjR6TVdqV1ZqTW9nMUM1VElpVE9rMWdVaUY5K3Mydlg2K3FXbjQKelZMQndEVGx5T3haZ0Q2ZnlMUCtEWkNGUjJPM09VUVhVT2YrWWZpL3FoWWxKUENaVHFLVm9OdGpXSWxpU1QzT0VqbXpKWgpoQmVmQmk3MmRYdlFTZ0tJcXY3bS8xWW1uYUdnMkt6dlE5eE8wSmpEVmxkdHpOck51NUlDaFNhVVNDQXA0bm4wYTR1M2ZWCncyMW9henhIRUhoQXRuN0pCdWEzTGVBMTVBQ2xFL2tUUnFkbU01bjR4OGh1Z3ptUVI1RXdlcTh2VU1DVUlXUkRkZjk4dXYKZytWajRwb3Fza0FPcEZyNzEzaWhtUjdIUnlyWno0WDVKRU5rSXBzVjlsMHhvWDZiK0VVUk4zbkJVWlVFLzg3U3NvZmM2OQoyWU1VRElGOGRMUWNsb0dDQWFYbFJwRmhET1hjdHdBQUFBTUJBQUVBQUFHQkFMRHVJTzBKL3YwMUdqeXhETWswNjB5N2ZjCnM5TUErb3ZkNmw5QkpEK2RFVUM4c3poZWNuaTFEVlJtQjdoN3dpR2lYcUk3RU9yMGpoQVZmQVBxQ1ZQR3F1L09tVGRyOFUKMSswQ09NWjFLbEREdE5tdVRqQkpkdy9ZN2FDVTNXWlROZm1GeE51QzdKbUsrUWFKWk4yRWZTZVRjWVlNYXViL2JtUWc1RwpXZkhka1kyOW9VVzJ1bU9wOHArRzV4SS9qVHZpQXpHS3dmWG5FaUkxKzc0anQzZndTVzFkUEExKzVFUDRVZmphRUdwUlQzCnpaTlFnTTgrWDdNVWJyRklTdjJzQ0VWSU54cGJDSE9iQkRZcTdodUljeDdKUVEvcW5EMVJGdFhBa3d4M1ZkMFF4elZUTDUKZXF6ci9jc3h6S3l1M08yVE5weWVodE1SWVB6M2dXZ2xieFI1SStObWl1VGlTQWFHa1o2OXJqblY0bVNmL25xUnJwUWRpeAozS1E1bUZldVNUUFdEdXZQNFdWNlJybzBPajRjalZnNTlGNHVWM05xQmpvMFpXYmt1QnhZeDRBK2hsZjcwMmdMLzVMZTBPCllTc1dFS0U5aFhueHZ5b0NBUTBCLy9meDFnaHkxY2xQWi9JR3FpWDYwUEQrY0FmTnFWNmt6aFo5WmZmQmVOZ2x3NThRQUEKQU1FQTBqbVF4VVc2WW9ZRnovUFg5aXgrNEd3VXh4WWFTdlVYRDJHZGt4cGtkYS9EV3lKUlJFd1FjTzhPQTdhWUFhV0hxSwp1T1ZCWVJlY3h0Z01SbzUreUNpZjVoNE9HNzVyVEtSQ0NRLy9Td2hyS25iQjFoOVJ0Q2dWNjlSd0tMSUhxcXo0dGQ0V20wCkw0NmFtditjd0ZrVVdxOFRtdzNkR1NlV3AydURQcjVxSjVGWDlEdmZRWUNKSEVkNThnN2lESXdzMUd3VExKaTJ3L0J1QlEKbzB2MUw4dGo0eG1MTUxpcW1zdDZLRHM3cHBlOGpJYTgycHVTSUJ1ZWJ5Y3pKdXljcmNBQUFBd1FEbU5SV25qcisxWmJSdgpPRjJVT2hGQ2I2UVlpQkFsTzVuWVZQUnQ2amhMWmdvMjlkUVUwUmRnYzNObmtOdzY1ZFpQbnZVMTlaamkzcFBlRnVQczJQCnEyaDg1aFNCK3VRR3JodEovRGM2MU1ZS2k5cjkxQmtvd0ZHSDR3YW9mSUsyYmF1V2VFMGg3UFFmajhrSzZVbndLbnpPSTcKc1o2anJTZStxaHQwMzkxUzhTb2F1bkhnMXNsOTRYS092bG1RQUpQMHNuS2VMcGIyalZIR0ZTR0JRdG1GQUh2aXV6Zm5nUgpGc3hrd2ROSU1ERGxLNmxVMnFhbkppL0NBM0VOQldDLzhBQUFEQkFNbXoyUkVEbllkSjM0N2prWWFDNzNHdGtjWDZDN0NxCjZ6cGRXQkZ6Zjd0NkhJbzJMdUlPenVFa2IxV0VjOFZibTBHbTA1YkZ4YnFEYjF2OWpJRmErTG9qTHVOUmFoSEZHVFRRUDYKTk9DMzA2SDd2TWgwMStNUVJNaERKYW9GRlRRVy9uSVBIQldwcDVJNzFVN0FNa0d6cXJoWVU5dlVNSXBNS2taQUQyYWF3dwpreUp6eFZzTFhUQXhrT3BVU3lWZmJsZVBKZXJpVmIydmVXbm5RUmRnRm02empSeXpSTXlYODFkaldzelNDTVZUeWI2YW9GCjdBYjZPZzlib0lnRmVQU1FBQUFCTnpjR2hwYm5oQU1qWmxNR05pWkRrM05UZGxBUUlEQkFVRwotLS0tLUVORCBPUEVOU1NIIFBSSVZBVEUgS0VZLS0tLS0K"</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="nt">"parameter"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">          </span><span class="nt">"host"</span><span class="p">:</span><span class="w"> </span><span class="s2">"aap.example.com"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"authentication_method"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Key authentication (no passphrase)"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"user"</span><span class="p">:</span><span class="w"> </span><span class="s2">"awx"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"password"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"ssh_private_key_file"</span><span class="p">:</span><span class="w"> </span><span class="s2">"aap_id_rsa"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"passphrase"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"ansible_automation_controller_port"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"execution_node"</span><span class="p">:</span><span class="w"> </span><span class="s2">"False"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"remarks"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"interface_info_ansible"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"parameter"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"execution_engine"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Ansible Automation Controller"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"representative_server"</span><span class="p">:</span><span class="w"> </span><span class="s2">"aap.example.com"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"ansible_automation_controller_protocol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"ansible_automation_controller_port"</span><span class="p">:</span><span class="w"> </span><span class="s2">"443"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"organization_name"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"authentication_token"</span><span class="p">:</span><span class="w"> </span><span class="s2">"LwWw3dwoHGx19ZhP1YQZU0JdZzobFv"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"delete_runtime_data"</span><span class="p">:</span><span class="w"> </span><span class="s2">"True"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"proxy_address"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"proxy_port"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<div class="line-block">
+<div class="line">Supplementary information about execution_engine_list</div>
+<div class="line">The following four execution engines can be listed in execution_engine_list.</div>
+<div class="line">- Ansible Core</div>
+<div class="line">- Ansible Automation Controller</div>
+<div class="line">- Ansible Execution Agent</div>
+<div class="line">- Ansible Automation Platform (Cloud)</div>
+<div class="line">The execution engines you list become available.</div>
+<div class="line">In the JSON example above, Ansible Automation Controller and Ansible Execution Agent become available.</div>
+</div>
+</div>
+</details><div class="line-block">
+<div class="line">For each parameter, see below.</div>
+</div>
+<details>
+  <summary>Parameters for registering Ansible Automation Controller (show/hide)</summary><table class="filter-table docutils align-left" id="id5">
+<caption><span class="caption-number">Table 5.20 </span><span class="caption-text">Parameters for Ansible Automation Controller registration</span><a class="headerlink" href="#id5" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 40.0%" />
+<col style="width: 30.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>input_limit_setting</p></td>
+<td><div class="line-block">
+<div class="line">Specifies whether <span class="menuselection">Ansible Common ▶ Interface Information</span> (partially *) and <span class="menuselection">Ansible Automation Controller Host List</span> can be edited on the Exastro IT Automation screen.</div>
+<div class="line">▼ Items of <span class="menuselection">Ansible Common ▶ Interface Information</span> subject to input restriction:</div>
+<div class="line">- <span class="menuselection">Execution Engine</span></div>
+<div class="line">- <span class="menuselection">Ansible Automation Controller Interface</span></div>
+<div class="line">- <span class="menuselection">Proxy</span></div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line"><strong class="program">true</strong>: Cannot be edited on the Exastro IT Automation screen</div>
+<div class="line"><strong class="program">false</strong>: Can be edited on the Exastro IT Automation screen</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>execution_engine_list</p></td>
+<td><div class="line-block">
+<div class="line">Specifies the items to include in the choices of <span class="menuselection">Ansible Common ▶ Interface Information ▶ Execution Engine</span>.</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line"><kbd class="kbd docutils literal notranslate">Ansible</kbd>-<kbd class="kbd docutils literal notranslate">Core</kbd>: Community edition of Ansible</div>
+<div class="line"><kbd class="kbd docutils literal notranslate">Ansible</kbd> <kbd class="kbd docutils literal notranslate">Automation</kbd> <kbd class="kbd docutils literal notranslate">Controller</kbd>: Red Hat Ansible Automation Controller</div>
+<div class="line"><kbd class="kbd docutils literal notranslate">Ansible</kbd> <kbd class="kbd docutils literal notranslate">Execution</kbd> <kbd class="kbd docutils literal notranslate">Agent</kbd>: Ansible Execution Agent</div>
+<div class="line">Specify any one or all of the above.</div>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td><p>initial_data.ansible_automation_controller_host_list[*].file.ssh_private_key_file</p></td>
+<td><p>Base64-encoded value of the private key file registered for connecting to Ansible Automation Controller.</p></td>
+<td><p>Base64-encoded string of the private key file</p></td>
+</tr>
+<tr class="row-odd"><td><p>initial_data.ansible_automation_controller_host_list[*].parameter.host</p></td>
+<td><p>Specifies the host name of the control node of Ansible Automation Controller.</p></td>
+<td><p>Host name of the control node of Ansible Automation Controller</p></td>
+</tr>
+<tr class="row-even"><td><p>initial_data.ansible_automation_controller_host_list[*].parameter.authentication_method</p></td>
+<td><div class="line-block">
+<div class="line">Selection of the authentication method</div>
+<div class="line">Selects the authentication method used when Ansible Core or Ansible Automation Controller connects to the target device.</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line"><kbd class="kbd docutils literal notranslate">Password</kbd> <kbd class="kbd docutils literal notranslate">authentication</kbd> : Selecting ● in the login password management and entering the login password are required.</div>
+<div class="line"><kbd class="kbd docutils literal notranslate">Key</kbd> <kbd class="kbd docutils literal notranslate">authentication</kbd> <kbd class="kbd docutils literal notranslate">(without</kbd> <kbd class="kbd docutils literal notranslate">passphrase)</kbd> : Uploading the SSH private key file (id_rsa) is required.</div>
+<div class="line"><kbd class="kbd docutils literal notranslate">Key</kbd> <kbd class="kbd docutils literal notranslate">authentication</kbd> <kbd class="kbd docutils literal notranslate">(with</kbd> <kbd class="kbd docutils literal notranslate">passphrase)</kbd> : Uploading the SSH private key file (id_rsa) and entering the passphrase are required.</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>initial_data.ansible_automation_controller_host_list[*].parameter.user</p></td>
+<td><div class="line-block">
+<div class="line">Specifies the user name for SSH connection to Ansible Automation Controller.</div>
+<div class="line">Write access to the project path (/var/lib/awx/projects) is required</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">awx</div>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td><p>initial_data.ansible_automation_controller_host_list[*].parameter.password</p></td>
+<td><div class="line-block">
+<div class="line">Specifies the password for password authentication.</div>
+<div class="line">* Maximum length of 128 bytes</div>
+</div>
+</td>
+<td><p>Any string</p></td>
+</tr>
+<tr class="row-odd"><td><p>initial_data.ansible_automation_controller_host_list[*].parameter.ssh_private_key_file</p></td>
+<td><p>File name of the private key file registered for connecting to Ansible Automation Controller.</p></td>
+<td><p>File name of the private key file</p></td>
+</tr>
+<tr class="row-even"><td><p>initial_data.ansible_automation_controller_host_list[*].parameter.passphrase</p></td>
+<td><div class="line-block">
+<div class="line">If a passphrase is set for the SSH private key file, specifies that passphrase.</div>
+<div class="line">* Maximum length of 256 bytes</div>
+</div>
+</td>
+<td><p>Passphrase</p></td>
+</tr>
+<tr class="row-odd"><td><p>initial_data.ansible_automation_controller_host_list[*].parameter.ansible_automation_controller_port</p></td>
+<td><p>Specifies the port number for connecting to Ansible Automation Controller via ssh. 22 if not set.</p></td>
+<td><p>Port number</p></td>
+</tr>
+<tr class="row-even"><td><p>initial_data.ansible_automation_controller_host_list[*].parameter.execution_node</p></td>
+<td><p>Specifies whether this node is an Execution node of Ansible Automation Controller.</p></td>
+<td><div class="line-block">
+<div class="line"><kbd class="kbd docutils literal notranslate">True</kbd> : If it is an Execution node.</div>
+<div class="line"><kbd class="kbd docutils literal notranslate">False</kbd> : If it is not an Execution node.</div>
+<div class="line">The key name may be isolated_tower instead of execution_node.</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>initial_data.ansible_automation_controller_host_list[*].parameter.remarks</p></td>
+<td><p>Remarks</p></td>
+<td><p>Any string</p></td>
+</tr>
+<tr class="row-even"><td><p>initial_data.parameter.execution_engine</p></td>
+<td><div class="line-block">
+<div class="line">Specification of the execution engine</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line"><kbd class="kbd docutils literal notranslate">Ansible</kbd>-<kbd class="kbd docutils literal notranslate">Core</kbd>: Community edition of Ansible</div>
+<div class="line"><kbd class="kbd docutils literal notranslate">Ansible</kbd> <kbd class="kbd docutils literal notranslate">Automation</kbd> <kbd class="kbd docutils literal notranslate">Controller</kbd>: Red Hat Ansible Automation Controller</div>
+<div class="line"><kbd class="kbd docutils literal notranslate">Ansible</kbd> <kbd class="kbd docutils literal notranslate">Execution</kbd> <kbd class="kbd docutils literal notranslate">Agent</kbd>: Ansible Execution Agent</div>
+<div class="line">Specify any one of the above.</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>initial_data.parameter.representative_server</p></td>
+<td><div class="line-block">
+<div class="line">Representative host</div>
+<div class="line">Select the Ansible Automation Controller host that communicates with Exastro IT Automation from the list of hosts registered in <span class="menuselection">Ansible Automation Controller Host List</span>.</div>
+<div class="line">* Required when the execution engine is Ansible Automation Controller</div>
+</div>
+</td>
+<td><p>Ansible Automation Controller host</p></td>
+</tr>
+<tr class="row-even"><td><p>initial_data.parameter.ansible_automation_controller_protocol</p></td>
+<td><div class="line-block">
+<div class="line">Enter either <kbd class="kbd docutils literal notranslate">http</kbd> or <kbd class="kbd docutils literal notranslate">https</kbd> as the communication protocol with the Ansible Automation Controller server.</div>
+<div class="line">Normally https.</div>
+<div class="line">* Required when the execution engine is Ansible Automation Controller</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line"><kbd class="kbd docutils literal notranslate">http</kbd></div>
+<div class="line"><kbd class="kbd docutils literal notranslate">https</kbd></div>
+<div class="line">Either of the above.</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>initial_data.parameter.ansible_automation_controller_port</p></td>
+<td><div class="line-block">
+<div class="line">Enter the connection port (80/443) of the Ansible Automation Controller server. Normally HTTPS (443).</div>
+<div class="line">* Required when the execution engine is Ansible Automation Controller</div>
+</div>
+</td>
+<td><p>Port number</p></td>
+</tr>
+<tr class="row-even"><td><p>initial_data.parameter.organization_name</p></td>
+<td><div class="line-block">
+<div class="line">Select the organization name registered in the Ansible Automation Controller server</div>
+<div class="line">* Required when the execution engine is other than Ansible Core</div>
+</div>
+</td>
+<td><p>Organization name string</p></td>
+</tr>
+<tr class="row-odd"><td><p>initial_data.parameter.authentication_token</p></td>
+<td><div class="line-block">
+<div class="line">Enter the authentication token of the user who connects from Exastro IT Automation to the Ansible Automation Controller server.</div>
+<div class="line">* Required when the execution engine is Ansible Automation Controller</div>
+</div>
+</td>
+<td><p>Authentication token string</p></td>
+</tr>
+<tr class="row-even"><td><p>initial_data.parameter.delete_runtime_data</p></td>
+<td><div class="line-block">
+<div class="line">Select whether to delete the data resources temporarily generated in Exastro IT Automation and Ansible Automation Controller during job execution after the job ends.</div>
+<div class="line">* Required when the execution engine is Ansible Automation Controller</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line"><kbd class="kbd docutils literal notranslate">True</kbd> : Delete the resources when the job ends</div>
+<div class="line"><kbd class="kbd docutils literal notranslate">False</kbd> : Do not delete the resources when the job ends</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>initial_data.parameter.proxy_address</p></td>
+<td><div class="line-block">
+<div class="line">If Exastro IT Automation is in a proxy environment, this setting may be required for connectivity to the Ansible/Ansible Automation Controller server.</div>
+<div class="line">If the URL of the proxy server is <a class="reference external" href="http://proxy.example.com:8080">http://proxy.example.com:8080</a>, enter <kbd class="kbd docutils literal notranslate">http://proxy.example.com</kbd>.</div>
+<div class="line">* Maximum of 128 bytes</div>
+</div>
+</td>
+<td><p>URL of the proxy server</p></td>
+</tr>
+<tr class="row-even"><td><p>initial_data.parameter.proxy_port</p></td>
+<td><div class="line-block">
+<div class="line">If Exastro IT Automation is in a proxy environment, this setting may be required for connectivity to the Ansible/Ansible Automation Controller server.</div>
+<div class="line">If the URL of the proxy server is <a class="reference external" href="http://proxy.example.com:8080">http://proxy.example.com:8080</a>, enter <kbd class="kbd docutils literal notranslate">8080</kbd>.</div>
+</div>
+</td>
+<td><p>Port number of the proxy server</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<div class="line-block">
+<div class="line">* Distributing the public key file required to set the authentication method to key authentication (key exchange completed)</div>
+<div class="line">- For Ansible Core</div>
+<div class="line">An SSH connection is made to the target host from the execution user of the server where ansible is installed (the execution user set in Ansible Common Console =&gt; Interface information).</div>
+<div class="line">Copy the public key file of the execution user to authorized_keys of the login destination user.</div>
+<div class="line"><br /></div>
+<div class="line">- For Ansible Automation Controller</div>
+<div class="line">An SSH connection is made to the target host from the awx user of Ansible Automation Controller.</div>
+<div class="line">Copy the public key file of the awx user to authorized_keys of the login destination user. Log in to Ansible Automation Controller from a browser and set “/var/lib/awx/.ssh/” in “Settings” -&gt; “Jobs” -&gt; “Paths to expose to isolated jobs”.</div>
+</div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<div class="line-block">
+<div class="line">When specifying Ansible Automation Platform (Cloud), the parameters related to the authentication method, user, password, and SSH key are not required.</div>
+</div>
+</div>
+</details><details>
+  <summary>Configuration example for Ansible Automation Platform (Cloud) (show/hide)</summary><div class="line-block">
+<div class="line">A configuration example for using Ansible Automation Platform (Cloud) is shown below.</div>
+</div>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"input_limit_setting"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"execution_engine_list"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="s2">"Ansible Automation Platform (Cloud)"</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"initial_data"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"ansible_automation_controller_host_list"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">      </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"parameter"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">          </span><span class="nt">"host"</span><span class="p">:</span><span class="w"> </span><span class="s2">"platform-gateway.example.com"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"authentication_method"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"user"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"password"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"ssh_private_key_file"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"passphrase"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"ansible_automation_controller_port"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"execution_node"</span><span class="p">:</span><span class="w"> </span><span class="s2">"False"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"remarks"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Platform Gateway for Ansible Automation Platform (Cloud)"</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"interface_info_ansible"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"parameter"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"execution_engine"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Ansible Automation Platform (Cloud)"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"representative_server"</span><span class="p">:</span><span class="w"> </span><span class="s2">"platform-gateway.example.com"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"ansible_automation_controller_protocol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"ansible_automation_controller_port"</span><span class="p">:</span><span class="w"> </span><span class="s2">"443"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"organization_name"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"authentication_token"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;your aap token&gt;"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"delete_runtime_data"</span><span class="p">:</span><span class="w"> </span><span class="s2">"True"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"proxy_address"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"proxy_port"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<div class="line-block">
+<div class="line">Features of Ansible Automation Platform (Cloud):</div>
+<div class="line">- Set authentication_method, user, password, ssh_private_key_file, and passphrase to null</div>
+<div class="line">- No SSH connection to the ITA work directory is required</div>
+<div class="line">- Only outbound communication from the Execution Node to the Platform Gateway and the ITA API is allowed</div>
+</div>
+</div>
+</details></li>
+<li><p>Execute creation of Ansible Automation Controller</p>
+<div class="literal-block-wrapper docutils container" id="id6">
+<div class="code-block-caption"><span class="caption-number">Listing 5.16 </span><span class="caption-text">Command</span><a class="headerlink" href="#id6" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./exastro-platform/tools/initial-settings-ansible.sh<span class="w"> </span>./exastro-platform/tools/initial-settings-ansible.json
+
+organization<span class="w"> </span>id<span class="w"> </span>:<span class="w"> </span>INPUT-ORGANIZATION-ID-TO-SET<span class="w"> </span><span class="c1"># Organization ID to configure</span>
+
+your<span class="w"> </span>username<span class="w"> </span>:<span class="w"> </span>INPUT-YOUR-USERNAME<span class="w"> </span><span class="c1"># Enter the system administrator user name</span>
+your<span class="w"> </span>password<span class="w"> </span>:<span class="w"> </span>INPUT-USER-PASSWORD<span class="w"> </span><span class="c1"># Enter the system administrator password</span>
+
+Create<span class="w"> </span>an<span class="w"> </span>organization,<span class="w"> </span>are<span class="w"> </span>you<span class="w"> </span>sure?<span class="w"> </span><span class="o">(</span>Y/other<span class="o">)</span><span class="w"> </span>:<span class="w"> </span>Y<span class="w"> </span><span class="c1"># Entering Y starts the Ansible Automation Controller registration process</span>
+</pre></div>
+</div>
+</div>
+<ul>
+<li><p>Result display on success</p>
+<p>A result of “000-00000” indicates that Ansible Automation Controller was created successfully.</p>
+<div class="literal-block-wrapper docutils container" id="id7">
+<div class="code-block-caption"><span class="caption-number">Listing 5.17 </span><span class="caption-text">Execution result (on success)</span><a class="headerlink" href="#id7" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>...
+&lt;<span class="w"> </span>HTTP/1.1<span class="w"> </span><span class="m">200</span><span class="w"> </span>OK
+&lt;<span class="w"> </span>Date:<span class="w"> </span>Thu,<span class="w"> </span><span class="m">18</span><span class="w"> </span>Aug<span class="w"> </span><span class="m">2022</span><span class="w"> </span><span class="m">01</span>:49:13<span class="w"> </span>GMT
+&lt;<span class="w"> </span>Server:<span class="w"> </span>Apache/2.4.37<span class="w"> </span><span class="o">(</span>Red<span class="w"> </span>Hat<span class="w"> </span>Enterprise<span class="w"> </span>Linux<span class="o">)</span><span class="w"> </span>mod_wsgi/4.7.1<span class="w"> </span>Python/3.9
+&lt;<span class="w"> </span>Content-Length:<span class="w"> </span><span class="m">107</span>
+&lt;<span class="w"> </span>Content-Type:<span class="w"> </span>application/json
+&lt;
+<span class="o">{</span>
+<span class="w">  </span><span class="s2">"data"</span>:<span class="w"> </span>null,
+<span class="w">  </span><span class="s2">"message"</span>:<span class="w"> </span><span class="s2">"SUCCESS"</span>,
+<span class="w">  </span><span class="s2">"result"</span>:<span class="w"> </span><span class="s2">"000-00000"</span>,
+<span class="w">  </span><span class="s2">"ts"</span>:<span class="w"> </span><span class="s2">"2022-08-18T01:49:17.251Z"</span>
+<span class="o">}</span>
+*<span class="w"> </span>Connection<span class="w"> </span><span class="c1">#0 to host platform-auth left intact</span>
+</pre></div>
+</div>
+</div>
+</li>
+<li><p>Example of the result display on failure</p>
+<div class="literal-block-wrapper docutils container" id="id8">
+<div class="code-block-caption"><span class="caption-number">Listing 5.18 </span><span class="caption-text">Execution result (on failure)</span><a class="headerlink" href="#id8" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>...
+&lt;<span class="w"> </span>HTTP/1.1<span class="w"> </span><span class="m">400</span><span class="w"> </span>BAD<span class="w"> </span>REQUEST
+&lt;<span class="w"> </span>Date:<span class="w"> </span>Thu,<span class="w"> </span><span class="m">18</span><span class="w"> </span>Aug<span class="w"> </span><span class="m">2022</span><span class="w"> </span><span class="m">05</span>:29:35<span class="w"> </span>GMT
+&lt;<span class="w"> </span>Server:<span class="w"> </span>Apache/2.4.37<span class="w"> </span><span class="o">(</span>Red<span class="w"> </span>Hat<span class="w"> </span>Enterprise<span class="w"> </span>Linux<span class="o">)</span><span class="w"> </span>mod_wsgi/4.7.1<span class="w"> </span>Python/3.9
+&lt;<span class="w"> </span>Content-Length:<span class="w"> </span><span class="m">252</span>
+&lt;<span class="w"> </span>Connection:<span class="w"> </span>close
+&lt;<span class="w"> </span>Content-Type:<span class="w"> </span>application/json
+&lt;
+<span class="o">{</span><span class="w"> </span><span class="o">[</span><span class="m">252</span><span class="w"> </span>bytes<span class="w"> </span>data<span class="o">]</span>
+*<span class="w"> </span>Closing<span class="w"> </span>connection<span class="w"> </span><span class="m">0</span>
+<span class="o">{</span>
+<span class="w">  </span><span class="s2">"data"</span>:<span class="w"> </span>null,
+<span class="w">  </span><span class="s2">"message"</span>:<span class="w"> </span><span class="s2">"Error message,</span>
+<span class="s2">  "</span>result<span class="s2">": "</span>Error<span class="w"> </span>code<span class="s2">",</span>
+<span class="s2">  "</span>ts<span class="s2">": "</span><span class="m">2022</span>-08-18T05:29:35.643Z<span class="s2">"</span>
+<span class="s2">}</span>
+</pre></div>
+</div>
+</div>
+</li>
+</ul>
+</li>
+</ol>
+</div><div aria-labelledby="tab-0-VXNpbmcgdGhlIFJFU1QgQVBJ" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-0-VXNpbmcgdGhlIFJFU1QgQVBJ" name="VXNpbmcgdGhlIFJFU1QgQVBJ" role="tabpanel" tabindex="0"><ul class="simple">
+<li><p>Features</p></li>
+</ul>
+<div class="line-block">
+<div class="line">The REST API is useful when registering Ansible Automation Controller from an external system.</div>
+</div>
+<ul class="simple">
+<li><p>Registration method</p></li>
+</ul>
+<ol class="arabic">
+<li><p>Encode the SSH key file</p>
+<div class="line-block">
+<div class="line">Because the SSH private key file must be uploaded, encode it in Base64.</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id9">
+<div class="code-block-caption"><span class="caption-number">Listing 5.19 </span><span class="caption-text">Command</span><a class="headerlink" href="#id9" title="Link to this code">¶</a></div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>MY_KEY=`base64 -w 0 my-aac-key.pem`
+</pre></div>
+</div>
+</div>
+</li>
+<li><p>Command</p>
+<div class="line-block">
+<div class="line">You must set the organization ID in <kbd class="kbd docutils literal notranslate">ORG_ID</kbd>.</div>
+<div class="line">To use Basic authentication, you must also set the system administrator’s credentials in <kbd class="kbd docutils literal notranslate">BASE64_BASIC</kbd>.</div>
+<div class="line">The credentials are those registered in <a class="reference internal" href="../../installation/online/exastro/kubernetes.html#create-system-manager"><span class="std std-ref">the credentials registered at installation</span></a>.</div>
+<div class="line">When using cURL, run the command as follows.</div>
+</div>
+<div class="line-block">
+<div class="line">For each parameter, see below.</div>
+</div>
+<details>
+  <summary>Parameters for registering Ansible Automation Controller</summary><table class="filter-table docutils align-left" id="id10">
+<caption><span class="caption-number">Table 5.21 </span><span class="caption-text">Parameters for Ansible Automation Controller registration</span><a class="headerlink" href="#id10" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 40.0%" />
+<col style="width: 30.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>input_limit_setting</p></td>
+<td><div class="line-block">
+<div class="line">Specifies whether <span class="menuselection">Ansible Common ▶ Interface Information</span> (partially *) and <span class="menuselection">Ansible Automation Controller Host List</span> can be edited on the Exastro IT Automation screen.</div>
+<div class="line">▼ Items of <span class="menuselection">Ansible Common ▶ Interface Information</span> subject to input restriction:</div>
+<div class="line">- <span class="menuselection">Execution Engine</span></div>
+<div class="line">- <span class="menuselection">Ansible Automation Controller Interface</span></div>
+<div class="line">- <span class="menuselection">Proxy</span></div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line"><strong class="program">true</strong>: Cannot be edited on the Exastro IT Automation screen</div>
+<div class="line"><strong class="program">false</strong>: Can be edited on the Exastro IT Automation screen</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>execution_engine_list</p></td>
+<td><div class="line-block">
+<div class="line">Specifies the items to include in the choices of <span class="menuselection">Ansible Common ▶ Interface Information ▶ Execution Engine</span>.</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line"><kbd class="kbd docutils literal notranslate">Ansible</kbd>-<kbd class="kbd docutils literal notranslate">Core</kbd>: Community edition of Ansible</div>
+<div class="line"><kbd class="kbd docutils literal notranslate">Ansible</kbd> <kbd class="kbd docutils literal notranslate">Automation</kbd> <kbd class="kbd docutils literal notranslate">Controller</kbd>: Red Hat Ansible Automation Controller</div>
+<div class="line"><kbd class="kbd docutils literal notranslate">Ansible</kbd> <kbd class="kbd docutils literal notranslate">Execution</kbd> <kbd class="kbd docutils literal notranslate">Agent</kbd>: Ansible Execution Agent</div>
+<div class="line">Specify any one or all of the above.</div>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td><p>initial_data.ansible_automation_controller_host_list[*].file.ssh_private_key_file</p></td>
+<td><p>Base64-encoded value of the private key file registered for connecting to Ansible Automation Controller.</p></td>
+<td><p>Base64-encoded string of the private key file</p></td>
+</tr>
+<tr class="row-odd"><td><p>initial_data.ansible_automation_controller_host_list[*].parameter.host</p></td>
+<td><p>Specifies the host name of the control node of Ansible Automation Controller.</p></td>
+<td><p>Host name of the control node of Ansible Automation Controller</p></td>
+</tr>
+<tr class="row-even"><td><p>initial_data.ansible_automation_controller_host_list[*].parameter.authentication_method</p></td>
+<td><div class="line-block">
+<div class="line">Selection of the authentication method</div>
+<div class="line">Selects the authentication method used when Ansible Core or Ansible Automation Controller connects to the target device.</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line"><kbd class="kbd docutils literal notranslate">Password</kbd> <kbd class="kbd docutils literal notranslate">authentication</kbd> : Selecting ● in the login password management and entering the login password are required.</div>
+<div class="line"><kbd class="kbd docutils literal notranslate">Key</kbd> <kbd class="kbd docutils literal notranslate">authentication</kbd> <kbd class="kbd docutils literal notranslate">(without</kbd> <kbd class="kbd docutils literal notranslate">passphrase)</kbd> : Uploading the SSH private key file (id_rsa) is required.</div>
+<div class="line"><kbd class="kbd docutils literal notranslate">Key</kbd> <kbd class="kbd docutils literal notranslate">authentication</kbd> <kbd class="kbd docutils literal notranslate">(with</kbd> <kbd class="kbd docutils literal notranslate">passphrase)</kbd> : Uploading the SSH private key file (id_rsa) and entering the passphrase are required.</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>initial_data.ansible_automation_controller_host_list[*].parameter.user</p></td>
+<td><div class="line-block">
+<div class="line">Specifies the user name for SSH connection to Ansible Automation Controller.</div>
+<div class="line">Write access to the project path (/var/lib/awx/projects) is required</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">awx</div>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td><p>initial_data.ansible_automation_controller_host_list[*].parameter.password</p></td>
+<td><div class="line-block">
+<div class="line">Specifies the password for password authentication.</div>
+<div class="line">* Maximum length of 128 bytes</div>
+</div>
+</td>
+<td><p>Any string</p></td>
+</tr>
+<tr class="row-odd"><td><p>initial_data.ansible_automation_controller_host_list[*].parameter.ssh_private_key_file</p></td>
+<td><p>File name of the private key file registered for connecting to Ansible Automation Controller.</p></td>
+<td><p>File name of the private key file</p></td>
+</tr>
+<tr class="row-even"><td><p>initial_data.ansible_automation_controller_host_list[*].parameter.passphrase</p></td>
+<td><div class="line-block">
+<div class="line">If a passphrase is set for the SSH private key file, specifies that passphrase.</div>
+<div class="line">* Maximum length of 256 bytes</div>
+</div>
+</td>
+<td><p>Passphrase</p></td>
+</tr>
+<tr class="row-odd"><td><p>initial_data.ansible_automation_controller_host_list[*].parameter.ansible_automation_controller_port</p></td>
+<td><p>Specifies the port number for connecting to Ansible Automation Controller via ssh. 22 if not set.</p></td>
+<td><p>Port number</p></td>
+</tr>
+<tr class="row-even"><td><p>initial_data.ansible_automation_controller_host_list[*].parameter.execution_node</p></td>
+<td><p>Specifies whether this node is an Execution node of Ansible Automation Controller.</p></td>
+<td><div class="line-block">
+<div class="line"><kbd class="kbd docutils literal notranslate">True</kbd> : If it is an Execution node.</div>
+<div class="line"><kbd class="kbd docutils literal notranslate">False</kbd> : If it is not an Execution node.</div>
+<div class="line">The key name may be isolated_tower instead of execution_node.</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>initial_data.ansible_automation_controller_host_list[*].parameter.remarks</p></td>
+<td><p>Remarks</p></td>
+<td><p>Any string</p></td>
+</tr>
+<tr class="row-even"><td><p>initial_data.parameter.execution_engine</p></td>
+<td><div class="line-block">
+<div class="line">Specification of the execution engine</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line"><kbd class="kbd docutils literal notranslate">Ansible</kbd>-<kbd class="kbd docutils literal notranslate">Core</kbd>: Community edition of Ansible</div>
+<div class="line"><kbd class="kbd docutils literal notranslate">Ansible</kbd> <kbd class="kbd docutils literal notranslate">Automation</kbd> <kbd class="kbd docutils literal notranslate">Controller</kbd>: Red Hat Ansible Automation Controller</div>
+<div class="line"><kbd class="kbd docutils literal notranslate">Ansible</kbd> <kbd class="kbd docutils literal notranslate">Execution</kbd> <kbd class="kbd docutils literal notranslate">Agent</kbd>: Ansible Execution Agent</div>
+<div class="line">Specify any one of the above.</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>initial_data.parameter.representative_server</p></td>
+<td><div class="line-block">
+<div class="line">Representative host</div>
+<div class="line">Select the Ansible Automation Controller host that communicates with Exastro IT Automation from the list of hosts registered in <span class="menuselection">Ansible Automation Controller Host List</span>.</div>
+<div class="line">* Required when the execution engine is Ansible Automation Controller</div>
+</div>
+</td>
+<td><p>Ansible Automation Controller host</p></td>
+</tr>
+<tr class="row-even"><td><p>initial_data.parameter.ansible_automation_controller_protocol</p></td>
+<td><div class="line-block">
+<div class="line">Enter either <kbd class="kbd docutils literal notranslate">http</kbd> or <kbd class="kbd docutils literal notranslate">https</kbd> as the communication protocol with the Ansible Automation Controller server.</div>
+<div class="line">Normally https.</div>
+<div class="line">* Required when the execution engine is Ansible Automation Controller</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line"><kbd class="kbd docutils literal notranslate">http</kbd></div>
+<div class="line"><kbd class="kbd docutils literal notranslate">https</kbd></div>
+<div class="line">Either of the above.</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>initial_data.parameter.ansible_automation_controller_port</p></td>
+<td><div class="line-block">
+<div class="line">Enter the connection port (80/443) of the Ansible Automation Controller server. Normally HTTPS (443).</div>
+<div class="line">* Required when the execution engine is Ansible Automation Controller</div>
+</div>
+</td>
+<td><p>Port number</p></td>
+</tr>
+<tr class="row-even"><td><p>initial_data.parameter.organization_name</p></td>
+<td><div class="line-block">
+<div class="line">Select the organization name registered in the Ansible Automation Controller server</div>
+<div class="line">* Required when the execution engine is other than Ansible Core</div>
+</div>
+</td>
+<td><p>Organization name string</p></td>
+</tr>
+<tr class="row-odd"><td><p>initial_data.parameter.authentication_token</p></td>
+<td><div class="line-block">
+<div class="line">Enter the authentication token of the user who connects from Exastro IT Automation to the Ansible Automation Controller server.</div>
+<div class="line">* Required when the execution engine is Ansible Automation Controller</div>
+</div>
+</td>
+<td><p>Authentication token string</p></td>
+</tr>
+<tr class="row-even"><td><p>initial_data.parameter.delete_runtime_data</p></td>
+<td><div class="line-block">
+<div class="line">Select whether to delete the data resources temporarily generated in Exastro IT Automation and Ansible Automation Controller during job execution after the job ends.</div>
+<div class="line">* Required when the execution engine is Ansible Automation Controller</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line"><kbd class="kbd docutils literal notranslate">True</kbd> : Delete the resources when the job ends</div>
+<div class="line"><kbd class="kbd docutils literal notranslate">False</kbd> : Do not delete the resources when the job ends</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>initial_data.parameter.proxy_address</p></td>
+<td><div class="line-block">
+<div class="line">If Exastro IT Automation is in a proxy environment, this setting may be required for connectivity to the Ansible/Ansible Automation Controller server.</div>
+<div class="line">If the URL of the proxy server is <a class="reference external" href="http://proxy.example.com:8080">http://proxy.example.com:8080</a>, enter <kbd class="kbd docutils literal notranslate">http://proxy.example.com</kbd>.</div>
+<div class="line">* Maximum of 128 bytes</div>
+</div>
+</td>
+<td><p>URL of the proxy server</p></td>
+</tr>
+<tr class="row-even"><td><p>initial_data.parameter.proxy_port</p></td>
+<td><div class="line-block">
+<div class="line">If Exastro IT Automation is in a proxy environment, this setting may be required for connectivity to the Ansible/Ansible Automation Controller server.</div>
+<div class="line">If the URL of the proxy server is <a class="reference external" href="http://proxy.example.com:8080">http://proxy.example.com:8080</a>, enter <kbd class="kbd docutils literal notranslate">8080</kbd>.</div>
+</div>
+</td>
+<td><p>Port number of the proxy server</p></td>
+</tr>
+</tbody>
+</table>
+</details><div class="literal-block-wrapper docutils container" id="id11">
+<div class="code-block-caption"><span class="caption-number">Listing 5.20 </span><span class="caption-text">Command</span><a class="headerlink" href="#id11" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">ORG_ID</span><span class="o">=</span>org001
+<span class="nv">BASE64_BASIC</span><span class="o">=</span><span class="k">$(</span><span class="nb">echo</span><span class="w"> </span>-n<span class="w"> </span><span class="s2">"KEYCLOAK_USER:KEYCLOAK_PASSWORD"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="k">)</span>
+<span class="nv">BASE_URL</span><span class="o">=</span>http://exastro-suite-mng.example.local
+
+curl<span class="w"> </span>-X<span class="w"> </span><span class="s1">'POST'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s2">"http://</span><span class="si">${</span><span class="nv">BASE_URL</span><span class="si">}</span><span class="s2">/api/ita/</span><span class="si">${</span><span class="nv">ORG_ID</span><span class="si">}</span><span class="s2">/initial-settings/ansible/"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s1">'accept: application/json'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Authorization: Basic </span><span class="si">${</span><span class="nv">BASE64_BASIC</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s1">'Content-Type: application/json'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-d<span class="w"> </span><span class="s1">'{</span>
+<span class="s1">        "input_limit_setting": true,</span>
+<span class="s1">        "execution_engine_list": [</span>
+<span class="s1">          "Ansible Automation Controller", "Ansible Execution Agent"</span>
+<span class="s1">        ],</span>
+<span class="s1">        "initial_data": {</span>
+<span class="s1">          "ansible_automation_controller_host_list": [</span>
+<span class="s1">            {</span>
+<span class="s1">              "file": {</span>
+<span class="s1">                "ssh_private_key_file": "LS0tLS1CRUdJTiBPUEVOU1NIIFBSSVZBVEUgS0VZLS0tLS0KYjNCbGJuTnphQzFyWlhrdGRqRUFBQUFBQkc1dmJtVUFBQUFFYm05dVpRQUFBQUFBQUFBQkFBQUJsd0FBQUFkemMyZ3RjbgpOaEFBQUFBd0VBQVFBQUFZRUF0V0ZvVVA5ZkZSRlhUTTV0U2s4cmU1dTVEVjNqclF3VVd5d2swMkwrZ0tkNElsOFQ4TnBkCk40Z3ZGVkMxM1VueGNxc1pxVWdEWk41NnphSnMrdThQcTBlVjl2R0dkWmZDcU11OHRrbzh5WUw2MGQ2VUVoVXFOVVJkb1UKSEJ3bngzbjZidlNWMVE0em56V0JBNVBqOFl3SENiL0swVGFEMndvMkRkbFhqTXhhTlpXTXlpRFVMbE1pSk02VFdCU0lYMwo2emE5ZnI2cGFmak5Vc0hBTk9YSTdGbUFQcC9Jcy80TmtJVkhZN2M1UkJkUTUvNWgrTCtxRmlVazhKbE9vcFdnMjJOWWlXCkpKUGM0U09iTWxtRUY1OEdMdloxZTlCS0FvaXEvdWIvVmlhZG9hRFlyTzlEM0U3UW1NTldWMjNNMnMyN2tnS0ZKcFJJSUMKbmllZlJyaTdkOVhEYldoclBFY1FlRUMyZnNrRzVyY3Q0RFhrQUtVVCtSTkdwMll6bWZqSHlHNkRPWkJIa1RCNnJ5OVF3SgpRaFpFTjEvM3k2K0Q1V1BpbWlxeVFBNmtXdnZYZUtHWkhzZEhLdG5QaGZra1EyUWlteFgyWFRHaGZwdjRSUkUzZWNGUmxRClQvenRLeWg5enIzWmd4UU1nWHgwdEJ5V2dZSUJwZVZHa1dFTTVkeTNBQUFGa1BlMkRlYjN0ZzNtQUFBQUIzTnphQzF5YzIKRUFBQUdCQUxWaGFGRC9YeFVSVjB6T2JVcFBLM3VidVExZDQ2ME1GRnNzSk5OaS9vQ25lQ0pmRS9EYVhUZUlMeFZRdGQxSgo4WEtyR2FsSUEyVGVlczJpYlBydkQ2dEhsZmJ4aG5XWHdxakx2TFpLUE1tQyt0SGVsQklWS2pWRVhhRkJ3Y0o4ZDUrbTcwCmxkVU9NNTgxZ1FPVDQvR01Cd20veXRFMmc5c0tOZzNaVjR6TVdqV1ZqTW9nMUM1VElpVE9rMWdVaUY5K3Mydlg2K3FXbjQKelZMQndEVGx5T3haZ0Q2ZnlMUCtEWkNGUjJPM09VUVhVT2YrWWZpL3FoWWxKUENaVHFLVm9OdGpXSWxpU1QzT0VqbXpKWgpoQmVmQmk3MmRYdlFTZ0tJcXY3bS8xWW1uYUdnMkt6dlE5eE8wSmpEVmxkdHpOck51NUlDaFNhVVNDQXA0bm4wYTR1M2ZWCncyMW9henhIRUhoQXRuN0pCdWEzTGVBMTVBQ2xFL2tUUnFkbU01bjR4OGh1Z3ptUVI1RXdlcTh2VU1DVUlXUkRkZjk4dXYKZytWajRwb3Fza0FPcEZyNzEzaWhtUjdIUnlyWno0WDVKRU5rSXBzVjlsMHhvWDZiK0VVUk4zbkJVWlVFLzg3U3NvZmM2OQoyWU1VRElGOGRMUWNsb0dDQWFYbFJwRmhET1hjdHdBQUFBTUJBQUVBQUFHQkFMRHVJTzBKL3YwMUdqeXhETWswNjB5N2ZjCnM5TUErb3ZkNmw5QkpEK2RFVUM4c3poZWNuaTFEVlJtQjdoN3dpR2lYcUk3RU9yMGpoQVZmQVBxQ1ZQR3F1L09tVGRyOFUKMSswQ09NWjFLbEREdE5tdVRqQkpkdy9ZN2FDVTNXWlROZm1GeE51QzdKbUsrUWFKWk4yRWZTZVRjWVlNYXViL2JtUWc1RwpXZkhka1kyOW9VVzJ1bU9wOHArRzV4SS9qVHZpQXpHS3dmWG5FaUkxKzc0anQzZndTVzFkUEExKzVFUDRVZmphRUdwUlQzCnpaTlFnTTgrWDdNVWJyRklTdjJzQ0VWSU54cGJDSE9iQkRZcTdodUljeDdKUVEvcW5EMVJGdFhBa3d4M1ZkMFF4elZUTDUKZXF6ci9jc3h6S3l1M08yVE5weWVodE1SWVB6M2dXZ2xieFI1SStObWl1VGlTQWFHa1o2OXJqblY0bVNmL25xUnJwUWRpeAozS1E1bUZldVNUUFdEdXZQNFdWNlJybzBPajRjalZnNTlGNHVWM05xQmpvMFpXYmt1QnhZeDRBK2hsZjcwMmdMLzVMZTBPCllTc1dFS0U5aFhueHZ5b0NBUTBCLy9meDFnaHkxY2xQWi9JR3FpWDYwUEQrY0FmTnFWNmt6aFo5WmZmQmVOZ2x3NThRQUEKQU1FQTBqbVF4VVc2WW9ZRnovUFg5aXgrNEd3VXh4WWFTdlVYRDJHZGt4cGtkYS9EV3lKUlJFd1FjTzhPQTdhWUFhV0hxSwp1T1ZCWVJlY3h0Z01SbzUreUNpZjVoNE9HNzVyVEtSQ0NRLy9Td2hyS25iQjFoOVJ0Q2dWNjlSd0tMSUhxcXo0dGQ0V20wCkw0NmFtditjd0ZrVVdxOFRtdzNkR1NlV3AydURQcjVxSjVGWDlEdmZRWUNKSEVkNThnN2lESXdzMUd3VExKaTJ3L0J1QlEKbzB2MUw4dGo0eG1MTUxpcW1zdDZLRHM3cHBlOGpJYTgycHVTSUJ1ZWJ5Y3pKdXljcmNBQUFBd1FEbU5SV25qcisxWmJSdgpPRjJVT2hGQ2I2UVlpQkFsTzVuWVZQUnQ2amhMWmdvMjlkUVUwUmRnYzNObmtOdzY1ZFpQbnZVMTlaamkzcFBlRnVQczJQCnEyaDg1aFNCK3VRR3JodEovRGM2MU1ZS2k5cjkxQmtvd0ZHSDR3YW9mSUsyYmF1V2VFMGg3UFFmajhrSzZVbndLbnpPSTcKc1o2anJTZStxaHQwMzkxUzhTb2F1bkhnMXNsOTRYS092bG1RQUpQMHNuS2VMcGIyalZIR0ZTR0JRdG1GQUh2aXV6Zm5nUgpGc3hrd2ROSU1ERGxLNmxVMnFhbkppL0NBM0VOQldDLzhBQUFEQkFNbXoyUkVEbllkSjM0N2prWWFDNzNHdGtjWDZDN0NxCjZ6cGRXQkZ6Zjd0NkhJbzJMdUlPenVFa2IxV0VjOFZibTBHbTA1YkZ4YnFEYjF2OWpJRmErTG9qTHVOUmFoSEZHVFRRUDYKTk9DMzA2SDd2TWgwMStNUVJNaERKYW9GRlRRVy9uSVBIQldwcDVJNzFVN0FNa0d6cXJoWVU5dlVNSXBNS2taQUQyYWF3dwpreUp6eFZzTFhUQXhrT3BVU3lWZmJsZVBKZXJpVmIydmVXbm5RUmRnRm02empSeXpSTXlYODFkaldzelNDTVZUeWI2YW9GCjdBYjZPZzlib0lnRmVQU1FBQUFCTnpjR2hwYm5oQU1qWmxNR05pWkRrM05UZGxBUUlEQkFVRwotLS0tLUVORCBPUEVOU1NIIFBSSVZBVEUgS0VZLS0tLS0K"</span>
+<span class="s1">              },</span>
+<span class="s1">              "parameter": {</span>
+<span class="s1">                "host": "aap.example.com",</span>
+<span class="s1">                "authentication_method": "Key authentication (no passphrase)",</span>
+<span class="s1">                "user": "awx",</span>
+<span class="s1">                "password": null,</span>
+<span class="s1">                "ssh_private_key_file": "aap_id_rsa",</span>
+<span class="s1">                "passphrase": null,</span>
+<span class="s1">                "ansible_automation_controller_port": null,</span>
+<span class="s1">                "execution_node": "False",</span>
+<span class="s1">                "remarks": null</span>
+<span class="s1">              }</span>
+<span class="s1">            }</span>
+<span class="s1">          ],</span>
+<span class="s1">          "interface_info_ansible": {</span>
+<span class="s1">            "parameter": {</span>
+<span class="s1">              "execution_engine": "Ansible Automation Controller",</span>
+<span class="s1">              "representative_server": "aap.example.com",</span>
+<span class="s1">              "ansible_automation_controller_protocol": "https",</span>
+<span class="s1">              "ansible_automation_controller_port": "443",</span>
+<span class="s1">              "organization_name": null,</span>
+<span class="s1">              "authentication_token": "LwWw3dwoHGx19ZhP1YQZU0JdZzobFv",</span>
+<span class="s1">              "delete_runtime_data": "True",</span>
+<span class="s1">              "proxy_address": null,</span>
+<span class="s1">              "proxy_port": null</span>
+<span class="s1">            }</span>
+<span class="s1">          }</span>
+<span class="s1">        }</span>
+<span class="s1">      }'</span>
+</pre></div>
+</div>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<div class="line-block">
+<div class="line">Supplementary information about execution_engine_list</div>
+<div class="line">The following three execution engines can be listed in execution_engine_list.</div>
+<div class="line">- Ansible Core</div>
+<div class="line">- Ansible Automation Controller</div>
+<div class="line">- Ansible Execution Agent</div>
+<div class="line">The execution engines you list become available.</div>
+<div class="line">In the command example above, Ansible Automation Controller and Ansible Execution Agent become available.</div>
+</div>
+</div>
+</li>
+</ol>
+</div></div>
+</section>
+<section id="checking-the-ansible-automation-controller-integration">
+<h3><span class="section-number">5.2.3. </span>Checking the Ansible Automation Controller Integration<a class="headerlink" href="#checking-the-ansible-automation-controller-integration" title="Link to this heading">¶</a></h3>
+<ol class="arabic simple">
+<li><p>Check the result of organization creation.</p></li>
+</ol>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-1-VXNpbmcgY29uZmlndXJhdGlvbiBmaWxlcyBhbmQgc2NyaXB0cw==" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-1-VXNpbmcgY29uZmlndXJhdGlvbiBmaWxlcyBhbmQgc2NyaXB0cw==" name="VXNpbmcgY29uZmlndXJhdGlvbiBmaWxlcyBhbmQgc2NyaXB0cw==" role="tab" tabindex="0">Using configuration files and scripts</button><button aria-controls="panel-1-VXNpbmcgdGhlIFJFU1QgQVBJ" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-1-VXNpbmcgdGhlIFJFU1QgQVBJ" name="VXNpbmcgdGhlIFJFU1QgQVBJ" role="tab" tabindex="-1">Using the REST API</button></div><div aria-labelledby="tab-1-VXNpbmcgY29uZmlndXJhdGlvbiBmaWxlcyBhbmQgc2NyaXB0cw==" class="sphinx-tabs-panel group-tab" id="panel-1-VXNpbmcgY29uZmlndXJhdGlvbiBmaWxlcyBhbmQgc2NyaXB0cw==" name="VXNpbmcgY29uZmlndXJhdGlvbiBmaWxlcyBhbmQgc2NyaXB0cw==" role="tabpanel" tabindex="0"><div class="literal-block-wrapper docutils container" id="id12">
+<div class="code-block-caption"><span class="caption-number">Listing 5.21 </span><span class="caption-text">Command</span><a class="headerlink" href="#id12" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./exastro-platform/tools/get-initial-settings-ansible.sh
+
+organization<span class="w"> </span>id<span class="w"> </span>:<span class="w"> </span>INPUT-ORGANIZATION-ID-TO-SET<span class="w"> </span><span class="c1"># Organization ID to configure</span>
+
+your<span class="w"> </span>username<span class="w"> </span>:<span class="w"> </span>INPUT-YOUR-USERNAME<span class="w"> </span><span class="c1"># Enter the system administrator user name</span>
+your<span class="w"> </span>password<span class="w"> </span>:<span class="w"> </span>INPUT-USER-PASSWORD<span class="w"> </span><span class="c1"># Enter the system administrator password</span>
+</pre></div>
+</div>
+</div>
+<ul>
+<li><p>Result display</p>
+<p>A result of “000-00000” indicates that Ansible Automation Controller was created successfully.</p>
+<div class="literal-block-wrapper docutils container" id="id13">
+<div class="code-block-caption"><span class="caption-number">Listing 5.22 </span><span class="caption-text">Execution result (success example)</span><a class="headerlink" href="#id13" title="Link to this code">¶</a></div>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"data"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"execution_engine_list"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">      </span><span class="s2">"Ansible Automation Controller"</span>
+<span class="w">    </span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"initial_data"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"ansible_automation_controller_host_list"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">          </span><span class="nt">"file"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"ssh_private_key_file"</span><span class="p">:</span><span class="w"> </span><span class="s2">"LS0tLS1CRUdJTiBPUEVOU1NIIFBSSVZBVEUgS0VZLS0tLS0KYjNCbGJuTnphQzFyWlhrdGRqRUFBQUFBQkc1dmJtVUFBQUFFYm05dVpRQUFBQUFBQUFBQkFBQUJsd0FBQUFkemMyZ3RjbgpOaEFBQUFBd0VBQVFBQUFZRUF0V0ZvVVA5ZkZSRlhUTTV0U2s4cmU1dTVEVjNqclF3VVd5d2swMkwrZ0tkNElsOFQ4TnBkCk40Z3ZGVkMxM1VueGNxc1pxVWdEWk41NnphSnMrdThQcTBlVjl2R0dkWmZDcU11OHRrbzh5WUw2MGQ2VUVoVXFOVVJkb1UKSEJ3bngzbjZidlNWMVE0em56V0JBNVBqOFl3SENiL0swVGFEMndvMkRkbFhqTXhhTlpXTXlpRFVMbE1pSk02VFdCU0lYMwo2emE5ZnI2cGFmak5Vc0hBTk9YSTdGbUFQcC9Jcy80TmtJVkhZN2M1UkJkUTUvNWgrTCtxRmlVazhKbE9vcFdnMjJOWWlXCkpKUGM0U09iTWxtRUY1OEdMdloxZTlCS0FvaXEvdWIvVmlhZG9hRFlyTzlEM0U3UW1NTldWMjNNMnMyN2tnS0ZKcFJJSUMKbmllZlJyaTdkOVhEYldoclBFY1FlRUMyZnNrRzVyY3Q0RFhrQUtVVCtSTkdwMll6bWZqSHlHNkRPWkJIa1RCNnJ5OVF3SgpRaFpFTjEvM3k2K0Q1V1BpbWlxeVFBNmtXdnZYZUtHWkhzZEhLdG5QaGZra1EyUWlteFgyWFRHaGZwdjRSUkUzZWNGUmxRClQvenRLeWg5enIzWmd4UU1nWHgwdEJ5V2dZSUJwZVZHa1dFTTVkeTNBQUFGa1BlMkRlYjN0ZzNtQUFBQUIzTnphQzF5YzIKRUFBQUdCQUxWaGFGRC9YeFVSVjB6T2JVcFBLM3VidVExZDQ2ME1GRnNzSk5OaS9vQ25lQ0pmRS9EYVhUZUlMeFZRdGQxSgo4WEtyR2FsSUEyVGVlczJpYlBydkQ2dEhsZmJ4aG5XWHdxakx2TFpLUE1tQyt0SGVsQklWS2pWRVhhRkJ3Y0o4ZDUrbTcwCmxkVU9NNTgxZ1FPVDQvR01Cd20veXRFMmc5c0tOZzNaVjR6TVdqV1ZqTW9nMUM1VElpVE9rMWdVaUY5K3Mydlg2K3FXbjQKelZMQndEVGx5T3haZ0Q2ZnlMUCtEWkNGUjJPM09VUVhVT2YrWWZpL3FoWWxKUENaVHFLVm9OdGpXSWxpU1QzT0VqbXpKWgpoQmVmQmk3MmRYdlFTZ0tJcXY3bS8xWW1uYUdnMkt6dlE5eE8wSmpEVmxkdHpOck51NUlDaFNhVVNDQXA0bm4wYTR1M2ZWCncyMW9henhIRUhoQXRuN0pCdWEzTGVBMTVBQ2xFL2tUUnFkbU01bjR4OGh1Z3ptUVI1RXdlcTh2VU1DVUlXUkRkZjk4dXYKZytWajRwb3Fza0FPcEZyNzEzaWhtUjdIUnlyWno0WDVKRU5rSXBzVjlsMHhvWDZiK0VVUk4zbkJVWlVFLzg3U3NvZmM2OQoyWU1VRElGOGRMUWNsb0dDQWFYbFJwRmhET1hjdHdBQUFBTUJBQUVBQUFHQkFMRHVJTzBKL3YwMUdqeXhETWswNjB5N2ZjCnM5TUErb3ZkNmw5QkpEK2RFVUM4c3poZWNuaTFEVlJtQjdoN3dpR2lYcUk3RU9yMGpoQVZmQVBxQ1ZQR3F1L09tVGRyOFUKMSswQ09NWjFLbEREdE5tdVRqQkpkdy9ZN2FDVTNXWlROZm1GeE51QzdKbUsrUWFKWk4yRWZTZVRjWVlNYXViL2JtUWc1RwpXZkhka1kyOW9VVzJ1bU9wOHArRzV4SS9qVHZpQXpHS3dmWG5FaUkxKzc0anQzZndTVzFkUEExKzVFUDRVZmphRUdwUlQzCnpaTlFnTTgrWDdNVWJyRklTdjJzQ0VWSU54cGJDSE9iQkRZcTdodUljeDdKUVEvcW5EMVJGdFhBa3d4M1ZkMFF4elZUTDUKZXF6ci9jc3h6S3l1M08yVE5weWVodE1SWVB6M2dXZ2xieFI1SStObWl1VGlTQWFHa1o2OXJqblY0bVNmL25xUnJwUWRpeAozS1E1bUZldVNUUFdEdXZQNFdWNlJybzBPajRjalZnNTlGNHVWM05xQmpvMFpXYmt1QnhZeDRBK2hsZjcwMmdMLzVMZTBPCllTc1dFS0U5aFhueHZ5b0NBUTBCLy9meDFnaHkxY2xQWi9JR3FpWDYwUEQrY0FmTnFWNmt6aFo5WmZmQmVOZ2x3NThRQUEKQU1FQTBqbVF4VVc2WW9ZRnovUFg5aXgrNEd3VXh4WWFTdlVYRDJHZGt4cGtkYS9EV3lKUlJFd1FjTzhPQTdhWUFhV0hxSwp1T1ZCWVJlY3h0Z01SbzUreUNpZjVoNE9HNzVyVEtSQ0NRLy9Td2hyS25iQjFoOVJ0Q2dWNjlSd0tMSUhxcXo0dGQ0V20wCkw0NmFtditjd0ZrVVdxOFRtdzNkR1NlV3AydURQcjVxSjVGWDlEdmZRWUNKSEVkNThnN2lESXdzMUd3VExKaTJ3L0J1QlEKbzB2MUw4dGo0eG1MTUxpcW1zdDZLRHM3cHBlOGpJYTgycHVTSUJ1ZWJ5Y3pKdXljcmNBQUFBd1FEbU5SV25qcisxWmJSdgpPRjJVT2hGQ2I2UVlpQkFsTzVuWVZQUnQ2amhMWmdvMjlkUVUwUmRnYzNObmtOdzY1ZFpQbnZVMTlaamkzcFBlRnVQczJQCnEyaDg1aFNCK3VRR3JodEovRGM2MU1ZS2k5cjkxQmtvd0ZHSDR3YW9mSUsyYmF1V2VFMGg3UFFmajhrSzZVbndLbnpPSTcKc1o2anJTZStxaHQwMzkxUzhTb2F1bkhnMXNsOTRYS092bG1RQUpQMHNuS2VMcGIyalZIR0ZTR0JRdG1GQUh2aXV6Zm5nUgpGc3hrd2ROSU1ERGxLNmxVMnFhbkppL0NBM0VOQldDLzhBQUFEQkFNbXoyUkVEbllkSjM0N2prWWFDNzNHdGtjWDZDN0NxCjZ6cGRXQkZ6Zjd0NkhJbzJMdUlPenVFa2IxV0VjOFZibTBHbTA1YkZ4YnFEYjF2OWpJRmErTG9qTHVOUmFoSEZHVFRRUDYKTk9DMzA2SDd2TWgwMStNUVJNaERKYW9GRlRRVy9uSVBIQldwcDVJNzFVN0FNa0d6cXJoWVU5dlVNSXBNS2taQUQyYWF3dwpreUp6eFZzTFhUQXhrT3BVU3lWZmJsZVBKZXJpVmIydmVXbm5RUmRnRm02empSeXpSTXlYODFkaldzelNDTVZUeWI2YW9GCjdBYjZPZzlib0lnRmVQU1FBQUFCTnpjR2hwYm5oQU1qWmxNR05pWkRrM05UZGxBUUlEQkFVRwotLS0tLUVORCBPUEVOU1NIIFBSSVZBVEUgS0VZLS0tLS0K"</span>
+<span class="w">          </span><span class="p">},</span>
+<span class="w">          </span><span class="nt">"parameter"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"authentication_method"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Key authentication (no passphrase)"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"host"</span><span class="p">:</span><span class="w"> </span><span class="s2">"aap.example.com"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"ansible_automation_controller_port"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"execution_node"</span><span class="p">:</span><span class="w"> </span><span class="s2">"False"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"passphrase"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"password"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"remarks"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"ssh_private_key_file"</span><span class="p">:</span><span class="w"> </span><span class="s2">"aap_id_rsa"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"user"</span><span class="p">:</span><span class="w"> </span><span class="s2">"awx"</span>
+<span class="w">          </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">      </span><span class="p">],</span>
+<span class="w">      </span><span class="nt">"interface_info_ansible"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"parameter"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">          </span><span class="nt">"ansible_automation_controller_port"</span><span class="p">:</span><span class="w"> </span><span class="s2">"443"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"ansible_automation_controller_protocol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"authentication_token"</span><span class="p">:</span><span class="w"> </span><span class="s2">"LwWw3dwoHGx19ZhP1YQZU0JdZzobFv"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"delete_runtime_data"</span><span class="p">:</span><span class="w"> </span><span class="s2">"True"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"execution_engine"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Ansible Automation Controller"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"organization_name"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"proxy_address"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"proxy_port"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"representative_server"</span><span class="p">:</span><span class="w"> </span><span class="s2">"aap.example.com"</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"input_limit_setting"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SUCCESS"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"result"</span><span class="p">:</span><span class="w"> </span><span class="s2">"000-00000"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"ts"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2023-02-03T14:47:10.185Z"</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div>
+</li>
+<li><p>Example of the result display on failure</p>
+<div class="literal-block-wrapper docutils container" id="id14">
+<div class="code-block-caption"><span class="caption-number">Listing 5.23 </span><span class="caption-text">Execution result (failure example)</span><a class="headerlink" href="#id14" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>...
+&lt;<span class="w"> </span>HTTP/1.1<span class="w"> </span><span class="m">400</span><span class="w"> </span>BAD<span class="w"> </span>REQUEST
+&lt;<span class="w"> </span>Date:<span class="w"> </span>Thu,<span class="w"> </span><span class="m">18</span><span class="w"> </span>Aug<span class="w"> </span><span class="m">2022</span><span class="w"> </span><span class="m">05</span>:29:35<span class="w"> </span>GMT
+&lt;<span class="w"> </span>Server:<span class="w"> </span>Apache/2.4.37<span class="w"> </span><span class="o">(</span>Red<span class="w"> </span>Hat<span class="w"> </span>Enterprise<span class="w"> </span>Linux<span class="o">)</span><span class="w"> </span>mod_wsgi/4.7.1<span class="w"> </span>Python/3.9
+&lt;<span class="w"> </span>Content-Length:<span class="w"> </span><span class="m">252</span>
+&lt;<span class="w"> </span>Connection:<span class="w"> </span>close
+&lt;<span class="w"> </span>Content-Type:<span class="w"> </span>application/json
+&lt;
+<span class="o">{</span><span class="w"> </span><span class="o">[</span><span class="m">252</span><span class="w"> </span>bytes<span class="w"> </span>data<span class="o">]</span>
+*<span class="w"> </span>Closing<span class="w"> </span>connection<span class="w"> </span><span class="m">0</span>
+<span class="o">{</span>
+<span class="w">  </span><span class="s2">"data"</span>:<span class="w"> </span>null,
+<span class="w">  </span><span class="s2">"message"</span>:<span class="w"> </span><span class="s2">"Error message,</span>
+<span class="s2">  "</span>result<span class="s2">": "</span>Error<span class="w"> </span>code<span class="s2">",</span>
+<span class="s2">  "</span>ts<span class="s2">": "</span><span class="m">2022</span>-08-18T05:29:35.643Z<span class="s2">"</span>
+<span class="s2">}</span>
+</pre></div>
+</div>
+</div>
+</li>
+</ul>
+</div><div aria-labelledby="tab-1-VXNpbmcgdGhlIFJFU1QgQVBJ" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-1-VXNpbmcgdGhlIFJFU1QgQVBJ" name="VXNpbmcgdGhlIFJFU1QgQVBJ" role="tabpanel" tabindex="0"><div class="literal-block-wrapper docutils container" id="id15">
+<div class="code-block-caption"><span class="caption-number">Listing 5.24 </span><span class="caption-text">Command</span><a class="headerlink" href="#id15" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>-X<span class="w"> </span><span class="s1">'GET'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s1">'http://exastro-suite-mng.example.local/api/ita/org001/initial-settings/ansible/'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">   </span>-H<span class="w"> </span><span class="s1">'accept: application/json'</span>
+</pre></div>
+</div>
+</div>
+<ul>
+<li><p>Result display</p>
+<p>A result of “000-00000” indicates that Ansible Automation Controller was created successfully.</p>
+<div class="literal-block-wrapper docutils container" id="id16">
+<div class="code-block-caption"><span class="caption-number">Listing 5.25 </span><span class="caption-text">Execution result (success example)</span><a class="headerlink" href="#id16" title="Link to this code">¶</a></div>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"data"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"execution_engine_list"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">      </span><span class="s2">"Ansible Automation Controller"</span>
+<span class="w">    </span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"initial_data"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"ansible_automation_controller_host_list"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">          </span><span class="nt">"file"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"ssh_private_key_file"</span><span class="p">:</span><span class="w"> </span><span class="s2">"LS0tLS1CRUdJTiBPUEVOU1NIIFBSSVZBVEUgS0VZLS0tLS0KYjNCbGJuTnphQzFyWlhrdGRqRUFBQUFBQkc1dmJtVUFBQUFFYm05dVpRQUFBQUFBQUFBQkFBQUJsd0FBQUFkemMyZ3RjbgpOaEFBQUFBd0VBQVFBQUFZRUF0V0ZvVVA5ZkZSRlhUTTV0U2s4cmU1dTVEVjNqclF3VVd5d2swMkwrZ0tkNElsOFQ4TnBkCk40Z3ZGVkMxM1VueGNxc1pxVWdEWk41NnphSnMrdThQcTBlVjl2R0dkWmZDcU11OHRrbzh5WUw2MGQ2VUVoVXFOVVJkb1UKSEJ3bngzbjZidlNWMVE0em56V0JBNVBqOFl3SENiL0swVGFEMndvMkRkbFhqTXhhTlpXTXlpRFVMbE1pSk02VFdCU0lYMwo2emE5ZnI2cGFmak5Vc0hBTk9YSTdGbUFQcC9Jcy80TmtJVkhZN2M1UkJkUTUvNWgrTCtxRmlVazhKbE9vcFdnMjJOWWlXCkpKUGM0U09iTWxtRUY1OEdMdloxZTlCS0FvaXEvdWIvVmlhZG9hRFlyTzlEM0U3UW1NTldWMjNNMnMyN2tnS0ZKcFJJSUMKbmllZlJyaTdkOVhEYldoclBFY1FlRUMyZnNrRzVyY3Q0RFhrQUtVVCtSTkdwMll6bWZqSHlHNkRPWkJIa1RCNnJ5OVF3SgpRaFpFTjEvM3k2K0Q1V1BpbWlxeVFBNmtXdnZYZUtHWkhzZEhLdG5QaGZra1EyUWlteFgyWFRHaGZwdjRSUkUzZWNGUmxRClQvenRLeWg5enIzWmd4UU1nWHgwdEJ5V2dZSUJwZVZHa1dFTTVkeTNBQUFGa1BlMkRlYjN0ZzNtQUFBQUIzTnphQzF5YzIKRUFBQUdCQUxWaGFGRC9YeFVSVjB6T2JVcFBLM3VidVExZDQ2ME1GRnNzSk5OaS9vQ25lQ0pmRS9EYVhUZUlMeFZRdGQxSgo4WEtyR2FsSUEyVGVlczJpYlBydkQ2dEhsZmJ4aG5XWHdxakx2TFpLUE1tQyt0SGVsQklWS2pWRVhhRkJ3Y0o4ZDUrbTcwCmxkVU9NNTgxZ1FPVDQvR01Cd20veXRFMmc5c0tOZzNaVjR6TVdqV1ZqTW9nMUM1VElpVE9rMWdVaUY5K3Mydlg2K3FXbjQKelZMQndEVGx5T3haZ0Q2ZnlMUCtEWkNGUjJPM09VUVhVT2YrWWZpL3FoWWxKUENaVHFLVm9OdGpXSWxpU1QzT0VqbXpKWgpoQmVmQmk3MmRYdlFTZ0tJcXY3bS8xWW1uYUdnMkt6dlE5eE8wSmpEVmxkdHpOck51NUlDaFNhVVNDQXA0bm4wYTR1M2ZWCncyMW9henhIRUhoQXRuN0pCdWEzTGVBMTVBQ2xFL2tUUnFkbU01bjR4OGh1Z3ptUVI1RXdlcTh2VU1DVUlXUkRkZjk4dXYKZytWajRwb3Fza0FPcEZyNzEzaWhtUjdIUnlyWno0WDVKRU5rSXBzVjlsMHhvWDZiK0VVUk4zbkJVWlVFLzg3U3NvZmM2OQoyWU1VRElGOGRMUWNsb0dDQWFYbFJwRmhET1hjdHdBQUFBTUJBQUVBQUFHQkFMRHVJTzBKL3YwMUdqeXhETWswNjB5N2ZjCnM5TUErb3ZkNmw5QkpEK2RFVUM4c3poZWNuaTFEVlJtQjdoN3dpR2lYcUk3RU9yMGpoQVZmQVBxQ1ZQR3F1L09tVGRyOFUKMSswQ09NWjFLbEREdE5tdVRqQkpkdy9ZN2FDVTNXWlROZm1GeE51QzdKbUsrUWFKWk4yRWZTZVRjWVlNYXViL2JtUWc1RwpXZkhka1kyOW9VVzJ1bU9wOHArRzV4SS9qVHZpQXpHS3dmWG5FaUkxKzc0anQzZndTVzFkUEExKzVFUDRVZmphRUdwUlQzCnpaTlFnTTgrWDdNVWJyRklTdjJzQ0VWSU54cGJDSE9iQkRZcTdodUljeDdKUVEvcW5EMVJGdFhBa3d4M1ZkMFF4elZUTDUKZXF6ci9jc3h6S3l1M08yVE5weWVodE1SWVB6M2dXZ2xieFI1SStObWl1VGlTQWFHa1o2OXJqblY0bVNmL25xUnJwUWRpeAozS1E1bUZldVNUUFdEdXZQNFdWNlJybzBPajRjalZnNTlGNHVWM05xQmpvMFpXYmt1QnhZeDRBK2hsZjcwMmdMLzVMZTBPCllTc1dFS0U5aFhueHZ5b0NBUTBCLy9meDFnaHkxY2xQWi9JR3FpWDYwUEQrY0FmTnFWNmt6aFo5WmZmQmVOZ2x3NThRQUEKQU1FQTBqbVF4VVc2WW9ZRnovUFg5aXgrNEd3VXh4WWFTdlVYRDJHZGt4cGtkYS9EV3lKUlJFd1FjTzhPQTdhWUFhV0hxSwp1T1ZCWVJlY3h0Z01SbzUreUNpZjVoNE9HNzVyVEtSQ0NRLy9Td2hyS25iQjFoOVJ0Q2dWNjlSd0tMSUhxcXo0dGQ0V20wCkw0NmFtditjd0ZrVVdxOFRtdzNkR1NlV3AydURQcjVxSjVGWDlEdmZRWUNKSEVkNThnN2lESXdzMUd3VExKaTJ3L0J1QlEKbzB2MUw4dGo0eG1MTUxpcW1zdDZLRHM3cHBlOGpJYTgycHVTSUJ1ZWJ5Y3pKdXljcmNBQUFBd1FEbU5SV25qcisxWmJSdgpPRjJVT2hGQ2I2UVlpQkFsTzVuWVZQUnQ2amhMWmdvMjlkUVUwUmRnYzNObmtOdzY1ZFpQbnZVMTlaamkzcFBlRnVQczJQCnEyaDg1aFNCK3VRR3JodEovRGM2MU1ZS2k5cjkxQmtvd0ZHSDR3YW9mSUsyYmF1V2VFMGg3UFFmajhrSzZVbndLbnpPSTcKc1o2anJTZStxaHQwMzkxUzhTb2F1bkhnMXNsOTRYS092bG1RQUpQMHNuS2VMcGIyalZIR0ZTR0JRdG1GQUh2aXV6Zm5nUgpGc3hrd2ROSU1ERGxLNmxVMnFhbkppL0NBM0VOQldDLzhBQUFEQkFNbXoyUkVEbllkSjM0N2prWWFDNzNHdGtjWDZDN0NxCjZ6cGRXQkZ6Zjd0NkhJbzJMdUlPenVFa2IxV0VjOFZibTBHbTA1YkZ4YnFEYjF2OWpJRmErTG9qTHVOUmFoSEZHVFRRUDYKTk9DMzA2SDd2TWgwMStNUVJNaERKYW9GRlRRVy9uSVBIQldwcDVJNzFVN0FNa0d6cXJoWVU5dlVNSXBNS2taQUQyYWF3dwpreUp6eFZzTFhUQXhrT3BVU3lWZmJsZVBKZXJpVmIydmVXbm5RUmRnRm02empSeXpSTXlYODFkaldzelNDTVZUeWI2YW9GCjdBYjZPZzlib0lnRmVQU1FBQUFCTnpjR2hwYm5oQU1qWmxNR05pWkRrM05UZGxBUUlEQkFVRwotLS0tLUVORCBPUEVOU1NIIFBSSVZBVEUgS0VZLS0tLS0K"</span>
+<span class="w">          </span><span class="p">},</span>
+<span class="w">          </span><span class="nt">"parameter"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"authentication_method"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Key authentication (no passphrase)"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"host"</span><span class="p">:</span><span class="w"> </span><span class="s2">"aap.example.com"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"ansible_automation_controller_port"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"execution_node"</span><span class="p">:</span><span class="w"> </span><span class="s2">"False"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"passphrase"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"password"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"remarks"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"ssh_private_key_file"</span><span class="p">:</span><span class="w"> </span><span class="s2">"aap_id_rsa"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"user"</span><span class="p">:</span><span class="w"> </span><span class="s2">"awx"</span>
+<span class="w">          </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">      </span><span class="p">],</span>
+<span class="w">      </span><span class="nt">"interface_info_ansible"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"parameter"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">          </span><span class="nt">"ansible_automation_controller_port"</span><span class="p">:</span><span class="w"> </span><span class="s2">"443"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"ansible_automation_controller_protocol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"authentication_token"</span><span class="p">:</span><span class="w"> </span><span class="s2">"LwWw3dwoHGx19ZhP1YQZU0JdZzobFv"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"delete_runtime_data"</span><span class="p">:</span><span class="w"> </span><span class="s2">"True"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"execution_engine"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Ansible Automation Controller"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"organization_name"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"proxy_address"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"proxy_port"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"representative_server"</span><span class="p">:</span><span class="w"> </span><span class="s2">"aap.example.com"</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"input_limit_setting"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SUCCESS"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"result"</span><span class="p">:</span><span class="w"> </span><span class="s2">"000-00000"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"ts"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2023-02-03T14:47:10.185Z"</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div>
+</li>
+<li><p>Example of the result display on failure</p>
+<div class="literal-block-wrapper docutils container" id="id17">
+<div class="code-block-caption"><span class="caption-number">Listing 5.26 </span><span class="caption-text">Execution result (failure example)</span><a class="headerlink" href="#id17" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>...
+&lt;<span class="w"> </span>HTTP/1.1<span class="w"> </span><span class="m">400</span><span class="w"> </span>BAD<span class="w"> </span>REQUEST
+&lt;<span class="w"> </span>Date:<span class="w"> </span>Thu,<span class="w"> </span><span class="m">18</span><span class="w"> </span>Aug<span class="w"> </span><span class="m">2022</span><span class="w"> </span><span class="m">05</span>:29:35<span class="w"> </span>GMT
+&lt;<span class="w"> </span>Server:<span class="w"> </span>Apache/2.4.37<span class="w"> </span><span class="o">(</span>Red<span class="w"> </span>Hat<span class="w"> </span>Enterprise<span class="w"> </span>Linux<span class="o">)</span><span class="w"> </span>mod_wsgi/4.7.1<span class="w"> </span>Python/3.9
+&lt;<span class="w"> </span>Content-Length:<span class="w"> </span><span class="m">252</span>
+&lt;<span class="w"> </span>Connection:<span class="w"> </span>close
+&lt;<span class="w"> </span>Content-Type:<span class="w"> </span>application/json
+&lt;
+<span class="o">{</span><span class="w"> </span><span class="o">[</span><span class="m">252</span><span class="w"> </span>bytes<span class="w"> </span>data<span class="o">]</span>
+*<span class="w"> </span>Closing<span class="w"> </span>connection<span class="w"> </span><span class="m">0</span>
+<span class="o">{</span>
+<span class="w">  </span><span class="s2">"data"</span>:<span class="w"> </span>null,
+<span class="w">  </span><span class="s2">"message"</span>:<span class="w"> </span><span class="s2">"Error message,</span>
+<span class="s2">  "</span>result<span class="s2">": "</span>Error<span class="w"> </span>code<span class="s2">",</span>
+<span class="s2">  "</span>ts<span class="s2">": "</span><span class="m">2022</span>-08-18T05:29:35.643Z<span class="s2">"</span>
+<span class="s2">}</span>
+</pre></div>
+</div>
+</div>
+</li>
+</ul>
+</div></div>
+</section>
+<section id="other-restrictions-and-notes">
+<h3><span class="section-number">5.2.4. </span>Other Restrictions and Notes<a class="headerlink" href="#other-restrictions-and-notes" title="Link to this heading">¶</a></h3>
+<section id="re-running-ansible-automation-controller-registration">
+<h4><span class="section-number">5.2.4.1. </span>Re-running Ansible Automation Controller Registration<a class="headerlink" href="#re-running-ansible-automation-controller-registration" title="Link to this heading">¶</a></h4>
+<div class="line-block">
+<div class="line">To re-run Ansible Automation Controller registration, edit the configuration file and then run the script again.</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id18">
+<div class="code-block-caption"><span class="caption-number">Listing 5.27 </span><span class="caption-text">Command</span><a class="headerlink" href="#id18" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>vi<span class="w"> </span>./exastro-platform/tools/initial-settings-ansible.json
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id19">
+<div class="code-block-caption"><span class="caption-number">Listing 5.28 </span><span class="caption-text">Command</span><a class="headerlink" href="#id19" title="Link to this code">¶</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./exastro-platform/tools/initial-settings-ansible.sh<span class="w"> </span>./exastro-platform/tools/initial-settings-ansible.json
+</pre></div>
+</div>
+</div>
+</section>
+</section>
+</section>
+</section>
+
+
+</div>
+
+
+<div id="articleNavigation">
+  <ul>
+    <li class="prev"><a href="settings_running_state.html" title="Previous topic"><span>Previous topic</span><span class="section-number">4. </span>System Status Settings</a></li>
+    <li class="next"><a href="keycloak_console.html" title="Next topic"><span>Next topic</span><span class="section-number">6. </span>Keycloak Console</a></li>
+  </ul>
+</div>
+
+
+<div id="pageTopLink">
+  <a href="#container"><i>↑</i> Page Top</a>
+</div>
+
+</article>
+</div>
+</main>
+</div><!-- End #contents -->
+<div id="footer">
+  <footer class="divInner">
+    <small>Copyright © 2019-2026 NEC Corporation</small>
+    <small><a href="/en/2.10/terms/en.html">サイト規約</a></small>
+  </footer>
+</div><!-- End #footer -->
+
+<div id="overlay"></div>
+<div id="grayBack"></div>
+
+</div><!-- End #container -->
+  </body>
+</html>

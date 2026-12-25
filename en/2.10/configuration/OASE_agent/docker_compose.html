@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-144561796-1"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'UA-144561796-1');
+    </script>
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    
+    <title>3. OASE Agent on Docker Compose &#8212; Documentation  documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=fe63c2af" />
+    <link rel="stylesheet" type="text/css" href="../../_static/option.css?v=49ab891d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/exastro_documents.css?v=826bbf11" />
+    <link rel="stylesheet" type="text/css" href="../../_static/swagger/swagger-ui.css?v=ab82c586" />
+    
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=3e58b9f8"></script>
+    <script src="../../_static/jquery-3.6.3.min.js?v=25455f10"></script>
+    <script src="../../_static/exastro_documents.js?v=ff50fb31"></script>
+    <script src="../../_static/swagger/swagger-ui-bundle.js?v=ec73a32a"></script>
+    <script src="../../_static/swagger/swagger-ui-standalone-preset.js?v=88d26966"></script>
+    <link rel="icon" href="../../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Terraform" href="../terraform/index.html" />
+    <link rel="prev" title="2. OASE Agent on Kubernetes" href="kubernetes.html" /> 
+  </head>
+<body id="page" class="en">
+
+
+<div id="container">
+
+<div id="header">
+  <header class="divInner">
+    <!-- Exastro logo -->
+    <div id="logo"><a href="https://ita.exastro.org/"><img src="../../_static/img/exastro.svg" alt="Exastro"></a></div>
+    <!-- Project name -->
+    <div id="projectName"><a href="../../index.html">Documentation</a></div>
+    <!-- Heaedr navigation -->
+    <div id="headerSearch">
+      <form class="search" action="../../search.html" method="get">
+        <input type="text" name="q" aria-labelledby="searchlabel">
+        <button type="submit" value="Go"><img src="../../_static/img/search.png" alt="Go"></button>
+      </form>
+    </div>
+  </header>
+</div><!-- End #header -->
+
+
+<div id="toolbar">
+  <div class="divInner">
+    
+    <div id="documentVersion">
+      <dl>
+        <dt>Document version</dt>
+        <dd>
+          <div>
+            <select name="version" style="height: 20px;" onchange="location.href=value;">
+              <option value="../../../../en/2.10/configuration/OASE_agent/docker_compose.html" selected>current</option>
+              <option value="../../../../en/2.10/configuration/OASE_agent/docker_compose.html" selected>2.10(current)</option>
+              <option value="../../../../en/2.9/configuration/OASE_agent/docker_compose.html">2.9</option>
+              <option value="../../../../en/2.8/configuration/OASE_agent/docker_compose.html">2.8</option>
+              <option value="../../../../en/2.7/configuration/OASE_agent/docker_compose.html">2.7</option>
+              <option value="../../../../en/2.6/configuration/OASE_agent/docker_compose.html">2.6</option>
+              <option value="../../../../en/2.5/configuration/OASE_agent/docker_compose.html">2.5</option>
+              <option value="../../../../en/2.4/configuration/OASE_agent/docker_compose.html">2.4</option>
+              <option value="../../../../en/2.3/configuration/OASE_agent/docker_compose.html">2.3</option>
+              <option value="../../../../en/2.2/configuration/OASE_agent/docker_compose.html">2.2</option>
+              <option value="../../../../en/2.1/configuration/OASE_agent/docker_compose.html">2.1</option>
+              <option value="../../../../en/2.0/configuration/OASE_agent/docker_compose.html">2.0</option>
+            </select>
+          </div>
+        </dd>
+      </dl>
+    </div>
+
+    <div id="documentLanguage">
+      <dl>
+        <dt>Language</dt>
+        <dd>
+          <div>
+            <select name="lang" style="height: 20px;" onchange="location.href=value;">
+              <option value="../../../../ja/2.10/configuration/OASE_agent/docker_compose.html">日本語</option>
+              <option value="../../../../en/2.10/configuration/OASE_agent/docker_compose.html" selected>English</option>
+            </select>
+          </div>
+        </dd>
+      </dl>
+    </div>
+    <div id="toolbarNavigation">
+      <ul>
+        <li class="prev"><a href="kubernetes.html" title="Previous topic"><span class="section-number">2. </span>OASE Agent on Kubernetes</a></li>
+        <li class="next"><a href="../terraform/index.html" title="Next topic">Terraform</a></li>
+      </ul>
+    </div>
+  </div>
+</div><!-- End #toolbar -->
+
+<div id="sideMenu">
+
+  <div id="menuButton"></div>
+  
+  <aside class="divInner">
+   <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../overview/index.html">Overview</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Configuration and Construction guides</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../kubernetes/index.html">Kubernetes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../docker_compose/index.html">Docker Compose</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ansible/index.html">Ansible</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">OASE Agent</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="overview.html">1. Overview</a></li>
+<li class="toctree-l3"><a class="reference internal" href="kubernetes.html">2. OASE Agent on Kubernetes</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">3. OASE Agent on Docker Compose</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#introduction">3.1. Introduction</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#system-requirements">3.2. System Requirements</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#server-requirements">3.2.1. Server Requirements</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#verified-environments">3.2.2. Verified Environments</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../terraform/index.html">Terraform</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../client_requirements/index.html">Client Requirements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logging/index.html">Log</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../security/index.html">Security</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation/index.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../learn/index.html">Learn</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../manuals/index.html">Manuals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../templates/index.html">Templates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../kb/index.html">Knowledge Base</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../glossary/index.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../release_notes/index.html">Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../contribute/index.html">Contribute</a></li>
+</ul>
+
+   <!-- <ul>
+      <li class="toctree-l1"><a class="reference internal" href="../../../../genindex.html">索引</a></li>
+    </ul> -->
+    
+  </aside>
+</div><!-- End #sideMenu -->
+
+
+<div id="tableOfContents">
+  <div id="tocButton"></div>
+  <ul>
+<li><a class="reference internal" href="#">3. OASE Agent on Docker Compose</a><ul>
+<li><a class="reference internal" href="#introduction">3.1. Introduction</a></li>
+<li><a class="reference internal" href="#system-requirements">3.2. System Requirements</a><ul>
+<li><a class="reference internal" href="#server-requirements">3.2.1. Server Requirements</a></li>
+<li><a class="reference internal" href="#verified-environments">3.2.2. Verified Environments</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</div>
+
+
+<div id="contents">
+<main class="divInner">
+
+ <div id="breadcrumbs">
+  <ul>
+    <li><a href="../../index.html">HOME</a></li>
+    <li><a href="../index.html">Configuration and Construction guides</a></li>
+    <li><a href="index.html">OASE Agent</a></li>
+    
+    <li><span class="section-number">3. </span>OASE Agent on Docker Compose</li>
+  </ul>
+</div>
+
+<div id="article">
+<article class="divInner">
+<div class="body" role="main">
+
+  <section id="oase-agent-on-docker-compose">
+<h1><span class="section-number">3. </span>OASE Agent on Docker Compose<a class="headerlink" href="#oase-agent-on-docker-compose" title="Link to this heading">¶</a></h1>
+<section id="introduction">
+<h2><span class="section-number">3.1. </span>Introduction<a class="headerlink" href="#introduction" title="Link to this heading">¶</a></h2>
+<div class="line-block">
+<div class="line">This describes how to configure Exastro OASE Agent, which is required for integration with external systems when using OASE, when you want to start using it easily, for example for evaluation or temporary use.</div>
+<div class="line">If you want to build a system with high availability and service level, we recommend using the <a class="reference internal" href="kubernetes.html"><span class="doc">Kubernetes version of OASE Agent</span></a>.</div>
+</div>
+</section>
+<section id="system-requirements">
+<h2><span class="section-number">3.2. </span>System Requirements<a class="headerlink" href="#system-requirements" title="Link to this heading">¶</a></h2>
+<div class="line-block">
+<div class="line">The minimum required resources and versions of the container environment that have been verified are as follows.</div>
+</div>
+<section id="server-requirements">
+<h3><span class="section-number">3.2.1. </span>Server Requirements<a class="headerlink" href="#server-requirements" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default" id="id1">
+<caption><span class="caption-number">Table 3.14 </span><span class="caption-text">Hardware requirements (minimum configuration)</span><a class="headerlink" href="#id1" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 50.0%" />
+<col style="width: 50.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Resource type</p></th>
+<th class="head"><p>Required resources</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>CPU</p></td>
+<td><p>2 Cores (3.0 GHz, x86_64)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Memory</p></td>
+<td><p>4GB</p></td>
+</tr>
+<tr class="row-even"><td><p>Storage (Container image size)</p></td>
+<td><p>10GB</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<div class="line-block">
+<div class="line">When building on the same server as Exastro IT Automation, you must provide the minimum requirements for OASE Agent in addition.</div>
+</div>
+</div>
+</section>
+<section id="verified-environments">
+<h3><span class="section-number">3.2.2. </span>Verified Environments<a class="headerlink" href="#verified-environments" title="Link to this heading">¶</a></h3>
+<div class="line-block">
+<div class="line">The following are the operating system and container platform versions that have been verified.</div>
+</div>
+<table class="docutils align-default" id="id2">
+<caption><span class="caption-number">Table 3.15 </span><span class="caption-text">Verified environments</span><a class="headerlink" href="#id2" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 29.4%" />
+<col style="width: 23.5%" />
+<col style="width: 23.5%" />
+<col style="width: 23.5%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>OS version</p></th>
+<th class="head"><p>podman version</p></th>
+<th class="head"><p>Docker Compose version</p></th>
+<th class="head"><p>Docker version</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Red Hat Enterprise Linux 10.0 (Coughlan)</p></td>
+<td><p>podman version 5.8.2</p></td>
+<td><p>Docker Compose version v2.20.3</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>Red Hat Enterprise Linux release 9.5 (Plow)</p></td>
+<td><p>podman version 5.8.2</p></td>
+<td><p>Docker Compose version v2.20.3</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>Red Hat Enterprise Linux release 9.4 (Plow)</p></td>
+<td><p>podman version 4.9.4-rhel</p></td>
+<td><p>Docker Compose version v2.20.3</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>AlmaLinux release 9.6 (Sage Margay)</p></td>
+<td><p>N/A</p></td>
+<td><p>N/A</p></td>
+<td><p>Docker version 29.5.3, build d1c06ef</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<div class="line-block">
+<div class="line">In RHEL 8.2 or early versions of podman 4.x, name resolution has been reported not to work properly in rootless mode. Please use RHEL 8.3 or later.</div>
+<div class="line"><br /></div>
+<div class="line"><a class="reference external" href="https://github.com/containers/podman/issues/10672">https://github.com/containers/podman/issues/10672</a></div>
+<div class="line"><a class="reference external" href="https://github.com/containers/podman/issues/12565">https://github.com/containers/podman/issues/12565</a></div>
+</div>
+</div>
+</section>
+</section>
+</section>
+
+
+</div>
+
+
+<div id="articleNavigation">
+  <ul>
+    <li class="prev"><a href="kubernetes.html" title="Previous topic"><span>Previous topic</span><span class="section-number">2. </span>OASE Agent on Kubernetes</a></li>
+    <li class="next"><a href="../terraform/index.html" title="Next topic"><span>Next topic</span>Terraform</a></li>
+  </ul>
+</div>
+
+
+<div id="pageTopLink">
+  <a href="#container"><i>↑</i> Page Top</a>
+</div>
+
+</article>
+</div>
+</main>
+</div><!-- End #contents -->
+<div id="footer">
+  <footer class="divInner">
+    <small>Copyright © 2019-2026 NEC Corporation</small>
+    <small><a href="/en/2.10/terms/en.html">サイト規約</a></small>
+  </footer>
+</div><!-- End #footer -->
+
+<div id="overlay"></div>
+<div id="grayBack"></div>
+
+</div><!-- End #container -->
+  </body>
+</html>
